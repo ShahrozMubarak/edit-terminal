@@ -24,3 +24,13 @@ GeoStudio establishes an original geopolitical documentary visual identity inspi
 - **Safe Margins**: `80 px` horizontal, `64 px` vertical (`1760x952` safe frame).
 - **Approved Curves**: `Easing.bezier(0.22, 1, 0.36, 1)` for UI/text settles; `Easing.inOut(Easing.cubic)` for map pan/zoom; `damping: 200` springs for crisp card entrances.
 - **Disallowed**: Bounce/elastic easings, neon bloom glows, floating particle dust, and typewriter text reveals.
+
+## Phase 4A Map Engine V2 Environments (`src/components/map/v2/`)
+
+| Style ID | Visual Environment | Ocean & Relief Treatment | Typography & Chrome |
+| --- | --- | --- | --- |
+| `satellite` | Cinematic satellite documentary | NASA Blue Marble 4K + Natural Earth 1:50m shaded relief + radial edge-feathered `1:10m` Hormuz insert | Floating sans/serif titles over corner scrim + `paintOrder` stroke-halo labels (no pill boxes) |
+| `strategic-dark` | Dark geopolitical briefing | Deep navy ocean (`#06101D`) + sculpted charcoal-slate mountain relief + subtle hatched/cyan/gold highlights | Floating editorial serif display, dual shipping lanes, minimal chokepoint width callout |
+| `historical-paper` | Archival engraved parchment | Warm aged vellum land + sepia mountain relief + faded crimson/gold washes | Engraved double-ruled neatline, alternating degree bars, geometric Compass Rose, sepia italics |
+
+- **Post-Processing Layer (`CinematicPostLayer`)**: Subtle atmospheric horizon rim haze, controlled peripheral vignette, deterministic `256x256` PNG grain tile offset per frame (`0.03–0.05` alpha, no heavy `<feTurbulence>`), and editorial floating titles.

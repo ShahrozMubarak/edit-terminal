@@ -110,6 +110,83 @@
       "commercialUse": true,
       "attribution": "Original GeoStudio vector component",
       "verifiedDate": "2026-12-16"
+    },
+    {
+      "id": "map-v2-satellite-world",
+      "type": "raster-satellite",
+      "localPath": "public/maps/v2/satellite-world.jpg",
+      "sourceUrl": "https://raw.githubusercontent.com/turban/webgl-earth/master/images/2_no_clouds_4k.jpg",
+      "upstreamData": "NASA Blue Marble Next Generation 4K + Natural Earth 50m Relief blend (2048x1024)",
+      "license": "Public Domain (NASA / Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Satellite & Relief: NASA Visible Earth & Natural Earth (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-satellite-hormuz",
+      "type": "raster-satellite",
+      "localPath": "public/maps/v2/satellite-hormuz.jpg",
+      "sourceUrl": "https://raw.githubusercontent.com/turban/webgl-earth/master/images/2_no_clouds_4k.jpg",
+      "upstreamData": "NASA Blue Marble + Natural Earth 50m Relief cropped 32..74E x 10.375..34N (1920x1080)",
+      "license": "Public Domain (NASA / Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Satellite & Relief: NASA Visible Earth & Natural Earth (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-strategic-world",
+      "type": "raster-terrain",
+      "localPath": "public/maps/v2/strategic-world.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief dark-geopolitical grade (2048x1024)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-strategic-hormuz",
+      "type": "raster-terrain",
+      "localPath": "public/maps/v2/strategic-hormuz.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief dark-geopolitical crop 32..74E x 10.375..34N (1920x1080)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-parchment-world",
+      "type": "raster-terrain",
+      "localPath": "public/maps/v2/parchment-world.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief antique parchment grade (2048x1024)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-parchment-hormuz",
+      "type": "raster-terrain",
+      "localPath": "public/maps/v2/parchment-hormuz.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief antique parchment crop 32..74E x 10.375..34N (1920x1080)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-film-grain",
+      "type": "texture-grain",
+      "localPath": "public/maps/v2/film-grain-tile.png",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Deterministic 256x256 monochrome film grain tile",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio procedural grain texture",
+      "verifiedDate": "2026-12-17"
     }
   ]
 }

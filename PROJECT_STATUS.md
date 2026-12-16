@@ -1,6 +1,6 @@
 # GeoStudio — Project Status
 
-**Last Updated**: 2026-12-16
+**Last Updated**: 2026-12-17
 **Target Environment**: Intel Mac (`Darwin 22.6.0`, 16 GB RAM) & Windows Laptops (Offline-First Rendering)
 
 ## Milestone Summary
@@ -11,9 +11,11 @@
 | Phase 2: Professional Component Library & Showcases | Complete | 10 compositions in `src/Root.tsx`, 30s `MapShowcase` (`26.8 MB`), 8 Studio showcases |
 | Phase 3: Documentary Pipeline & 60s Hormuz Pilot | Complete & Verified | Zod `EpisodeManifestSchema`, `DocumentaryEpisode`, 1:10m Gulf atlas, Natural Earth 50m shaded relief, vessels/oil icons, `-14 LUFS` VO + music/SFX |
 | 60s Pilot Render (`StraitOfHormuzPilot`) | Complete & Verified | 720p (`4.6 MB`) + 1080p (`31.3 MB`, `238s` render), H.264 + AAC 48 kHz stereo verified via `ffprobe` |
-| Automated Tests & Visual QA | Complete | 15/15 Vitest tests (`4` files), `tsc --noEmit` clean, `validate:skills` clean, 6 scene stills inspected |
+| Phase 4A: Cinematic Map Engine V2 | Complete & Verified | Three offline map styles (`satellite`, `strategic-dark`, `historical-paper`), NASA Blue Marble + Natural Earth 50m terrain rasters (`public/maps/v2/`), floating stroke-halo labels, film grain/vignette, historical neatline/Compass Rose, `MapV2Showcase` 720p (`1.6M`) + 1080p (`33M`) |
+| Automated Tests & Visual QA | Complete | 19/19 Vitest tests (`5` files), `tsc --noEmit` clean, `validate:skills` clean, Phase 4A style stills inspected |
 
 ## Next Milestones
 
-1. Author a CLI script (`scripts/new-episode.mjs`) to scaffold a new `EpisodeManifest` + `prepare` audio pipeline from a user script & voiceover folder.
-2. Add optional SRT/VTT caption export from `EpisodeManifest` narration timings for YouTube upload.
+1. **Await user visual review of Phase 4A map stills and showcase renders** before starting subsequent Phase 4 subphases.
+2. Phase 4B: Advanced 3D Earth engine (`Three.js` / `@remotion/three`, optional globe-to-flat transitions).
+3. Phase 4C–4E: Cartoon Engine V2, Archival Documentary Engine, and Cinematic Typography/Transitions.

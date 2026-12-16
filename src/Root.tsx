@@ -40,6 +40,14 @@ import {
   TRANSITIONS_SHOWCASE_META,
   TransitionsShowcase,
 } from './compositions/showcases/TransitionsShowcase';
+import {
+  MAP_V2_SHOWCASE_META,
+  MAP_V2_STYLE_PREVIEW_META,
+  MapV2HistoricalPaper,
+  MapV2Satellite,
+  MapV2Showcase,
+  MapV2StrategicDark,
+} from './compositions/v2/MapV2Showcase';
 import { DEMO_VIDEO } from './theme/brand';
 
 export const RemotionRoot: React.FC = () => {
@@ -64,6 +72,42 @@ export const RemotionRoot: React.FC = () => {
           height={STRAIT_OF_HORMUZ_MANIFEST.height}
           schema={DocumentaryEpisodePropsSchema}
           defaultProps={{ manifest: STRAIT_OF_HORMUZ_MANIFEST }}
+        />
+      </Folder>
+
+      <Folder name="Maps-V2">
+        <Composition
+          id={MAP_V2_SHOWCASE_META.id}
+          component={MapV2Showcase}
+          durationInFrames={MAP_V2_SHOWCASE_META.durationInFrames}
+          fps={MAP_V2_SHOWCASE_META.fps}
+          width={MAP_V2_SHOWCASE_META.width}
+          height={MAP_V2_SHOWCASE_META.height}
+        />
+        <Composition
+          id="MapV2Satellite"
+          component={MapV2Satellite}
+          durationInFrames={MAP_V2_STYLE_PREVIEW_META.durationInFrames}
+          fps={MAP_V2_STYLE_PREVIEW_META.fps}
+          width={MAP_V2_STYLE_PREVIEW_META.width}
+          height={MAP_V2_STYLE_PREVIEW_META.height}
+          defaultProps={{ globalDive: false }}
+        />
+        <Composition
+          id="MapV2StrategicDark"
+          component={MapV2StrategicDark}
+          durationInFrames={MAP_V2_STYLE_PREVIEW_META.durationInFrames}
+          fps={MAP_V2_STYLE_PREVIEW_META.fps}
+          width={MAP_V2_STYLE_PREVIEW_META.width}
+          height={MAP_V2_STYLE_PREVIEW_META.height}
+        />
+        <Composition
+          id="MapV2HistoricalPaper"
+          component={MapV2HistoricalPaper}
+          durationInFrames={MAP_V2_STYLE_PREVIEW_META.durationInFrames}
+          fps={MAP_V2_STYLE_PREVIEW_META.fps}
+          width={MAP_V2_STYLE_PREVIEW_META.width}
+          height={MAP_V2_STYLE_PREVIEW_META.height}
         />
       </Folder>
 
