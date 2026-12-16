@@ -20,6 +20,7 @@ export interface CountryHighlightLayerProps {
   highlights: readonly CountryHighlightSpec[];
   zoom?: number;
   renderBaseCountries?: boolean;
+  baseFillOpacity?: number;
 }
 
 /**
@@ -32,6 +33,7 @@ export const CountryHighlightLayer: React.FC<CountryHighlightLayerProps> = ({
   highlights,
   zoom = 1,
   renderBaseCountries = true,
+  baseFillOpacity = 0.88,
 }) => {
   const frame = useCurrentFrame();
   const strokeScale = 1 / Math.sqrt(Math.max(1, zoom));
@@ -104,9 +106,9 @@ export const CountryHighlightLayer: React.FC<CountryHighlightLayerProps> = ({
               key={`${c.id || 'u'}-${idx}`}
               d={c.d}
               fill={BRAND.colors.land}
-              fillOpacity={0.88}
+              fillOpacity={baseFillOpacity}
               stroke={BRAND.colors.landStroke}
-              strokeWidth={0.75 * strokeScale}
+              strokeWidth={0.85 * strokeScale}
               strokeLinejoin="round"
             />
           ))

@@ -10,29 +10,37 @@ begining/
 ├── assets/
 │   └── registry.json               # Verified asset metadata, license & attribution
 ├── docs/                           # Architecture, style, workflow, skills & setup docs
+├── public/
+│   ├── maps/                       # Natural Earth 50m shaded relief rasters (world + Hormuz)
+│   └── audio/hormuz/               # Normalized -14 LUFS VO clips, ambient music, SFX
 ├── scripts/
+│   ├── prepare-hormuz-assets.mjs   # Relief cropper, offline TTS, music/SFX synth & master mix
 │   ├── probe-video.mjs             # ffprobe-static stream auditor
-│   ├── render-video.mjs            # Cross-platform renderer (sequence+ffmpeg on macOS <15)
+│   ├── render-video.mjs            # Cross-platform renderer (sequence+ffmpeg+audio on macOS <15)
 │   └── validate-skills.mjs         # Skill structure, link & security validator
 ├── src/
 │   ├── index.ts                    # Remotion registerRoot entry
-│   ├── Root.tsx                    # Studio registry (10 compositions in Folder groups)
+│   ├── Root.tsx                    # Studio registry (11 compositions in Folder groups)
+│   ├── schemas/episode.ts          # Zod EpisodeManifest & Scene schemas
+│   ├── episodes/straitOfHormuz.ts  # 60-second Strait of Hormuz pilot manifest
 │   ├── theme/brand.ts              # Centralized GeoStudio palette & typography tokens
 │   ├── geo/
 │   │   ├── worldData.ts            # Cached Natural Earth 110m/50m TopoJSON + D3-Geo
+│   │   ├── regionalAtlas.ts        # 1:10m Persian Gulf equirectangular atlas aligned to relief
 │   │   ├── camera.ts               # Multi-keyframe pan/zoom/tilt + trig shake solver
 │   │   └── labels.ts               # Deterministic 8-way collision-avoidance label solver
 │   ├── components/
-│   │   ├── map/                    # TerrainBackdrop, CinematicCamera, Highlights, Routes, Markers, Labels
+│   │   ├── map/                    # Terrain, Camera, Highlights, Routes, MaritimeAssets, RegionalTerrainMap
 │   │   ├── characters/             # AnalystCharacter + DocumentaryCharacter (roles, expressions, walk)
-│   │   ├── symbols/                # AnimatedFlag (9 countries) + CountrySymbol badges
-│   │   ├── ui/                     # DocumentaryChrome + DocumentaryTitles (Chapter, LowerThird, Quote)
+│   │   ├── symbols/                # AnimatedFlag (11 flags) + CountrySymbol badges
+│   │   ├── ui/                     # DocumentaryChrome + DocumentaryTitles + SubtitleCaption
 │   │   ├── charts/                 # StatCounter, BarChart, LineChart, HistoricalTimeline
 │   │   ├── transitions/            # @remotion/transitions presets + documentarySlateWipe
 │   │   └── camera/                 # ParallaxStage + CINEMATIC_EASINGS
 │   └── compositions/
 │       ├── GeoStudioDemo.tsx       # 15s Phase 1 validation composition
 │       ├── MapShowcase.tsx         # 30s Indo-European maritime chokepoints map showcase
+│       ├── DocumentaryEpisode.tsx  # Reusable data-driven documentary composition engine
 │       └── showcases/              # 8 individual component Studio showcases
 ├── tests/                          # Vitest suites (GIS, map solvers, component library)
 ├── remotion.config.ts              # 16 GB RAM tuned render defaults (H.264, yuv420p, c=2)

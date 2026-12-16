@@ -20,7 +20,7 @@ const stdout = execFileSync(
     '-v',
     'error',
     '-show_entries',
-    'format=duration,size:stream=codec_name,width,height,r_frame_rate,pix_fmt',
+    'format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels',
     '-of',
     'json',
     resolved,

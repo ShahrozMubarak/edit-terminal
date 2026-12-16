@@ -11,7 +11,9 @@ export type SupportedFlagCode =
   | 'FR'
   | 'DE'
   | 'JP'
-  | 'EU';
+  | 'EU'
+  | 'CN'
+  | 'KR';
 
 export const SUPPORTED_FLAGS: readonly SupportedFlagCode[] = [
   'NL',
@@ -23,6 +25,8 @@ export const SUPPORTED_FLAGS: readonly SupportedFlagCode[] = [
   'DE',
   'JP',
   'EU',
+  'CN',
+  'KR',
 ] as const;
 
 export interface AnimatedFlagProps {
@@ -127,6 +131,38 @@ const FLAG_ARTWORK: Record<SupportedFlagCode, React.ReactNode> = {
         const cy = 60 + Math.sin(a) * 38;
         return <circle key={i} cx={cx} cy={cy} r={4.2} fill="#FFCC00" />;
       })}
+    </>
+  ),
+  CN: (
+    <>
+      <rect width={180} height={120} fill="#DE2910" />
+      <circle cx={34} cy={34} r={11} fill="#FFDE00" />
+      {[
+        [54, 18],
+        [62, 28],
+        [62, 42],
+        [54, 52],
+      ].map(([cx, cy], idx) => (
+        <circle key={idx} cx={cx} cy={cy} r={3.6} fill="#FFDE00" />
+      ))}
+    </>
+  ),
+  KR: (
+    <>
+      <rect width={180} height={120} fill="#FFFFFF" />
+      <circle cx={90} cy={60} r={24} fill="#CD2E3A" />
+      <path d="M 66 60 A 24 24 0 0 0 114 60 A 12 12 0 0 1 90 60 A 12 12 0 0 0 66 60 Z" fill="#0047A0" />
+      {/* Simplified Taegukgi corner trigrams */}
+      <g stroke="#111111" strokeWidth={3.5} strokeLinecap="butt">
+        <line x1={38} y1={26} x2={54} y2={16} />
+        <line x1={42} y1={32} x2={58} y2={22} />
+        <line x1={126} y1={16} x2={142} y2={26} />
+        <line x1={122} y1={22} x2={138} y2={32} />
+        <line x1={38} y1={94} x2={54} y2={104} />
+        <line x1={42} y1={88} x2={58} y2={98} />
+        <line x1={126} y1={104} x2={142} y2={94} />
+        <line x1={122} y1={98} x2={138} y2={88} />
+      </g>
     </>
   ),
 };

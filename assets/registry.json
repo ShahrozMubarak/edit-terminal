@@ -35,6 +35,72 @@
       "verifiedDate": "2026-12-16"
     },
     {
+      "id": "natural-earth-countries-10m",
+      "type": "gis-topojson",
+      "localPath": "node_modules/world-atlas/countries-10m.json",
+      "sourceUrl": "https://github.com/topojson/world-atlas",
+      "upstreamData": "Natural Earth 1:10m Cultural Vectors",
+      "license": "Public Domain (Natural Earth) / ISC (world-atlas)",
+      "commercialUse": true,
+      "attribution": "Map data: Natural Earth 10m (Public Domain)",
+      "verifiedDate": "2026-12-16"
+    },
+    {
+      "id": "natural-earth-world-relief-50m",
+      "type": "raster-terrain",
+      "localPath": "public/maps/world-relief.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 1:50m Grayscale Shaded Relief (dark-navy graded 2048x1024)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m Shaded Relief (Public Domain)",
+      "verifiedDate": "2026-12-16"
+    },
+    {
+      "id": "natural-earth-hormuz-relief-50m",
+      "type": "raster-terrain",
+      "localPath": "public/maps/hormuz-relief.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 1:50m Shaded Relief cropped 32..74E x 10.375..34N (1920x1080)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m Shaded Relief (Public Domain)",
+      "verifiedDate": "2026-12-16"
+    },
+    {
+      "id": "hormuz-ambient-music",
+      "type": "audio-music",
+      "localPath": "public/audio/hormuz/music-bed.m4a",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original GeoStudio D-minor ambient documentary underscore",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original synthesized score (GeoStudio)",
+      "verifiedDate": "2026-12-16"
+    },
+    {
+      "id": "hormuz-sfx-cues",
+      "type": "audio-sfx",
+      "localPath": "public/audio/hormuz/sfx-ping.m4a",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original synthesized sonar pulse and transition swell SFX",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original synthesized SFX (GeoStudio)",
+      "verifiedDate": "2026-12-16"
+    },
+    {
+      "id": "hormuz-narration-en",
+      "type": "audio-narration",
+      "localPath": "public/audio/hormuz/vo-01.m4a",
+      "sourceUrl": "local://macos-say-daniel",
+      "upstreamData": "Offline English voiceover clips (vo-01..vo-06) normalized to -14 LUFS",
+      "license": "Local TTS output (Apple macOS Speech Synthesis)",
+      "commercialUse": true,
+      "attribution": "GeoStudio offline narration track",
+      "verifiedDate": "2026-12-16"
+    },
+    {
       "id": "geostudio-analyst-character-svg",
       "type": "svg-character-component",
       "localPath": "src/components/characters/AnalystCharacter.tsx",

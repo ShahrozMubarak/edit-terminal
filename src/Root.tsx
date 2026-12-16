@@ -1,7 +1,13 @@
 import React from 'react';
 import { Composition, Folder } from 'remotion';
+import {
+  DocumentaryEpisode,
+  DocumentaryEpisodePropsSchema,
+} from './compositions/DocumentaryEpisode';
 import { GeoStudioDemo } from './compositions/GeoStudioDemo';
 import { MAP_SHOWCASE_META, MapShowcase } from './compositions/MapShowcase';
+import { STRAIT_OF_HORMUZ_MANIFEST } from './episodes/straitOfHormuz';
+import { computeEpisodeDurationFrames } from './schemas/episode';
 import {
   CAMERA_DEPTH_SHOWCASE_META,
   CameraDepthShowcase,
@@ -47,6 +53,19 @@ export const RemotionRoot: React.FC = () => {
         width={DEMO_VIDEO.width}
         height={DEMO_VIDEO.height}
       />
+
+      <Folder name="Documentaries">
+        <Composition
+          id="StraitOfHormuzPilot"
+          component={DocumentaryEpisode}
+          durationInFrames={computeEpisodeDurationFrames(STRAIT_OF_HORMUZ_MANIFEST)}
+          fps={STRAIT_OF_HORMUZ_MANIFEST.fps}
+          width={STRAIT_OF_HORMUZ_MANIFEST.width}
+          height={STRAIT_OF_HORMUZ_MANIFEST.height}
+          schema={DocumentaryEpisodePropsSchema}
+          defaultProps={{ manifest: STRAIT_OF_HORMUZ_MANIFEST }}
+        />
+      </Folder>
 
       <Folder name="Maps">
         <Composition

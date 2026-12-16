@@ -14,12 +14,14 @@ function parseArgs(argv) {
     crf: '18',
     concurrency: '2',
     fps: '30',
+    audio: undefined,
   };
   for (const arg of argv) {
     if (arg.startsWith('--scale=')) opts.scale = arg.slice('--scale='.length);
     else if (arg.startsWith('--crf=')) opts.crf = arg.slice('--crf='.length);
     else if (arg.startsWith('--concurrency=')) opts.concurrency = arg.slice('--concurrency='.length);
     else if (arg.startsWith('--fps=')) opts.fps = arg.slice('--fps='.length);
+    else if (arg.startsWith('--audio=')) opts.audio = arg.slice('--audio='.length);
     else positional.push(arg);
   }
   return {
@@ -61,7 +63,7 @@ function main() {
   const { compositionId, outputPath, opts } = parseArgs(process.argv.slice(2));
   if (!compositionId || !outputPath) {
     console.error(
-      'Usage: node scripts/render-video.mjs <compositionId> <outputMp4> [--scale=...] [--crf=18] [--concurrency=2] [--fps=30]'
+      'Usage: node scripts/render-video.mjs <compositionId> <outputMp4> [--scale=...] [--crf=18] [--concurrency=2] [--fps=30] [--audio=<wavOrM4a>]'
     );
     process.exit(1);
   }
@@ -95,6 +97,12 @@ function main() {
     process.exit(1);
   }
 
+  const hasAudio = Boolean(opts.audio && fs.existsSync(path.resolve(opts.audio)));
+  if (opts.audio && !hasAudio) {
+    console.error(`Audio track not found: ${opts.audio}`);
+    process.exit(1);
+  }
+
   const tmpFramesDir = path.join(outDir, `frames-${Date.now()}`);
   fs.mkdirSync(tmpFramesDir, { recursive: true });
 
@@ -108,6 +116,7 @@ function main() {
       compositionId,
       tmpFramesDir,
       '--sequence',
+      '--muted',
       '--image-format=jpeg',
       `--concurrency=${opts.concurrency}`,
     ];
@@ -115,9 +124,11 @@ function main() {
     runOrExit(npxCmd, seqArgs);
 
     const { pattern, startNumber, count } = detectSequencePattern(tmpFramesDir);
-    console.log(`[GeoStudio] Encoding ${count} frames (${pattern}) -> ${outputPath}`);
+    console.log(
+      `[GeoStudio] Encoding ${count} frames${hasAudio ? ' + synced audio' : ''} -> ${outputPath}`
+    );
 
-    runOrExit(ffmpegBin, [
+    const ffArgs = [
       '-y',
       '-framerate',
       opts.fps,
@@ -125,6 +136,11 @@ function main() {
       startNumber,
       '-i',
       pattern,
+    ];
+    if (hasAudio) {
+      ffArgs.push('-i', path.resolve(opts.audio));
+    }
+    ffArgs.push(
       '-vf',
       'scale=trunc(iw/2)*2:trunc(ih/2)*2',
       '-c:v',
@@ -132,11 +148,14 @@ function main() {
       '-pix_fmt',
       'yuv420p',
       '-crf',
-      opts.crf,
-      '-movflags',
-      '+faststart',
-      outputPath,
-    ]);
+      opts.crf
+    );
+    if (hasAudio) {
+      ffArgs.push('-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest');
+    }
+    ffArgs.push('-movflags', '+faststart', outputPath);
+
+    runOrExit(ffmpegBin, ffArgs);
     console.log(`[GeoStudio] Rendered ${outputPath}`);
   } finally {
     fs.rmSync(tmpFramesDir, { recursive: true, force: true });

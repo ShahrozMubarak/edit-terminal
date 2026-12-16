@@ -1,0 +1,471 @@
+import React from 'react';
+import {
+  AbsoluteFill,
+  Audio,
+  interpolate,
+  Sequence,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import type { TransitionPresentation } from '@remotion/transitions';
+import { TransitionSeries } from '@remotion/transitions';
+import { z } from 'zod';
+import { DocumentaryCharacter } from '../components/characters/DocumentaryCharacter';
+import { AnimatedBarChart } from '../components/charts/AnimatedBarChart';
+import { AnimatedStatCounter } from '../components/charts/AnimatedStatCounter';
+import { RegionalTerrainMap } from '../components/map/RegionalTerrainMap';
+import { CountrySymbol } from '../components/symbols/CountrySymbol';
+import {
+  DOCUMENTARY_TRANSITIONS,
+  getDocumentaryTiming,
+} from '../components/transitions/DocumentaryTransitions';
+import { LowerThird, TitleOverlay } from '../components/ui/DocumentaryChrome';
+import { SourceCitationBadge } from '../components/ui/DocumentaryTitles';
+import { SubtitleCaption } from '../components/ui/SubtitleCaption';
+import {
+  computeSceneStartFrames,
+  EpisodeManifest,
+  EpisodeManifestSchema,
+  EpisodeScene,
+} from '../schemas/episode';
+import { BRAND } from '../theme/brand';
+
+export const DocumentaryEpisodePropsSchema = z.object({
+  manifest: EpisodeManifestSchema,
+});
+
+export type DocumentaryEpisodeProps = z.infer<
+  typeof DocumentaryEpisodePropsSchema
+>;
+
+const DataBriefingSceneView: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
+  const briefing = scene.dataBriefing;
+  if (!briefing) return null;
+
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: BRAND.colors.background,
+        padding: `52px ${BRAND.layout.safeX}px 124px ${BRAND.layout.safeX}px`,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+      }}
+    >
+      {/* Header + KPI Strip */}
+      <div>
+        <div
+          style={{
+            fontFamily: BRAND.fonts.mono,
+            fontSize: 14,
+            fontWeight: 700,
+            letterSpacing: '0.14em',
+            color: BRAND.colors.goldAccent,
+            textTransform: 'uppercase',
+            marginBottom: 8,
+          }}
+        >
+          {scene.overlays.kicker ?? 'DATA BRIEFING'}
+        </div>
+        <div
+          style={{
+            fontFamily: BRAND.fonts.displaySerif,
+            fontSize: 48,
+            fontWeight: 700,
+            color: BRAND.colors.primaryText,
+            marginBottom: 24,
+          }}
+        >
+          {scene.overlays.title}
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
+          {briefing.kpis.map((kpi, idx) => (
+            <AnimatedStatCounter
+              key={kpi.label}
+              label={kpi.label}
+              value={kpi.value}
+              unit={kpi.unit}
+              subtitle={kpi.subtitle}
+              accent={kpi.accent ?? 'gold'}
+              startFrame={10 + idx * 8}
+              durationFrames={45}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Bar Comparison + Top Importer Flags */}
+      <div style={{ display: 'flex', gap: 32, alignItems: 'stretch' }}>
+        <div style={{ flex: 1.25 }}>
+          <AnimatedBarChart
+            title={briefing.barTitle}
+            unit={briefing.barUnit}
+            data={briefing.bars}
+            width={980}
+            height={285}
+            startFrame={32}
+            drawFrames={55}
+            source={scene.overlays.citation}
+          />
+        </div>
+
+        <div
+          style={{
+            flex: 0.95,
+            padding: '24px 28px',
+            backgroundColor: BRAND.colors.secondaryBackground,
+            border: `1px solid ${BRAND.colors.borderSubtle}`,
+            borderRadius: 8,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div
+            style={{
+              fontFamily: BRAND.fonts.uiSans,
+              fontSize: 22,
+              fontWeight: 700,
+              color: BRAND.colors.primaryText,
+            }}
+          >
+            Top Asian Destination Markets
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'center' }}>
+            {briefing.flags.map((flag, i) => (
+              <CountrySymbol
+                key={flag.code}
+                code={flag.code}
+                label={flag.label}
+                size={96}
+                accent="gold"
+                startFrame={42 + i * 7}
+                pulse={false}
+              />
+            ))}
+          </div>
+          <div
+            style={{
+              fontFamily: BRAND.fonts.mono,
+              fontSize: 12,
+              color: BRAND.colors.mutedText,
+            }}
+          >
+            Primary crude & condensate importers (EIA 2024)
+          </div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const AnalystOutroSceneView: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const cardSettle = spring({
+    frame: Math.max(0, frame - 8),
+    fps,
+    config: { damping: 200, stiffness: 130, mass: 1 },
+  });
+
+  const charConfig = scene.character ?? {
+    role: 'analyst' as const,
+    expression: 'speaking' as const,
+    pose: 'explaining' as const,
+    prop: 'dossier' as const,
+    glasses: true,
+  };
+
+  const takeaways = (scene.overlays.subtitle ?? '').split(' · ').filter(Boolean);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
+      {/* Subtle Faded Terrain Backdrop */}
+      <img
+        src={staticFile('maps/hormuz-relief.jpg')}
+        alt=""
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          opacity: 0.16,
+        }}
+      />
+
+      <AbsoluteFill
+        style={{
+          padding: `64px ${BRAND.layout.safeX}px 128px ${BRAND.layout.safeX}px`,
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 56,
+        }}
+      >
+        <div
+          style={{
+            flex: 1,
+            maxWidth: 1020,
+            padding: '44px 48px',
+            backgroundColor: 'rgba(16, 31, 51, 0.94)',
+            border: `1px solid ${BRAND.colors.borderSubtle}`,
+            borderTop: `4px solid ${BRAND.colors.goldAccent}`,
+            borderRadius: 8,
+            opacity: cardSettle,
+            transform: `translateY(${interpolate(cardSettle, [0, 1], [16, 0])}px)`,
+          }}
+        >
+          <div
+            style={{
+              fontFamily: BRAND.fonts.mono,
+              fontSize: 15,
+              fontWeight: 700,
+              letterSpacing: '0.14em',
+              color: BRAND.colors.goldAccent,
+              textTransform: 'uppercase',
+              marginBottom: 14,
+            }}
+          >
+            {scene.overlays.kicker ?? 'CONCLUSION'}
+          </div>
+          <div
+            style={{
+              fontFamily: BRAND.fonts.displaySerif,
+              fontSize: 54,
+              fontWeight: 700,
+              lineHeight: 1.08,
+              color: BRAND.colors.primaryText,
+              marginBottom: 28,
+            }}
+          >
+            {scene.overlays.title}
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {takeaways.map((point, idx) => (
+              <div
+                key={point}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 14,
+                }}
+              >
+                <div
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: 2,
+                    backgroundColor:
+                      idx === 3
+                        ? BRAND.colors.conflictAccent
+                        : BRAND.colors.goldAccent,
+                  }}
+                />
+                <div
+                  style={{
+                    fontFamily: BRAND.fonts.uiSans,
+                    fontSize: 23,
+                    color: BRAND.colors.primaryText,
+                  }}
+                >
+                  {point}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          style={{
+            padding: '22px 36px 8px 36px',
+            borderRadius: 12,
+            backgroundColor: 'rgba(16, 31, 51, 0.85)',
+            border: `1px solid ${BRAND.colors.borderSubtle}`,
+          }}
+        >
+          <DocumentaryCharacter
+            role={charConfig.role}
+            expression={charConfig.expression}
+            pose={charConfig.pose}
+            prop={charConfig.prop}
+            glasses={charConfig.glasses ?? true}
+            scale={1.1}
+          />
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+
+  const titleFadeOut =
+    scene.sceneType === 'world-zoom'
+      ? interpolate(frame, [135, 170], [1, 0], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        })
+      : 0;
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
+      {scene.sceneType === 'data-briefing' ? (
+        <DataBriefingSceneView scene={scene} />
+      ) : scene.sceneType === 'analyst-outro' ? (
+        <AnalystOutroSceneView scene={scene} />
+      ) : (
+        <RegionalTerrainMap scene={scene} />
+      )}
+
+      {/* Scene 1 Intro Title Overlay */}
+      {scene.sceneType === 'world-zoom' && titleFadeOut > 0.01 ? (
+        <div style={{ opacity: titleFadeOut }}>
+          <TitleOverlay
+            kicker={scene.overlays.kicker ?? 'GEOSTUDIO'}
+            headline={scene.overlays.title}
+            subtitle={scene.overlays.subtitle ?? ''}
+            enterFrame={8}
+          />
+        </div>
+      ) : null}
+
+      {/* Lower Third Positioned Cleanly Above Subtitle Band */}
+      {scene.overlays.lowerThirdTitle &&
+      (scene.sceneType !== 'world-zoom' || frame > 160) ? (
+        <AbsoluteFill style={{ pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 52 }}>
+            <LowerThird
+              tag={scene.overlays.lowerThirdTag ?? 'KEY CONTEXT'}
+              title={scene.overlays.lowerThirdTitle}
+              metricLabel={scene.overlays.metricLabel}
+              metricValue={scene.overlays.metricValue}
+              accent={scene.overlays.accent}
+            />
+          </div>
+        </AbsoluteFill>
+      ) : null}
+
+      {/* Top-Right Source Citation Badge (Never Collides with Bottom Subtitles) */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 24,
+          right: BRAND.layout.safeX,
+          pointerEvents: 'none',
+        }}
+      >
+        <SourceCitationBadge label={scene.overlays.citation} />
+      </div>
+
+      {/* Bottom Narration Subtitle Bar */}
+      <SubtitleCaption
+        text={scene.narration}
+        startFrame={scene.animation.subtitleStartFrame}
+      />
+    </AbsoluteFill>
+  );
+};
+
+function resolveTransition(
+  type: NonNullable<EpisodeScene['transitionOut']>['type']
+): TransitionPresentation<Record<string, unknown>> {
+  switch (type) {
+    case 'slideRight':
+      return DOCUMENTARY_TRANSITIONS.slideRight() as unknown as TransitionPresentation<
+        Record<string, unknown>
+      >;
+    case 'wipeLeft':
+      return DOCUMENTARY_TRANSITIONS.wipeLeft() as unknown as TransitionPresentation<
+        Record<string, unknown>
+      >;
+    case 'slateWipe':
+      return DOCUMENTARY_TRANSITIONS.slateWipe(
+        BRAND.colors.goldAccent
+      ) as unknown as TransitionPresentation<Record<string, unknown>>;
+    case 'fade':
+    default:
+      return DOCUMENTARY_TRANSITIONS.fade() as unknown as TransitionPresentation<
+        Record<string, unknown>
+      >;
+  }
+}
+
+/**
+ * Reusable data-driven documentary composition engine driven by EpisodeManifest.
+ */
+export const DocumentaryEpisode: React.FC<DocumentaryEpisodeProps> = ({
+  manifest,
+}) => {
+  const sceneStarts = computeSceneStartFrames(manifest);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
+      {/* Background Ambient Underscore (ducked cleanly during narration) */}
+      <Audio
+        src={staticFile(manifest.musicTrackPath)}
+        volume={(f) => {
+          const isSpeaking = manifest.scenes.some((s, idx) => {
+            const start = sceneStarts[idx] + s.audio.narrationDelayFrames;
+            const end = start + s.durationInFrames - 25;
+            return f >= start && f <= end;
+          });
+          return isSpeaking ? 0.14 : 0.34;
+        }}
+      />
+
+      {/* Per-Scene Synchronized Narration & SFX Tracks */}
+      {manifest.scenes.map((scene, idx) => {
+        const sceneStart = sceneStarts[idx];
+        return (
+          <React.Fragment key={`audio-${scene.id}`}>
+            <Sequence
+              from={sceneStart + scene.audio.narrationDelayFrames}
+              durationInFrames={scene.durationInFrames}
+            >
+              <Audio src={staticFile(scene.audio.narrationPath)} volume={1.0} />
+            </Sequence>
+            {scene.audio.sfxPath ? (
+              <Sequence
+                from={sceneStart + scene.audio.sfxDelayFrames}
+                durationInFrames={90}
+              >
+                <Audio src={staticFile(scene.audio.sfxPath)} volume={0.42} />
+              </Sequence>
+            ) : null}
+          </React.Fragment>
+        );
+      })}
+
+      {/* Visual Timeline */}
+      <TransitionSeries>
+        {manifest.scenes.map((scene, idx) => {
+          const isLast = idx === manifest.scenes.length - 1;
+          return (
+            <React.Fragment key={scene.id}>
+              <TransitionSeries.Sequence durationInFrames={scene.durationInFrames}>
+                <SceneRenderer scene={scene} />
+              </TransitionSeries.Sequence>
+              {!isLast && scene.transitionOut ? (
+                <TransitionSeries.Transition
+                  presentation={resolveTransition(scene.transitionOut.type)}
+                  timing={getDocumentaryTiming(
+                    scene.transitionOut.durationInFrames,
+                    'linear'
+                  )}
+                />
+              ) : null}
+            </React.Fragment>
+          );
+        })}
+      </TransitionSeries>
+    </AbsoluteFill>
+  );
+};
