@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "packId": "phase7-editorial-cast-v1",
+  "rigContract": "src/cartoon/characterSchema.ts (RIG_PART_IDS, 21 slots)",
+  "requests": [
+    {
+      "assetId": "narrator-v2-head",
+      "slot": "head",
+      "priority": 1,
+      "format": "png-or-svg",
+      "dimensions": { "width": 160, "height": 160 },
+      "pivot": { "x": 80, "y": 134 },
+      "requiresAlpha": true,
+      "expressions": ["neutral", "happy", "angry", "sad", "surprised", "determined", "skeptical"],
+      "visemes": ["rest", "A", "E", "O", "M", "F", "L", "wide"]
+    },
+    {
+      "assetId": "narrator-v2-clothing",
+      "slot": "clothing",
+      "priority": 1,
+      "format": "png-or-svg",
+      "dimensions": { "width": 160, "height": 180 },
+      "pivot": { "x": 80, "y": 140 },
+      "requiresAlpha": true
+    },
+    {
+      "assetId": "prop-v2-tanker-ship",
+      "slot": "prop",
+      "priority": 2,
+      "format": "png-or-svg",
+      "dimensions": { "width": 760, "height": 420 },
+      "requiresAlpha": true
+    },
+    {
+      "assetId": "env-v2-maritime-port-bg",
+      "slot": "environment-layer",
+      "priority": 2,
+      "format": "svg-or-webp",
+      "dimensions": { "width": 2200, "height": 1240 },
+      "requiresAlpha": false,
+      "notes": "Includes >=12% camera parallax bleed; no baked characters."
+    }
+  ]
+}

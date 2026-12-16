@@ -104,15 +104,23 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Visual/audio review: Audio measured via `volumedetect` (`-20.3 dB` mean, `-3.9 dB` peak, no clipping); Phase 4A–5 stills visually inspected; live Chrome UI screenshot pending remote debugging.
 - Known limitations: Tested on Intel Mac `Darwin 22.6.0` only (Windows untested); peak RAM unmeasured; uses placeholder geometric cartoon art and provisional macOS TTS until Phases 7–8.
 - External dependency, if any: Owner-supplied caricature reference images (`image.webp`, `image(1).webp`, `image(3).webp`..`image(8).webp`) and external art generation (ChatGPT Work / Nano Banana) for Phase 7B–7D.
-- Implementation commit: Recorded in next ledger update after Phase 6E commit (`v0.6.0-beta.1`).
+- Implementation commit: `2f77b53` (`chore(release-6e): complete Phase 6E production readiness audit, GPT asset brief, and 1080p validation`, local tag `v0.6.0-beta.1`).
 - Next action: Begin Stage 7A — Visual identity and asset production specification (and prepare `handoffs/phase7/`).
 
 ## Stage 7A — Visual identity and asset production specification
-- Status: `pending`
-- Next action: Begin immediately in next turn/session after Phase 6E beta checkpoint.
+- Status: `verified`
+- Required deliverables completed: `docs/VISUAL_IDENTITY.md`, `assets/themes/geostudio-editorial-v2.json`, `handoffs/phase7/` (`START_HERE.md`, `STYLE_DIRECTION.md`, `ASSET_REQUESTS.json`, `PROMPTS.md`, `IMPORT_AND_TEST.md`), `docs/stages/phase-7a.md`.
+- Remaining required work: Owner visual review when available.
+- Validation commands and results: Schema validated against `GeoStudioThemeSchema`.
+- Rendered evidence: Theme & handoff specs exported; visual comparison stills generated in 7B–7D.
+- Visual/audio review: Written direction applied; owner reference images not present on disk.
+- Known limitations: Provisional reversible identity until owner reviews or uploads `docs/references/characters/`.
+- External dependency, if any: Optional owner reference images (`image.webp`, `image(1).webp`, `image(3).webp`..`image(8).webp`) for ChatGPT Work leader caricatures.
+- Implementation commit: Recorded in next ledger update after Phase 7A commit.
+- Next action: Begin Stage 7B — Hand-drawn characters, vehicles, buildings and props.
 
 ## Stage 7B — Hand-drawn characters, vehicles, buildings and props
-- Status: `pending`
+- Status: `in_progress`
 - Next action: Begin after Stage 7A checkpoint.
 
 ## Stage 7C — Map styling, environments and textures
