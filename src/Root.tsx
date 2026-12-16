@@ -2,6 +2,38 @@ import React from 'react';
 import { Composition, Folder } from 'remotion';
 import { GeoStudioDemo } from './compositions/GeoStudioDemo';
 import { MAP_SHOWCASE_META, MapShowcase } from './compositions/MapShowcase';
+import {
+  CAMERA_DEPTH_SHOWCASE_META,
+  CameraDepthShowcase,
+} from './compositions/showcases/CameraDepthShowcase';
+import {
+  CHARACTER_SHOWCASE_META,
+  CharacterShowcase,
+} from './compositions/showcases/CharacterShowcase';
+import {
+  CHARTS_TIMELINES_SHOWCASE_META,
+  ChartsTimelinesShowcase,
+} from './compositions/showcases/ChartsTimelinesShowcase';
+import {
+  FLAGS_SYMBOLS_SHOWCASE_META,
+  FlagsSymbolsShowcase,
+} from './compositions/showcases/FlagsSymbolsShowcase';
+import {
+  MAP_CAMERA_SHOWCASE_META,
+  MapCameraShowcase,
+} from './compositions/showcases/MapCameraShowcase';
+import {
+  MAP_ROUTES_LABELS_SHOWCASE_META,
+  MapRoutesLabelsShowcase,
+} from './compositions/showcases/MapRoutesLabelsShowcase';
+import {
+  TITLES_LOWER_THIRDS_SHOWCASE_META,
+  TitlesLowerThirdsShowcase,
+} from './compositions/showcases/TitlesLowerThirdsShowcase';
+import {
+  TRANSITIONS_SHOWCASE_META,
+  TransitionsShowcase,
+} from './compositions/showcases/TransitionsShowcase';
 import { DEMO_VIDEO } from './theme/brand';
 
 export const RemotionRoot: React.FC = () => {
@@ -24,6 +56,79 @@ export const RemotionRoot: React.FC = () => {
           fps={MAP_SHOWCASE_META.fps}
           width={MAP_SHOWCASE_META.width}
           height={MAP_SHOWCASE_META.height}
+        />
+        <Composition
+          id={MAP_CAMERA_SHOWCASE_META.id}
+          component={MapCameraShowcase}
+          durationInFrames={MAP_CAMERA_SHOWCASE_META.durationInFrames}
+          fps={MAP_CAMERA_SHOWCASE_META.fps}
+          width={MAP_CAMERA_SHOWCASE_META.width}
+          height={MAP_CAMERA_SHOWCASE_META.height}
+        />
+        <Composition
+          id={MAP_ROUTES_LABELS_SHOWCASE_META.id}
+          component={MapRoutesLabelsShowcase}
+          durationInFrames={MAP_ROUTES_LABELS_SHOWCASE_META.durationInFrames}
+          fps={MAP_ROUTES_LABELS_SHOWCASE_META.fps}
+          width={MAP_ROUTES_LABELS_SHOWCASE_META.width}
+          height={MAP_ROUTES_LABELS_SHOWCASE_META.height}
+        />
+      </Folder>
+
+      <Folder name="Characters-and-Symbols">
+        <Composition
+          id={CHARACTER_SHOWCASE_META.id}
+          component={CharacterShowcase}
+          durationInFrames={CHARACTER_SHOWCASE_META.durationInFrames}
+          fps={CHARACTER_SHOWCASE_META.fps}
+          width={CHARACTER_SHOWCASE_META.width}
+          height={CHARACTER_SHOWCASE_META.height}
+        />
+        <Composition
+          id={FLAGS_SYMBOLS_SHOWCASE_META.id}
+          component={FlagsSymbolsShowcase}
+          durationInFrames={FLAGS_SYMBOLS_SHOWCASE_META.durationInFrames}
+          fps={FLAGS_SYMBOLS_SHOWCASE_META.fps}
+          width={FLAGS_SYMBOLS_SHOWCASE_META.width}
+          height={FLAGS_SYMBOLS_SHOWCASE_META.height}
+        />
+      </Folder>
+
+      <Folder name="Typography-and-Charts">
+        <Composition
+          id={TITLES_LOWER_THIRDS_SHOWCASE_META.id}
+          component={TitlesLowerThirdsShowcase}
+          durationInFrames={TITLES_LOWER_THIRDS_SHOWCASE_META.durationInFrames}
+          fps={TITLES_LOWER_THIRDS_SHOWCASE_META.fps}
+          width={TITLES_LOWER_THIRDS_SHOWCASE_META.width}
+          height={TITLES_LOWER_THIRDS_SHOWCASE_META.height}
+        />
+        <Composition
+          id={CHARTS_TIMELINES_SHOWCASE_META.id}
+          component={ChartsTimelinesShowcase}
+          durationInFrames={CHARTS_TIMELINES_SHOWCASE_META.durationInFrames}
+          fps={CHARTS_TIMELINES_SHOWCASE_META.fps}
+          width={CHARTS_TIMELINES_SHOWCASE_META.width}
+          height={CHARTS_TIMELINES_SHOWCASE_META.height}
+        />
+      </Folder>
+
+      <Folder name="Transitions-and-Camera">
+        <Composition
+          id={TRANSITIONS_SHOWCASE_META.id}
+          component={TransitionsShowcase}
+          durationInFrames={TRANSITIONS_SHOWCASE_META.durationInFrames}
+          fps={TRANSITIONS_SHOWCASE_META.fps}
+          width={TRANSITIONS_SHOWCASE_META.width}
+          height={TRANSITIONS_SHOWCASE_META.height}
+        />
+        <Composition
+          id={CAMERA_DEPTH_SHOWCASE_META.id}
+          component={CameraDepthShowcase}
+          durationInFrames={CAMERA_DEPTH_SHOWCASE_META.durationInFrames}
+          fps={CAMERA_DEPTH_SHOWCASE_META.fps}
+          width={CAMERA_DEPTH_SHOWCASE_META.width}
+          height={CAMERA_DEPTH_SHOWCASE_META.height}
         />
       </Folder>
     </>

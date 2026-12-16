@@ -6,34 +6,45 @@ GeoStudio is a deterministic, code-first video production engine designed to run
 
 ```text
 begining/
-├── .agents/skills/          # Cross-agent skills (17 bundles)
+├── .agents/skills/                 # Cross-agent skills (17 bundles)
 ├── assets/
-│   └── registry.json        # Verified asset metadata, license & attribution
-├── docs/                    # Architecture, style, workflow, skills & setup docs
+│   └── registry.json               # Verified asset metadata, license & attribution
+├── docs/                           # Architecture, style, workflow, skills & setup docs
 ├── scripts/
-│   └── validate-skills.mjs  # Skill structure, link & security validator
+│   ├── probe-video.mjs             # ffprobe-static stream auditor
+│   ├── render-video.mjs            # Cross-platform renderer (sequence+ffmpeg on macOS <15)
+│   └── validate-skills.mjs         # Skill structure, link & security validator
 ├── src/
-│   ├── index.ts             # Remotion registerRoot entry
-│   ├── Root.tsx             # Composition registry (1920x1080 @ 30 FPS)
-│   ├── theme/brand.ts       # Centralized GeoStudio palette & typography tokens
-│   ├── geo/worldData.ts     # Offline Natural Earth TopoJSON + D3-Geo utilities
+│   ├── index.ts                    # Remotion registerRoot entry
+│   ├── Root.tsx                    # Studio registry (10 compositions in Folder groups)
+│   ├── theme/brand.ts              # Centralized GeoStudio palette & typography tokens
+│   ├── geo/
+│   │   ├── worldData.ts            # Cached Natural Earth 110m/50m TopoJSON + D3-Geo
+│   │   ├── camera.ts               # Multi-keyframe pan/zoom/tilt + trig shake solver
+│   │   └── labels.ts               # Deterministic 8-way collision-avoidance label solver
 │   ├── components/
-│   │   ├── map/             # StrategicMap (country highlights, routes, labels)
-│   │   ├── characters/      # AnalystCharacter (parametric 2D SVG cutout rig)
-│   │   └── ui/              # DocumentaryChrome (title, lower-third, citations)
-│   └── compositions/        # GeoStudioDemo (<TransitionSeries> timeline)
-├── tests/                   # Vitest unit tests (GIS integrity, brand, timings)
-├── remotion.config.ts       # 16 GB RAM tuned render defaults (H.264, yuv420p, c=2)
-├── tsconfig.json            # Strict TypeScript config
-└── AGENTS.md                # Authoritative multi-agent operating guide
+│   │   ├── map/                    # TerrainBackdrop, CinematicCamera, Highlights, Routes, Markers, Labels
+│   │   ├── characters/             # AnalystCharacter + DocumentaryCharacter (roles, expressions, walk)
+│   │   ├── symbols/                # AnimatedFlag (9 countries) + CountrySymbol badges
+│   │   ├── ui/                     # DocumentaryChrome + DocumentaryTitles (Chapter, LowerThird, Quote)
+│   │   ├── charts/                 # StatCounter, BarChart, LineChart, HistoricalTimeline
+│   │   ├── transitions/            # @remotion/transitions presets + documentarySlateWipe
+│   │   └── camera/                 # ParallaxStage + CINEMATIC_EASINGS
+│   └── compositions/
+│       ├── GeoStudioDemo.tsx       # 15s Phase 1 validation composition
+│       ├── MapShowcase.tsx         # 30s Indo-European maritime chokepoints map showcase
+│       └── showcases/              # 8 individual component Studio showcases
+├── tests/                          # Vitest suites (GIS, map solvers, component library)
+├── remotion.config.ts              # 16 GB RAM tuned render defaults (H.264, yuv420p, c=2)
+├── tsconfig.json                   # Strict TypeScript config
+└── AGENTS.md                       # Authoritative multi-agent operating guide
 ```
 
 ## Core Architectural Principles
 
 1. **Deterministic Frame Execution**: Every visual transformation is a pure function of `(frame, fps)` via Remotion's `useCurrentFrame()` and `interpolate()` / `spring()`.
-2. **Offline GIS Pipeline**: `world-atlas/countries-110m.json` is decoded once via `topojson-client` and projected with `d3-geo` (`geoNaturalEarth1`). Route polylines are sampled using `geoInterpolate` and measured with `geoLength`.
+2. **Hybrid 110m/50m Offline GIS Pipeline**: `world-atlas` 110m supplies fast continental land/bathymetry and base borders while 50m supplies crisp high-detail borders for focal highlighted countries using matched `Sphere` `geoNaturalEarth1` projection.
 3. **16 GB RAM Budget**:
    - `Config.setConcurrency(2)` limits parallel Chromium tabs during rendering.
-   - `Config.setVideoImageFormat('jpeg')` reduces intermediate frame disk/memory overhead.
-   - Heavy 3D (`three`, `@remotion/three`) is strictly opt-in per scene rather than bundled globally.
-4. **Cross-Platform Media Tooling**: Uses Remotion's bundled FFmpeg/FFprobe (`npx remotion ffmpeg` / `npx remotion ffprobe`) so macOS and Windows contributors do not require separate global FFmpeg binaries.
+   - `MapTerrainBackdrop` avoids offscreen SVG `<clipPath>` and full-screen blur filters so 900-frame 1080p renders complete in ~3 minutes on Intel Macs.
+4. **Cross-Platform Media Tooling**: `scripts/render-video.mjs` and `scripts/probe-video.mjs` support Windows, Linux, macOS 15+ (`remotion render`) and macOS `<15` (`--sequence` + `ffmpeg-static` / `ffprobe-static`).
