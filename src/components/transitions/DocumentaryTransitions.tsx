@@ -81,6 +81,78 @@ export const documentarySlateWipe = (
   props,
 });
 
+const MatchZoomPresentation: React.FC<
+  TransitionPresentationComponentProps<Record<string, never>>
+> = ({ children, presentationDirection, presentationProgress }) => {
+  const eased = Easing.inOut(Easing.cubic)(presentationProgress);
+  if (presentationDirection === 'exiting') {
+    const scale = interpolate(eased, [0, 1], [1, 1.14]);
+    const opacity = interpolate(eased, [0, 1], [1, 0]);
+    return (
+      <AbsoluteFill style={{ transform: `scale(${scale.toFixed(4)})`, opacity }}>
+        {children}
+      </AbsoluteFill>
+    );
+  }
+  const scale = interpolate(eased, [0, 1], [0.92, 1]);
+  const opacity = interpolate(eased, [0, 1], [0, 1]);
+  return (
+    <AbsoluteFill style={{ transform: `scale(${scale.toFixed(4)})`, opacity }}>
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+const PaperRevealPresentation: React.FC<
+  TransitionPresentationComponentProps<{ paperColor?: string }>
+> = ({ children, presentationDirection, presentationProgress, passedProps }) => {
+  const eased = Easing.inOut(Easing.cubic)(presentationProgress);
+  const paperColor = passedProps.paperColor ?? '#EFE6D5';
+  if (presentationDirection === 'exiting') {
+    return (
+      <AbsoluteFill style={{ opacity: interpolate(eased, [0, 0.7], [1, 0.2], { extrapolateRight: 'clamp' }) }}>
+        {children}
+      </AbsoluteFill>
+    );
+  }
+  const clipTop = interpolate(eased, [0, 1], [100, 0]);
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ clipPath: `inset(${clipTop.toFixed(2)}% 0 0 0)` }}>
+        {children}
+      </AbsoluteFill>
+      {eased > 0.02 && eased < 0.98 ? (
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: `${clipTop.toFixed(2)}%`,
+            height: 10,
+            transform: 'translateY(-50%)',
+            backgroundColor: paperColor,
+            boxShadow: '0 4px 16px rgba(8, 20, 35, 0.45)',
+          }}
+        />
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+export const documentaryMatchZoom = (): TransitionPresentation<
+  Record<string, never>
+> => ({
+  component: MatchZoomPresentation,
+  props: {},
+});
+
+export const documentaryPaperReveal = (
+  paperColor?: string
+): TransitionPresentation<{ paperColor?: string }> => ({
+  component: PaperRevealPresentation,
+  props: { paperColor },
+});
+
 export const DOCUMENTARY_TRANSITIONS = {
   fade: () => fade(),
   slideRight: () => slide({ direction: 'from-right' }),
@@ -88,6 +160,8 @@ export const DOCUMENTARY_TRANSITIONS = {
   wipeLeft: () => wipe({ direction: 'from-right' }),
   iris: (width = 1920, height = 1080) => iris({ width, height }),
   slateWipe: (accentColor?: string) => documentarySlateWipe({ accentColor }),
+  matchZoom: () => documentaryMatchZoom(),
+  paperReveal: (paperColor?: string) => documentaryPaperReveal(paperColor),
 };
 
 export function getDocumentaryTiming(

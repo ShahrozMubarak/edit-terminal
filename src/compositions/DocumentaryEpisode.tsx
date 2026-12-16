@@ -14,6 +14,7 @@ import { TransitionSeries } from '@remotion/transitions';
 import { z } from 'zod';
 import { ArchivalScene } from '../components/archival/ArchivalScene';
 import { CartoonScene } from '../components/cartoon/CartoonScene';
+import { GraphicsScene } from '../components/graphics/GraphicsScene';
 import { DocumentaryCharacter } from '../components/characters/DocumentaryCharacter';
 import { AnimatedBarChart } from '../components/charts/AnimatedBarChart';
 import { AnimatedStatCounter } from '../components/charts/AnimatedStatCounter';
@@ -38,6 +39,7 @@ import {
   resolveSceneCameraKeyframes,
 } from '../schemas/episode';
 import { BRAND } from '../theme/brand';
+import { ThemeProvider } from '../theme/ThemeProvider';
 
 export const DocumentaryEpisodePropsSchema = z.object({
   manifest: EpisodeManifestSchema,
@@ -323,6 +325,8 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
     scene.sceneType === 'cartoon-scene' && Boolean(scene.cartoon);
   const isArchivalScene =
     scene.sceneType === 'archival-scene' && Boolean(scene.archival);
+  const isGraphicsScene =
+    scene.sceneType === 'graphics-scene' && Boolean(scene.graphics);
 
   const titleFadeOut =
     scene.sceneType === 'world-zoom'
@@ -436,6 +440,28 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
           headline={scene.overlays.title}
           subtitle={scene.overlays.subtitle}
           captionSource={scene.overlays.citation}
+        />
+        {showSubs ? (
+          <SubtitleCaption
+            text={scene.narration}
+            startFrame={scene.animation.subtitleStartFrame}
+          />
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
+
+  if (isGraphicsScene && scene.graphics) {
+    const showSubs =
+      scene.narration.trim().length > 0 &&
+      scene.overlays.showSubtitles !== false &&
+      (!scene.graphics.captions || scene.graphics.captions.length === 0);
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
+        <GraphicsScene
+          spec={scene.graphics}
+          citation={scene.overlays.citation}
         />
         {showSubs ? (
           <SubtitleCaption
@@ -634,6 +660,14 @@ function resolveTransition(
       return DOCUMENTARY_TRANSITIONS.slateWipe(
         BRAND.colors.goldAccent
       ) as unknown as TransitionPresentation<Record<string, unknown>>;
+    case 'matchZoom':
+      return DOCUMENTARY_TRANSITIONS.matchZoom() as unknown as TransitionPresentation<
+        Record<string, unknown>
+      >;
+    case 'paperReveal':
+      return DOCUMENTARY_TRANSITIONS.paperReveal() as unknown as TransitionPresentation<
+        Record<string, unknown>
+      >;
     case 'fade':
     default:
       return DOCUMENTARY_TRANSITIONS.fade() as unknown as TransitionPresentation<
@@ -651,6 +685,7 @@ export const DocumentaryEpisode: React.FC<DocumentaryEpisodeProps> = ({
   const sceneStarts = computeSceneStartFrames(manifest);
 
   return (
+    <ThemeProvider themeId={manifest.themeId} overrides={manifest.themeOverrides}>
     <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
       {/* Background Ambient Underscore (ducked cleanly during narration) */}
       {manifest.musicTrackPath ? (
@@ -701,7 +736,10 @@ export const DocumentaryEpisode: React.FC<DocumentaryEpisodeProps> = ({
               <TransitionSeries.Sequence durationInFrames={scene.durationInFrames}>
                 <SceneRenderer scene={scene} />
               </TransitionSeries.Sequence>
-              {!isLast && scene.transitionOut ? (
+              {!isLast &&
+              scene.transitionOut &&
+              scene.transitionOut.type !== 'cut' &&
+              scene.transitionOut.durationInFrames > 0 ? (
                 <TransitionSeries.Transition
                   presentation={resolveTransition(scene.transitionOut.type)}
                   timing={getDocumentaryTiming(
@@ -715,5 +753,6 @@ export const DocumentaryEpisode: React.FC<DocumentaryEpisodeProps> = ({
         })}
       </TransitionSeries>
     </AbsoluteFill>
+    </ThemeProvider>
   );
 };

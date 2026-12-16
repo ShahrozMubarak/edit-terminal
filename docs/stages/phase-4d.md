@@ -27,3 +27,4 @@
 ## Known Limitations
 - Sample imagery uses original locally synthesized demonstration plates/cutouts clearly tagged `DEMONSTRATION LAYOUT` rather than third-party copyrighted archival photography.
 - Interactive motion playback was verified via multi-scene keyframe stills and full MP4 encoding/probe; audio track is omitted in this visual showcase.
+

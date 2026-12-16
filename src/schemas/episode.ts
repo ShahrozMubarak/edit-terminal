@@ -4,6 +4,8 @@ import { CARTOON_ANIMATION_IDS } from '../cartoon/animations';
 import { Point2DSchema, RigAssetSpecSchema, RigPartIdSchema } from '../cartoon/characterSchema';
 import { CARTOON_EXPRESSIONS } from '../cartoon/expressions';
 import { VISEME_SHAPES } from '../cartoon/lipSync';
+import { GraphicsSceneSpecSchema } from '../graphics/graphicsSchema';
+import { ThemeIdSchema, ThemeOverridesSchema } from '../theme/themes';
 
 export const SceneTypeSchema = z.enum([
   'world-zoom',
@@ -17,6 +19,7 @@ export const SceneTypeSchema = z.enum([
   'earth-to-map',
   'cartoon-scene',
   'archival-scene',
+  'graphics-scene',
 ]);
 
 export const MapStyleSchema = z.enum([
@@ -245,8 +248,16 @@ export const AudioSpecSchema = z.object({
 });
 
 export const TransitionSpecSchema = z.object({
-  type: z.enum(['fade', 'slideRight', 'wipeLeft', 'slateWipe']),
-  durationInFrames: z.number().int().min(1).max(60),
+  type: z.enum([
+    'cut',
+    'fade',
+    'slideRight',
+    'wipeLeft',
+    'slateWipe',
+    'matchZoom',
+    'paperReveal',
+  ]),
+  durationInFrames: z.number().int().min(0).max(60),
 });
 
 export const EarthCameraKeyframeSpecSchema = z.object({
@@ -556,6 +567,7 @@ export const EpisodeSceneSchema = z.object({
   earth: EarthSceneSpecSchema.optional(),
   cartoon: CartoonSceneSpecSchema.optional(),
   archival: ArchivalSceneSpecSchema.optional(),
+  graphics: GraphicsSceneSpecSchema.optional(),
   camera: CameraSpecSchema.optional(),
   animation: z
     .object({
@@ -578,6 +590,8 @@ export const EpisodeManifestSchema = z.object({
   fps: z.number().int().positive(),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
+  themeId: ThemeIdSchema.optional(),
+  themeOverrides: ThemeOverridesSchema.optional(),
   musicTrackPath: z.string().optional(),
   scenes: z.array(EpisodeSceneSchema).min(1),
 });
@@ -648,6 +662,13 @@ export function resolveSceneCameraKeyframes(
   return [{ frame: 0, lonLat: [0, 0], zoom: 1, rotationDeg: 0 }];
 }
 
+export function getTransitionOverlapFrames(
+  transition: EpisodeScene['transitionOut']
+): number {
+  if (!transition || transition.type === 'cut') return 0;
+  return transition.durationInFrames;
+}
+
 export function computeEpisodeDurationFrames(manifest: EpisodeManifest): number {
   const totalSceneFrames = manifest.scenes.reduce(
     (sum, s) => sum + s.durationInFrames,
@@ -655,7 +676,7 @@ export function computeEpisodeDurationFrames(manifest: EpisodeManifest): number 
   );
   const transitionOverlap = manifest.scenes
     .slice(0, -1)
-    .reduce((sum, s) => sum + (s.transitionOut?.durationInFrames ?? 0), 0);
+    .reduce((sum, s) => sum + getTransitionOverlapFrames(s.transitionOut), 0);
   return totalSceneFrames - transitionOverlap;
 }
 
@@ -667,7 +688,7 @@ export function computeSceneStartFrames(manifest: EpisodeManifest): number[] {
     const scene = manifest.scenes[i];
     const overlap =
       i < manifest.scenes.length - 1
-        ? (scene.transitionOut?.durationInFrames ?? 0)
+        ? getTransitionOverlapFrames(scene.transitionOut)
         : 0;
     cursor += scene.durationInFrames - overlap;
   }

@@ -40,6 +40,15 @@ import {
   ARCHIVAL_SHOWCASE_FRAMES,
   ARCHIVAL_SHOWCASE_MANIFEST,
 } from './episodes/archivalShowcase';
+import {
+  applyEpisodeTheme,
+  GRAPHICS_SHOWCASE_FRAMES,
+  GRAPHICS_SHOWCASE_MANIFEST,
+} from './episodes/graphicsShowcase';
+import {
+  MIXED_ENGINE_SHOWCASE_FRAMES,
+  MIXED_ENGINE_SHOWCASE_MANIFEST,
+} from './episodes/mixedEngineShowcase';
 import { STRAIT_OF_HORMUZ_MANIFEST } from './episodes/straitOfHormuz';
 import {
   WORLD_REGIONS_SHOWCASE_FRAMES,
@@ -311,6 +320,44 @@ export const RemotionRoot: React.FC = () => {
           height={ARCHIVAL_SHOWCASE_MANIFEST.height}
           schema={DocumentaryEpisodePropsSchema}
           defaultProps={{ manifest: ARCHIVAL_SHOWCASE_MANIFEST }}
+        />
+      </Folder>
+
+      <Folder name="Graphics-and-Themes">
+        <Composition
+          id="GraphicsEngineShowcase"
+          component={DocumentaryEpisode}
+          durationInFrames={GRAPHICS_SHOWCASE_FRAMES}
+          fps={GRAPHICS_SHOWCASE_MANIFEST.fps}
+          width={GRAPHICS_SHOWCASE_MANIFEST.width}
+          height={GRAPHICS_SHOWCASE_MANIFEST.height}
+          schema={DocumentaryEpisodePropsSchema}
+          defaultProps={{ manifest: GRAPHICS_SHOWCASE_MANIFEST }}
+        />
+        <Composition
+          id="GraphicsEngineShowcasePaper"
+          component={DocumentaryEpisode}
+          durationInFrames={GRAPHICS_SHOWCASE_FRAMES}
+          fps={GRAPHICS_SHOWCASE_MANIFEST.fps}
+          width={GRAPHICS_SHOWCASE_MANIFEST.width}
+          height={GRAPHICS_SHOWCASE_MANIFEST.height}
+          schema={DocumentaryEpisodePropsSchema}
+          defaultProps={{
+            manifest: applyEpisodeTheme(
+              GRAPHICS_SHOWCASE_MANIFEST,
+              'historical-paper'
+            ),
+          }}
+        />
+        <Composition
+          id="MixedEngineShowcase"
+          component={DocumentaryEpisode}
+          durationInFrames={MIXED_ENGINE_SHOWCASE_FRAMES}
+          fps={MIXED_ENGINE_SHOWCASE_MANIFEST.fps}
+          width={MIXED_ENGINE_SHOWCASE_MANIFEST.width}
+          height={MIXED_ENGINE_SHOWCASE_MANIFEST.height}
+          schema={DocumentaryEpisodePropsSchema}
+          defaultProps={{ manifest: MIXED_ENGINE_SHOWCASE_MANIFEST }}
         />
       </Folder>
 

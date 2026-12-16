@@ -14,27 +14,27 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Visual/audio review: All 5 keyframe stills inspected visually; fixed z-index layering in Scene 1 and callout spacing in Scene 3 and re-verified. Silent visual showcase (no audio track).
 - Known limitations: Uses original locally generated demonstration plates/cutouts clearly tagged `DEMONSTRATION LAYOUT`.
 - External dependency, if any: None.
-- Implementation commit: Recorded in next ledger update after Phase 4D commit.
+- Implementation commit: `f47210a` (`feat(archival-v1): add Phase 4D archival and mixed-media documentary engine`).
 - Next action: Begin Stage 4E — Typography, graphics and unified themes.
 
 ---
 
 ## Stage 4E — Typography, graphics and unified themes
-- Status: `in_progress`
-- Required deliverables completed: None yet (builds on existing `src/theme/brand.ts`, `src/components/charts/`, `src/components/ui/`, `src/components/transitions/`).
-- Remaining required work: Theme token system, local font loading/wrapping, text presets, SRT/VTT captions, chart upgrades, transition set, 30–45s graphics showcase, short mixed-engine composition, `docs/MOTION_GRAPHICS_ENGINE.md`, `docs/THEME_SYSTEM.md`.
-- Validation commands and results: Pending.
-- Rendered evidence: Pending.
-- Visual/audio review: Pending.
-- Known limitations: None recorded yet.
+- Status: `verified`
+- Required deliverables completed: `src/theme/themes.ts`, `src/theme/ThemeProvider.tsx`, `src/graphics/textLayout.ts`, `src/graphics/captions.ts`, `src/graphics/graphicsSchema.ts`, `src/components/graphics/` (6 text presets, `CaptionTrackOverlay`, zero-baseline bar chart, area-accurate circle comparison, timeline, `GraphicsScene`), `cut`/`matchZoom`/`paperReveal` transitions with shared overlap math, 35s `GraphicsEngineShowcase` (dark + historical-paper) & 20s `MixedEngineShowcase`, `tests/graphics-themes.test.ts`, `docs/MOTION_GRAPHICS_ENGINE.md`, `docs/THEME_SYSTEM.md`, `docs/stages/phase-4e.md`.
+- Remaining required work: None.
+- Validation commands and results: `npm run typecheck` (0 errors); `npm test` (48/48 passed across 10 files); `npm run render:graphics` + `npm run probe` (passed).
+- Rendered evidence: 6 QA stills (`out/phase4e-01-titles-dark.png` .. `out/phase4e-06-mixed-cartoon.png`); 1080p MP4 `out/phase4e-graphics-engine-1080p.mp4` (`1920x1080`, H.264 `yuv420p`, 30 fps, `35.0s`, `2.3 MB`, `1m14s` at `--concurrency=2`).
+- Visual/audio review: All 6 stills inspected visually (including Dark vs Historical Paper parity at frame 360). Silent visual showcase.
+- Known limitations: Uses system editorial font stacks until licensed local `.woff2` files are bundled in Phase 7A; demo stats labeled `DEMONSTRATION DATA`.
 - External dependency, if any: None.
-- Implementation commit: Pending.
-- Next action: Begin immediately after Stage 4D checkpoint.
+- Implementation commit: Recorded in next ledger update after Phase 4E commit.
+- Next action: Begin Stage 5 — Reusable production pipeline.
 
 ---
 
 ## Stage 5 — Reusable production pipeline
-- Status: `pending`
+- Status: `in_progress`
 - Required deliverables completed: None yet.
 - Remaining required work: Versioned `projects/<project-id>/` format, script/timing/storyboard compiler, CLI operations, audio mix plan, two pipeline projects, tests, `docs/CLI_REFERENCE.md`.
 - Validation commands and results: Pending.
