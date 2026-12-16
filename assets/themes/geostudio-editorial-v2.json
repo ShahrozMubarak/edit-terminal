@@ -38,3 +38,4 @@
   "strokes": { "panelBorderPx": 1, "accentBarPx": 4, "chartLinePx": 3 },
   "motion": { "settleFrames": 22, "staggerFrames": 3, "defaultTransitionFrames": 15 }
 }
+

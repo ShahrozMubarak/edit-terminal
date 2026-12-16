@@ -11,3 +11,4 @@ Use this folder to generate optional high-craft external illustrations (e.g., in
 ## Current Status
 - **Built-in Phase 7B/7C Local Pack**: Genuine hand-drawn vector SVG narrator rig parts, props, and layered editorial backgrounds are being generated locally under `public/packs/` so all software and visual integration gates work offline.
 - **External Dependency (Optional / Owner-Supplied)**: Reference caricatures (`image.webp`, `image(1).webp`, `image(3).webp`–`image(8).webp`) and any ChatGPT Work raster leader caricatures remain pending owner upload to `docs/references/characters/`.
+

@@ -13,3 +13,4 @@ npm test
 npx remotion still CartoonEngineShowcase out/verify-custom-rig.png --frame=45
 ```
 Inspect the rendered PNG against both dark navy (`#081423`) and warm ivory (`#EFE6D5`) backgrounds to confirm clean alpha edges and zero joint gaps.
+

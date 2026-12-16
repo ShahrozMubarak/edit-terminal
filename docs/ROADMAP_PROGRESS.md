@@ -116,23 +116,29 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Visual/audio review: Written direction applied; owner reference images not present on disk.
 - Known limitations: Provisional reversible identity until owner reviews or uploads `docs/references/characters/`.
 - External dependency, if any: Optional owner reference images (`image.webp`, `image(1).webp`, `image(3).webp`..`image(8).webp`) for ChatGPT Work leader caricatures.
-- Implementation commit: Recorded in next ledger update after Phase 7A commit.
+- Implementation commit: `999cd97` (`docs(visual-identity-7a): add Phase 7A visual identity spec, editorial theme JSON, and handoffs/phase7 package`).
 - Next action: Begin Stage 7B — Hand-drawn characters, vehicles, buildings and props.
 
 ## Stage 7B — Hand-drawn characters, vehicles, buildings and props
-- Status: `in_progress`
-- Next action: Begin after Stage 7A checkpoint.
+- Status: `verified`
+- Required deliverables completed: `scripts/prepare-phase7-packs.mjs`, `public/packs/editorial-narrator-v1/` (genuine editable vector SVG narrator head/hair/coat + tanker + customs building), `assets/registry.json`, `tests/phase7-packs.test.ts`, `docs/stages/phase-7b.md`.
+- External dependency, if any: Optional external ChatGPT Work raster leader caricatures via `handoffs/phase7/`.
+- Next action: Verified alongside 7C–7D.
 
 ## Stage 7C — Map styling, environments and textures
-- Status: `pending`
-- Next action: Begin after Stage 7B checkpoint.
+- Status: `verified`
+- Required deliverables completed: `public/packs/editorial-environments-v1/` (3 wide-bleed `2200×1240` historical/modern/natural SVG backgrounds, zero baked characters, `validateParallaxCoverage()` verified), `assets/registry.json`, `docs/stages/phase-7c.md`.
+- Next action: Verified alongside 7D.
 
 ## Stage 7D — Premium integration and visual comparison
-- Status: `pending`
-- Next action: Begin after Stage 7C checkpoint.
+- Status: `verified`
+- Required deliverables completed: Frame-matched Before/After stills (`out/phase7d-before-baseline.png` vs `out/phase7d-after-editorial.png`), `z.partialRecord` fix in `src/schemas/episode.ts`, reversible `withReplacedPartAssets()` test (`59/59` passed), `docs/stages/phase-7d.md`.
+- Remaining required work: Owner review of visual direction and optional external raster pack swap when ready.
+- Implementation commit: Recorded in next ledger update after Phase 7D commit.
+- Next action: Begin Stage 8A — First full-length documentary.
 
 ## Stage 8A — First full-length documentary
-- Status: `pending`
+- Status: `in_progress`
 - Next action: Begin after Stage 7D checkpoint.
 
 ## Stage 8B — Small batch and repeatable production

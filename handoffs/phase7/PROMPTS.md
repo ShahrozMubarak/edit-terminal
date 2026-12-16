@@ -10,3 +10,4 @@ Generate **one asset at a time** and pass the narrator base sheet as a visual co
 
 ## Prompt 3 — Hand-Drawn Maritime Tanker Prop
 > Hand-drawn editorial documentary illustration of a crude oil supertanker in clean side profile, dark navy hull (#1B3046), muted crimson waterline (#C85C5C), crisp white bridge tower, tapered ink contours (#141E2B), 760x420 transparent RGBA PNG. No ocean background, no text, no watermark.
+

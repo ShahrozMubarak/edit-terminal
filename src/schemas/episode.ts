@@ -419,7 +419,7 @@ export const CartoonSceneSpecSchema = z.object({
           ])
           .optional(),
         partAssetOverrides: z
-          .record(
+          .partialRecord(
             RigPartIdSchema,
             RigAssetSpecSchema.partial().extend({ pivot: Point2DSchema.optional() })
           )

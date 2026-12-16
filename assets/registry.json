@@ -495,6 +495,94 @@
       "commercialUse": true,
       "attribution": "Demonstration emblem: GeoStudio Original (MIT)",
       "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "editorial-narrator-head-svg",
+      "type": "cartoon-part-svg",
+      "localPath": "public/packs/editorial-narrator-v1/narrator-head.svg",
+      "sourceUrl": "local://synthesized-original-phase7",
+      "upstreamData": "Phase 7B hand-drawn editorial narrator head SVG (160x160, tapered ink contour, shaded cheek, spectacles)",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 7 Editorial Vector Pack (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "editorial-narrator-hair-svg",
+      "type": "cartoon-part-svg",
+      "localPath": "public/packs/editorial-narrator-v1/narrator-hair.svg",
+      "sourceUrl": "local://synthesized-original-phase7",
+      "upstreamData": "Phase 7B hand-drawn editorial narrator hair SVG (160x120)",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 7 Editorial Vector Pack (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "editorial-narrator-coat-svg",
+      "type": "cartoon-part-svg",
+      "localPath": "public/packs/editorial-narrator-v1/narrator-coat.svg",
+      "sourceUrl": "local://synthesized-original-phase7",
+      "upstreamData": "Phase 7B hand-drawn editorial tailored blazer SVG (160x180)",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 7 Editorial Vector Pack (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "editorial-prop-tanker-svg",
+      "type": "cartoon-prop-svg",
+      "localPath": "public/packs/editorial-narrator-v1/prop-tanker.svg",
+      "sourceUrl": "local://synthesized-original-phase7",
+      "upstreamData": "Phase 7B hand-drawn editorial supertanker SVG (760x420)",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 7 Editorial Vector Pack (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "editorial-prop-port-building-svg",
+      "type": "cartoon-prop-svg",
+      "localPath": "public/packs/editorial-narrator-v1/prop-port-building.svg",
+      "sourceUrl": "local://synthesized-original-phase7",
+      "upstreamData": "Phase 7B hand-drawn editorial maritime customs building SVG (360x260)",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 7 Editorial Vector Pack (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "editorial-env-historical-harbor-svg",
+      "type": "environment-bg-svg",
+      "localPath": "public/packs/editorial-environments-v1/env-historical-harbor.svg",
+      "sourceUrl": "local://synthesized-original-phase7",
+      "upstreamData": "Phase 7C wide-bleed 2200x1240 historical parchment harbor background",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 7 Editorial Vector Pack (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "editorial-env-modern-port-svg",
+      "type": "environment-bg-svg",
+      "localPath": "public/packs/editorial-environments-v1/env-modern-strait-port.svg",
+      "sourceUrl": "local://synthesized-original-phase7",
+      "upstreamData": "Phase 7C wide-bleed 2200x1240 modern strategic dark port background",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 7 Editorial Vector Pack (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "editorial-env-natural-cliffs-svg",
+      "type": "environment-bg-svg",
+      "localPath": "public/packs/editorial-environments-v1/env-natural-coastal-cliffs.svg",
+      "sourceUrl": "local://synthesized-original-phase7",
+      "upstreamData": "Phase 7C wide-bleed 2200x1240 natural coastal cliffs background",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 7 Editorial Vector Pack (MIT)",
+      "verifiedDate": "2026-12-17"
     }
   ]
 }

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <!-- Neck overlap for FK rotation -->
+  <path d="M64 118 C64 142 96 142 96 118 Z" fill="#D49E7A" stroke="#141E2B" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Ears -->
+  <ellipse cx="36" cy="84" rx="9" ry="14" fill="#E2AF8A" stroke="#141E2B" stroke-width="3.2"/>
+  <ellipse cx="124" cy="84" rx="9" ry="14" fill="#D49E7A" stroke="#141E2B" stroke-width="3.2"/>
+  <!-- Organic caricature head contour -->
+  <path d="M40 62 C38 30 122 30 120 62 C121 96 112 126 80 130 C48 126 39 96 40 62 Z" fill="#F0C19B" stroke="#141E2B" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Warm editorial cheek shadow plane -->
+  <path d="M96 44 C115 52 118 86 112 110 C104 123 92 128 80 128 C98 118 104 94 102 68 Z" fill="#D9A37B" opacity="0.55"/>
+  <!-- Expressive nose bridge -->
+  <path d="M79 74 C76 86 75 92 84 95" fill="none" stroke="#141E2B" stroke-width="3" stroke-linecap="round"/>
+  <!-- Round editorial spectacles -->
+  <circle cx="63" cy="78" r="14" fill="rgba(241,245,249,0.22)" stroke="#141E2B" stroke-width="3.2"/>
+  <circle cx="97" cy="78" r="14" fill="rgba(241,245,249,0.22)" stroke="#141E2B" stroke-width="3.2"/>
+  <path d="M77 78 Q80 75 83 78" fill="none" stroke="#141E2B" stroke-width="3"/>
+</svg>

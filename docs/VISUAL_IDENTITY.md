@@ -33,3 +33,4 @@ GeoStudio blends four documentary mediums into one coherent editorial grammar:
 - Simplify tiny facial wrinkles and dense textures in medium/wide shots; reserve finer ink hatching for close-ups.
 - 15–20% rounded overlap behind rotating FK joints (`RIG_PART_IDS`) so animation never opens seam gaps.
 - True alpha transparency (RGBA PNG or clean editable SVG); never bake checkerboards or wrap rasters inside SVGs.
+

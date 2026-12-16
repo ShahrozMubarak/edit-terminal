@@ -7,3 +7,4 @@
   - `assets/themes/geostudio-editorial-v2.json` (schema-valid `GeoStudioTheme`)
   - `handoffs/phase7/{START_HERE.md, STYLE_DIRECTION.md, ASSET_REQUESTS.json, PROMPTS.md, IMPORT_AND_TEST.md}`
 - **External Dependency**: Owner reference images (`image.webp`, `image(1).webp`, `image(3).webp`..`image(8).webp`) were not present on disk and were not reviewed.
+
