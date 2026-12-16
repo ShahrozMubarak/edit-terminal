@@ -259,9 +259,15 @@ export function withReplacedPartAssets(
       const patch = overrides[part.id];
       if (!patch) return part;
       const { pivot, ...assetPatch } = patch;
+      const nextWidth = assetPatch.width ?? part.asset.width;
+      const nextHeight = assetPatch.height ?? part.asset.height;
+      const scaledPivot = pivot ?? {
+        x: part.pivot.x * (nextWidth / part.asset.width),
+        y: part.pivot.y * (nextHeight / part.asset.height),
+      };
       return {
         ...part,
-        pivot: pivot ?? part.pivot,
+        pivot: scaledPivot,
         asset: {
           ...part.asset,
           ...assetPatch,

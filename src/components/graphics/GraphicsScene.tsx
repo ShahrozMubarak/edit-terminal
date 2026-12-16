@@ -33,7 +33,7 @@ export const GraphicsScene: React.FC<GraphicsSceneProps> = ({
     <AbsoluteFill
       style={{
         backgroundColor: theme.colors.background,
-        padding: `${theme.spacing.safeY}px ${theme.spacing.safeX}px 128px ${theme.spacing.safeX}px`,
+        padding: `${theme.spacing.safeY}px ${theme.spacing.safeX}px 184px ${theme.spacing.safeX}px`,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
@@ -77,8 +77,8 @@ export const GraphicsScene: React.FC<GraphicsSceneProps> = ({
             {spec.chapterNumber ? (
               <ThemeChapterTitle
                 chapterNumber={spec.chapterNumber}
-                title={spec.headline}
-                subtitle="Unified theme tokens drive typography, surfaces, and borders."
+                title={spec.chapterTitle ?? spec.headline}
+                subtitle={spec.chapterSubtitle}
                 startFrame={20}
               />
             ) : null}
@@ -101,8 +101,8 @@ export const GraphicsScene: React.FC<GraphicsSceneProps> = ({
             flex: 1,
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'space-between',
-            gap: 24,
+            justifyContent: 'center',
+            gap: 44,
           }}
         >
           <MaskedTitle kicker={spec.kicker} text={spec.headline} startFrame={2} />
@@ -152,8 +152,8 @@ export const GraphicsScene: React.FC<GraphicsSceneProps> = ({
             flex: 1,
             display: 'flex',
             flexDirection: 'column',
-            justifyContent: 'space-between',
-            gap: 24,
+            justifyContent: 'center',
+            gap: 44,
           }}
         >
           <MaskedTitle kicker={spec.kicker} text={spec.headline} startFrame={2} />

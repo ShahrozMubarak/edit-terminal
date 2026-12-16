@@ -7,6 +7,7 @@ import {
   withReplacedPartAssets,
 } from '../src/cartoon/characterSchema';
 import { getCharacterManifest } from '../src/cartoon/characters';
+import { CartoonSceneSpecSchema } from '../src/schemas/episode';
 import { GeoStudioThemeSchema } from '../src/theme/themes';
 
 const ROOT = process.cwd();
@@ -82,6 +83,29 @@ describe('Phases 7A–7D: Editorial Visual Identity, Vector Rig Pack & Reversibl
     expect(upHead?.asset.src).toBe('packs/editorial-narrator-v1/narrator-head.svg');
     // Baseline remains completely untouched (reversible rollback)
     expect(baseHead?.asset.kind).toBe('procedural-svg');
+  });
+
+  it('accepts layerAssetOverrides.fullBackdrop and prop dimensions in CartoonSceneSpecSchema', () => {
+    const parsed = CartoonSceneSpecSchema.safeParse({
+      environment: 'maritime-port',
+      timeOfDay: 'day',
+      layerAssetOverrides: {
+        fullBackdrop: 'packs/editorial-environments-v1/env-modern-strait-port.svg',
+      },
+      actors: [],
+      props: [
+        {
+          id: 'tanker',
+          type: 'ship',
+          x: 960,
+          y: 690,
+          assetSrc: 'packs/editorial-narrator-v1/prop-tanker.svg',
+          width: 360,
+          height: 200,
+        },
+      ],
+    });
+    expect(parsed.success).toBe(true);
   });
 });
 

@@ -359,6 +359,7 @@ export const CartoonSceneSpecSchema = z.object({
   timeOfDay: z.enum(['day', 'dusk', 'night']).default('day'),
   layerAssetOverrides: z
     .object({
+      fullBackdrop: z.string().optional(),
       sky: z.string().optional(),
       distant: z.string().optional(),
       bgBuildings: z.string().optional(),
@@ -515,6 +516,8 @@ export const CartoonSceneSpecSchema = z.object({
         accentColor: z.string().optional(),
         label: z.string().optional(),
         assetSrc: z.string().optional(),
+        width: z.number().positive().optional(),
+        height: z.number().positive().optional(),
       })
     )
     .default([]),

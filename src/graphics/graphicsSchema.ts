@@ -13,6 +13,8 @@ export const GraphicsSceneSpecSchema = z.object({
   subtitle: z.string().optional(),
   keywords: z.array(z.string()).default([]),
   chapterNumber: z.string().optional(),
+  chapterTitle: z.string().optional(),
+  chapterSubtitle: z.string().optional(),
   lowerThird: z
     .object({
       roleTag: z.string(),

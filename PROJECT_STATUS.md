@@ -25,8 +25,9 @@
 | Phase 6E: Integration, Reliability & Production Validation | Complete & Verified | `docs/PRODUCTION_READINESS_AUDIT.md`, `docs/GPT_ASSET_GENERATION_BRIEF.md`, verified 720p (`1.47 MB`) + 1080p (`29.3 MB`, `3m13s`) H.264+AAC renders, local tag `v0.6.0-beta.1`. Commit `2f77b53`. |
 | Phase 7A–7D: Visual Identity, Editorial Vector Packs & Comparison | Complete & Verified | `docs/VISUAL_IDENTITY.md`, `handoffs/phase7/`, 8 genuine editorial vector SVGs (`public/packs/`), reversible swap/rollback verified, Before/After stills inspected. Commits `999cd97`, `6ca1cad`. |
 | Phase 8A–8B: Full Documentary Draft, Repeatable Batch & Playbook | Complete & Verified | 5m53s `strait-of-hormuz-documentary` + `delivery/`, 4 distinct regional/themed projects (`mediterranean-brief-demo` 720p+1080p, `eastern-europe-corridors-draft` 720p, `maritime-chokepoints-demo`), `docs/PRODUCTION_PLAYBOOK.md`. |
-| Automated Tests & Visual QA | Complete | 59/59 Vitest tests (`16` files), `tsc --noEmit` clean, `app:build` clean, `validate:skills` clean |
+| Quality Polish & Browser UI Verification | Complete & Verified | Proportional FK `pivot` scaling in `withReplacedPartAssets()`, aligned Phase 7B narrator (`narrator-head.svg`), `fullBackdrop` parallax + prop sizing, `GraphicsScene` caption clearance (`184px`) & boilerplate removal, split `vite.config.ts` manual chunks, `AssetManagerPanel` responsive grid, verified live desktop (`1440×900`) & mobile (`390×844`) UI |
+| Automated Tests & Visual QA | Complete | 61/61 Vitest tests (`16` files), `tsc --noEmit` clean, `app:build` clean, `validate:skills` clean |
 
 ## Next Milestones
 
-1. **Roadmap software & pipeline stages (4D → 8B) complete.** Pending owner items: human voiceover replacement, optional ChatGPT Work leader caricatures (`handoffs/phase7/`), and live Chrome UI screenshot once remote debugging is enabled.
+1. **All software, visual polish, and browser UI verification gates are complete.** Pending optional owner items: human voiceover replacement and optional ChatGPT Work leader caricatures (`handoffs/phase7/`).

@@ -14,6 +14,7 @@ export type CartoonEnvironmentId = (typeof CARTOON_ENVIRONMENT_IDS)[number];
 export type CartoonTimeOfDay = 'day' | 'dusk' | 'night';
 
 export interface EnvironmentLayerOverrides {
+  fullBackdrop?: string;
   sky?: string;
   distant?: string;
   bgBuildings?: string;
@@ -94,6 +95,34 @@ export const CartoonEnvironment: React.FC<CartoonEnvironmentProps> = ({
         }}
       />
     ) : null;
+
+  if (layerAssetOverrides?.fullBackdrop) {
+    return (
+      <AbsoluteFill style={{ backgroundColor: sky.top, overflow: 'hidden' }}>
+        <img
+          src={staticFile(layerAssetOverrides.fullBackdrop)}
+          alt=""
+          style={{
+            position: 'absolute',
+            left: '-7.5%',
+            top: '-7.5%',
+            width: '115%',
+            height: '115%',
+            objectFit: 'cover',
+            ...layerTransform(0.35),
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: `linear-gradient(to bottom, transparent 58%, ${sky.horizonTint} 100%)`,
+            pointerEvents: 'none',
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
 
   if (isInterior) {
     return (

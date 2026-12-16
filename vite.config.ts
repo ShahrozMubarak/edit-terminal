@@ -20,6 +20,40 @@ export default defineConfig({
   build: {
     outDir: path.resolve(__dirname, 'dist-app'),
     emptyOutDir: true,
+    chunkSizeWarningLimit: 1200,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (
+            id.includes('world-atlas') ||
+            id.includes('topojson-client') ||
+            id.includes('d3-geo') ||
+            id.includes('d3-array')
+          ) {
+            return 'vendor-geo';
+          }
+          if (
+            id.includes('/three/') ||
+            id.includes('@react-three/') ||
+            id.includes('@remotion/three')
+          ) {
+            return 'vendor-three';
+          }
+          if (id.includes('remotion') || id.includes('@remotion/')) {
+            return 'vendor-remotion';
+          }
+          if (
+            id.includes('/react/') ||
+            id.includes('/react-dom/') ||
+            id.includes('scheduler')
+          ) {
+            return 'vendor-react';
+          }
+          return undefined;
+        },
+      },
+    },
   },
 });
 

@@ -1,4 +1,7 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { GraphicsSceneSpecSchema } from '../src/graphics/graphicsSchema';
 import {
   applyEpisodeTheme,
   GRAPHICS_SHOWCASE_FRAMES,
@@ -117,6 +120,23 @@ Captions stay synchronized across preview and export.
       'archival-scene',
       'graphics-scene',
     ]);
+  });
+
+  it('excludes hardcoded demo boilerplate from GraphicsScene.tsx and accepts chapterSubtitle', () => {
+    const gfxSource = fs.readFileSync(
+      path.join(process.cwd(), 'src/components/graphics/GraphicsScene.tsx'),
+      'utf8'
+    );
+    expect(gfxSource).not.toContain('Unified theme tokens');
+
+    const parsed = GraphicsSceneSpecSchema.safeParse({
+      mode: 'title-showcase',
+      headline: 'Geography of the Strait of Hormuz',
+      chapterNumber: 'ACT I',
+      chapterTitle: 'Strait of Hormuz',
+      chapterSubtitle: 'Maritime gateway linking the Persian Gulf to the Gulf of Oman.',
+    });
+    expect(parsed.success).toBe(true);
   });
 });
 

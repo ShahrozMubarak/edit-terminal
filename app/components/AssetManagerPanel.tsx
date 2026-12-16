@@ -64,15 +64,15 @@ export const AssetManagerPanel: React.FC = () => {
   const missingCount = assets.filter((a) => !a.exists).length;
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 1fr', gap: 16 }}>
-      <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <div className="gs-assets-grid">
+      <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
           <span className="gs-label" style={{ margin: 0 }}>
             Asset Registry ({assets.length} total · {missingCount} missing)
           </span>
           <input
             className="gs-input"
-            style={{ width: 220 }}
+            style={{ width: 'min(220px, 100%)', flex: '1 1 160px', maxWidth: 240 }}
             placeholder="Filter by ID, type, path…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -91,22 +91,23 @@ export const AssetManagerPanel: React.FC = () => {
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 gap: 8,
+                minWidth: 0,
               }}
             >
-              <div>
-                <div style={{ fontWeight: 700, fontSize: 12 }}>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontWeight: 700, fontSize: 12, overflowWrap: 'anywhere' }}>
                   {a.id}{' '}
                   <span className="gs-mono" style={{ color: 'var(--gold)' }}>
                     [{a.type}]
                   </span>
                 </div>
-                <div className="gs-mono" style={{ color: 'var(--muted)' }}>
+                <div className="gs-mono" style={{ color: 'var(--muted)', overflowWrap: 'anywhere' }}>
                   {a.localPath} · {a.license}
                 </div>
               </div>
               <span
                 className="gs-mono"
-                style={{ color: a.exists ? '#86efac' : 'var(--conflict)' }}
+                style={{ color: a.exists ? '#86efac' : 'var(--conflict)', flexShrink: 0 }}
               >
                 {a.exists ? 'OK' : 'MISSING'}
               </span>
@@ -115,7 +116,7 @@ export const AssetManagerPanel: React.FC = () => {
         </div>
       </div>
 
-      <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
         <span className="gs-label" style={{ margin: 0 }}>
           Import Validated Asset Pack (JSON Manifest)
         </span>

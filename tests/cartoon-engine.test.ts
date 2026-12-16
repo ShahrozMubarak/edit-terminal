@@ -124,6 +124,18 @@ describe('Cartoon Engine V2 — Character Rig, FK & Asset Independence', () => {
 
     expect(CUSTOM_PNG_DEMO_MANIFEST.parts.some((p) => p.asset.kind === 'png-file')).toBe(true);
     expect(CUSTOM_PNG_DEMO_MANIFEST.parts.some((p) => p.asset.kind === 'svg-file')).toBe(true);
+
+    // Proportional pivot scaling when dimensions change without an explicit pivot
+    const baseHead = HISTORIAN_NARRATOR_MANIFEST.parts.find((p) => p.id === 'head')!;
+    const scaledHead = swapped.parts.find((p) => p.id === 'head')!;
+    expect(scaledHead.pivot.x).toBeCloseTo(
+      baseHead.pivot.x * (140 / baseHead.asset.width),
+      4
+    );
+    expect(scaledHead.pivot.y).toBeCloseTo(
+      baseHead.pivot.y * (140 / baseHead.asset.height),
+      4
+    );
   });
 
   it('verifies all prepared public/cartoon assets exist on disk and are registered in assets/registry.json', () => {

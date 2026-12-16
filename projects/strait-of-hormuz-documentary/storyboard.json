@@ -23,6 +23,7 @@
           "shipping"
         ],
         "chapterNumber": "ACT I · GLOBAL ORIENTATION",
+        "chapterSubtitle": "Iran–Oman maritime corridor linking Persian Gulf energy exports to global shipping.",
         "lowerThird": {
           "roleTag": "GEOPOLITICAL BRIEFING",
           "name": "Strait of Hormuz",
@@ -192,7 +193,7 @@
         "environment": "maritime-port",
         "timeOfDay": "day",
         "layerAssetOverrides": {
-          "sky": "packs/editorial-environments-v1/env-modern-strait-port.svg"
+          "fullBackdrop": "packs/editorial-environments-v1/env-modern-strait-port.svg"
         },
         "actors": [
           {
@@ -214,30 +215,34 @@
             "facing": "left",
             "animation": "nod",
             "expression": "neutral",
+            "accessory": "none",
             "partAssetOverrides": {
               "head": {
                 "kind": "svg-file",
                 "src": "packs/editorial-narrator-v1/narrator-head.svg",
-                "width": 84,
-                "height": 88,
+                "width": 118,
+                "height": 118,
                 "offsetX": 0,
-                "offsetY": 0
+                "offsetY": 0,
+                "pivot": { "x": 59, "y": 104 }
               },
               "hair": {
                 "kind": "svg-file",
                 "src": "packs/editorial-narrator-v1/narrator-hair.svg",
-                "width": 88,
-                "height": 52,
+                "width": 122,
+                "height": 92,
                 "offsetX": 0,
-                "offsetY": 0
+                "offsetY": -8,
+                "pivot": { "x": 61, "y": 50 }
               },
               "clothing": {
                 "kind": "svg-file",
                 "src": "packs/editorial-narrator-v1/narrator-coat.svg",
-                "width": 86,
-                "height": 108,
+                "width": 112,
+                "height": 124,
                 "offsetX": 0,
-                "offsetY": 0
+                "offsetY": 0,
+                "pivot": { "x": 56, "y": 60 }
               }
             }
           }
@@ -248,10 +253,12 @@
             "id": "doc-tanker",
             "type": "ship",
             "x": 960,
-            "y": 640,
-            "scale": 0.9,
+            "y": 690,
+            "scale": 1.15,
             "facing": "right",
-            "assetSrc": "packs/editorial-narrator-v1/prop-tanker.svg"
+            "assetSrc": "packs/editorial-narrator-v1/prop-tanker.svg",
+            "width": 360,
+            "height": 200
           }
         ],
         "effects": []

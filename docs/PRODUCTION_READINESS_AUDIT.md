@@ -18,7 +18,7 @@
 | Script/Sources, FFmpeg 96-bin Waveform, SRT Import, Agent Handoff & Proposal Diff/Apply | **verified** | `tests/workspace-6b.test.ts` (including locked-scene protection) |
 | Asset Pack Import (SVG sanitization, font license checks), Replace/Rollback, Scene Templates | **verified** | `tests/visual-editors-6c.test.ts` |
 | Persistent Sequential Render Queue (immutable snapshots, restart `interrupted` recovery, cancel/retry) | **verified** | `tests/render-queue-6d.test.ts` |
-| Local App UI (`app/`) Interactive Chrome Visual Walkthrough | **implemented/unverified** | Vite bundle builds cleanly (`dist-app/`, 0 TS errors), API verified; live Chrome screenshot blocked by Chrome remote debugging not enabled on host |
+| Local App UI (`app/`) Interactive Chrome Visual Walkthrough | **verified** | Tested live via headless Chromium (`1440×900` desktop & `390×844` mobile) at `http://127.0.0.1:4173/`; 4 projects loaded (`200 OK`), `<Player>` rendered cleanly, all tabs (`Storyboard`, `Timeline`, `Script & Sources`, `Assets & Packs`, `Render Queue`) verified with `0` console errors and `0` overflow; Vite bundle split into `vendor-react` (`221.9 kB`), `index` (`356.1 kB`), `vendor-remotion` (`479.8 kB`), `vendor-three` (`933.8 kB`), and `vendor-geo` (`8.24 MB` offline TopoJSON) |
 | Premium Hand-Drawn Character & Environment Artwork | **optional/deferred (Phase 7)** | Currently uses geometric placeholder SVGs + sample PNG/SVG swap proofs |
 
 ## 2. Security & Reliability Audit (Local Application)
@@ -30,8 +30,8 @@
 
 ## 3. Measured Benchmarks (Intel Mac `Darwin 22.6.0`, 16 GB RAM, `--concurrency=2`)
 - **Typecheck (`tsc --noEmit`)**: ~14–18s
-- **Frontend production build (`npm run app:build`)**: ~6.3–8.7s (`dist-app/`)
-- **Full Vitest suite (15 files, 56 tests)**: ~8.8–11.9s
+- **Frontend production build (`npm run app:build`)**: ~6.0s (`dist-app/`, split chunks: `index` `356.1 kB`, `vendor-react` `221.9 kB`, `vendor-remotion` `479.8 kB`, `vendor-three` `933.8 kB`, `vendor-geo` `8,239.3 kB`)
+- **Full Vitest suite (16 files, 61 tests)**: ~9–12s
 - **Representative 1080p renders**:
   - 35s Graphics & Themes (`phase4e-graphics-engine-1080p.mp4`): `1m14s` (`2.3 MB`)
   - 30s Cartoon V2 (`phase4c-cartoon-engine-1080p.mp4`): `1m19s` (`9.3 MB`)

@@ -34,6 +34,8 @@ export interface CartoonPropSpec {
   label?: string;
   /** Optional replaceable PNG/SVG asset path under public/. */
   assetSrc?: string;
+  width?: number;
+  height?: number;
 }
 
 /**
@@ -84,7 +86,15 @@ export const CartoonProp: React.FC<{ prop: CartoonPropSpec }> = ({ prop }) => {
         <img
           src={staticFile(prop.assetSrc)}
           alt=""
-          style={{ width: 160, height: 120, objectFit: 'contain' }}
+          style={{
+            width:
+              prop.width ??
+              (['ship', 'aircraft', 'train', 'building'].includes(prop.type) ? 320 : 200),
+            height:
+              prop.height ??
+              (['ship', 'aircraft', 'train', 'building'].includes(prop.type) ? 180 : 140),
+            objectFit: 'contain',
+          }}
         />
       ) : (
         <svg width={240} height={150} viewBox="-120 -75 240 150" style={{ overflow: 'visible' }}>
