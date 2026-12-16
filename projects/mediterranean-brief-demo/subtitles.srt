@@ -1,0 +1,11 @@
+1
+00:00:00,267 --> 00:00:07,750
+Across the Mediterranean basin, maritime trade connected ports from Gibraltar to the Levant for millennia.
+
+2
+00:00:07,767 --> 00:00:17,250
+Historical paper styling frames coastlines without inventing speculative historical borders.
+
+3
+00:00:17,267 --> 00:00:24,750
+Changing regions and themes requires only a new project folder and zero custom React code.

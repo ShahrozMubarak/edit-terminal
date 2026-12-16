@@ -16,6 +16,8 @@ function parseArgs(argv) {
     fps: '30',
     audio: undefined,
     gl: undefined,
+    props: undefined,
+    frames: undefined,
   };
   for (const arg of argv) {
     if (arg.startsWith('--scale=')) opts.scale = arg.slice('--scale='.length);
@@ -24,6 +26,8 @@ function parseArgs(argv) {
     else if (arg.startsWith('--fps=')) opts.fps = arg.slice('--fps='.length);
     else if (arg.startsWith('--audio=')) opts.audio = arg.slice('--audio='.length);
     else if (arg.startsWith('--gl=')) opts.gl = arg.slice('--gl='.length);
+    else if (arg.startsWith('--props=')) opts.props = arg.slice('--props='.length);
+    else if (arg.startsWith('--frames=')) opts.frames = arg.slice('--frames='.length);
     else positional.push(arg);
   }
   return {
@@ -90,6 +94,8 @@ function main() {
     ];
     if (opts.scale) args.push(`--scale=${opts.scale}`);
     if (opts.gl) args.push(`--gl=${opts.gl}`);
+    if (opts.props) args.push(`--props=${path.resolve(opts.props)}`);
+    if (opts.frames) args.push(`--frames=${opts.frames}`);
     runOrExit(npxCmd, args);
     return;
   }
@@ -125,6 +131,8 @@ function main() {
     ];
     if (opts.scale) seqArgs.push(`--scale=${opts.scale}`);
     if (opts.gl) seqArgs.push(`--gl=${opts.gl}`);
+    if (opts.props) seqArgs.push(`--props=${path.resolve(opts.props)}`);
+    if (opts.frames) seqArgs.push(`--frames=${opts.frames}`);
     runOrExit(npxCmd, seqArgs);
 
     const { pattern, startNumber, count } = detectSequencePattern(tmpFramesDir);

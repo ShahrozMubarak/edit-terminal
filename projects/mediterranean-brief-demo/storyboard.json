@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenes": [
+    {
+      "id": "med-01-opening",
+      "label": "Historical Paper Opening",
+      "durationSeconds": 8,
+      "narrationExcerpt": "Across the Mediterranean basin, maritime trade connected ports from Gibraltar to the Levant for millennia.",
+      "visualInstructions": "Historical paper theme title showcase.",
+      "sceneType": "graphics-scene",
+      "locked": false,
+      "audioDelayFrames": 8,
+      "audioSourceOffsetSeconds": 0,
+      "graphics": {
+        "mode": "title-showcase",
+        "kicker": "PROJECT 02 · HISTORICAL PAPER THEME",
+        "headline": "Mediterranean Sea Lanes",
+        "subtitle": "Demonstrating a second region and theme through the exact same GeoStudio pipeline.",
+        "keywords": [
+          "Mediterranean",
+          "region",
+          "theme"
+        ],
+        "chapterNumber": "BRIEFING · MEDITERRANEAN BASIN"
+      },
+      "overlays": {
+        "title": "Mediterranean Sea Lanes",
+        "accent": "gold",
+        "citation": "GeoStudio Phase 5 Secondary Project",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "geostudio-theme-tokens"
+      ],
+      "sourceIds": [
+        "src-natural-earth"
+      ],
+      "transitionOut": {
+        "type": "paperReveal",
+        "durationInFrames": 15
+      },
+      "audioClipPath": "audio/projects/mediterranean-brief-demo/med-01-opening.m4a"
+    },
+    {
+      "id": "med-02-map",
+      "label": "Mediterranean Historical Map",
+      "durationSeconds": 10,
+      "narrationExcerpt": "Historical paper styling frames coastlines without inventing speculative historical borders.",
+      "visualInstructions": "Mediterranean historical-paper map with coastline-only borders.",
+      "sceneType": "cinematic-map-v2",
+      "locked": false,
+      "audioDelayFrames": 8,
+      "audioSourceOffsetSeconds": 0,
+      "geo": {
+        "projection": "regional-equirectangular",
+        "mapStyle": "historical-paper",
+        "region": "mediterranean",
+        "borderStyle": {
+          "mode": "coastline-only"
+        },
+        "showHistoricalChrome": true,
+        "highlights": [],
+        "routes": [],
+        "vessels": [],
+        "infrastructure": [],
+        "locations": [],
+        "waterLabels": [],
+        "labelZoomRef": 1.15
+      },
+      "camera": {
+        "start": {
+          "lonLat": [
+            16,
+            37.5
+          ],
+          "zoom": 1.04
+        },
+        "destination": {
+          "lonLat": [
+            18.5,
+            36.8
+          ],
+          "zoom": 1.2
+        }
+      },
+      "overlays": {
+        "kicker": "MEDITERRANEAN BASIN · COASTLINE-ONLY",
+        "title": "Verified Coastlines Without Fabricated Borders",
+        "accent": "gold",
+        "citation": "Natural Earth 50m / 10m (Public Domain)",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "map-v2-parchment-mediterranean"
+      ],
+      "sourceIds": [
+        "src-natural-earth"
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationInFrames": 15
+      },
+      "audioClipPath": "audio/projects/mediterranean-brief-demo/med-02-map.m4a"
+    },
+    {
+      "id": "med-03-closing",
+      "label": "Closing Brief",
+      "durationSeconds": 8,
+      "narrationExcerpt": "Changing regions and themes requires only a new project folder and zero custom React code.",
+      "visualInstructions": "Historical paper closing slate.",
+      "sceneType": "graphics-scene",
+      "locked": false,
+      "audioDelayFrames": 8,
+      "audioSourceOffsetSeconds": 0,
+      "graphics": {
+        "mode": "closing-slate",
+        "headline": "Second Project Verified",
+        "keywords": [],
+        "closingCredits": {
+          "heading": "Reusable Pipeline Confirmed",
+          "lines": [
+            "Project: projects/mediterranean-brief-demo/",
+            "Theme: historical-paper · Region: mediterranean",
+            "Voiceover: Local provisional macOS TTS (review draft)"
+          ]
+        }
+      },
+      "overlays": {
+        "title": "Closing Brief",
+        "accent": "gold",
+        "citation": "GeoStudio Phase 5",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "geostudio-theme-tokens"
+      ],
+      "sourceIds": [
+        "src-natural-earth"
+      ],
+      "audioClipPath": "audio/projects/mediterranean-brief-demo/med-03-closing.m4a"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "totalDurationSeconds": 96,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0.18300000000000002,
+      "endSeconds": 11
+    },
+    {
+      "startSeconds": 10.683,
+      "endSeconds": 25.5
+    },
+    {
+      "startSeconds": 25.183,
+      "endSeconds": 39.99999999999999
+    },
+    {
+      "startSeconds": 39.683,
+      "endSeconds": 54.49999999999999
+    },
+    {
+      "startSeconds": 54.183,
+      "endSeconds": 69
+    },
+    {
+      "startSeconds": 68.68299999999999,
+      "endSeconds": 83.5
+    },
+    {
+      "startSeconds": 83.68299999999999,
+      "endSeconds": 96
+    }
+  ],
+  "items": [
+    {
+      "id": "vo-choke-01-intro",
+      "kind": "narration",
+      "path": "audio/projects/maritime-chokepoints-demo/choke-01-intro.m4a",
+      "startSeconds": 0.333,
+      "durationSeconds": 10.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-choke-02-hormuz-map",
+      "kind": "narration",
+      "path": "audio/projects/maritime-chokepoints-demo/choke-02-hormuz-map.m4a",
+      "startSeconds": 10.833,
+      "durationSeconds": 14.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-choke-03-cartoon-port",
+      "kind": "narration",
+      "path": "audio/projects/maritime-chokepoints-demo/choke-03-cartoon-port.m4a",
+      "startSeconds": 25.333,
+      "durationSeconds": 14.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-choke-04-archival-collage",
+      "kind": "narration",
+      "path": "audio/projects/maritime-chokepoints-demo/choke-04-archival-collage.m4a",
+      "startSeconds": 39.833,
+      "durationSeconds": 14.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-choke-05-data-graphics",
+      "kind": "narration",
+      "path": "audio/projects/maritime-chokepoints-demo/choke-05-data-graphics.m4a",
+      "startSeconds": 54.333,
+      "durationSeconds": 14.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-choke-06-taiwan-map",
+      "kind": "narration",
+      "path": "audio/projects/maritime-chokepoints-demo/choke-06-taiwan-map.m4a",
+      "startSeconds": 68.833,
+      "durationSeconds": 14.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-choke-07-closing",
+      "kind": "narration",
+      "path": "audio/projects/maritime-chokepoints-demo/choke-07-closing.m4a",
+      "startSeconds": 83.833,
+      "durationSeconds": 12.017,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    }
+  ]
+}

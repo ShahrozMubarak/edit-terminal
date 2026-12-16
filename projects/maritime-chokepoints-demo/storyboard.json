@@ -1,0 +1,473 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenes": [
+    {
+      "id": "choke-01-intro",
+      "label": "Opening Title",
+      "durationSeconds": 11,
+      "narrationExcerpt": "Most global bulk trade moves not across open ocean, but through a handful of narrow coastal passages where geography concentrates risk.",
+      "visualInstructions": "Masked dark-documentary title with keyword emphasis.",
+      "sceneType": "graphics-scene",
+      "locked": false,
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "graphics": {
+        "mode": "title-showcase",
+        "kicker": "GEOSTUDIO PIPELINE PROJECT · 01",
+        "headline": "Maritime Chokepoints & Global Freight",
+        "subtitle": "How narrow coastal passages shape energy transit, insurance risk, and regional diplomacy.",
+        "keywords": [
+          "coastal",
+          "passages",
+          "insurance",
+          "diplomacy"
+        ],
+        "chapterNumber": "CHAPTER 01 · CHOKEPOINT GEOGRAPHY",
+        "lowerThird": {
+          "roleTag": "PIPELINE DEMONSTRATION",
+          "name": "GeoStudio Reusable Engine",
+          "affiliation": "Compiled from projects/maritime-chokepoints-demo/",
+          "accent": "gold"
+        }
+      },
+      "overlays": {
+        "kicker": "GEOSTUDIO PIPELINE",
+        "title": "Maritime Chokepoints & Global Freight",
+        "accent": "gold",
+        "citation": "GeoStudio Phase 5 Demonstration Project",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "geostudio-theme-tokens"
+      ],
+      "sourceIds": [
+        "src-natural-earth"
+      ],
+      "transitionOut": {
+        "type": "slateWipe",
+        "durationInFrames": 15
+      },
+      "audioClipPath": "audio/projects/maritime-chokepoints-demo/choke-01-intro.m4a"
+    },
+    {
+      "id": "choke-02-hormuz-map",
+      "label": "Strait of Hormuz Map",
+      "durationSeconds": 15,
+      "narrationExcerpt": "At the mouth of the Persian Gulf, tankers funnel through the Strait of Hormuz between Iran and Oman, turning regional coastlines into global economic levers.",
+      "visualInstructions": "Strategic dark regional map zooming gently onto Hormuz with Iran and Oman highlighted.",
+      "sceneType": "cinematic-map-v2",
+      "locked": false,
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "geo": {
+        "projection": "regional-equirectangular",
+        "mapStyle": "strategic-dark",
+        "region": "hormuz",
+        "highlights": [
+          {
+            "isoId": "364",
+            "color": "#C85C5C",
+            "startFrame": 12,
+            "fillOpacity": 0.42
+          },
+          {
+            "isoId": "512",
+            "color": "#E5B75B",
+            "startFrame": 24,
+            "fillOpacity": 0.36
+          }
+        ],
+        "routes": [],
+        "vessels": [],
+        "infrastructure": [],
+        "locations": [],
+        "waterLabels": [],
+        "labelZoomRef": 1.25
+      },
+      "camera": {
+        "start": {
+          "lonLat": [
+            56.2,
+            26.4
+          ],
+          "zoom": 1.05
+        },
+        "destination": {
+          "lonLat": [
+            56.25,
+            26.55
+          ],
+          "zoom": 1.32
+        }
+      },
+      "overlays": {
+        "kicker": "REGION 01 · PERSIAN GULF",
+        "title": "The Strait of Hormuz Corridor",
+        "subtitle": "Offline Natural Earth 1:10m vectors + shaded relief",
+        "accent": "gold",
+        "citation": "Map: Natural Earth 50m / 10m (Public Domain)",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "map-v2-strategic-hormuz"
+      ],
+      "sourceIds": [
+        "src-natural-earth"
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationInFrames": 15
+      },
+      "audioClipPath": "audio/projects/maritime-chokepoints-demo/choke-02-hormuz-map.m4a"
+    },
+    {
+      "id": "choke-03-cartoon-port",
+      "label": "Port Diplomacy Cartoon",
+      "durationSeconds": 15,
+      "narrationExcerpt": "Whenever tensions rise near a chokepoint, shipping insurers, port authorities, and diplomats negotiate routing risk long before a vessel changes course.",
+      "visualInstructions": "Two rigged characters at the maritime port discussing shipping risk.",
+      "sceneType": "cartoon-scene",
+      "locked": false,
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "cartoon": {
+        "environment": "maritime-port",
+        "timeOfDay": "day",
+        "actors": [
+          {
+            "id": "envoy-1",
+            "manifestId": "diplomat-envoy",
+            "x": 660,
+            "y": 840,
+            "scale": 1.18,
+            "facing": "right",
+            "animation": "talk",
+            "expression": "determined"
+          },
+          {
+            "id": "historian-1",
+            "manifestId": "historian-narrator",
+            "x": 1240,
+            "y": 840,
+            "scale": 1.18,
+            "facing": "left",
+            "animation": "nod",
+            "expression": "neutral"
+          }
+        ],
+        "dialogue": [],
+        "props": [
+          {
+            "id": "port-ship-1",
+            "type": "ship",
+            "x": 960,
+            "y": 640,
+            "scale": 0.9,
+            "facing": "right"
+          }
+        ],
+        "effects": []
+      },
+      "overlays": {
+        "kicker": "CARTOON ENGINE V2 · PORT STAGE",
+        "title": "Diplomacy, Insurance & Maritime Risk",
+        "accent": "gold",
+        "citation": "GeoStudio Original FK Cartoon Rig",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "geostudio-cartoon-rig"
+      ],
+      "sourceIds": [
+        "src-demo-metrics"
+      ],
+      "transitionOut": {
+        "type": "paperReveal",
+        "durationInFrames": 15
+      },
+      "audioClipPath": "audio/projects/maritime-chokepoints-demo/choke-03-cartoon-port.m4a"
+    },
+    {
+      "id": "choke-04-archival-collage",
+      "label": "Archival Map Collage",
+      "durationSeconds": 15,
+      "narrationExcerpt": "Mixed-media plates combine georeferenced maps, alpha cutouts, and document highlights to explain how maritime lanes evolve over decades.",
+      "visualInstructions": "Historical paper map collage with PNG vessel cutout and editable editorial card.",
+      "sceneType": "archival-scene",
+      "locked": false,
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "archival": {
+        "mode": "map-collage",
+        "cameraPanX": 30,
+        "cameraPanY": 8,
+        "showAuthenticityBadge": true,
+        "layers": [],
+        "mapCollage": {
+          "region": "hormuz",
+          "mapStyle": "historical-paper",
+          "mapZoomStart": 1.06,
+          "mapZoomEnd": 1.18,
+          "cutoutLayers": [
+            {
+              "id": "collage-vessel",
+              "asset": {
+                "id": "archival-demo-vessel-png",
+                "src": "archival/demo-vessel-cutout.png",
+                "format": "png",
+                "width": 760,
+                "height": 420,
+                "hasAlpha": true,
+                "provenance": {
+                  "source": "GeoStudio Local Generator",
+                  "license": "Project Original (MIT)",
+                  "attribution": "Demonstration cutout: GeoStudio Original (MIT)",
+                  "authenticity": "demonstration-layout"
+                }
+              },
+              "zIndex": 3,
+              "parallaxDepth": 0.7,
+              "fullBleed": false,
+              "displayWidth": 560,
+              "displayHeight": 310,
+              "transform": {
+                "x": 1410,
+                "y": 640,
+                "scale": 1,
+                "rotationDeg": -1,
+                "opacity": 1
+              },
+              "entrance": "slide-left",
+              "entranceStartFrame": 12,
+              "entranceDurationFrames": 24,
+              "cutoutStyle": {
+                "outlineColor": "#F3EBDC",
+                "outlineWidth": 3,
+                "shadowBlur": 26,
+                "shadowOffsetY": 16,
+                "shadowOpacity": 0.5
+              }
+            }
+          ],
+          "textBlocks": [
+            {
+              "id": "note-1",
+              "kicker": "ARCHIVAL ENGINE · MIXED MEDIA",
+              "heading": "Layers Driven Purely by Config",
+              "body": "Map geography, cutout placement, and editorial cards compile from storyboard.json.",
+              "x": 80,
+              "y": 650,
+              "maxWidth": 580,
+              "startFrame": 16,
+              "accent": "gold"
+            }
+          ]
+        }
+      },
+      "overlays": {
+        "kicker": "ARCHIVAL COLLAGE",
+        "title": "Historical Paper Map & Alpha Cutout",
+        "accent": "gold",
+        "citation": "Natural Earth 50m · Demonstration cutout: GeoStudio (MIT)",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "archival-demo-vessel-png",
+        "map-v2-parchment-hormuz"
+      ],
+      "sourceIds": [
+        "src-natural-earth"
+      ],
+      "transitionOut": {
+        "type": "matchZoom",
+        "durationInFrames": 15
+      },
+      "audioClipPath": "audio/projects/maritime-chokepoints-demo/choke-04-archival-collage.m4a"
+    },
+    {
+      "id": "choke-05-data-graphics",
+      "label": "Comparative Data Graphics",
+      "durationSeconds": 15,
+      "narrationExcerpt": "Data graphics enforce zero-baseline bar charts and square-root area scaling so comparative throughput remains honest and readable on every screen.",
+      "visualInstructions": "Zero-baseline bar chart and area-accurate comparison with explicit demonstration badge.",
+      "sceneType": "graphics-scene",
+      "locked": false,
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "graphics": {
+        "mode": "data-comparison",
+        "kicker": "DATA GRAPHICS · ILLUSTRATIVE METRICS",
+        "headline": "Comparative Maritime Throughput Index",
+        "keywords": [],
+        "stat": {
+          "label": "DEMO INDEX PEAK",
+          "value": 100,
+          "unit": "pts",
+          "decimals": 0,
+          "source": "GeoStudio Phase 5 Demo Dataset",
+          "isDemoData": true
+        },
+        "bars": {
+          "title": "Illustrative Corridor Index",
+          "unit": "pts",
+          "source": "GeoStudio Phase 5 Demo Dataset",
+          "isDemoData": true,
+          "items": [
+            {
+              "label": "Primary Strait",
+              "value": 100,
+              "highlight": true
+            },
+            {
+              "label": "Secondary Passage",
+              "value": 68
+            },
+            {
+              "label": "Overland Bypass",
+              "value": 34
+            }
+          ]
+        },
+        "areaComparison": {
+          "title": "Area-Accurate Scale",
+          "unit": "pts",
+          "source": "GeoStudio Phase 5 Demo Dataset",
+          "isDemoData": true,
+          "items": [
+            {
+              "label": "Sea Lane",
+              "value": 100,
+              "accent": "gold"
+            },
+            {
+              "label": "Bypass",
+              "value": 34,
+              "accent": "conflict"
+            }
+          ]
+        }
+      },
+      "overlays": {
+        "title": "Comparative Maritime Throughput",
+        "accent": "gold",
+        "citation": "Demonstration Data · GeoStudio Phase 5",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "geostudio-theme-tokens"
+      ],
+      "sourceIds": [
+        "src-demo-metrics"
+      ],
+      "transitionOut": {
+        "type": "fade",
+        "durationInFrames": 15
+      },
+      "audioClipPath": "audio/projects/maritime-chokepoints-demo/choke-05-data-graphics.m4a"
+    },
+    {
+      "id": "choke-06-taiwan-map",
+      "label": "Taiwan Strait Region",
+      "durationSeconds": 15,
+      "narrationExcerpt": "Switching regions to East Asia requires only a manifest preset change—reusing the exact same offline map engine and camera system across the Taiwan Strait.",
+      "visualInstructions": "Satellite map preset over taiwan-strait.",
+      "sceneType": "cinematic-map-v2",
+      "locked": false,
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "geo": {
+        "projection": "regional-equirectangular",
+        "mapStyle": "satellite",
+        "region": "taiwan-strait",
+        "highlights": [
+          {
+            "isoId": "158",
+            "color": "#E5B75B",
+            "startFrame": 14,
+            "fillOpacity": 0.35
+          }
+        ],
+        "routes": [],
+        "vessels": [],
+        "infrastructure": [],
+        "locations": [],
+        "waterLabels": [],
+        "labelZoomRef": 1.25
+      },
+      "camera": {
+        "start": {
+          "lonLat": [
+            120.5,
+            24
+          ],
+          "zoom": 1.05
+        },
+        "destination": {
+          "lonLat": [
+            120.8,
+            24.2
+          ],
+          "zoom": 1.26
+        }
+      },
+      "overlays": {
+        "kicker": "REGION 02 · EAST ASIA",
+        "title": "Taiwan Strait Satellite View",
+        "subtitle": "Same engine, different preset region and visual style",
+        "accent": "gold",
+        "citation": "NASA Blue Marble & Natural Earth 50m (Public Domain)",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "map-v2-satellite-taiwan-strait"
+      ],
+      "sourceIds": [
+        "src-nasa-bluemarble",
+        "src-natural-earth"
+      ],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      },
+      "audioClipPath": "audio/projects/maritime-chokepoints-demo/choke-06-taiwan-map.m4a"
+    },
+    {
+      "id": "choke-07-closing",
+      "label": "Closing Credits",
+      "durationSeconds": 12.5,
+      "narrationExcerpt": "One versioned GeoStudio project folder compiles scripts, narration, captions, maps, cartoons, archival plates, and graphics without writing a new React composition per episode.",
+      "visualInstructions": "Closing slate summarizing pipeline provenance.",
+      "sceneType": "graphics-scene",
+      "locked": false,
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "graphics": {
+        "mode": "closing-slate",
+        "headline": "Pipeline Compilation Complete",
+        "keywords": [],
+        "closingCredits": {
+          "heading": "GeoStudio Phase 5 Reusable Pipeline",
+          "lines": [
+            "Project folder: projects/maritime-chokepoints-demo/",
+            "Geography: Natural Earth & NASA Visible Earth (Public Domain)",
+            "Audio: Local provisional macOS voiceover (not production voice)"
+          ],
+          "nextChapterHint": "COMPILED VIA: npm run geostudio -- compile maritime-chokepoints-demo"
+        }
+      },
+      "overlays": {
+        "title": "Closing Credits",
+        "accent": "gold",
+        "citation": "GeoStudio Phase 5 Pipeline",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "geostudio-theme-tokens"
+      ],
+      "sourceIds": [
+        "src-natural-earth"
+      ],
+      "audioClipPath": "audio/projects/maritime-chokepoints-demo/choke-07-closing.m4a"
+    }
+  ]
+}

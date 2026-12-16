@@ -1,0 +1,165 @@
+{
+  "manifest": {
+    "episodeId": "mediterranean-brief-demo",
+    "title": "Mediterranean Sea Lanes: Historical Paper Brief",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "historical-paper",
+    "scenes": [
+      {
+        "id": "med-01-opening",
+        "startSeconds": 0,
+        "durationSeconds": 8,
+        "durationInFrames": 240,
+        "narration": "Across the Mediterranean basin, maritime trade connected ports from Gibraltar to the Levant for millennia.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "title-showcase",
+          "kicker": "PROJECT 02 · HISTORICAL PAPER THEME",
+          "headline": "Mediterranean Sea Lanes",
+          "subtitle": "Demonstrating a second region and theme through the exact same GeoStudio pipeline.",
+          "keywords": [
+            "Mediterranean",
+            "region",
+            "theme"
+          ],
+          "chapterNumber": "BRIEFING · MEDITERRANEAN BASIN"
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Mediterranean Sea Lanes",
+          "accent": "gold",
+          "citation": "GeoStudio Phase 5 Secondary Project",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/mediterranean-brief-demo/med-01-opening.m4a",
+          "narrationDelayFrames": 8,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m / 1:10m (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "paperReveal",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "med-02-map",
+        "startSeconds": 7.5,
+        "durationSeconds": 10,
+        "durationInFrames": 300,
+        "narration": "Historical paper styling frames coastlines without inventing speculative historical borders.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "historical-paper",
+          "region": "mediterranean",
+          "borderStyle": {
+            "mode": "coastline-only"
+          },
+          "showHistoricalChrome": true,
+          "highlights": [],
+          "routes": [],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.15
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              16,
+              37.5
+            ],
+            "zoom": 1.04
+          },
+          "destination": {
+            "lonLat": [
+              18.5,
+              36.8
+            ],
+            "zoom": 1.2
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-parchment-mediterranean"
+        ],
+        "overlays": {
+          "kicker": "MEDITERRANEAN BASIN · COASTLINE-ONLY",
+          "title": "Verified Coastlines Without Fabricated Borders",
+          "accent": "gold",
+          "citation": "Natural Earth 50m / 10m (Public Domain)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/mediterranean-brief-demo/med-02-map.m4a",
+          "narrationDelayFrames": 8,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m / 1:10m (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "med-03-closing",
+        "startSeconds": 17,
+        "durationSeconds": 8,
+        "durationInFrames": 240,
+        "narration": "Changing regions and themes requires only a new project folder and zero custom React code.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "closing-slate",
+          "headline": "Second Project Verified",
+          "keywords": [],
+          "closingCredits": {
+            "heading": "Reusable Pipeline Confirmed",
+            "lines": [
+              "Project: projects/mediterranean-brief-demo/",
+              "Theme: historical-paper · Region: mediterranean",
+              "Voiceover: Local provisional macOS TTS (review draft)"
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Closing Brief",
+          "accent": "gold",
+          "citation": "GeoStudio Phase 5",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/mediterranean-brief-demo/med-03-closing.m4a",
+          "narrationDelayFrames": 8,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m / 1:10m (Public Domain) (2026)"
+        ]
+      }
+    ]
+  }
+}

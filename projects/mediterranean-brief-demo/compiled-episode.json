@@ -1,0 +1,470 @@
+{
+  "projectId": "mediterranean-brief-demo",
+  "revision": 1,
+  "compiledAt": "2026-12-16T22:06:19.237Z",
+  "manifest": {
+    "episodeId": "mediterranean-brief-demo",
+    "title": "Mediterranean Sea Lanes: Historical Paper Brief",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "historical-paper",
+    "scenes": [
+      {
+        "id": "med-01-opening",
+        "startSeconds": 0,
+        "durationSeconds": 8,
+        "durationInFrames": 240,
+        "narration": "Across the Mediterranean basin, maritime trade connected ports from Gibraltar to the Levant for millennia.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "title-showcase",
+          "kicker": "PROJECT 02 · HISTORICAL PAPER THEME",
+          "headline": "Mediterranean Sea Lanes",
+          "subtitle": "Demonstrating a second region and theme through the exact same GeoStudio pipeline.",
+          "keywords": [
+            "Mediterranean",
+            "region",
+            "theme"
+          ],
+          "chapterNumber": "BRIEFING · MEDITERRANEAN BASIN"
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Mediterranean Sea Lanes",
+          "accent": "gold",
+          "citation": "GeoStudio Phase 5 Secondary Project",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/mediterranean-brief-demo/med-01-opening.m4a",
+          "narrationDelayFrames": 8,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m / 1:10m (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "paperReveal",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "med-02-map",
+        "startSeconds": 7.5,
+        "durationSeconds": 10,
+        "durationInFrames": 300,
+        "narration": "Historical paper styling frames coastlines without inventing speculative historical borders.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "historical-paper",
+          "region": "mediterranean",
+          "borderStyle": {
+            "mode": "coastline-only"
+          },
+          "showHistoricalChrome": true,
+          "highlights": [],
+          "routes": [],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.15
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              16,
+              37.5
+            ],
+            "zoom": 1.04
+          },
+          "destination": {
+            "lonLat": [
+              18.5,
+              36.8
+            ],
+            "zoom": 1.2
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-parchment-mediterranean"
+        ],
+        "overlays": {
+          "kicker": "MEDITERRANEAN BASIN · COASTLINE-ONLY",
+          "title": "Verified Coastlines Without Fabricated Borders",
+          "accent": "gold",
+          "citation": "Natural Earth 50m / 10m (Public Domain)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/mediterranean-brief-demo/med-02-map.m4a",
+          "narrationDelayFrames": 8,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m / 1:10m (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "med-03-closing",
+        "startSeconds": 17,
+        "durationSeconds": 8,
+        "durationInFrames": 240,
+        "narration": "Changing regions and themes requires only a new project folder and zero custom React code.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "closing-slate",
+          "headline": "Second Project Verified",
+          "keywords": [],
+          "closingCredits": {
+            "heading": "Reusable Pipeline Confirmed",
+            "lines": [
+              "Project: projects/mediterranean-brief-demo/",
+              "Theme: historical-paper · Region: mediterranean",
+              "Voiceover: Local provisional macOS TTS (review draft)"
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Closing Brief",
+          "accent": "gold",
+          "citation": "GeoStudio Phase 5",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/mediterranean-brief-demo/med-03-closing.m4a",
+          "narrationDelayFrames": 8,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m / 1:10m (Public Domain) (2026)"
+        ]
+      }
+    ]
+  },
+  "totalFrames": 750,
+  "totalDurationSeconds": 25,
+  "sceneStarts": [
+    0,
+    225,
+    510
+  ],
+  "sceneHashes": {
+    "med-01-opening": "c8631f63",
+    "med-02-map": "42ba9869",
+    "med-03-closing": "d855ce2a"
+  },
+  "audioPlan": {
+    "totalDurationSeconds": 25,
+    "sampleRate": 48000,
+    "channels": 2,
+    "duckingWindows": [
+      {
+        "startSeconds": 0.11700000000000002,
+        "endSeconds": 8
+      },
+      {
+        "startSeconds": 7.617,
+        "endSeconds": 17.5
+      },
+      {
+        "startSeconds": 17.117,
+        "endSeconds": 25
+      }
+    ],
+    "items": [
+      {
+        "id": "vo-med-01-opening",
+        "kind": "narration",
+        "path": "audio/projects/mediterranean-brief-demo/med-01-opening.m4a",
+        "startSeconds": 0.267,
+        "durationSeconds": 7.583,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-med-02-map",
+        "kind": "narration",
+        "path": "audio/projects/mediterranean-brief-demo/med-02-map.m4a",
+        "startSeconds": 7.767,
+        "durationSeconds": 9.583,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-med-03-closing",
+        "kind": "narration",
+        "path": "audio/projects/mediterranean-brief-demo/med-03-closing.m4a",
+        "startSeconds": 17.267,
+        "durationSeconds": 7.583,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      }
+    ]
+  },
+  "captions": [
+    {
+      "id": "cap-med-01-opening",
+      "startSeconds": 0.267,
+      "endSeconds": 7.75,
+      "text": "Across the Mediterranean basin, maritime trade connected ports from Gibraltar to the Levant for millennia.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Across",
+          "startSeconds": 0.267,
+          "endSeconds": 0.766
+        },
+        {
+          "word": "the",
+          "startSeconds": 0.766,
+          "endSeconds": 1.015
+        },
+        {
+          "word": "Mediterranean",
+          "startSeconds": 1.015,
+          "endSeconds": 2.096
+        },
+        {
+          "word": "basin,",
+          "startSeconds": 2.096,
+          "endSeconds": 2.512
+        },
+        {
+          "word": "maritime",
+          "startSeconds": 2.512,
+          "endSeconds": 3.177
+        },
+        {
+          "word": "trade",
+          "startSeconds": 3.177,
+          "endSeconds": 3.593
+        },
+        {
+          "word": "connected",
+          "startSeconds": 3.593,
+          "endSeconds": 4.341
+        },
+        {
+          "word": "ports",
+          "startSeconds": 4.341,
+          "endSeconds": 4.757
+        },
+        {
+          "word": "from",
+          "startSeconds": 4.757,
+          "endSeconds": 5.089
+        },
+        {
+          "word": "Gibraltar",
+          "startSeconds": 5.089,
+          "endSeconds": 5.838
+        },
+        {
+          "word": "to",
+          "startSeconds": 5.838,
+          "endSeconds": 6.004
+        },
+        {
+          "word": "the",
+          "startSeconds": 6.004,
+          "endSeconds": 6.253
+        },
+        {
+          "word": "Levant",
+          "startSeconds": 6.253,
+          "endSeconds": 6.752
+        },
+        {
+          "word": "for",
+          "startSeconds": 6.752,
+          "endSeconds": 7.002
+        },
+        {
+          "word": "millennia.",
+          "startSeconds": 7.002,
+          "endSeconds": 7.75
+        }
+      ]
+    },
+    {
+      "id": "cap-med-02-map",
+      "startSeconds": 7.767,
+      "endSeconds": 17.25,
+      "text": "Historical paper styling frames coastlines without inventing speculative historical borders.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Historical",
+          "startSeconds": 7.767,
+          "endSeconds": 8.923
+        },
+        {
+          "word": "paper",
+          "startSeconds": 8.923,
+          "endSeconds": 9.502
+        },
+        {
+          "word": "styling",
+          "startSeconds": 9.502,
+          "endSeconds": 10.311
+        },
+        {
+          "word": "frames",
+          "startSeconds": 10.311,
+          "endSeconds": 11.005
+        },
+        {
+          "word": "coastlines",
+          "startSeconds": 11.005,
+          "endSeconds": 12.162
+        },
+        {
+          "word": "without",
+          "startSeconds": 12.162,
+          "endSeconds": 12.971
+        },
+        {
+          "word": "inventing",
+          "startSeconds": 12.971,
+          "endSeconds": 14.012
+        },
+        {
+          "word": "speculative",
+          "startSeconds": 14.012,
+          "endSeconds": 15.284
+        },
+        {
+          "word": "historical",
+          "startSeconds": 15.284,
+          "endSeconds": 16.44
+        },
+        {
+          "word": "borders.",
+          "startSeconds": 16.44,
+          "endSeconds": 17.25
+        }
+      ]
+    },
+    {
+      "id": "cap-med-03-closing",
+      "startSeconds": 17.267,
+      "endSeconds": 24.75,
+      "text": "Changing regions and themes requires only a new project folder and zero custom React code.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Changing",
+          "startSeconds": 17.267,
+          "endSeconds": 18.055
+        },
+        {
+          "word": "regions",
+          "startSeconds": 18.055,
+          "endSeconds": 18.744
+        },
+        {
+          "word": "and",
+          "startSeconds": 18.744,
+          "endSeconds": 19.039
+        },
+        {
+          "word": "themes",
+          "startSeconds": 19.039,
+          "endSeconds": 19.63
+        },
+        {
+          "word": "requires",
+          "startSeconds": 19.63,
+          "endSeconds": 20.418
+        },
+        {
+          "word": "only",
+          "startSeconds": 20.418,
+          "endSeconds": 20.812
+        },
+        {
+          "word": "a",
+          "startSeconds": 20.812,
+          "endSeconds": 21.008
+        },
+        {
+          "word": "new",
+          "startSeconds": 21.008,
+          "endSeconds": 21.304
+        },
+        {
+          "word": "project",
+          "startSeconds": 21.304,
+          "endSeconds": 21.993
+        },
+        {
+          "word": "folder",
+          "startSeconds": 21.993,
+          "endSeconds": 22.584
+        },
+        {
+          "word": "and",
+          "startSeconds": 22.584,
+          "endSeconds": 22.879
+        },
+        {
+          "word": "zero",
+          "startSeconds": 22.879,
+          "endSeconds": 23.273
+        },
+        {
+          "word": "custom",
+          "startSeconds": 23.273,
+          "endSeconds": 23.864
+        },
+        {
+          "word": "React",
+          "startSeconds": 23.864,
+          "endSeconds": 24.356
+        },
+        {
+          "word": "code.",
+          "startSeconds": 24.356,
+          "endSeconds": 24.75
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "valid": true,
+    "missingAssets": [],
+    "unsupportedFields": [],
+    "unresolvedFacts": [],
+    "incompleteAlignments": []
+  }
+}

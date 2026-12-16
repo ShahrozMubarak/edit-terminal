@@ -111,6 +111,22 @@ export const RemotionRoot: React.FC = () => {
 
       <Folder name="Documentaries">
         <Composition
+          id="DocumentaryEpisode"
+          component={DocumentaryEpisode}
+          durationInFrames={computeEpisodeDurationFrames(STRAIT_OF_HORMUZ_MANIFEST)}
+          fps={STRAIT_OF_HORMUZ_MANIFEST.fps}
+          width={STRAIT_OF_HORMUZ_MANIFEST.width}
+          height={STRAIT_OF_HORMUZ_MANIFEST.height}
+          schema={DocumentaryEpisodePropsSchema}
+          defaultProps={{ manifest: STRAIT_OF_HORMUZ_MANIFEST }}
+          calculateMetadata={({ props }) => ({
+            durationInFrames: computeEpisodeDurationFrames(props.manifest),
+            fps: props.manifest.fps,
+            width: props.manifest.width,
+            height: props.manifest.height,
+          })}
+        />
+        <Composition
           id="StraitOfHormuzPilot"
           component={DocumentaryEpisode}
           durationInFrames={computeEpisodeDurationFrames(STRAIT_OF_HORMUZ_MANIFEST)}

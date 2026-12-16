@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "src-natural-earth",
+      "claim": "Regional coastline and country vector boundaries",
+      "source": "Natural Earth 1:50m / 1:10m (Public Domain)",
+      "date": "2026",
+      "verified": true,
+      "isDemoData": false
+    }
+  ]
+}

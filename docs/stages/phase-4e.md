@@ -27,3 +27,4 @@
 ## Known Limitations
 - Built-in theme presets rely on system editorial serif/sans/mono stacks until licensed local `.woff2` font files are added via `fonts.localFaces` in Phase 7A.
 - Showcase uses explicitly labeled `DEMONSTRATION DATA` and estimated word cues (`timingSource: 'estimated'`).
+

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "src-natural-earth",
+      "claim": "Regional coastlines and country vectors for Hormuz and Taiwan Strait",
+      "source": "Natural Earth 1:50m & 1:10m Cultural/Physical Vectors (Public Domain)",
+      "date": "2026",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "src-nasa-bluemarble",
+      "claim": "Global satellite Earth imagery baseline",
+      "source": "NASA Visible Earth Blue Marble Next Generation (Public Domain)",
+      "date": "2026",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "src-demo-metrics",
+      "claim": "Illustrative corridor index values for Phase 5 pipeline demonstration",
+      "source": "GeoStudio Phase 5 Demonstration Dataset (Explicitly Labeled)",
+      "date": "2026-12-17",
+      "units": "index points",
+      "verified": true,
+      "isDemoData": true
+    }
+  ]
+}

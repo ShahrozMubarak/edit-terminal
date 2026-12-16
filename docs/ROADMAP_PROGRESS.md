@@ -28,27 +28,27 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Visual/audio review: All 6 stills inspected visually (including Dark vs Historical Paper parity at frame 360). Silent visual showcase.
 - Known limitations: Uses system editorial font stacks until licensed local `.woff2` files are bundled in Phase 7A; demo stats labeled `DEMONSTRATION DATA`.
 - External dependency, if any: None.
-- Implementation commit: Recorded in next ledger update after Phase 4E commit.
+- Implementation commit: `5b1c342` (`feat(graphics-themes): add Phase 4E typography, captions, unified themes, and mixed-engine showcase`).
 - Next action: Begin Stage 5 — Reusable production pipeline.
 
 ---
 
 ## Stage 5 — Reusable production pipeline
-- Status: `in_progress`
-- Required deliverables completed: None yet.
-- Remaining required work: Versioned `projects/<project-id>/` format, script/timing/storyboard compiler, CLI operations, audio mix plan, two pipeline projects, tests, `docs/CLI_REFERENCE.md`.
-- Validation commands and results: Pending.
-- Rendered evidence: Pending.
-- Visual/audio review: Pending.
-- Known limitations: None recorded yet.
+- Status: `verified`
+- Required deliverables completed: `src/pipeline/projectSchema.ts`, `src/pipeline/compiler.ts`, dynamic `DocumentaryEpisode` (`calculateMetadata`) in `src/Root.tsx`, `--props`/`--frames` in `scripts/render-video.mjs`, `scripts/geostudio-cli.mjs` (`create`, `import`, `align`, `handoff`, `prepare-assets`, `validate`, `compile`, `preview`, `render-scene`, `render`, `qa`), two projects (`projects/maritime-chokepoints-demo` 96s dark-documentary & `projects/mediterranean-brief-demo` 25s historical-paper), `tests/production-pipeline.test.ts`, `docs/CLI_REFERENCE.md`, `docs/PRODUCTION_PIPELINE.md`, `docs/stages/phase-5.md`.
+- Remaining required work: None.
+- Validation commands and results: `npm run typecheck` (0 errors); `npm test` (51/51 passed across 11 files); `npm run geostudio -- validate/render/qa` passed.
+- Rendered evidence: `projects/mediterranean-brief-demo/out/mediterranean-brief-demo-720p.mp4` (`1280x720`, H.264 `yuv420p` 30 fps + AAC 48 kHz stereo, `24.93s`, `1.47 MB`, `53s`, `maxVolumeDb: -3.9 dB`, no clipping); `projects/maritime-chokepoints-demo/out/preview-choke-04-archival-collage.png`.
+- Visual/audio review: Preview still inspected visually; audio measured via `volumedetect` and verified via `ffprobe` after fixing audio-tail padding with `apad=whole_dur=...`.
+- Known limitations: Demo projects use clearly labeled local provisional macOS TTS voiceovers (`voiceType: 'local-provisional'`) and estimated word cues unless supplied via `--srt`.
 - External dependency, if any: None.
-- Implementation commit: Pending.
-- Next action: Begin immediately after Stage 4E checkpoint.
+- Implementation commit: Recorded in next ledger update after Phase 5 commit.
+- Next action: Begin Stage 6A — Local application foundation and real preview.
 
 ---
 
 ## Stage 6A — Local application foundation
-- Status: `pending`
+- Status: `in_progress`
 - Next action: Begin after Stage 5 checkpoint.
 
 ## Stage 6B — Script, voiceover, storyboard and agent workspace

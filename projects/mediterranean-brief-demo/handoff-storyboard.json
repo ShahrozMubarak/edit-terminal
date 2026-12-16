@@ -1,0 +1,97 @@
+{
+  "projectId": "mediterranean-brief-demo",
+  "title": "Mediterranean Sea Lanes: Historical Paper Brief",
+  "themeId": "historical-paper",
+  "defaultRegion": "mediterranean",
+  "exportedAt": "2026-12-16T22:03:17.387Z",
+  "instructions": "Agent-assisted storyboard handoff. Preserve script wording, keep narrationExcerpt separate from visualInstructions, and only reference valid GeoStudio sceneTypes and registered assets.",
+  "availableSceneTypes": [
+    "earth-globe",
+    "earth-to-map",
+    "cinematic-map-v2",
+    "cartoon-scene",
+    "archival-scene",
+    "graphics-scene"
+  ],
+  "script": "# Mediterranean Sea Lanes: Historical Paper Brief (Demonstration Script)\n\n> Note: 25-second secondary project validating multi-region, multi-theme reuse in the Phase 5 pipeline.\n\n## Scene 1 — Historical Paper Opening\nAcross the Mediterranean basin, maritime trade connected ports from Gibraltar to the Levant for millennia.\n\n## Scene 2 — Regional Map\nHistorical paper styling frames coastlines without inventing speculative historical borders.\n\n## Scene 3 — Closing Brief\nChanging regions and themes requires only a new project folder—zero custom React code.\n",
+  "sources": [
+    {
+      "id": "src-natural-earth",
+      "claim": "Regional coastline and country vector boundaries",
+      "source": "Natural Earth 1:50m / 1:10m (Public Domain)",
+      "date": "2026",
+      "verified": true,
+      "isDemoData": false
+    }
+  ],
+  "currentScenes": [
+    {
+      "id": "med-01-opening",
+      "label": "Historical Paper Opening",
+      "sceneType": "graphics-scene",
+      "durationSeconds": 8,
+      "locked": false
+    },
+    {
+      "id": "med-02-map",
+      "label": "Mediterranean Historical Map",
+      "sceneType": "cinematic-map-v2",
+      "durationSeconds": 10,
+      "locked": false
+    },
+    {
+      "id": "med-03-closing",
+      "label": "Closing Brief",
+      "sceneType": "graphics-scene",
+      "durationSeconds": 8,
+      "locked": false
+    }
+  ],
+  "registeredAssetIds": [
+    "natural-earth-countries-110m",
+    "natural-earth-countries-50m",
+    "natural-earth-land-50m",
+    "natural-earth-countries-10m",
+    "natural-earth-world-relief-50m",
+    "natural-earth-hormuz-relief-50m",
+    "hormuz-ambient-music",
+    "hormuz-sfx-cues",
+    "hormuz-narration-en",
+    "geostudio-analyst-character-svg",
+    "map-v2-satellite-world",
+    "map-v2-satellite-hormuz",
+    "map-v2-strategic-world",
+    "map-v2-strategic-hormuz",
+    "map-v2-parchment-world",
+    "map-v2-parchment-hormuz",
+    "map-v2-film-grain",
+    "map-v2-satellite-taiwan-strait",
+    "map-v2-strategic-taiwan-strait",
+    "map-v2-parchment-taiwan-strait",
+    "map-v2-satellite-eastern-europe",
+    "map-v2-strategic-eastern-europe",
+    "map-v2-parchment-eastern-europe",
+    "map-v2-satellite-mediterranean",
+    "map-v2-strategic-mediterranean",
+    "map-v2-parchment-mediterranean",
+    "earth-night-2k",
+    "earth-night-1k",
+    "earth-bump-2k",
+    "earth-bump-1k",
+    "earth-specular-2k",
+    "earth-specular-1k",
+    "earth-clouds-2k",
+    "earth-clouds-1k",
+    "earth-low-satellite",
+    "earth-low-strategic",
+    "earth-low-parchment",
+    "cartoon-demo-head-png",
+    "cartoon-demo-coat-svg",
+    "cartoon-demo-treaty-svg",
+    "archival-demo-vessel-png",
+    "archival-demo-beacon-png",
+    "archival-demo-harbor-jpg",
+    "archival-demo-modern-webp",
+    "archival-demo-stamp-svg"
+  ]
+}

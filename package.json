@@ -30,6 +30,7 @@
     "render:regions-preview": "node scripts/render-video.mjs WorldRegionsMapShowcase out/phase4a1-world-regions-720p.mp4 --scale=0.6667 --crf=28 --concurrency=2",
     "render:regions": "node scripts/render-video.mjs WorldRegionsMapShowcase out/phase4a1-world-regions-1080p.mp4 --crf=18 --concurrency=2",
     "probe": "node scripts/probe-video.mjs",
+    "geostudio": "node scripts/geostudio-cli.mjs",
     "still:demo": "remotion still GeoStudioDemo",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

@@ -1,0 +1,142 @@
+{
+  "projectId": "maritime-chokepoints-demo",
+  "title": "Maritime Chokepoints & Global Freight",
+  "themeId": "dark-documentary",
+  "defaultRegion": "hormuz",
+  "exportedAt": "2026-12-16T22:03:13.450Z",
+  "instructions": "Agent-assisted storyboard handoff. Preserve script wording, keep narrationExcerpt separate from visualInstructions, and only reference valid GeoStudio sceneTypes and registered assets.",
+  "availableSceneTypes": [
+    "earth-globe",
+    "earth-to-map",
+    "cinematic-map-v2",
+    "cartoon-scene",
+    "archival-scene",
+    "graphics-scene"
+  ],
+  "script": "# Maritime Chokepoints & Global Freight (Demonstration Script)\n\n> Note: Researched demonstration script authored for GeoStudio Phase 5 pipeline validation. Uses verified Natural Earth geography and clearly labeled demonstration graphics.\n\n## Scene 1 — Opening Framing\nMost global bulk trade moves not across open ocean, but through a handful of narrow coastal passages where geography concentrates risk.\n\n## Scene 2 — Strait of Hormuz Corridor\nAt the mouth of the Persian Gulf, tankers funnel through the Strait of Hormuz between Iran and Oman, turning regional coastlines into global economic levers.\n\n## Scene 3 — Port Diplomacy & Insurance\nWhenever tensions rise near a chokepoint, shipping insurers, port authorities, and diplomats negotiate routing risk long before a vessel changes course.\n\n## Scene 4 — Archival Collage & Shipping Plates\nMixed-media plates combine georeferenced maps, alpha cutouts, and document highlights to explain how maritime lanes evolve over decades.\n\n## Scene 5 — Illustrative Scale Comparison\nData graphics enforce zero-baseline bar charts and square-root area scaling so comparative throughput remains honest and readable on every screen.\n\n## Scene 6 — Taiwan Strait Regional Shift\nSwitching regions to East Asia requires only a manifest preset change—reusing the exact same offline map engine and camera system across the Taiwan Strait.\n\n## Scene 7 — Closing Summary\nOne versioned GeoStudio project folder compiles scripts, narration, captions, maps, cartoons, archival plates, and graphics without writing a new React composition per episode.\n",
+  "sources": [
+    {
+      "id": "src-natural-earth",
+      "claim": "Regional coastlines and country vectors for Hormuz and Taiwan Strait",
+      "source": "Natural Earth 1:50m & 1:10m Cultural/Physical Vectors (Public Domain)",
+      "date": "2026",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "src-nasa-bluemarble",
+      "claim": "Global satellite Earth imagery baseline",
+      "source": "NASA Visible Earth Blue Marble Next Generation (Public Domain)",
+      "date": "2026",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "src-demo-metrics",
+      "claim": "Illustrative corridor index values for Phase 5 pipeline demonstration",
+      "source": "GeoStudio Phase 5 Demonstration Dataset (Explicitly Labeled)",
+      "date": "2026-12-17",
+      "units": "index points",
+      "verified": true,
+      "isDemoData": true
+    }
+  ],
+  "currentScenes": [
+    {
+      "id": "choke-01-intro",
+      "label": "Opening Title",
+      "sceneType": "graphics-scene",
+      "durationSeconds": 11,
+      "locked": false
+    },
+    {
+      "id": "choke-02-hormuz-map",
+      "label": "Strait of Hormuz Map",
+      "sceneType": "cinematic-map-v2",
+      "durationSeconds": 15,
+      "locked": false
+    },
+    {
+      "id": "choke-03-cartoon-port",
+      "label": "Port Diplomacy Cartoon",
+      "sceneType": "cartoon-scene",
+      "durationSeconds": 15,
+      "locked": false
+    },
+    {
+      "id": "choke-04-archival-collage",
+      "label": "Archival Map Collage",
+      "sceneType": "archival-scene",
+      "durationSeconds": 15,
+      "locked": false
+    },
+    {
+      "id": "choke-05-data-graphics",
+      "label": "Comparative Data Graphics",
+      "sceneType": "graphics-scene",
+      "durationSeconds": 15,
+      "locked": false
+    },
+    {
+      "id": "choke-06-taiwan-map",
+      "label": "Taiwan Strait Region",
+      "sceneType": "cinematic-map-v2",
+      "durationSeconds": 15,
+      "locked": false
+    },
+    {
+      "id": "choke-07-closing",
+      "label": "Closing Credits",
+      "sceneType": "graphics-scene",
+      "durationSeconds": 12.5,
+      "locked": false
+    }
+  ],
+  "registeredAssetIds": [
+    "natural-earth-countries-110m",
+    "natural-earth-countries-50m",
+    "natural-earth-land-50m",
+    "natural-earth-countries-10m",
+    "natural-earth-world-relief-50m",
+    "natural-earth-hormuz-relief-50m",
+    "hormuz-ambient-music",
+    "hormuz-sfx-cues",
+    "hormuz-narration-en",
+    "geostudio-analyst-character-svg",
+    "map-v2-satellite-world",
+    "map-v2-satellite-hormuz",
+    "map-v2-strategic-world",
+    "map-v2-strategic-hormuz",
+    "map-v2-parchment-world",
+    "map-v2-parchment-hormuz",
+    "map-v2-film-grain",
+    "map-v2-satellite-taiwan-strait",
+    "map-v2-strategic-taiwan-strait",
+    "map-v2-parchment-taiwan-strait",
+    "map-v2-satellite-eastern-europe",
+    "map-v2-strategic-eastern-europe",
+    "map-v2-parchment-eastern-europe",
+    "map-v2-satellite-mediterranean",
+    "map-v2-strategic-mediterranean",
+    "map-v2-parchment-mediterranean",
+    "earth-night-2k",
+    "earth-night-1k",
+    "earth-bump-2k",
+    "earth-bump-1k",
+    "earth-specular-2k",
+    "earth-specular-1k",
+    "earth-clouds-2k",
+    "earth-clouds-1k",
+    "earth-low-satellite",
+    "earth-low-strategic",
+    "earth-low-parchment",
+    "cartoon-demo-head-png",
+    "cartoon-demo-coat-svg",
+    "cartoon-demo-treaty-svg",
+    "archival-demo-vessel-png",
+    "archival-demo-beacon-png",
+    "archival-demo-harbor-jpg",
+    "archival-demo-modern-webp",
+    "archival-demo-stamp-svg"
+  ]
+}

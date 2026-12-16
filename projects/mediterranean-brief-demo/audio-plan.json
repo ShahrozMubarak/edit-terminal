@@ -1,0 +1,54 @@
+{
+  "totalDurationSeconds": 25,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0.11700000000000002,
+      "endSeconds": 8
+    },
+    {
+      "startSeconds": 7.617,
+      "endSeconds": 17.5
+    },
+    {
+      "startSeconds": 17.117,
+      "endSeconds": 25
+    }
+  ],
+  "items": [
+    {
+      "id": "vo-med-01-opening",
+      "kind": "narration",
+      "path": "audio/projects/mediterranean-brief-demo/med-01-opening.m4a",
+      "startSeconds": 0.267,
+      "durationSeconds": 7.583,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-med-02-map",
+      "kind": "narration",
+      "path": "audio/projects/mediterranean-brief-demo/med-02-map.m4a",
+      "startSeconds": 7.767,
+      "durationSeconds": 9.583,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-med-03-closing",
+      "kind": "narration",
+      "path": "audio/projects/mediterranean-brief-demo/med-03-closing.m4a",
+      "startSeconds": 17.267,
+      "durationSeconds": 7.583,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    }
+  ]
+}

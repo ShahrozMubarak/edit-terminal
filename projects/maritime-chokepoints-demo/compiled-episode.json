@@ -1,0 +1,1484 @@
+{
+  "projectId": "maritime-chokepoints-demo",
+  "revision": 1,
+  "compiledAt": "2026-12-16T22:05:03.112Z",
+  "manifest": {
+    "episodeId": "maritime-chokepoints-demo",
+    "title": "Maritime Chokepoints & Global Freight",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "dark-documentary",
+    "scenes": [
+      {
+        "id": "choke-01-intro",
+        "startSeconds": 0,
+        "durationSeconds": 11,
+        "durationInFrames": 330,
+        "narration": "Most global bulk trade moves not across open ocean, but through a handful of narrow coastal passages where geography concentrates risk.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "title-showcase",
+          "kicker": "GEOSTUDIO PIPELINE PROJECT · 01",
+          "headline": "Maritime Chokepoints & Global Freight",
+          "subtitle": "How narrow coastal passages shape energy transit, insurance risk, and regional diplomacy.",
+          "keywords": [
+            "coastal",
+            "passages",
+            "insurance",
+            "diplomacy"
+          ],
+          "chapterNumber": "CHAPTER 01 · CHOKEPOINT GEOGRAPHY",
+          "lowerThird": {
+            "roleTag": "PIPELINE DEMONSTRATION",
+            "name": "GeoStudio Reusable Engine",
+            "affiliation": "Compiled from projects/maritime-chokepoints-demo/",
+            "accent": "gold"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "kicker": "GEOSTUDIO PIPELINE",
+          "title": "Maritime Chokepoints & Global Freight",
+          "accent": "gold",
+          "citation": "GeoStudio Phase 5 Demonstration Project",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/maritime-chokepoints-demo/choke-01-intro.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m & 1:10m Cultural/Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "slateWipe",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "choke-02-hormuz-map",
+        "startSeconds": 10.5,
+        "durationSeconds": 15,
+        "durationInFrames": 450,
+        "narration": "At the mouth of the Persian Gulf, tankers funnel through the Strait of Hormuz between Iran and Oman, turning regional coastlines into global economic levers.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "strategic-dark",
+          "region": "hormuz",
+          "highlights": [
+            {
+              "isoId": "364",
+              "color": "#C85C5C",
+              "startFrame": 12,
+              "fillOpacity": 0.42
+            },
+            {
+              "isoId": "512",
+              "color": "#E5B75B",
+              "startFrame": 24,
+              "fillOpacity": 0.36
+            }
+          ],
+          "routes": [],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.25
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              56.2,
+              26.4
+            ],
+            "zoom": 1.05
+          },
+          "destination": {
+            "lonLat": [
+              56.25,
+              26.55
+            ],
+            "zoom": 1.32
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-strategic-hormuz"
+        ],
+        "overlays": {
+          "kicker": "REGION 01 · PERSIAN GULF",
+          "title": "The Strait of Hormuz Corridor",
+          "subtitle": "Offline Natural Earth 1:10m vectors + shaded relief",
+          "accent": "gold",
+          "citation": "Map: Natural Earth 50m / 10m (Public Domain)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/maritime-chokepoints-demo/choke-02-hormuz-map.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m & 1:10m Cultural/Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "choke-03-cartoon-port",
+        "startSeconds": 25,
+        "durationSeconds": 15,
+        "durationInFrames": 450,
+        "narration": "Whenever tensions rise near a chokepoint, shipping insurers, port authorities, and diplomats negotiate routing risk long before a vessel changes course.",
+        "sceneType": "cartoon-scene",
+        "cartoon": {
+          "environment": "maritime-port",
+          "timeOfDay": "day",
+          "actors": [
+            {
+              "id": "envoy-1",
+              "manifestId": "diplomat-envoy",
+              "x": 660,
+              "y": 840,
+              "scale": 1.18,
+              "facing": "right",
+              "animation": "talk",
+              "expression": "determined"
+            },
+            {
+              "id": "historian-1",
+              "manifestId": "historian-narrator",
+              "x": 1240,
+              "y": 840,
+              "scale": 1.18,
+              "facing": "left",
+              "animation": "nod",
+              "expression": "neutral"
+            }
+          ],
+          "dialogue": [],
+          "props": [
+            {
+              "id": "port-ship-1",
+              "type": "ship",
+              "x": 960,
+              "y": 640,
+              "scale": 0.9,
+              "facing": "right"
+            }
+          ],
+          "effects": []
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-cartoon-rig"
+        ],
+        "overlays": {
+          "kicker": "CARTOON ENGINE V2 · PORT STAGE",
+          "title": "Diplomacy, Insurance & Maritime Risk",
+          "accent": "gold",
+          "citation": "GeoStudio Original FK Cartoon Rig",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/maritime-chokepoints-demo/choke-03-cartoon-port.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "GeoStudio Phase 5 Demonstration Dataset (Explicitly Labeled) (2026-12-17)"
+        ],
+        "transitionOut": {
+          "type": "paperReveal",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "choke-04-archival-collage",
+        "startSeconds": 39.5,
+        "durationSeconds": 15,
+        "durationInFrames": 450,
+        "narration": "Mixed-media plates combine georeferenced maps, alpha cutouts, and document highlights to explain how maritime lanes evolve over decades.",
+        "sceneType": "archival-scene",
+        "archival": {
+          "mode": "map-collage",
+          "cameraPanX": 30,
+          "cameraPanY": 8,
+          "showAuthenticityBadge": true,
+          "layers": [],
+          "mapCollage": {
+            "region": "hormuz",
+            "mapStyle": "historical-paper",
+            "mapZoomStart": 1.06,
+            "mapZoomEnd": 1.18,
+            "cutoutLayers": [
+              {
+                "id": "collage-vessel",
+                "asset": {
+                  "id": "archival-demo-vessel-png",
+                  "src": "archival/demo-vessel-cutout.png",
+                  "format": "png",
+                  "width": 760,
+                  "height": 420,
+                  "hasAlpha": true,
+                  "provenance": {
+                    "source": "GeoStudio Local Generator",
+                    "license": "Project Original (MIT)",
+                    "attribution": "Demonstration cutout: GeoStudio Original (MIT)",
+                    "authenticity": "demonstration-layout"
+                  }
+                },
+                "zIndex": 3,
+                "parallaxDepth": 0.7,
+                "fullBleed": false,
+                "displayWidth": 560,
+                "displayHeight": 310,
+                "transform": {
+                  "x": 1410,
+                  "y": 640,
+                  "scale": 1,
+                  "rotationDeg": -1,
+                  "opacity": 1
+                },
+                "entrance": "slide-left",
+                "entranceStartFrame": 12,
+                "entranceDurationFrames": 24,
+                "cutoutStyle": {
+                  "outlineColor": "#F3EBDC",
+                  "outlineWidth": 3,
+                  "shadowBlur": 26,
+                  "shadowOffsetY": 16,
+                  "shadowOpacity": 0.5
+                }
+              }
+            ],
+            "textBlocks": [
+              {
+                "id": "note-1",
+                "kicker": "ARCHIVAL ENGINE · MIXED MEDIA",
+                "heading": "Layers Driven Purely by Config",
+                "body": "Map geography, cutout placement, and editorial cards compile from storyboard.json.",
+                "x": 80,
+                "y": 650,
+                "maxWidth": 580,
+                "startFrame": 16,
+                "accent": "gold"
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "archival-demo-vessel-png",
+          "map-v2-parchment-hormuz"
+        ],
+        "overlays": {
+          "kicker": "ARCHIVAL COLLAGE",
+          "title": "Historical Paper Map & Alpha Cutout",
+          "accent": "gold",
+          "citation": "Natural Earth 50m · Demonstration cutout: GeoStudio (MIT)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/maritime-chokepoints-demo/choke-04-archival-collage.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m & 1:10m Cultural/Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "matchZoom",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "choke-05-data-graphics",
+        "startSeconds": 54,
+        "durationSeconds": 15,
+        "durationInFrames": 450,
+        "narration": "Data graphics enforce zero-baseline bar charts and square-root area scaling so comparative throughput remains honest and readable on every screen.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "data-comparison",
+          "kicker": "DATA GRAPHICS · ILLUSTRATIVE METRICS",
+          "headline": "Comparative Maritime Throughput Index",
+          "keywords": [],
+          "stat": {
+            "label": "DEMO INDEX PEAK",
+            "value": 100,
+            "unit": "pts",
+            "decimals": 0,
+            "source": "GeoStudio Phase 5 Demo Dataset",
+            "isDemoData": true
+          },
+          "bars": {
+            "title": "Illustrative Corridor Index",
+            "unit": "pts",
+            "source": "GeoStudio Phase 5 Demo Dataset",
+            "isDemoData": true,
+            "items": [
+              {
+                "label": "Primary Strait",
+                "value": 100,
+                "highlight": true
+              },
+              {
+                "label": "Secondary Passage",
+                "value": 68
+              },
+              {
+                "label": "Overland Bypass",
+                "value": 34
+              }
+            ]
+          },
+          "areaComparison": {
+            "title": "Area-Accurate Scale",
+            "unit": "pts",
+            "source": "GeoStudio Phase 5 Demo Dataset",
+            "isDemoData": true,
+            "items": [
+              {
+                "label": "Sea Lane",
+                "value": 100,
+                "accent": "gold"
+              },
+              {
+                "label": "Bypass",
+                "value": 34,
+                "accent": "conflict"
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Comparative Maritime Throughput",
+          "accent": "gold",
+          "citation": "Demonstration Data · GeoStudio Phase 5",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/maritime-chokepoints-demo/choke-05-data-graphics.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "GeoStudio Phase 5 Demonstration Dataset (Explicitly Labeled) (2026-12-17)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "choke-06-taiwan-map",
+        "startSeconds": 68.5,
+        "durationSeconds": 15,
+        "durationInFrames": 450,
+        "narration": "Switching regions to East Asia requires only a manifest preset change—reusing the exact same offline map engine and camera system across the Taiwan Strait.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "satellite",
+          "region": "taiwan-strait",
+          "highlights": [
+            {
+              "isoId": "158",
+              "color": "#E5B75B",
+              "startFrame": 14,
+              "fillOpacity": 0.35
+            }
+          ],
+          "routes": [],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.25
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              120.5,
+              24
+            ],
+            "zoom": 1.05
+          },
+          "destination": {
+            "lonLat": [
+              120.8,
+              24.2
+            ],
+            "zoom": 1.26
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-satellite-taiwan-strait"
+        ],
+        "overlays": {
+          "kicker": "REGION 02 · EAST ASIA",
+          "title": "Taiwan Strait Satellite View",
+          "subtitle": "Same engine, different preset region and visual style",
+          "accent": "gold",
+          "citation": "NASA Blue Marble & Natural Earth 50m (Public Domain)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/maritime-chokepoints-demo/choke-06-taiwan-map.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "NASA Visible Earth Blue Marble Next Generation (Public Domain) (2026)",
+          "Natural Earth 1:50m & 1:10m Cultural/Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      },
+      {
+        "id": "choke-07-closing",
+        "startSeconds": 83.5,
+        "durationSeconds": 12.5,
+        "durationInFrames": 375,
+        "narration": "One versioned GeoStudio project folder compiles scripts, narration, captions, maps, cartoons, archival plates, and graphics without writing a new React composition per episode.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "closing-slate",
+          "headline": "Pipeline Compilation Complete",
+          "keywords": [],
+          "closingCredits": {
+            "heading": "GeoStudio Phase 5 Reusable Pipeline",
+            "lines": [
+              "Project folder: projects/maritime-chokepoints-demo/",
+              "Geography: Natural Earth & NASA Visible Earth (Public Domain)",
+              "Audio: Local provisional macOS voiceover (not production voice)"
+            ],
+            "nextChapterHint": "COMPILED VIA: npm run geostudio -- compile maritime-chokepoints-demo"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Closing Credits",
+          "accent": "gold",
+          "citation": "GeoStudio Phase 5 Pipeline",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/maritime-chokepoints-demo/choke-07-closing.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m & 1:10m Cultural/Physical Vectors (Public Domain) (2026)"
+        ]
+      }
+    ]
+  },
+  "totalFrames": 2880,
+  "totalDurationSeconds": 96,
+  "sceneStarts": [
+    0,
+    315,
+    750,
+    1185,
+    1620,
+    2055,
+    2505
+  ],
+  "sceneHashes": {
+    "choke-01-intro": "55781655",
+    "choke-02-hormuz-map": "1fa2d4a4",
+    "choke-03-cartoon-port": "096458e6",
+    "choke-04-archival-collage": "b40ce4e3",
+    "choke-05-data-graphics": "44d25633",
+    "choke-06-taiwan-map": "60ca46d7",
+    "choke-07-closing": "e2de66f6"
+  },
+  "audioPlan": {
+    "totalDurationSeconds": 96,
+    "sampleRate": 48000,
+    "channels": 2,
+    "duckingWindows": [
+      {
+        "startSeconds": 0.18300000000000002,
+        "endSeconds": 11
+      },
+      {
+        "startSeconds": 10.683,
+        "endSeconds": 25.5
+      },
+      {
+        "startSeconds": 25.183,
+        "endSeconds": 39.99999999999999
+      },
+      {
+        "startSeconds": 39.683,
+        "endSeconds": 54.49999999999999
+      },
+      {
+        "startSeconds": 54.183,
+        "endSeconds": 69
+      },
+      {
+        "startSeconds": 68.68299999999999,
+        "endSeconds": 83.5
+      },
+      {
+        "startSeconds": 83.68299999999999,
+        "endSeconds": 96
+      }
+    ],
+    "items": [
+      {
+        "id": "vo-choke-01-intro",
+        "kind": "narration",
+        "path": "audio/projects/maritime-chokepoints-demo/choke-01-intro.m4a",
+        "startSeconds": 0.333,
+        "durationSeconds": 10.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-choke-02-hormuz-map",
+        "kind": "narration",
+        "path": "audio/projects/maritime-chokepoints-demo/choke-02-hormuz-map.m4a",
+        "startSeconds": 10.833,
+        "durationSeconds": 14.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-choke-03-cartoon-port",
+        "kind": "narration",
+        "path": "audio/projects/maritime-chokepoints-demo/choke-03-cartoon-port.m4a",
+        "startSeconds": 25.333,
+        "durationSeconds": 14.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-choke-04-archival-collage",
+        "kind": "narration",
+        "path": "audio/projects/maritime-chokepoints-demo/choke-04-archival-collage.m4a",
+        "startSeconds": 39.833,
+        "durationSeconds": 14.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-choke-05-data-graphics",
+        "kind": "narration",
+        "path": "audio/projects/maritime-chokepoints-demo/choke-05-data-graphics.m4a",
+        "startSeconds": 54.333,
+        "durationSeconds": 14.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-choke-06-taiwan-map",
+        "kind": "narration",
+        "path": "audio/projects/maritime-chokepoints-demo/choke-06-taiwan-map.m4a",
+        "startSeconds": 68.833,
+        "durationSeconds": 14.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-choke-07-closing",
+        "kind": "narration",
+        "path": "audio/projects/maritime-chokepoints-demo/choke-07-closing.m4a",
+        "startSeconds": 83.833,
+        "durationSeconds": 12.017,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      }
+    ]
+  },
+  "captions": [
+    {
+      "id": "cap-choke-01-intro",
+      "startSeconds": 0.333,
+      "endSeconds": 10.75,
+      "text": "Most global bulk trade moves not across open ocean, but through a handful of narrow coastal passages where geography concentrates risk.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Most",
+          "startSeconds": 0.333,
+          "endSeconds": 0.699
+        },
+        {
+          "word": "global",
+          "startSeconds": 0.699,
+          "endSeconds": 1.247
+        },
+        {
+          "word": "bulk",
+          "startSeconds": 1.247,
+          "endSeconds": 1.612
+        },
+        {
+          "word": "trade",
+          "startSeconds": 1.612,
+          "endSeconds": 2.069
+        },
+        {
+          "word": "moves",
+          "startSeconds": 2.069,
+          "endSeconds": 2.526
+        },
+        {
+          "word": "not",
+          "startSeconds": 2.526,
+          "endSeconds": 2.8
+        },
+        {
+          "word": "across",
+          "startSeconds": 2.8,
+          "endSeconds": 3.348
+        },
+        {
+          "word": "open",
+          "startSeconds": 3.348,
+          "endSeconds": 3.714
+        },
+        {
+          "word": "ocean,",
+          "startSeconds": 3.714,
+          "endSeconds": 4.171
+        },
+        {
+          "word": "but",
+          "startSeconds": 4.171,
+          "endSeconds": 4.445
+        },
+        {
+          "word": "through",
+          "startSeconds": 4.445,
+          "endSeconds": 5.085
+        },
+        {
+          "word": "a",
+          "startSeconds": 5.085,
+          "endSeconds": 5.267
+        },
+        {
+          "word": "handful",
+          "startSeconds": 5.267,
+          "endSeconds": 5.907
+        },
+        {
+          "word": "of",
+          "startSeconds": 5.907,
+          "endSeconds": 6.09
+        },
+        {
+          "word": "narrow",
+          "startSeconds": 6.09,
+          "endSeconds": 6.638
+        },
+        {
+          "word": "coastal",
+          "startSeconds": 6.638,
+          "endSeconds": 7.278
+        },
+        {
+          "word": "passages",
+          "startSeconds": 7.278,
+          "endSeconds": 8.009
+        },
+        {
+          "word": "where",
+          "startSeconds": 8.009,
+          "endSeconds": 8.466
+        },
+        {
+          "word": "geography",
+          "startSeconds": 8.466,
+          "endSeconds": 9.288
+        },
+        {
+          "word": "concentrates",
+          "startSeconds": 9.288,
+          "endSeconds": 10.384
+        },
+        {
+          "word": "risk.",
+          "startSeconds": 10.384,
+          "endSeconds": 10.75
+        }
+      ]
+    },
+    {
+      "id": "cap-choke-02-hormuz-map",
+      "startSeconds": 10.833,
+      "endSeconds": 25.25,
+      "text": "At the mouth of the Persian Gulf, tankers funnel through the Strait of Hormuz between Iran and Oman, turning regional coastlines into global economic levers.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "At",
+          "startSeconds": 10.833,
+          "endSeconds": 11.055
+        },
+        {
+          "word": "the",
+          "startSeconds": 11.055,
+          "endSeconds": 11.387
+        },
+        {
+          "word": "mouth",
+          "startSeconds": 11.387,
+          "endSeconds": 11.942
+        },
+        {
+          "word": "of",
+          "startSeconds": 11.942,
+          "endSeconds": 12.164
+        },
+        {
+          "word": "the",
+          "startSeconds": 12.164,
+          "endSeconds": 12.497
+        },
+        {
+          "word": "Persian",
+          "startSeconds": 12.497,
+          "endSeconds": 13.273
+        },
+        {
+          "word": "Gulf,",
+          "startSeconds": 13.273,
+          "endSeconds": 13.716
+        },
+        {
+          "word": "tankers",
+          "startSeconds": 13.716,
+          "endSeconds": 14.493
+        },
+        {
+          "word": "funnel",
+          "startSeconds": 14.493,
+          "endSeconds": 15.158
+        },
+        {
+          "word": "through",
+          "startSeconds": 15.158,
+          "endSeconds": 15.934
+        },
+        {
+          "word": "the",
+          "startSeconds": 15.934,
+          "endSeconds": 16.267
+        },
+        {
+          "word": "Strait",
+          "startSeconds": 16.267,
+          "endSeconds": 16.932
+        },
+        {
+          "word": "of",
+          "startSeconds": 16.932,
+          "endSeconds": 17.154
+        },
+        {
+          "word": "Hormuz",
+          "startSeconds": 17.154,
+          "endSeconds": 17.82
+        },
+        {
+          "word": "between",
+          "startSeconds": 17.82,
+          "endSeconds": 18.596
+        },
+        {
+          "word": "Iran",
+          "startSeconds": 18.596,
+          "endSeconds": 19.04
+        },
+        {
+          "word": "and",
+          "startSeconds": 19.04,
+          "endSeconds": 19.372
+        },
+        {
+          "word": "Oman,",
+          "startSeconds": 19.372,
+          "endSeconds": 19.816
+        },
+        {
+          "word": "turning",
+          "startSeconds": 19.816,
+          "endSeconds": 20.592
+        },
+        {
+          "word": "regional",
+          "startSeconds": 20.592,
+          "endSeconds": 21.479
+        },
+        {
+          "word": "coastlines",
+          "startSeconds": 21.479,
+          "endSeconds": 22.588
+        },
+        {
+          "word": "into",
+          "startSeconds": 22.588,
+          "endSeconds": 23.032
+        },
+        {
+          "word": "global",
+          "startSeconds": 23.032,
+          "endSeconds": 23.697
+        },
+        {
+          "word": "economic",
+          "startSeconds": 23.697,
+          "endSeconds": 24.585
+        },
+        {
+          "word": "levers.",
+          "startSeconds": 24.585,
+          "endSeconds": 25.25
+        }
+      ]
+    },
+    {
+      "id": "cap-choke-03-cartoon-port",
+      "startSeconds": 25.333,
+      "endSeconds": 39.75,
+      "text": "Whenever tensions rise near a chokepoint, shipping insurers, port authorities, and diplomats negotiate routing risk long before a vessel changes course.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Whenever",
+          "startSeconds": 25.333,
+          "endSeconds": 26.22
+        },
+        {
+          "word": "tensions",
+          "startSeconds": 26.22,
+          "endSeconds": 27.107
+        },
+        {
+          "word": "rise",
+          "startSeconds": 27.107,
+          "endSeconds": 27.551
+        },
+        {
+          "word": "near",
+          "startSeconds": 27.551,
+          "endSeconds": 27.995
+        },
+        {
+          "word": "a",
+          "startSeconds": 27.995,
+          "endSeconds": 28.216
+        },
+        {
+          "word": "chokepoint,",
+          "startSeconds": 28.216,
+          "endSeconds": 29.325
+        },
+        {
+          "word": "shipping",
+          "startSeconds": 29.325,
+          "endSeconds": 30.213
+        },
+        {
+          "word": "insurers,",
+          "startSeconds": 30.213,
+          "endSeconds": 31.1
+        },
+        {
+          "word": "port",
+          "startSeconds": 31.1,
+          "endSeconds": 31.543
+        },
+        {
+          "word": "authorities,",
+          "startSeconds": 31.543,
+          "endSeconds": 32.763
+        },
+        {
+          "word": "and",
+          "startSeconds": 32.763,
+          "endSeconds": 33.096
+        },
+        {
+          "word": "diplomats",
+          "startSeconds": 33.096,
+          "endSeconds": 34.094
+        },
+        {
+          "word": "negotiate",
+          "startSeconds": 34.094,
+          "endSeconds": 35.092
+        },
+        {
+          "word": "routing",
+          "startSeconds": 35.092,
+          "endSeconds": 35.869
+        },
+        {
+          "word": "risk",
+          "startSeconds": 35.869,
+          "endSeconds": 36.312
+        },
+        {
+          "word": "long",
+          "startSeconds": 36.312,
+          "endSeconds": 36.756
+        },
+        {
+          "word": "before",
+          "startSeconds": 36.756,
+          "endSeconds": 37.421
+        },
+        {
+          "word": "a",
+          "startSeconds": 37.421,
+          "endSeconds": 37.643
+        },
+        {
+          "word": "vessel",
+          "startSeconds": 37.643,
+          "endSeconds": 38.308
+        },
+        {
+          "word": "changes",
+          "startSeconds": 38.308,
+          "endSeconds": 39.085
+        },
+        {
+          "word": "course.",
+          "startSeconds": 39.085,
+          "endSeconds": 39.75
+        }
+      ]
+    },
+    {
+      "id": "cap-choke-04-archival-collage",
+      "startSeconds": 39.833,
+      "endSeconds": 54.25,
+      "text": "Mixed-media plates combine georeferenced maps, alpha cutouts, and document highlights to explain how maritime lanes evolve over decades.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Mixed-media",
+          "startSeconds": 39.833,
+          "endSeconds": 41.087
+        },
+        {
+          "word": "plates",
+          "startSeconds": 41.087,
+          "endSeconds": 41.839
+        },
+        {
+          "word": "combine",
+          "startSeconds": 41.839,
+          "endSeconds": 42.716
+        },
+        {
+          "word": "georeferenced",
+          "startSeconds": 42.716,
+          "endSeconds": 44.346
+        },
+        {
+          "word": "maps,",
+          "startSeconds": 44.346,
+          "endSeconds": 44.848
+        },
+        {
+          "word": "alpha",
+          "startSeconds": 44.848,
+          "endSeconds": 45.474
+        },
+        {
+          "word": "cutouts,",
+          "startSeconds": 45.474,
+          "endSeconds": 46.352
+        },
+        {
+          "word": "and",
+          "startSeconds": 46.352,
+          "endSeconds": 46.728
+        },
+        {
+          "word": "document",
+          "startSeconds": 46.728,
+          "endSeconds": 47.731
+        },
+        {
+          "word": "highlights",
+          "startSeconds": 47.731,
+          "endSeconds": 48.985
+        },
+        {
+          "word": "to",
+          "startSeconds": 48.985,
+          "endSeconds": 49.235
+        },
+        {
+          "word": "explain",
+          "startSeconds": 49.235,
+          "endSeconds": 50.113
+        },
+        {
+          "word": "how",
+          "startSeconds": 50.113,
+          "endSeconds": 50.489
+        },
+        {
+          "word": "maritime",
+          "startSeconds": 50.489,
+          "endSeconds": 51.492
+        },
+        {
+          "word": "lanes",
+          "startSeconds": 51.492,
+          "endSeconds": 52.119
+        },
+        {
+          "word": "evolve",
+          "startSeconds": 52.119,
+          "endSeconds": 52.871
+        },
+        {
+          "word": "over",
+          "startSeconds": 52.871,
+          "endSeconds": 53.372
+        },
+        {
+          "word": "decades.",
+          "startSeconds": 53.372,
+          "endSeconds": 54.25
+        }
+      ]
+    },
+    {
+      "id": "cap-choke-05-data-graphics",
+      "startSeconds": 54.333,
+      "endSeconds": 68.75,
+      "text": "Data graphics enforce zero-baseline bar charts and square-root area scaling so comparative throughput remains honest and readable on every screen.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Data",
+          "startSeconds": 54.333,
+          "endSeconds": 54.798
+        },
+        {
+          "word": "graphics",
+          "startSeconds": 54.798,
+          "endSeconds": 55.728
+        },
+        {
+          "word": "enforce",
+          "startSeconds": 55.728,
+          "endSeconds": 56.542
+        },
+        {
+          "word": "zero-baseline",
+          "startSeconds": 56.542,
+          "endSeconds": 57.937
+        },
+        {
+          "word": "bar",
+          "startSeconds": 57.937,
+          "endSeconds": 58.286
+        },
+        {
+          "word": "charts",
+          "startSeconds": 58.286,
+          "endSeconds": 58.984
+        },
+        {
+          "word": "and",
+          "startSeconds": 58.984,
+          "endSeconds": 59.332
+        },
+        {
+          "word": "square-root",
+          "startSeconds": 59.332,
+          "endSeconds": 60.495
+        },
+        {
+          "word": "area",
+          "startSeconds": 60.495,
+          "endSeconds": 60.96
+        },
+        {
+          "word": "scaling",
+          "startSeconds": 60.96,
+          "endSeconds": 61.774
+        },
+        {
+          "word": "so",
+          "startSeconds": 61.774,
+          "endSeconds": 62.007
+        },
+        {
+          "word": "comparative",
+          "startSeconds": 62.007,
+          "endSeconds": 63.285
+        },
+        {
+          "word": "throughput",
+          "startSeconds": 63.285,
+          "endSeconds": 64.448
+        },
+        {
+          "word": "remains",
+          "startSeconds": 64.448,
+          "endSeconds": 65.262
+        },
+        {
+          "word": "honest",
+          "startSeconds": 65.262,
+          "endSeconds": 65.96
+        },
+        {
+          "word": "and",
+          "startSeconds": 65.96,
+          "endSeconds": 66.308
+        },
+        {
+          "word": "readable",
+          "startSeconds": 66.308,
+          "endSeconds": 67.239
+        },
+        {
+          "word": "on",
+          "startSeconds": 67.239,
+          "endSeconds": 67.471
+        },
+        {
+          "word": "every",
+          "startSeconds": 67.471,
+          "endSeconds": 68.052
+        },
+        {
+          "word": "screen.",
+          "startSeconds": 68.052,
+          "endSeconds": 68.75
+        }
+      ]
+    },
+    {
+      "id": "cap-choke-06-taiwan-map",
+      "startSeconds": 68.833,
+      "endSeconds": 83.25,
+      "text": "Switching regions to East Asia requires only a manifest preset change—reusing the exact same offline map engine and camera system across the Taiwan Strait.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Switching",
+          "startSeconds": 68.833,
+          "endSeconds": 69.823
+        },
+        {
+          "word": "regions",
+          "startSeconds": 69.823,
+          "endSeconds": 70.594
+        },
+        {
+          "word": "to",
+          "startSeconds": 70.594,
+          "endSeconds": 70.814
+        },
+        {
+          "word": "East",
+          "startSeconds": 70.814,
+          "endSeconds": 71.254
+        },
+        {
+          "word": "Asia",
+          "startSeconds": 71.254,
+          "endSeconds": 71.694
+        },
+        {
+          "word": "requires",
+          "startSeconds": 71.694,
+          "endSeconds": 72.575
+        },
+        {
+          "word": "only",
+          "startSeconds": 72.575,
+          "endSeconds": 73.015
+        },
+        {
+          "word": "a",
+          "startSeconds": 73.015,
+          "endSeconds": 73.235
+        },
+        {
+          "word": "manifest",
+          "startSeconds": 73.235,
+          "endSeconds": 74.116
+        },
+        {
+          "word": "preset",
+          "startSeconds": 74.116,
+          "endSeconds": 74.776
+        },
+        {
+          "word": "change—reusing",
+          "startSeconds": 74.776,
+          "endSeconds": 76.207
+        },
+        {
+          "word": "the",
+          "startSeconds": 76.207,
+          "endSeconds": 76.537
+        },
+        {
+          "word": "exact",
+          "startSeconds": 76.537,
+          "endSeconds": 77.087
+        },
+        {
+          "word": "same",
+          "startSeconds": 77.087,
+          "endSeconds": 77.527
+        },
+        {
+          "word": "offline",
+          "startSeconds": 77.527,
+          "endSeconds": 78.298
+        },
+        {
+          "word": "map",
+          "startSeconds": 78.298,
+          "endSeconds": 78.628
+        },
+        {
+          "word": "engine",
+          "startSeconds": 78.628,
+          "endSeconds": 79.288
+        },
+        {
+          "word": "and",
+          "startSeconds": 79.288,
+          "endSeconds": 79.618
+        },
+        {
+          "word": "camera",
+          "startSeconds": 79.618,
+          "endSeconds": 80.279
+        },
+        {
+          "word": "system",
+          "startSeconds": 80.279,
+          "endSeconds": 80.939
+        },
+        {
+          "word": "across",
+          "startSeconds": 80.939,
+          "endSeconds": 81.599
+        },
+        {
+          "word": "the",
+          "startSeconds": 81.599,
+          "endSeconds": 81.929
+        },
+        {
+          "word": "Taiwan",
+          "startSeconds": 81.929,
+          "endSeconds": 82.59
+        },
+        {
+          "word": "Strait.",
+          "startSeconds": 82.59,
+          "endSeconds": 83.25
+        }
+      ]
+    },
+    {
+      "id": "cap-choke-07-closing",
+      "startSeconds": 83.833,
+      "endSeconds": 95.75,
+      "text": "One versioned GeoStudio project folder compiles scripts, narration, captions, maps, cartoons, archival plates, and graphics without writing a new React composition per episode.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "One",
+          "startSeconds": 83.833,
+          "endSeconds": 84.075
+        },
+        {
+          "word": "versioned",
+          "startSeconds": 84.075,
+          "endSeconds": 84.799
+        },
+        {
+          "word": "GeoStudio",
+          "startSeconds": 84.799,
+          "endSeconds": 85.524
+        },
+        {
+          "word": "project",
+          "startSeconds": 85.524,
+          "endSeconds": 86.088
+        },
+        {
+          "word": "folder",
+          "startSeconds": 86.088,
+          "endSeconds": 86.571
+        },
+        {
+          "word": "compiles",
+          "startSeconds": 86.571,
+          "endSeconds": 87.215
+        },
+        {
+          "word": "scripts,",
+          "startSeconds": 87.215,
+          "endSeconds": 87.778
+        },
+        {
+          "word": "narration,",
+          "startSeconds": 87.778,
+          "endSeconds": 88.503
+        },
+        {
+          "word": "captions,",
+          "startSeconds": 88.503,
+          "endSeconds": 89.147
+        },
+        {
+          "word": "maps,",
+          "startSeconds": 89.147,
+          "endSeconds": 89.469
+        },
+        {
+          "word": "cartoons,",
+          "startSeconds": 89.469,
+          "endSeconds": 90.114
+        },
+        {
+          "word": "archival",
+          "startSeconds": 90.114,
+          "endSeconds": 90.758
+        },
+        {
+          "word": "plates,",
+          "startSeconds": 90.758,
+          "endSeconds": 91.241
+        },
+        {
+          "word": "and",
+          "startSeconds": 91.241,
+          "endSeconds": 91.482
+        },
+        {
+          "word": "graphics",
+          "startSeconds": 91.482,
+          "endSeconds": 92.127
+        },
+        {
+          "word": "without",
+          "startSeconds": 92.127,
+          "endSeconds": 92.69
+        },
+        {
+          "word": "writing",
+          "startSeconds": 92.69,
+          "endSeconds": 93.254
+        },
+        {
+          "word": "a",
+          "startSeconds": 93.254,
+          "endSeconds": 93.415
+        },
+        {
+          "word": "new",
+          "startSeconds": 93.415,
+          "endSeconds": 93.656
+        },
+        {
+          "word": "React",
+          "startSeconds": 93.656,
+          "endSeconds": 94.059
+        },
+        {
+          "word": "composition",
+          "startSeconds": 94.059,
+          "endSeconds": 94.945
+        },
+        {
+          "word": "per",
+          "startSeconds": 94.945,
+          "endSeconds": 95.186
+        },
+        {
+          "word": "episode.",
+          "startSeconds": 95.186,
+          "endSeconds": 95.75
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "valid": true,
+    "missingAssets": [],
+    "unsupportedFields": [],
+    "unresolvedFacts": [],
+    "incompleteAlignments": []
+  }
+}

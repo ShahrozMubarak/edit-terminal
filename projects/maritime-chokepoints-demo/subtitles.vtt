@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.333 --> 00:00:10.750
+Most global bulk trade moves not across open ocean, but through a handful of narrow coastal passages where geography concentrates risk.
+
+00:00:10.833 --> 00:00:25.250
+At the mouth of the Persian Gulf, tankers funnel through the Strait of Hormuz between Iran and Oman, turning regional coastlines into global economic levers.
+
+00:00:25.333 --> 00:00:39.750
+Whenever tensions rise near a chokepoint, shipping insurers, port authorities, and diplomats negotiate routing risk long before a vessel changes course.
+
+00:00:39.833 --> 00:00:54.250
+Mixed-media plates combine georeferenced maps, alpha cutouts, and document highlights to explain how maritime lanes evolve over decades.
+
+00:00:54.333 --> 00:01:08.750
+Data graphics enforce zero-baseline bar charts and square-root area scaling so comparative throughput remains honest and readable on every screen.
+
+00:01:08.833 --> 00:01:23.250
+Switching regions to East Asia requires only a manifest preset change—reusing the exact same offline map engine and camera system across the Taiwan Strait.
+
+00:01:23.833 --> 00:01:35.750
+One versioned GeoStudio project folder compiles scripts, narration, captions, maps, cartoons, archival plates, and graphics without writing a new React composition per episode.
