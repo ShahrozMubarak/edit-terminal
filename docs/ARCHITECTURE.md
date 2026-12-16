@@ -13,8 +13,10 @@ begining/
 ├── public/
 │   ├── maps/                       # Natural Earth 50m shaded relief + V2 regional style rasters (`public/maps/v2/`)
 │   ├── earth/                      # 2K & 1K (`low/`) night lights, bump, water specular & cloud textures
+│   ├── cartoon/                    # External PNG/SVG replaceable character & prop demo assets (`prepare:cartoon`)
 │   └── audio/hormuz/               # Normalized -14 LUFS VO clips, ambient music, SFX
 ├── scripts/
+│   ├── prepare-cartoon-assets.mjs  # Generates external RGBA PNG + SVG cutout demo assets for Phase 4C
 │   ├── prepare-earth-assets.mjs    # 2K/1K Earth night, cloud, bump & water specular cache builder
 │   ├── prepare-hormuz-assets.mjs   # Relief cropper, offline TTS, music/SFX synth & master mix
 │   ├── prepare-map-v2-assets.mjs   # Multi-region 16:9 equirectangular satellite/dark/parchment generator
@@ -23,8 +25,9 @@ begining/
 │   └── validate-skills.mjs         # Skill structure, link & security validator
 ├── src/
 │   ├── index.ts                    # Remotion registerRoot entry
-│   ├── Root.tsx                    # Studio registry (Documentaries, Maps-V2, Earth-3D, Maps, Showcases)
-│   ├── schemas/episode.ts          # Zod EpisodeManifest, CinematicMapV2 & 3D Earth Scene schemas
+│   ├── Root.tsx                    # Studio registry (Documentaries, Maps-V2, Earth-3D, Cartoon-V2, Maps, Showcases)
+│   ├── schemas/episode.ts          # Zod EpisodeManifest, CinematicMapV2, 3D Earth & Cartoon Scene schemas
+│   ├── cartoon/                    # FK rig schema, 6 character manifests, 20 animations, 10 expressions, 3-mode lip-sync, camera
 │   ├── episodes/                   # StraitOfHormuzPilot & WorldRegionsMapShowcase manifests
 │   ├── theme/brand.ts              # Centralized GeoStudio palette & typography tokens
 │   ├── geo/
@@ -37,6 +40,7 @@ begining/
 │   │   └── labels.ts               # Deterministic 8-way collision-avoidance label solver
 │   ├── components/
 │   │   ├── earth/                  # EarthGlobe, EarthShaders, EarthCountryOverlay, EarthRoutesAndMarkers, EarthToMapTransition, EarthFallback2D
+│   │   ├── cartoon/                # RiggedCharacter, CartoonEnvironment, CartoonProp, CartoonEffects, CartoonScene
 │   │   ├── map/                    # V1 & V2 (`map/v2/`) maps, routes, markers, chrome & post layer
 │   │   ├── characters/             # AnalystCharacter + DocumentaryCharacter (roles, expressions, walk)
 │   │   ├── symbols/                # AnimatedFlag (11 flags) + CountrySymbol badges
@@ -50,6 +54,7 @@ begining/
 │       ├── DocumentaryEpisode.tsx  # Reusable data-driven documentary composition engine
 │       ├── v2/MapV2Showcase.tsx    # 15s 3-style CinematicMapV2 showcase
 │       ├── earth/                  # 30s EarthEngineShowcase + 7 individual Earth Studio showcases
+│       ├── cartoon/                # 30s CartoonEngineShowcase + 8 individual Cartoon Studio showcases
 │       └── showcases/              # Individual component Studio showcases
 ├── tests/                          # Vitest suites (GIS, map solvers, component library)
 ├── remotion.config.ts              # 16 GB RAM tuned render defaults (H.264, yuv420p, c=2)

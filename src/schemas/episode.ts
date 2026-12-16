@@ -1,4 +1,8 @@
 import { z } from 'zod';
+import { CARTOON_ANIMATION_IDS } from '../cartoon/animations';
+import { Point2DSchema, RigAssetSpecSchema, RigPartIdSchema } from '../cartoon/characterSchema';
+import { CARTOON_EXPRESSIONS } from '../cartoon/expressions';
+import { VISEME_SHAPES } from '../cartoon/lipSync';
 
 export const SceneTypeSchema = z.enum([
   'world-zoom',
@@ -10,6 +14,7 @@ export const SceneTypeSchema = z.enum([
   'cinematic-map-v2',
   'earth-globe',
   'earth-to-map',
+  'cartoon-scene',
 ]);
 
 export const MapStyleSchema = z.enum([
@@ -329,6 +334,215 @@ export const EarthSceneSpecSchema = z.object({
     .optional(),
 });
 
+export const CartoonSceneSpecSchema = z.object({
+  environment: z.enum([
+    'historical-village',
+    'meeting-room',
+    'desert-landscape',
+    'medieval-castle',
+    'modern-city',
+    'maritime-port',
+  ]),
+  timeOfDay: z.enum(['day', 'dusk', 'night']).default('day'),
+  layerAssetOverrides: z
+    .object({
+      sky: z.string().optional(),
+      distant: z.string().optional(),
+      bgBuildings: z.string().optional(),
+      midground: z.string().optional(),
+      ground: z.string().optional(),
+      foreground: z.string().optional(),
+    })
+    .optional(),
+  actors: z
+    .array(
+      z.object({
+        id: z.string(),
+        manifestId: z.string(),
+        x: z.number(),
+        y: z.number().optional(),
+        scale: z.number().positive().optional(),
+        facing: z.enum(['left', 'right']).optional(),
+        zIndex: z.number().int().optional(),
+        enterFrame: z.number().int().min(0).optional(),
+        exitFrame: z.number().int().min(0).optional(),
+        animation: z.enum(CARTOON_ANIMATION_IDS).optional(),
+        animationClips: z
+          .array(
+            z.object({
+              id: z.enum(CARTOON_ANIMATION_IDS),
+              startFrame: z.number().int().min(0),
+              durationFrames: z.number().int().positive(),
+              blendFrames: z.number().int().positive().optional(),
+              speed: z.number().positive().optional(),
+              intensity: z.number().min(0).max(2).optional(),
+              easing: z.enum(['linear', 'cubicInOut', 'editorialOut']).optional(),
+            })
+          )
+          .optional(),
+        expression: z.enum(CARTOON_EXPRESSIONS).optional(),
+        expressionKeyframes: z
+          .array(
+            z.object({
+              frame: z.number().int().min(0),
+              expression: z.enum(CARTOON_EXPRESSIONS),
+              exaggeration: z.number().min(0.5).max(1.6).optional(),
+              pupilOffsetX: z.number().optional(),
+              pupilOffsetY: z.number().optional(),
+            })
+          )
+          .optional(),
+        clothingVariant: z.string().optional(),
+        accessory: z.string().optional(),
+        heldObject: z
+          .union([
+            z.enum(['none', 'treaty', 'dossier', 'pointer', 'megaphone', 'briefcase']),
+            z.object({
+              kind: z.enum(['svg-file', 'png-file']),
+              src: z.string(),
+              width: z.number().positive().optional(),
+              height: z.number().positive().optional(),
+            }),
+          ])
+          .optional(),
+        partAssetOverrides: z
+          .record(
+            RigPartIdSchema,
+            RigAssetSpecSchema.partial().extend({ pivot: Point2DSchema.optional() })
+          )
+          .optional(),
+        movementPath: z
+          .array(
+            z.object({
+              frame: z.number().int().min(0),
+              x: z.number(),
+              y: z.number().optional(),
+              facing: z.enum(['left', 'right']).optional(),
+            })
+          )
+          .optional(),
+        freezeAtFrame: z.number().int().min(0).optional(),
+        freezeDurationFrames: z.number().int().min(0).optional(),
+        squashAtFrame: z.number().int().min(0).optional(),
+      })
+    )
+    .default([]),
+  crowd: z
+    .object({
+      count: z.number().int().min(0),
+      y: z.number().optional(),
+      minX: z.number().optional(),
+      maxX: z.number().optional(),
+      scale: z.number().positive().optional(),
+      reactionStartFrame: z.number().int().min(0).optional(),
+      reactionAnimation: z.enum(CARTOON_ANIMATION_IDS).optional(),
+      reactionExpression: z.enum(CARTOON_EXPRESSIONS).optional(),
+    })
+    .optional(),
+  dialogue: z
+    .array(
+      z.object({
+        id: z.string(),
+        speakerId: z.string(),
+        text: z.string(),
+        startFrame: z.number().int().min(0),
+        durationFrames: z.number().int().positive(),
+        amplitudeSamples: z.array(z.number().min(0).max(1)).optional(),
+        cues: z
+          .array(
+            z.object({
+              startFrame: z.number().int().min(0),
+              endFrame: z.number().int().min(0),
+              shape: z.enum(VISEME_SHAPES),
+              intensity: z.number().min(0).max(2).optional(),
+            })
+          )
+          .optional(),
+        visemes: z
+          .array(
+            z.object({
+              frame: z.number().int().min(0),
+              viseme: z.enum(VISEME_SHAPES),
+            })
+          )
+          .optional(),
+        talkingIntensity: z.number().min(0).max(2).optional(),
+        expression: z.enum(CARTOON_EXPRESSIONS).optional(),
+        bubbleDirection: z.enum(['left', 'right', 'center']).optional(),
+      })
+    )
+    .default([]),
+  props: z
+    .array(
+      z.object({
+        id: z.string(),
+        type: z.enum([
+          'ship',
+          'car',
+          'truck',
+          'train',
+          'aircraft',
+          'historical-carriage',
+          'flag',
+          'document',
+          'furniture',
+          'building',
+          'tool',
+          'historical-object',
+        ]),
+        x: z.number(),
+        y: z.number(),
+        endX: z.number().optional(),
+        endY: z.number().optional(),
+        startFrame: z.number().int().min(0).optional(),
+        moveFrames: z.number().int().positive().optional(),
+        scale: z.number().positive().optional(),
+        facing: z.enum(['left', 'right']).optional(),
+        color: z.string().optional(),
+        accentColor: z.string().optional(),
+        label: z.string().optional(),
+        assetSrc: z.string().optional(),
+      })
+    )
+    .default([]),
+  effects: z
+    .array(
+      z.object({
+        id: z.string(),
+        kind: z.enum([
+          'surprise-lines',
+          'dust-cloud',
+          'motion-lines',
+          'sweat-drop',
+          'question-mark',
+          'speech-bubble',
+          'impact-burst',
+        ]),
+        x: z.number(),
+        y: z.number(),
+        startFrame: z.number().int().min(0),
+        durationFrames: z.number().int().positive(),
+        text: z.string().optional(),
+        speakerLabel: z.string().optional(),
+        tailSide: z.enum(['left', 'right', 'center']).optional(),
+        color: z.string().optional(),
+        scale: z.number().positive().optional(),
+      })
+    )
+    .default([]),
+  cameraKeyframes: z
+    .array(
+      z.object({
+        frame: z.number().int().min(0),
+        focusX: z.number(),
+        focusY: z.number(),
+        zoom: z.number().positive(),
+        easing: z.enum(['linear', 'cubicInOut', 'editorialOut', 'cut']).optional(),
+      })
+    )
+    .optional(),
+});
+
 export const EpisodeSceneSchema = z.object({
   id: z.string(),
   startSeconds: z.number().min(0),
@@ -338,6 +552,7 @@ export const EpisodeSceneSchema = z.object({
   sceneType: SceneTypeSchema,
   geo: GeoSceneSpecSchema.optional(),
   earth: EarthSceneSpecSchema.optional(),
+  cartoon: CartoonSceneSpecSchema.optional(),
   camera: CameraSpecSchema.optional(),
   animation: z
     .object({

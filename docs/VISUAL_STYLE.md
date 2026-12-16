@@ -44,3 +44,9 @@ GeoStudio establishes an original geopolitical documentary visual identity inspi
 | `historical-paper` | Warm parchment equirectangular surface shader with sunlit topographic relief | Muted sepia limb (`#D6AA72`) on `#19130D` archival backdrop | **`coastline-only` enforced** (`land-50m.json`), zero modern borders, crimson trade lanes |
 
 - All textures are configurable via replaceable theme slots (`textureOverrides`) for future custom/GPT-designed artistic libraries.
+
+## Phase 4C Asset-Independent Cartoon Engine (`src/cartoon/`, `src/components/cartoon/`)
+
+- **Visual Direction**: Clean dark-outlined editorial cutout characters with expressive brows, articulated multi-joint limbs, layered 6-plane parallax backdrops (`historical-village`, `meeting-room`, `desert-landscape`, `medieval-castle`, `modern-city`, `maritime-port`), and high-contrast comic speech bubbles (`#F8FAFC` card / `#081423` ink border).
+- **Editorial Chrome & Mobile Legibility**: Unboxed left-corner serif titles over a localized gradient scrim paired with crisp `19 px` UI dialogue bubbles and `tabular-nums` citations in the `80x64` safe margin.
+- **Asset-Independence Contract**: All 21 anatomical bone slots (`RiggedCharacter`), 6 environment depth layers (`layerAssetOverrides`), and props (`assetSrc`) accept external transparent RGBA PNG or vector SVG files via `public/` + `staticFile()` without modifying bone kinematics, expressions, or lip-sync evaluators.

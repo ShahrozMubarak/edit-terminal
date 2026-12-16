@@ -407,6 +407,39 @@
       "commercialUse": true,
       "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
       "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "cartoon-demo-head-png",
+      "type": "cartoon-part-png",
+      "localPath": "public/cartoon/demo-custom-head.png",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original 160x160 transparent RGBA cutout head PNG for asset-swap demo",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 4C cartoon demo asset",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "cartoon-demo-coat-svg",
+      "type": "cartoon-part-svg",
+      "localPath": "public/cartoon/demo-custom-coat.svg",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original 160x180 external SVG tailored coat for asset-swap demo",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 4C cartoon demo asset",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "cartoon-demo-treaty-svg",
+      "type": "cartoon-prop-svg",
+      "localPath": "public/cartoon/demo-prop-treaty.svg",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original 120x90 external SVG rolled parchment treaty prop",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Phase 4C cartoon demo asset",
+      "verifiedDate": "2026-12-17"
     }
   ]
 }

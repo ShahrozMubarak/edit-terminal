@@ -12,6 +12,7 @@ import {
 import type { TransitionPresentation } from '@remotion/transitions';
 import { TransitionSeries } from '@remotion/transitions';
 import { z } from 'zod';
+import { CartoonScene } from '../components/cartoon/CartoonScene';
 import { DocumentaryCharacter } from '../components/characters/DocumentaryCharacter';
 import { AnimatedBarChart } from '../components/charts/AnimatedBarChart';
 import { AnimatedStatCounter } from '../components/charts/AnimatedStatCounter';
@@ -317,6 +318,8 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
     scene.sceneType === 'earth-to-map' ||
     Boolean(scene.earth?.transitionToMap?.enabled);
   const isEarthGlobe = scene.sceneType === 'earth-globe';
+  const isCartoonScene =
+    scene.sceneType === 'cartoon-scene' && Boolean(scene.cartoon);
 
   const titleFadeOut =
     scene.sceneType === 'world-zoom'
@@ -426,6 +429,38 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
           showClouds={earth.showClouds}
           cloudOpacity={earth.cloudOpacity}
           borderMode={earth.borderMode}
+          kicker={scene.overlays.kicker}
+          headline={scene.overlays.title}
+          subtitle={scene.overlays.subtitle}
+          captionSource={scene.overlays.citation}
+        />
+        {showSubs ? (
+          <SubtitleCaption
+            text={scene.narration}
+            startFrame={scene.animation.subtitleStartFrame}
+          />
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
+
+  if (isCartoonScene && scene.cartoon) {
+    const c = scene.cartoon;
+    const showSubs =
+      scene.narration.trim().length > 0 && scene.overlays.showSubtitles !== false;
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
+        <CartoonScene
+          environment={c.environment}
+          timeOfDay={c.timeOfDay}
+          layerAssetOverrides={c.layerAssetOverrides}
+          actors={c.actors}
+          crowd={c.crowd}
+          dialogue={c.dialogue}
+          props={c.props}
+          effects={c.effects}
+          cameraKeyframes={c.cameraKeyframes}
           kicker={scene.overlays.kicker}
           headline={scene.overlays.title}
           subtitle={scene.overlays.subtitle}

@@ -1,6 +1,21 @@
 import React from 'react';
 import { Composition, Folder } from 'remotion';
 import {
+  CARTOON_ENGINE_SHOWCASE_META,
+  CartoonEngineShowcase,
+} from './compositions/cartoon/CartoonEngineShowcase';
+import {
+  CARTOON_SHOWCASE_META,
+  CartoonCameraShowcase,
+  CartoonCrowdShowcase,
+  CartoonEnvironmentShowcase,
+  CartoonPropsShowcase,
+  CharacterDialogueShowcase,
+  CharacterExpressionsShowcase,
+  CharacterMovementShowcase,
+  CharacterRigShowcase,
+} from './compositions/cartoon/CartoonShowcases';
+import {
   EARTH_ENGINE_SHOWCASE_META,
   EarthEngineShowcase,
 } from './compositions/earth/EarthEngineShowcase';
@@ -204,6 +219,81 @@ export const RemotionRoot: React.FC = () => {
           fps={EARTH_TO_MAP_SHOWCASE_META.fps}
           width={EARTH_TO_MAP_SHOWCASE_META.width}
           height={EARTH_TO_MAP_SHOWCASE_META.height}
+        />
+      </Folder>
+
+      <Folder name="Cartoon-V2">
+        <Composition
+          id={CARTOON_ENGINE_SHOWCASE_META.id}
+          component={CartoonEngineShowcase}
+          durationInFrames={CARTOON_ENGINE_SHOWCASE_META.durationInFrames}
+          fps={CARTOON_ENGINE_SHOWCASE_META.fps}
+          width={CARTOON_ENGINE_SHOWCASE_META.width}
+          height={CARTOON_ENGINE_SHOWCASE_META.height}
+        />
+        <Composition
+          id="CharacterRigShowcase"
+          component={CharacterRigShowcase}
+          durationInFrames={CARTOON_SHOWCASE_META.durationInFrames}
+          fps={CARTOON_SHOWCASE_META.fps}
+          width={CARTOON_SHOWCASE_META.width}
+          height={CARTOON_SHOWCASE_META.height}
+        />
+        <Composition
+          id="CharacterMovementShowcase"
+          component={CharacterMovementShowcase}
+          durationInFrames={240}
+          fps={CARTOON_SHOWCASE_META.fps}
+          width={CARTOON_SHOWCASE_META.width}
+          height={CARTOON_SHOWCASE_META.height}
+        />
+        <Composition
+          id="CharacterExpressionsShowcase"
+          component={CharacterExpressionsShowcase}
+          durationInFrames={210}
+          fps={CARTOON_SHOWCASE_META.fps}
+          width={CARTOON_SHOWCASE_META.width}
+          height={CARTOON_SHOWCASE_META.height}
+        />
+        <Composition
+          id="CharacterDialogueShowcase"
+          component={CharacterDialogueShowcase}
+          durationInFrames={210}
+          fps={CARTOON_SHOWCASE_META.fps}
+          width={CARTOON_SHOWCASE_META.width}
+          height={CARTOON_SHOWCASE_META.height}
+        />
+        <Composition
+          id="CartoonCrowdShowcase"
+          component={CartoonCrowdShowcase}
+          durationInFrames={CARTOON_SHOWCASE_META.durationInFrames}
+          fps={CARTOON_SHOWCASE_META.fps}
+          width={CARTOON_SHOWCASE_META.width}
+          height={CARTOON_SHOWCASE_META.height}
+        />
+        <Composition
+          id="CartoonEnvironmentShowcase"
+          component={CartoonEnvironmentShowcase}
+          durationInFrames={270}
+          fps={CARTOON_SHOWCASE_META.fps}
+          width={CARTOON_SHOWCASE_META.width}
+          height={CARTOON_SHOWCASE_META.height}
+        />
+        <Composition
+          id="CartoonPropsShowcase"
+          component={CartoonPropsShowcase}
+          durationInFrames={CARTOON_SHOWCASE_META.durationInFrames}
+          fps={CARTOON_SHOWCASE_META.fps}
+          width={CARTOON_SHOWCASE_META.width}
+          height={CARTOON_SHOWCASE_META.height}
+        />
+        <Composition
+          id="CartoonCameraShowcase"
+          component={CartoonCameraShowcase}
+          durationInFrames={CARTOON_SHOWCASE_META.durationInFrames}
+          fps={CARTOON_SHOWCASE_META.fps}
+          width={CARTOON_SHOWCASE_META.width}
+          height={CARTOON_SHOWCASE_META.height}
         />
       </Folder>
 
