@@ -17,3 +17,4 @@ All reusable project operations run through `npm run geostudio -- <command> <pro
 | `render-scene` | `npm run geostudio -- render-scene <id> <scene-id> [--scale=0.6667]` | Render an individual scene clip via `DocumentaryEpisode --frames=...`. |
 | `render` | `npm run geostudio -- render <id> [--profile=720p\|1080p]` | Mix `audio-plan.json` via FFmpeg (`apad` exact duration + limiter) and render full MP4 via `scripts/render-video.mjs`. |
 | `qa` | `npm run geostudio -- qa <id>` | Run `ffprobe` on rendered MP4s and `volumedetect` loudness/clipping checks on `master-audio.wav` -> `qa-report.json`. |
+

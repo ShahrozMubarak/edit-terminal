@@ -15,3 +15,4 @@
 
 ## Shared Rendering Path
 `src/Root.tsx` registers a dynamic `DocumentaryEpisode` composition with `calculateMetadata` that reads `durationInFrames`, `fps`, `width`, and `height` directly from `props.manifest`. Every project renders through this single composition without creating new React files per episode.
+

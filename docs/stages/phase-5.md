@@ -23,3 +23,4 @@
 ## Known Limitations
 - Narration clips in both demonstration projects use temporary local macOS Speech Synthesis (`Daniel`, marked `voiceType: 'local-provisional'`) rather than a user-approved production voiceover.
 - Word-level caption cues default to deterministic length-weighted estimation (`timingSource: 'estimated'`) unless supplied via `--srt`.
+

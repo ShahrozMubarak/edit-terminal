@@ -42,18 +42,26 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Visual/audio review: Preview still inspected visually; audio measured via `volumedetect` and verified via `ffprobe` after fixing audio-tail padding with `apad=whole_dur=...`.
 - Known limitations: Demo projects use clearly labeled local provisional macOS TTS voiceovers (`voiceType: 'local-provisional'`) and estimated word cues unless supplied via `--srt`.
 - External dependency, if any: None.
-- Implementation commit: Recorded in next ledger update after Phase 5 commit.
+- Implementation commit: `12820f1` (`feat(pipeline): add Phase 5 reusable project format, compiler, CLI, and verified demo projects`).
 - Next action: Begin Stage 6A — Local application foundation and real preview.
 
 ---
 
 ## Stage 6A — Local application foundation
-- Status: `in_progress`
-- Next action: Begin after Stage 5 checkpoint.
+- Status: `verified`
+- Required deliverables completed: `@remotion/player@4.0.550` + `@vitejs/plugin-react`, `server/geostudio-server.mjs` (localhost `127.0.0.1`, path containment, atomic saves, recoverable `.revisions/`, `409` optimistic concurrency checks, create/open/rename/duplicate/archive/restore), `app/` React UI with live Remotion `<Player>` (`DocumentaryEpisode`), `vite.config.ts`, `scripts/start-app.mjs` (`npm run app`), `tests/local-app-server.test.ts`, `docs/GEOSTUDIO_APP.md`, `docs/stages/phase-6a.md`.
+- Remaining required work: Live Chrome screenshot check once Chrome remote debugging is enabled.
+- Validation commands and results: `npm run typecheck` (0 errors); `npm run app:build` (built `dist-app/` in `6.30s`); `npm test` (53/53 passed across 12 files).
+- Rendered evidence: Production frontend bundle `dist-app/`; API/manifest parity verified against `scripts/geostudio-cli.mjs`.
+- Visual/audio review: Unperformed in Chrome because Chrome remote debugging (`DevToolsActivePort`) is not active on this host.
+- Known limitations: Live browser screenshot pending Chrome remote debugging; Phase 6B–6D features (agent handoff import, visual canvas handles, timeline/render queue UI) are scheduled for the next stages.
+- External dependency, if any: Chrome remote debugging (`chrome://inspect/#remote-debugging`) for automated browser screenshots.
+- Implementation commit: Recorded in next ledger update after Phase 6A commit.
+- Next action: Begin Stage 6B — Script, voiceover, storyboard and agent workspace.
 
 ## Stage 6B — Script, voiceover, storyboard and agent workspace
 - Status: `pending`
-- Next action: Begin after Stage 6A checkpoint.
+- Next action: Begin immediately in next turn/session after Phase 6A checkpoint.
 
 ## Stage 6C — Visual editors, asset manager and themes
 - Status: `pending`

@@ -8,3 +8,4 @@ coverage/
 .remotion/
 .cache/
 projects/*/out/
+dist-app/
