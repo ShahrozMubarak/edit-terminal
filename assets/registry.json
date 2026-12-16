@@ -286,6 +286,127 @@
       "commercialUse": true,
       "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
       "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-night-2k",
+      "type": "raster-earth-night",
+      "localPath": "public/earth/earth-night-2k.jpg",
+      "sourceUrl": "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg",
+      "upstreamData": "NASA Black Marble / Earth at Night equirectangular texture (2048x1024)",
+      "license": "Public Domain (NASA Earth Observatory)",
+      "commercialUse": true,
+      "attribution": "Night lights: NASA Earth Observatory (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-night-1k",
+      "type": "raster-earth-night",
+      "localPath": "public/earth/low/earth-night-1k.jpg",
+      "sourceUrl": "https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg",
+      "upstreamData": "NASA Black Marble / Earth at Night equirectangular texture (1024x512)",
+      "license": "Public Domain (NASA Earth Observatory)",
+      "commercialUse": true,
+      "attribution": "Night lights: NASA Earth Observatory (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-bump-2k",
+      "type": "raster-earth-bump",
+      "localPath": "public/earth/earth-bump-2k.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief terrain bump map (2048x1024)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain bump: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-bump-1k",
+      "type": "raster-earth-bump",
+      "localPath": "public/earth/low/earth-bump-1k.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief terrain bump map (1024x512)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain bump: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-specular-2k",
+      "type": "raster-earth-specular",
+      "localPath": "public/earth/earth-specular-2k.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m derived ocean/land specular mask (2048x1024)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Ocean mask: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-specular-1k",
+      "type": "raster-earth-specular",
+      "localPath": "public/earth/low/earth-specular-1k.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m derived ocean/land specular mask (1024x512)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Ocean mask: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-clouds-2k",
+      "type": "raster-earth-clouds",
+      "localPath": "public/earth/earth-clouds-2k.png",
+      "sourceUrl": "https://raw.githubusercontent.com/turban/webgl-earth/master/images/fair_clouds_4k.png",
+      "upstreamData": "NASA Visible Earth Fair Clouds RGBA overlay (2048x1024)",
+      "license": "Public Domain (NASA Visible Earth)",
+      "commercialUse": true,
+      "attribution": "Cloud imagery: NASA Visible Earth (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-clouds-1k",
+      "type": "raster-earth-clouds",
+      "localPath": "public/earth/low/earth-clouds-1k.png",
+      "sourceUrl": "https://raw.githubusercontent.com/turban/webgl-earth/master/images/fair_clouds_4k.png",
+      "upstreamData": "NASA Visible Earth Fair Clouds RGBA overlay (1024x512)",
+      "license": "Public Domain (NASA Visible Earth)",
+      "commercialUse": true,
+      "attribution": "Cloud imagery: NASA Visible Earth (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-low-satellite",
+      "type": "raster-earth-day",
+      "localPath": "public/earth/low/satellite-world-1k.jpg",
+      "sourceUrl": "https://visibleearth.nasa.gov/images/73909/december-blue-marble-next-generation-w-topography-and-bathymetry",
+      "upstreamData": "Low-profile 1024x512 NASA Blue Marble + Natural Earth relief",
+      "license": "Public Domain (NASA Visible Earth / Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Imagery: NASA Visible Earth · Terrain: Natural Earth (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-low-strategic",
+      "type": "raster-earth-day",
+      "localPath": "public/earth/low/strategic-world-1k.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Low-profile 1024x512 Natural Earth 50m strategic relief",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "earth-low-parchment",
+      "type": "raster-earth-day",
+      "localPath": "public/earth/low/parchment-world-1k.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Low-profile 1024x512 Natural Earth 50m parchment relief",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
     }
   ]
 }

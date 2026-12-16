@@ -15,6 +15,8 @@ import { z } from 'zod';
 import { DocumentaryCharacter } from '../components/characters/DocumentaryCharacter';
 import { AnimatedBarChart } from '../components/charts/AnimatedBarChart';
 import { AnimatedStatCounter } from '../components/charts/AnimatedStatCounter';
+import { EarthGlobe } from '../components/earth/EarthGlobe';
+import { EarthToMapTransition } from '../components/earth/EarthToMapTransition';
 import { RegionalTerrainMap } from '../components/map/RegionalTerrainMap';
 import { CinematicMapV2 } from '../components/map/v2/CinematicMapV2';
 import { CountrySymbol } from '../components/symbols/CountrySymbol';
@@ -30,6 +32,7 @@ import {
   EpisodeManifest,
   EpisodeManifestSchema,
   EpisodeScene,
+  resolveEarthCameraKeyframes,
   resolveSceneCameraKeyframes,
 } from '../schemas/episode';
 import { BRAND } from '../theme/brand';
@@ -310,6 +313,10 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const isMapV2 =
     scene.sceneType === 'cinematic-map-v2' || Boolean(scene.geo?.mapStyle);
+  const isEarthToMap =
+    scene.sceneType === 'earth-to-map' ||
+    Boolean(scene.earth?.transitionToMap?.enabled);
+  const isEarthGlobe = scene.sceneType === 'earth-globe';
 
   const titleFadeOut =
     scene.sceneType === 'world-zoom'
@@ -318,6 +325,121 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
           extrapolateRight: 'clamp',
         })
       : 0;
+
+  if (isEarthToMap && scene.earth?.transitionToMap) {
+    const earth = scene.earth;
+    const tMap = earth.transitionToMap!;
+    const showSubs =
+      scene.narration.trim().length > 0 && scene.overlays.showSubtitles !== false;
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
+        <EarthToMapTransition
+          region={tMap.region}
+          earthTheme={earth.theme}
+          mapStyle={tMap.mapStyle}
+          quality={earth.quality}
+          renderMode={earth.renderMode}
+          handoffFrame={tMap.handoffFrame}
+          handoffDurationFrames={tMap.handoffDurationFrames}
+          startView={
+            earth.startLatLon
+              ? {
+                  lat: earth.startLatLon[0],
+                  lon: earth.startLatLon[1],
+                  distance: earth.startDistance ?? 6.2,
+                }
+              : undefined
+          }
+          earthHighlights={earth.highlights}
+          earthRoutes={earth.routes}
+          earthMarkers={earth.markers}
+          earthLabels={earth.labels}
+          showClouds={earth.showClouds}
+          atmosphereIntensity={earth.atmosphereIntensity}
+          borderMode={earth.borderMode}
+          earthKicker={scene.overlays.kicker}
+          earthHeadline={scene.overlays.title}
+          earthSubtitle={scene.overlays.subtitle}
+          earthCaptionSource={scene.overlays.citation}
+          mapProps={
+            scene.geo
+              ? {
+                  keyframes: scene.camera
+                    ? resolveSceneCameraKeyframes(scene.camera, scene.durationInFrames)
+                    : undefined,
+                  highlights: scene.geo.highlights,
+                  routes: scene.geo.routes,
+                  locations: scene.geo.locations,
+                  waterLabels: scene.geo.waterLabels,
+                  labelSolverZoom: scene.geo.labelZoomRef,
+                  kicker: scene.overlays.kicker,
+                  headline: scene.overlays.title,
+                  subtitle: scene.overlays.subtitle,
+                  captionSource: scene.overlays.citation,
+                  measurementCallout: scene.geo.measurementCallout,
+                  terrainIntensity: scene.geo.terrainIntensity,
+                  borderStyle: scene.geo.borderStyle,
+                  atmosphereIntensity: scene.geo.atmosphereIntensity,
+                  filmGrainIntensity: scene.geo.filmGrainIntensity,
+                  showHistoricalChrome: scene.geo.showHistoricalChrome,
+                }
+              : undefined
+          }
+        />
+        {showSubs ? (
+          <SubtitleCaption
+            text={scene.narration}
+            startFrame={scene.animation.subtitleStartFrame}
+          />
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
+
+  if (isEarthGlobe && scene.earth) {
+    const earth = scene.earth;
+    const showSubs =
+      scene.narration.trim().length > 0 && scene.overlays.showSubtitles !== false;
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
+        <EarthGlobe
+          theme={earth.theme}
+          quality={earth.quality}
+          renderMode={earth.renderMode}
+          textureOverrides={earth.textureOverrides}
+          cameraKeyframes={resolveEarthCameraKeyframes(
+            earth,
+            scene.durationInFrames
+          )}
+          highlights={earth.highlights}
+          routes={earth.routes}
+          markers={earth.markers}
+          labels={earth.labels}
+          sunDirection={earth.sunDirection}
+          ambientIntensity={earth.ambientIntensity}
+          exposure={earth.exposure}
+          specularStrength={earth.specularStrength}
+          nightLightsIntensity={earth.nightLightsIntensity}
+          atmosphereIntensity={earth.atmosphereIntensity}
+          showClouds={earth.showClouds}
+          cloudOpacity={earth.cloudOpacity}
+          borderMode={earth.borderMode}
+          kicker={scene.overlays.kicker}
+          headline={scene.overlays.title}
+          subtitle={scene.overlays.subtitle}
+          captionSource={scene.overlays.citation}
+        />
+        {showSubs ? (
+          <SubtitleCaption
+            text={scene.narration}
+            startFrame={scene.animation.subtitleStartFrame}
+          />
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
 
   if (isMapV2 && scene.geo) {
     const geo = scene.geo;

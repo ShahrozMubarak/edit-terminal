@@ -8,6 +8,8 @@ export const SceneTypeSchema = z.enum([
   'bypass-pipelines',
   'analyst-outro',
   'cinematic-map-v2',
+  'earth-globe',
+  'earth-to-map',
 ]);
 
 export const MapStyleSchema = z.enum([
@@ -240,6 +242,93 @@ export const TransitionSpecSchema = z.object({
   durationInFrames: z.number().int().min(1).max(60),
 });
 
+export const EarthCameraKeyframeSpecSchema = z.object({
+  frame: z.number().int().min(0),
+  lon: z.number(),
+  lat: z.number(),
+  distance: z.number().positive(),
+  tiltDeg: z.number().optional(),
+  rollDeg: z.number().optional(),
+  earthRotationDeg: z.number().optional(),
+  fov: z.number().positive().optional(),
+  easing: z
+    .enum(['linear', 'cubicInOut', 'editorialOut', 'quartInOut'])
+    .optional(),
+});
+
+export const EarthRouteSpecSchema = z.object({
+  id: z.string(),
+  kind: z.enum(['maritime', 'aviation', 'great-circle']),
+  coordinates: z.array(z.tuple([z.number(), z.number()])).min(2),
+  startFrame: z.number().int().min(0),
+  drawFrames: z.number().int().positive(),
+  color: z.string().optional(),
+  maxAltitude: z.number().min(0).optional(),
+  showLeadMarker: z.boolean().optional(),
+});
+
+export const EarthMarkerSpecSchema = z.object({
+  id: z.string(),
+  label: z.string(),
+  lat: z.number(),
+  lon: z.number(),
+  variant: z.enum(['capital', 'port', 'chokepoint', 'strategic']).optional(),
+  color: z.string().optional(),
+  startFrame: z.number().int().min(0).optional(),
+});
+
+export const EarthLabelSpecSchema = z.object({
+  id: z.string(),
+  text: z.string(),
+  lat: z.number(),
+  lon: z.number(),
+  fontSize: z.number().positive().optional(),
+  startFrame: z.number().int().min(0).optional(),
+});
+
+export const EarthSceneSpecSchema = z.object({
+  theme: MapStyleSchema.default('satellite'),
+  quality: z.enum(['low', 'medium', 'high']).default('medium'),
+  renderMode: z.enum(['webgl', '2d-fallback']).default('webgl'),
+  startLatLon: z.tuple([z.number(), z.number()]).optional(),
+  destinationLatLon: z.tuple([z.number(), z.number()]).optional(),
+  startDistance: z.number().positive().optional(),
+  destinationDistance: z.number().positive().optional(),
+  earthRotationDeg: z.number().optional(),
+  cameraKeyframes: z.array(EarthCameraKeyframeSpecSchema).optional(),
+  highlights: z.array(CountryHighlightSpecSchema).default([]),
+  markers: z.array(EarthMarkerSpecSchema).default([]),
+  routes: z.array(EarthRouteSpecSchema).default([]),
+  labels: z.array(EarthLabelSpecSchema).default([]),
+  sunDirection: z.tuple([z.number(), z.number(), z.number()]).optional(),
+  ambientIntensity: z.number().min(0).max(2).optional(),
+  exposure: z.number().min(0.2).max(3).optional(),
+  specularStrength: z.number().min(0).max(2).optional(),
+  nightLightsIntensity: z.number().min(0).max(3).optional(),
+  atmosphereIntensity: z.number().min(0).max(2).optional(),
+  showClouds: z.boolean().optional(),
+  cloudOpacity: z.number().min(0).max(1).optional(),
+  borderMode: z.enum(['modern', 'coastline-only', 'none']).optional(),
+  textureOverrides: z
+    .object({
+      day: z.string().optional(),
+      night: z.string().optional(),
+      bump: z.string().optional(),
+      specular: z.string().optional(),
+      clouds: z.string().optional(),
+    })
+    .optional(),
+  transitionToMap: z
+    .object({
+      enabled: z.boolean().default(true),
+      region: MapRegionSpecSchema,
+      mapStyle: MapStyleSchema.default('satellite'),
+      handoffFrame: z.number().int().min(10).default(96),
+      handoffDurationFrames: z.number().int().min(6).max(60).default(24),
+    })
+    .optional(),
+});
+
 export const EpisodeSceneSchema = z.object({
   id: z.string(),
   startSeconds: z.number().min(0),
@@ -248,6 +337,7 @@ export const EpisodeSceneSchema = z.object({
   narration: z.string().default(''),
   sceneType: SceneTypeSchema,
   geo: GeoSceneSpecSchema.optional(),
+  earth: EarthSceneSpecSchema.optional(),
   camera: CameraSpecSchema.optional(),
   animation: z
     .object({
@@ -275,8 +365,40 @@ export const EpisodeManifestSchema = z.object({
 });
 
 export type CameraKeyframeSpec = z.infer<typeof CameraKeyframeSpecSchema>;
+export type EarthSceneSpec = z.infer<typeof EarthSceneSpecSchema>;
 export type EpisodeScene = z.infer<typeof EpisodeSceneSchema>;
 export type EpisodeManifest = z.infer<typeof EpisodeManifestSchema>;
+
+/**
+ * Resolves either explicit earth.cameraKeyframes or startLatLon/destinationLatLon shorthand
+ * into EarthCameraKeyframe[] frames across scene duration.
+ */
+export function resolveEarthCameraKeyframes(
+  earth: EarthSceneSpec,
+  durationInFrames: number
+) {
+  if (earth.cameraKeyframes && earth.cameraKeyframes.length > 0) {
+    return earth.cameraKeyframes;
+  }
+  const [startLat, startLon] = earth.startLatLon ?? [24, 30];
+  const [destLat, destLon] = earth.destinationLatLon ?? [startLat, startLon];
+  return [
+    {
+      frame: 0,
+      lat: startLat,
+      lon: startLon,
+      distance: earth.startDistance ?? 6.0,
+      earthRotationDeg: 0,
+    },
+    {
+      frame: Math.max(1, durationInFrames - 1),
+      lat: destLat,
+      lon: destLon,
+      distance: earth.destinationDistance ?? 4.8,
+      earthRotationDeg: earth.earthRotationDeg ?? 0,
+    },
+  ];
+}
 
 /**
  * Resolves either explicit keyframes[] or simplified { start, destination } camera targets

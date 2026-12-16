@@ -15,6 +15,7 @@ function parseArgs(argv) {
     concurrency: '2',
     fps: '30',
     audio: undefined,
+    gl: undefined,
   };
   for (const arg of argv) {
     if (arg.startsWith('--scale=')) opts.scale = arg.slice('--scale='.length);
@@ -22,6 +23,7 @@ function parseArgs(argv) {
     else if (arg.startsWith('--concurrency=')) opts.concurrency = arg.slice('--concurrency='.length);
     else if (arg.startsWith('--fps=')) opts.fps = arg.slice('--fps='.length);
     else if (arg.startsWith('--audio=')) opts.audio = arg.slice('--audio='.length);
+    else if (arg.startsWith('--gl=')) opts.gl = arg.slice('--gl='.length);
     else positional.push(arg);
   }
   return {
@@ -87,6 +89,7 @@ function main() {
       `--crf=${opts.crf}`,
     ];
     if (opts.scale) args.push(`--scale=${opts.scale}`);
+    if (opts.gl) args.push(`--gl=${opts.gl}`);
     runOrExit(npxCmd, args);
     return;
   }
@@ -121,6 +124,7 @@ function main() {
       `--concurrency=${opts.concurrency}`,
     ];
     if (opts.scale) seqArgs.push(`--scale=${opts.scale}`);
+    if (opts.gl) seqArgs.push(`--gl=${opts.gl}`);
     runOrExit(npxCmd, seqArgs);
 
     const { pattern, startNumber, count } = detectSequencePattern(tmpFramesDir);

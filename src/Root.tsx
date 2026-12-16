@@ -1,6 +1,21 @@
 import React from 'react';
 import { Composition, Folder } from 'remotion';
 import {
+  EARTH_ENGINE_SHOWCASE_META,
+  EarthEngineShowcase,
+} from './compositions/earth/EarthEngineShowcase';
+import {
+  EARTH_SHOWCASE_META,
+  EARTH_TO_MAP_SHOWCASE_META,
+  EarthCameraShowcase,
+  EarthCountryHighlightShowcase,
+  EarthNightShowcase,
+  EarthRoutesShowcase,
+  EarthSatelliteShowcase,
+  EarthStrategicShowcase,
+  EarthToMapShowcase,
+} from './compositions/earth/EarthShowcases';
+import {
   DocumentaryEpisode,
   DocumentaryEpisodePropsSchema,
 } from './compositions/DocumentaryEpisode';
@@ -122,6 +137,73 @@ export const RemotionRoot: React.FC = () => {
           height={WORLD_REGIONS_SHOWCASE_MANIFEST.height}
           schema={DocumentaryEpisodePropsSchema}
           defaultProps={{ manifest: WORLD_REGIONS_SHOWCASE_MANIFEST }}
+        />
+      </Folder>
+
+      <Folder name="Earth-3D">
+        <Composition
+          id={EARTH_ENGINE_SHOWCASE_META.id}
+          component={EarthEngineShowcase}
+          durationInFrames={EARTH_ENGINE_SHOWCASE_META.durationInFrames}
+          fps={EARTH_ENGINE_SHOWCASE_META.fps}
+          width={EARTH_ENGINE_SHOWCASE_META.width}
+          height={EARTH_ENGINE_SHOWCASE_META.height}
+        />
+        <Composition
+          id="EarthSatelliteShowcase"
+          component={EarthSatelliteShowcase}
+          durationInFrames={EARTH_SHOWCASE_META.durationInFrames}
+          fps={EARTH_SHOWCASE_META.fps}
+          width={EARTH_SHOWCASE_META.width}
+          height={EARTH_SHOWCASE_META.height}
+        />
+        <Composition
+          id="EarthStrategicShowcase"
+          component={EarthStrategicShowcase}
+          durationInFrames={EARTH_SHOWCASE_META.durationInFrames}
+          fps={EARTH_SHOWCASE_META.fps}
+          width={EARTH_SHOWCASE_META.width}
+          height={EARTH_SHOWCASE_META.height}
+        />
+        <Composition
+          id="EarthNightShowcase"
+          component={EarthNightShowcase}
+          durationInFrames={EARTH_SHOWCASE_META.durationInFrames}
+          fps={EARTH_SHOWCASE_META.fps}
+          width={EARTH_SHOWCASE_META.width}
+          height={EARTH_SHOWCASE_META.height}
+        />
+        <Composition
+          id="EarthCountryHighlightShowcase"
+          component={EarthCountryHighlightShowcase}
+          durationInFrames={EARTH_SHOWCASE_META.durationInFrames}
+          fps={EARTH_SHOWCASE_META.fps}
+          width={EARTH_SHOWCASE_META.width}
+          height={EARTH_SHOWCASE_META.height}
+        />
+        <Composition
+          id="EarthRoutesShowcase"
+          component={EarthRoutesShowcase}
+          durationInFrames={EARTH_SHOWCASE_META.durationInFrames}
+          fps={EARTH_SHOWCASE_META.fps}
+          width={EARTH_SHOWCASE_META.width}
+          height={EARTH_SHOWCASE_META.height}
+        />
+        <Composition
+          id="EarthCameraShowcase"
+          component={EarthCameraShowcase}
+          durationInFrames={EARTH_SHOWCASE_META.durationInFrames}
+          fps={EARTH_SHOWCASE_META.fps}
+          width={EARTH_SHOWCASE_META.width}
+          height={EARTH_SHOWCASE_META.height}
+        />
+        <Composition
+          id="EarthToMapShowcase"
+          component={EarthToMapShowcase}
+          durationInFrames={EARTH_TO_MAP_SHOWCASE_META.durationInFrames}
+          fps={EARTH_TO_MAP_SHOWCASE_META.fps}
+          width={EARTH_TO_MAP_SHOWCASE_META.width}
+          height={EARTH_TO_MAP_SHOWCASE_META.height}
         />
       </Folder>
 

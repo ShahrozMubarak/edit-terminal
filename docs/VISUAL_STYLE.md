@@ -34,3 +34,13 @@ GeoStudio establishes an original geopolitical documentary visual identity inspi
 | `historical-paper` | Archival engraved parchment | Warm aged vellum land + sepia mountain relief + faded crimson/gold washes | Engraved double-ruled neatline, alternating degree bars, geometric Compass Rose, sepia italics |
 
 - **Post-Processing Layer (`CinematicPostLayer`)**: Subtle atmospheric horizon rim haze, controlled peripheral vignette, deterministic `256x256` PNG grain tile offset per frame (`0.03–0.05` alpha, no heavy `<feTurbulence>`), and editorial floating titles.
+
+## Phase 4B 3D Earth Environments (`src/components/earth/`)
+
+| Theme ID | Visual Surface & Lighting | Atmosphere & Backdrop | Border & Route Policy |
+| --- | --- | --- | --- |
+| `satellite` | NASA Blue Marble day texture blended with Natural Earth bump hillshading, ocean specular glint, Fair Clouds & Black Marble city lights across the solar terminator | Blue Fresnel orbital rim (`#4EA8FF`) on `#030812` space backdrop | Modern `1:50m` borders, gold maritime lanes, light-blue great-circle/aviation arcs |
+| `strategic-dark` | Sculpted slate relief sphere with elevated fill legibility & muted night accents | Cyan-navy atmospheric limb (`#38BDF8`) on `#050C17` backdrop | Modern `1:50m` borders + synchronized equirectangular `CanvasTexture` country fills |
+| `historical-paper` | Warm parchment equirectangular surface shader with sunlit topographic relief | Muted sepia limb (`#D6AA72`) on `#19130D` archival backdrop | **`coastline-only` enforced** (`land-50m.json`), zero modern borders, crimson trade lanes |
+
+- All textures are configurable via replaceable theme slots (`textureOverrides`) for future custom/GPT-designed artistic libraries.
