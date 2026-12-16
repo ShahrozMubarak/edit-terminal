@@ -3,6 +3,8 @@ import { Player, type PlayerRef } from '@remotion/player';
 import { DocumentaryEpisode } from '../src/compositions/DocumentaryEpisode';
 import type { EpisodeManifest } from '../src/schemas/episode';
 import type { ThemeId } from '../src/theme/themes';
+import { AssetManagerPanel } from './components/AssetManagerPanel';
+import { ContextualSceneEditor } from './components/VisualEditors';
 import {
   AgentHandoffPanel,
   AudioAndCaptionsPanel,
@@ -74,7 +76,8 @@ export const App: React.FC = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [project, setProject] = useState<ProjectPayload | null>(null);
   const [selectedSceneIdx, setSelectedSceneIdx] = useState(0);
-  const [activeTab, setActiveTab] = useState<'storyboard' | 'script' | 'audio' | 'agent'>('storyboard');
+  const [activeTab, setActiveTab] = useState<'storyboard' | 'script' | 'audio' | 'assets' | 'agent'>('storyboard');
+  const [showSafeMargins, setShowSafeMargins] = useState(false);
   const [undoStack, setUndoStack] = useState<StoryboardScene[][]>([]);
   const [redoStack, setRedoStack] = useState<StoryboardScene[][]>([]);
   const [loading, setLoading] = useState(true);
@@ -407,7 +410,7 @@ export const App: React.FC = () => {
           <span className="gs-brand-dot" />
           <span>GEOSTUDIO</span>
           <span className="gs-mono" style={{ color: 'var(--muted)' }}>
-            LOCAL APP · PHASE 6B
+            LOCAL APP · PHASE 6C
           </span>
         </div>
 
@@ -551,7 +554,7 @@ export const App: React.FC = () => {
           <div className="gs-card">Loading project…</div>
         ) : project ? (
           <>
-            <div className="gs-player-wrap">
+            <div className="gs-player-wrap" style={{ position: 'relative' }}>
               <Player
                 ref={playerRef}
                 component={DocumentaryEpisode}
@@ -563,11 +566,24 @@ export const App: React.FC = () => {
                 controls
                 style={{ width: '100%', height: '100%' }}
               />
+              {showSafeMargins ? (
+                <div
+                  style={{
+                    position: 'absolute',
+                    left: '4.17%',
+                    right: '4.17%',
+                    top: '5.93%',
+                    bottom: '5.93%',
+                    border: '1px dashed rgba(229, 183, 91, 0.75)',
+                    pointerEvents: 'none',
+                  }}
+                />
+              ) : null}
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-              <div style={{ display: 'flex', gap: 6 }}>
-                {(['storyboard', 'script', 'audio', 'agent'] as const).map((tab) => (
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {(['storyboard', 'script', 'audio', 'assets', 'agent'] as const).map((tab) => (
                   <button
                     key={tab}
                     className={`gs-btn ${activeTab === tab ? 'gs-btn-primary' : ''}`}
@@ -579,9 +595,17 @@ export const App: React.FC = () => {
                         ? 'Script & Sources'
                         : tab === 'audio'
                           ? 'Audio & Captions'
-                          : 'Agent Handoff'}
+                          : tab === 'assets'
+                            ? 'Assets & Packs'
+                            : 'Agent Handoff'}
                   </button>
                 ))}
+                <button
+                  className={`gs-btn ${showSafeMargins ? 'gs-btn-primary' : ''}`}
+                  onClick={() => setShowSafeMargins((v) => !v)}
+                >
+                  Safe Margins
+                </button>
               </div>
               <span className="gs-mono" style={{ color: project.compiled.diagnostics.valid ? 'var(--gold)' : 'var(--conflict)' }}>
                 {project.compiled.diagnostics.valid
@@ -714,6 +738,8 @@ export const App: React.FC = () => {
               />
             ) : null}
 
+            {activeTab === 'assets' ? <AssetManagerPanel /> : null}
+
             {activeTab === 'agent' ? (
               <AgentHandoffPanel
                 projectId={project.meta.projectId}
@@ -798,6 +824,7 @@ export const App: React.FC = () => {
             </div>
 
             {selectedScene ? (
+              <>
               <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <span className="gs-label" style={{ margin: 0 }}>
                   Scene Inspector · {selectedScene.id}
@@ -871,6 +898,23 @@ export const App: React.FC = () => {
                   />
                 </div>
               </div>
+              <ContextualSceneEditor
+                scene={selectedScene as any}
+                onChange={updateSelectedScene}
+                onSaveTemplate={async () => {
+                  const res = await fetch('/api/templates', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      name: `${selectedScene.label} Template`,
+                      scene: selectedScene,
+                    }),
+                  });
+                  if (res.ok) setStatusMsg(`Saved reusable template for "${selectedScene.label}".`);
+                  else setErrorMsg('Failed to save template.');
+                }}
+              />
+              </>
             ) : null}
           </>
         ) : null}

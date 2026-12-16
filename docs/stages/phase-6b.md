@@ -13,3 +13,4 @@
 - `npm run typecheck`: Passed (0 errors).
 - `npm run app:build`: Built `dist-app/` cleanly in `6.67s`.
 - `npm test`: **54 / 54 passed** across 13 test files (including `tests/workspace-6b.test.ts` verifying script import preservation, SRT import, real FFmpeg waveform extraction from `.m4a`, handoff export, bad proposal rejection, and valid proposal apply preserving locked scenes).
+

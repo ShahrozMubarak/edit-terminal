@@ -28,3 +28,4 @@ npm run app:build && npm run app:server
 - Recording or supplying final human voiceovers (local macOS synthesis is clearly marked `local-provisional`).
 - Final editorial fact-checking and marking sources `verified` before production export.
 - Exporting final MP4 via CLI (`npm run geostudio -- render <project-id> --profile=1080p`) until the Phase 6D render queue UI is added.
+

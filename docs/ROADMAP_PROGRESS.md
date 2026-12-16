@@ -68,15 +68,23 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Visual/audio review: Live Chrome screenshot pending remote debugging enablement.
 - Known limitations: Copy/export/import agent handoff only (no direct external account control).
 - External dependency, if any: None.
-- Implementation commit: Recorded in next ledger update after Phase 6B commit.
+- Implementation commit: `fe24464` (`feat(workspace-6b): add script/sources, FFmpeg waveforms, storyboard CRUD, and agent proposal workflow`).
 - Next action: Begin Stage 6C — Visual editors, asset manager and themes.
 
 ## Stage 6C — Visual editors, asset manager and themes
-- Status: `in_progress`
-- Next action: Begin after Stage 6B checkpoint.
+- Status: `verified`
+- Required deliverables completed: `server/geostudio-server.mjs` (`import-pack` with SVG/path/font validation, `replace`/`rollback`, `templates`), `app/components/VisualEditors.tsx`, `app/components/AssetManagerPanel.tsx`, Safe-Margin overlay in `app/App.tsx`, `tests/visual-editors-6c.test.ts`, `docs/VISUAL_EDITORS.md`, `docs/ASSET_PACK_IMPORT.md`, `docs/stages/phase-6c.md`.
+- Remaining required work: None.
+- Validation commands and results: `npm run typecheck` (0 errors); `npm run app:build` (`8.69s`); `npm test` (55/55 passed across 14 files).
+- Rendered evidence: Verified production bundle `dist-app/`.
+- Visual/audio review: Live Chrome screenshot pending remote debugging enablement.
+- Known limitations: Contextual inspector covers implemented schema fields; interactive canvas drag handles remain optional backlog.
+- External dependency, if any: None.
+- Implementation commit: Recorded in next ledger update after Phase 6C commit.
+- Next action: Begin Stage 6D — Timeline, audio, render queue and export.
 
 ## Stage 6D — Timeline, audio, render queue and export
-- Status: `pending`
+- Status: `in_progress`
 - Next action: Begin after Stage 6C checkpoint.
 
 ## Stage 6E — Integration, reliability and production validation

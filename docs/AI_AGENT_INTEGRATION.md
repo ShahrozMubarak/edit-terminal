@@ -15,3 +15,4 @@ Produces `projects/<id>/handoff-storyboard.json` containing only:
 3. Diff preview lists `added`, `updated`, `lockedSkipped`, and `themeChange`.
 4. Applying a proposal snapshots the current project into `.revisions/rev-<N>.json`, preserves every `locked: true` scene untouched, saves atomically, and recompiles `compiled-episode.json`.
 5. If an external agent edits project files directly on disk while the browser is open, optimistic revision checking (`expectedRevision`) returns HTTP `409 Conflict` so the browser never silently overwrites the agent's work.
+

@@ -87,8 +87,19 @@ export function createGeoStudioServer(options = {}) {
   const projectsRoot = path.join(rootDir, 'projects');
   const cliPath = path.join(rootDir, 'scripts', 'geostudio-cli.mjs');
   const registryPath = path.join(rootDir, 'assets', 'registry.json');
+  const templatesPath = path.join(rootDir, 'assets', 'scene-templates.json');
+  const assetBackupsDir = path.join(rootDir, 'assets', '.backups');
   const distAppDir = path.join(rootDir, 'dist-app');
   const publicDir = path.join(rootDir, 'public');
+
+  const ALLOWED_ASSET_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.svg', '.woff2']);
+
+  function isSafeSvgContent(svgText) {
+    const lower = svgText.toLowerCase();
+    if (lower.includes('<script') || lower.includes('javascript:')) return false;
+    if (/\bon[a-z]+\s*=/i.test(svgText)) return false;
+    return lower.includes('<svg');
+  }
 
   fs.mkdirSync(projectsRoot, { recursive: true });
 
@@ -406,6 +417,144 @@ export function createGeoStudioServer(options = {}) {
           exists: fs.existsSync(path.join(rootDir, a.localPath)),
         }));
         return sendJson(res, 200, { assets });
+      }
+
+      if (pathname === '/api/assets/import-pack' && method === 'POST') {
+        const body = await readBodyJson(req, 10 * 1024 * 1024);
+        const packId = String(body.packId ?? '').trim();
+        if (!isValidProjectId(packId)) {
+          return sendJson(res, 400, { error: 'Invalid packId (use lowercase alphanumeric + hyphens).' });
+        }
+        if (!Array.isArray(body.assets) || body.assets.length === 0 || body.assets.length > 50) {
+          return sendJson(res, 400, { error: 'Pack must contain 1..50 asset entries.' });
+        }
+
+        const registry = fs.existsSync(registryPath) ? readJson(registryPath) : { version: '1.0.0', assets: [] };
+        const imported = [];
+        for (const item of body.assets) {
+          const filename = String(item.filename ?? '');
+          if (!filename || filename.includes('..') || filename.includes('/') || filename.includes('\\')) {
+            return sendJson(res, 400, { error: `Invalid asset filename "${filename}".` });
+          }
+          const ext = path.extname(filename).toLowerCase();
+          if (!ALLOWED_ASSET_EXTS.has(ext)) {
+            return sendJson(res, 400, { error: `Unsupported file type "${ext}" for "${filename}".` });
+          }
+          if (ext === '.woff2' && (!item.license || !item.source)) {
+            return sendJson(res, 400, { error: `Font "${filename}" requires license and source metadata.` });
+          }
+          if (!item.id || !item.license || !item.source) {
+            return sendJson(res, 400, { error: `Asset "${filename}" requires id, source, and license.` });
+          }
+
+          let fileBuffer;
+          if (ext === '.svg' && typeof item.svgContent === 'string') {
+            if (!isSafeSvgContent(item.svgContent)) {
+              return sendJson(res, 400, { error: `SVG "${filename}" failed safety validation (script/event handler rejected).` });
+            }
+            fileBuffer = Buffer.from(item.svgContent, 'utf8');
+          } else if (typeof item.contentBase64 === 'string') {
+            fileBuffer = Buffer.from(item.contentBase64, 'base64');
+            if (ext === '.svg' && !isSafeSvgContent(fileBuffer.toString('utf8'))) {
+              return sendJson(res, 400, { error: `SVG "${filename}" failed safety validation.` });
+            }
+          } else {
+            return sendJson(res, 400, { error: `Asset "${filename}" missing contentBase64 or svgContent.` });
+          }
+
+          const destRel = path.join('public', 'packs', packId, filename);
+          const destAbs = resolveSafeSubpath(publicDir, path.join('packs', packId, filename));
+          fs.mkdirSync(path.dirname(destAbs), { recursive: true });
+          fs.writeFileSync(destAbs, fileBuffer);
+
+          const entry = {
+            id: String(item.id),
+            type: String(item.type ?? 'pack-asset'),
+            localPath: destRel.replace(/\\/g, '/'),
+            sourceUrl: String(item.source),
+            upstreamData: String(item.notes ?? `Imported via pack ${packId}`),
+            license: String(item.license),
+            commercialUse: Boolean(item.commercialUse ?? true),
+            attribution: String(item.attribution ?? item.source),
+            verifiedDate: new Date().toISOString().slice(0, 10),
+          };
+          const existingIdx = registry.assets.findIndex((a) => a.id === entry.id);
+          if (existingIdx >= 0) registry.assets[existingIdx] = entry;
+          else registry.assets.push(entry);
+          imported.push(entry);
+        }
+
+        writeJsonAtomic(registryPath, registry);
+        return sendJson(res, 201, { packId, imported });
+      }
+
+      if (pathname === '/api/assets/replace' && method === 'POST') {
+        const body = await readBodyJson(req, 8 * 1024 * 1024);
+        const assetId = String(body.assetId ?? '');
+        const registry = fs.existsSync(registryPath) ? readJson(registryPath) : { version: '1.0.0', assets: [] };
+        const target = registry.assets.find((a) => a.id === assetId);
+        if (!target) return sendJson(res, 404, { error: `Asset "${assetId}" not found in registry.` });
+
+        const targetAbs = resolveSafeSubpath(rootDir, target.localPath);
+        const ext = path.extname(targetAbs).toLowerCase();
+        let nextBuf;
+        if (ext === '.svg' && typeof body.svgContent === 'string') {
+          if (!isSafeSvgContent(body.svgContent)) {
+            return sendJson(res, 400, { error: 'Replacement SVG failed safety validation.' });
+          }
+          nextBuf = Buffer.from(body.svgContent, 'utf8');
+        } else if (typeof body.contentBase64 === 'string') {
+          nextBuf = Buffer.from(body.contentBase64, 'base64');
+        } else {
+          return sendJson(res, 400, { error: 'Missing contentBase64 or svgContent.' });
+        }
+
+        fs.mkdirSync(assetBackupsDir, { recursive: true });
+        const backupPath = resolveSafeSubpath(assetBackupsDir, `${assetId.replace(/[^a-zA-Z0-9._-]/g, '_')}.bak`);
+        if (fs.existsSync(targetAbs)) {
+          fs.copyFileSync(targetAbs, backupPath);
+        }
+        fs.writeFileSync(targetAbs, nextBuf);
+        return sendJson(res, 200, { replaced: true, assetId, backupAvailable: true });
+      }
+
+      if (pathname === '/api/assets/rollback' && method === 'POST') {
+        const body = await readBodyJson(req);
+        const assetId = String(body.assetId ?? '');
+        const registry = fs.existsSync(registryPath) ? readJson(registryPath) : { version: '1.0.0', assets: [] };
+        const target = registry.assets.find((a) => a.id === assetId);
+        if (!target) return sendJson(res, 404, { error: `Asset "${assetId}" not found.` });
+        const backupPath = resolveSafeSubpath(assetBackupsDir, `${assetId.replace(/[^a-zA-Z0-9._-]/g, '_')}.bak`);
+        if (!fs.existsSync(backupPath)) {
+          return sendJson(res, 404, { error: `No rollback backup found for "${assetId}".` });
+        }
+        const targetAbs = resolveSafeSubpath(rootDir, target.localPath);
+        fs.copyFileSync(backupPath, targetAbs);
+        return sendJson(res, 200, { rolledBack: true, assetId });
+      }
+
+      if (pathname === '/api/templates' && method === 'GET') {
+        const data = fs.existsSync(templatesPath) ? readJson(templatesPath) : { templates: [] };
+        return sendJson(res, 200, data);
+      }
+
+      if (pathname === '/api/templates' && method === 'POST') {
+        const body = await readBodyJson(req);
+        const name = String(body.name ?? '').trim();
+        if (!name || !body.scene || typeof body.scene !== 'object') {
+          return sendJson(res, 400, { error: 'Template requires name and scene data.' });
+        }
+        const data = fs.existsSync(templatesPath) ? readJson(templatesPath) : { templates: [] };
+        const tpl = {
+          id: `tpl-${Date.now().toString().slice(-6)}`,
+          name,
+          sceneType: body.scene.sceneType,
+          createdAt: new Date().toISOString(),
+          scene: body.scene,
+        };
+        data.templates.push(tpl);
+        writeJsonAtomic(templatesPath, data);
+        return sendJson(res, 201, { template: tpl, templates: data.templates });
       }
 
       // Project-specific routes: /api/projects/:id[/action]
