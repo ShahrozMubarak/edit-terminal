@@ -9,4 +9,5 @@ coverage/
 .cache/
 projects/*/out/
 projects/.render-queue/
+delivery/*/*.mp4
 dist-app/
