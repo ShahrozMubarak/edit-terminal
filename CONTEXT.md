@@ -15,4 +15,5 @@
 - **Phase 5 Reusable Production Pipeline (`12820f1`)**: Built `src/pipeline/`, dynamic `DocumentaryEpisode` metadata, `scripts/geostudio-cli.mjs` (11 commands), `maritime-chokepoints-demo` (96s) & `mediterranean-brief-demo` (25s, 720p H.264+AAC).
 - **Phase 6A Local App Foundation (`bd71402`)**: Built localhost server (`server/geostudio-server.mjs`) + Vite React UI (`app/`) with Remotion `<Player>`, `npm run app`.
 - **Phase 6B Workspace & Agent Handoff (`fe24464`)**: Added Storyboard CRUD/Lock/Split/Merge/Undo/Redo, Script/Sources, FFmpeg 96-bin waveforms + SRT/VTT import, Agent Handoff & Proposal diff/apply.
-- **Phase 6C Visual Editors & Asset Packs (2026-12-17)**: Added contextual Map/Earth/Cartoon/Archival/Graphics/Transition editors, Safe-Margin overlay, Asset Registry browser, validated Pack Import (SVG/path/font checks), Replace/Rollback, reusable templates, 55/55 tests; advancing to Phase 6D.
+- **Phase 6C Visual Editors & Asset Packs (`6ce2498`)**: Added contextual editors, Safe-Margin overlay, Asset Registry, validated Pack Import, Replace/Rollback, reusable templates.
+- **Phase 6D Timeline & Render Queue (2026-12-17)**: Built multi-track Timeline + persistent sequential Render Queue (`server/render-queue.mjs`, immutable snapshots, `interrupted` recovery, cancel/retry, `ffprobe`), 56/56 tests; advancing to Phase 6E.

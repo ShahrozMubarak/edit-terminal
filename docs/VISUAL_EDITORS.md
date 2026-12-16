@@ -9,3 +9,4 @@ All visual controls in the GeoStudio Local App edit the exact underlying `storyb
 - **Cartoon (`cartoon-scene`)**: Environment preset, time of day (`day`, `dusk`, `night`), lead actor expression & animation preset (from `CARTOON_EXPRESSIONS` / `CARTOON_ANIMATION_IDS`), and 21-slot `RIG_PART_IDS` reference.
 - **Archival (`archival-scene`)**: Camera parallax pan X/Y and provenance authenticity badge visibility.
 - **Graphics (`graphics-scene`)**: Graphics headline, stat value, and unit.
+

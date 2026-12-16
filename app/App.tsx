@@ -4,6 +4,7 @@ import { DocumentaryEpisode } from '../src/compositions/DocumentaryEpisode';
 import type { EpisodeManifest } from '../src/schemas/episode';
 import type { ThemeId } from '../src/theme/themes';
 import { AssetManagerPanel } from './components/AssetManagerPanel';
+import { RenderQueuePanel, TimelinePanel } from './components/TimelineAndQueuePanel';
 import { ContextualSceneEditor } from './components/VisualEditors';
 import {
   AgentHandoffPanel,
@@ -59,6 +60,7 @@ interface ProjectPayload {
     totalFrames: number;
     totalDurationSeconds: number;
     sceneStarts: number[];
+    captions?: Array<{ id: string; startSeconds: number; endSeconds: number; text: string }>;
     diagnostics: {
       valid: boolean;
       missingAssets: Array<{ assetId: string; reason: string }>;
@@ -76,7 +78,7 @@ export const App: React.FC = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [project, setProject] = useState<ProjectPayload | null>(null);
   const [selectedSceneIdx, setSelectedSceneIdx] = useState(0);
-  const [activeTab, setActiveTab] = useState<'storyboard' | 'script' | 'audio' | 'assets' | 'agent'>('storyboard');
+  const [activeTab, setActiveTab] = useState<'storyboard' | 'timeline' | 'script' | 'audio' | 'assets' | 'render' | 'agent'>('storyboard');
   const [showSafeMargins, setShowSafeMargins] = useState(false);
   const [undoStack, setUndoStack] = useState<StoryboardScene[][]>([]);
   const [redoStack, setRedoStack] = useState<StoryboardScene[][]>([]);
@@ -410,7 +412,7 @@ export const App: React.FC = () => {
           <span className="gs-brand-dot" />
           <span>GEOSTUDIO</span>
           <span className="gs-mono" style={{ color: 'var(--muted)' }}>
-            LOCAL APP · PHASE 6C
+            LOCAL APP · PHASE 6D
           </span>
         </div>
 
@@ -583,7 +585,7 @@ export const App: React.FC = () => {
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {(['storyboard', 'script', 'audio', 'assets', 'agent'] as const).map((tab) => (
+                {(['storyboard', 'timeline', 'script', 'audio', 'assets', 'render', 'agent'] as const).map((tab) => (
                   <button
                     key={tab}
                     className={`gs-btn ${activeTab === tab ? 'gs-btn-primary' : ''}`}
@@ -591,13 +593,17 @@ export const App: React.FC = () => {
                   >
                     {tab === 'storyboard'
                       ? `Storyboard (${project.storyboard.scenes.length})`
-                      : tab === 'script'
-                        ? 'Script & Sources'
-                        : tab === 'audio'
-                          ? 'Audio & Captions'
-                          : tab === 'assets'
-                            ? 'Assets & Packs'
-                            : 'Agent Handoff'}
+                      : tab === 'timeline'
+                        ? 'Timeline'
+                        : tab === 'script'
+                          ? 'Script & Sources'
+                          : tab === 'audio'
+                            ? 'Audio & Captions'
+                            : tab === 'assets'
+                              ? 'Assets & Packs'
+                              : tab === 'render'
+                                ? 'Render Queue'
+                                : 'Agent Handoff'}
                   </button>
                 ))}
                 <button
@@ -674,6 +680,25 @@ export const App: React.FC = () => {
                   ))}
                 </div>
               </>
+            ) : null}
+
+            {activeTab === 'timeline' ? (
+              <TimelinePanel
+                fps={project.compiled.manifest.fps}
+                totalDurationSeconds={project.compiled.totalDurationSeconds}
+                scenes={project.storyboard.scenes as any}
+                sceneStarts={project.compiled.sceneStarts}
+                captions={project.compiled.captions ?? []}
+                selectedSceneIdx={selectedSceneIdx}
+                onSelectScene={jumpToScene}
+              />
+            ) : null}
+
+            {activeTab === 'render' ? (
+              <RenderQueuePanel
+                projectId={project.meta.projectId}
+                selectedSceneId={selectedScene?.id}
+              />
             ) : null}
 
             {activeTab === 'script' ? (

@@ -9,3 +9,4 @@
 ## Replacement & Rollback
 - `POST /api/assets/replace`: Copies the existing registered asset file into `assets/.backups/<assetId>.bak` before writing the replacement bytes.
 - `POST /api/assets/rollback`: Restores the exact backed-up bytes for `assetId` without modifying scene timelines, rigs, or IDs.
+

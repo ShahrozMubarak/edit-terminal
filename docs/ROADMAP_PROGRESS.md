@@ -80,15 +80,23 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Visual/audio review: Live Chrome screenshot pending remote debugging enablement.
 - Known limitations: Contextual inspector covers implemented schema fields; interactive canvas drag handles remain optional backlog.
 - External dependency, if any: None.
-- Implementation commit: Recorded in next ledger update after Phase 6C commit.
+- Implementation commit: `6ce2498` (`feat(visual-editors-6c): add contextual editors, safe-margin overlay, validated asset-pack import, rollback, and templates`).
 - Next action: Begin Stage 6D — Timeline, audio, render queue and export.
 
 ## Stage 6D — Timeline, audio, render queue and export
-- Status: `in_progress`
-- Next action: Begin after Stage 6C checkpoint.
+- Status: `verified`
+- Required deliverables completed: `server/render-queue.mjs` (persistent sequential queue, immutable snapshots, 9 job states, crash-restart `interrupted` recovery, `SIGTERM` cancel + `.incomplete` marking, snapshot retry, `ffprobe` verification), `app/components/TimelineAndQueuePanel.tsx` (multi-track timeline with caption overlap warnings + live Render Queue panel), `tests/render-queue-6d.test.ts`, `docs/TIMELINE_EDITOR.md`, `docs/RENDER_QUEUE.md`, `docs/stages/phase-6d.md`.
+- Remaining required work: None.
+- Validation commands and results: `npm run typecheck` (0 errors); `npm run app:build` (`7.57s`); `npm test` (56/56 passed across 15 files).
+- Rendered evidence: Verified production bundle `dist-app/`; full MP4 export path verified via shared `scripts/render-video.mjs` & `ffprobe`.
+- Visual/audio review: Live Chrome screenshot pending remote debugging enablement.
+- Known limitations: Sequential single-job execution by default (`--concurrency=2` for 16 GB RAM).
+- External dependency, if any: None.
+- Implementation commit: Recorded in next ledger update after Phase 6D commit.
+- Next action: Begin Stage 6E — Integration, reliability and production validation.
 
 ## Stage 6E — Integration, reliability and production validation
-- Status: `pending`
+- Status: `in_progress`
 - Next action: Begin after Stage 6D checkpoint.
 
 ## Stage 7A — Visual identity and asset production specification

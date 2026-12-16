@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ffmpegPath from 'ffmpeg-static';
 import ffprobeStatic from 'ffprobe-static';
+import { createRenderQueue } from './render-queue.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const DEFAULT_ROOT = path.resolve(path.dirname(__filename), '..');
@@ -91,6 +92,10 @@ export function createGeoStudioServer(options = {}) {
   const assetBackupsDir = path.join(rootDir, 'assets', '.backups');
   const distAppDir = path.join(rootDir, 'dist-app');
   const publicDir = path.join(rootDir, 'public');
+  const renderQueue = createRenderQueue({
+    rootDir,
+    autoStart: options.autoStartQueue !== false,
+  });
 
   const ALLOWED_ASSET_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.svg', '.woff2']);
 
@@ -384,6 +389,36 @@ export function createGeoStudioServer(options = {}) {
 
       if (pathname === '/api/health' && method === 'GET') {
         return sendJson(res, 200, { ok: true, service: 'geostudio-local-server' });
+      }
+
+      if (pathname === '/api/render-queue' && method === 'GET') {
+        return sendJson(res, 200, { jobs: renderQueue.listJobs() });
+      }
+
+      if (pathname === '/api/render-queue' && method === 'POST') {
+        const body = await readBodyJson(req);
+        const projectId = String(body.projectId ?? '').trim();
+        if (!isValidProjectId(projectId)) {
+          return sendJson(res, 400, { error: 'Valid projectId is required.' });
+        }
+        const loaded = loadProject(projectId);
+        const job = renderQueue.submitJob({
+          projectId,
+          profile: String(body.profile ?? '720p'),
+          sceneId: body.sceneId ? String(body.sceneId) : null,
+          compiledBundle: loaded.compiled,
+        });
+        return sendJson(res, 201, { job });
+      }
+
+      const rqAction = pathname.match(/^\/api\/render-queue\/([^/]+)\/(cancel|retry)$/);
+      if (rqAction && method === 'POST') {
+        const [, jobId, action] = rqAction;
+        const job =
+          action === 'cancel'
+            ? renderQueue.cancelJob(jobId)
+            : renderQueue.retryJob(jobId);
+        return sendJson(res, 200, { job });
       }
 
       if (pathname === '/api/projects' && method === 'GET') {

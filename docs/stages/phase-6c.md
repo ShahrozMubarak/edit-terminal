@@ -13,3 +13,4 @@
 - `npm run typecheck`: Passed (0 errors).
 - `npm run app:build`: Built `dist-app/` cleanly in `8.69s`.
 - `npm test`: **55 / 55 passed** across 14 test files (including `tests/visual-editors-6c.test.ts` verifying unsafe SVG rejection, path traversal rejection, unlicensed font rejection, valid pack import, asset replacement + byte-exact rollback, and reusable template persistence).
+
