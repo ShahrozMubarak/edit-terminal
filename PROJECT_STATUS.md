@@ -18,10 +18,11 @@
 | Phase 4D: Archival & Mixed-Media Engine | Complete & Verified | PNG/JPEG/WebP/SVG archival loader + fallback (`src/archival/`, `src/components/archival/`), provenance/authenticity badges, parallax coverage clamping, Ken Burns, cutout stack, document highlight reveal, split comparison, `MapPhotoCollage`, data-only `assetOverrides`, `'archival-scene'` in `EpisodeManifestSchema`, 25s `ArchivalEngineShowcase` 1080p (`25.6 MB`, `2m08s`). Commit `f47210a`. |
 | Phase 4E: Typography, Graphics & Unified Themes | Complete & Verified | Zod theme tokens (`dark-documentary`, `historical-paper`, `cartoon-editorial`), `ThemeProvider`, deterministic text fitting, SRT/VTT captions, 6 typography presets, area-accurate & zero-baseline charts, `cut`/`matchZoom`/`paperReveal` transitions, 35s `GraphicsEngineShowcase` (1080p `2.3 MB`, `1m14s`) + 20s `MixedEngineShowcase`. Commit `5b1c342`. |
 | Phase 5: Reusable Production Pipeline | Complete & Verified | Versioned `projects/<id>/` schemas + shared compiler (`src/pipeline/`), dynamic `DocumentaryEpisode` metadata, `scripts/geostudio-cli.mjs` (11 commands), 96s `maritime-chokepoints-demo` + 25s `mediterranean-brief-demo` (720p H.264+AAC `1.47 MB`, zero clipping). Commit `12820f1`. |
-| Phase 6A: Local Application Foundation | Complete & Verified | `@remotion/player@4.0.550` + Vite React UI (`app/`), localhost Node API (`server/geostudio-server.mjs`) with atomic saves, recoverable revisions, `409` optimistic conflict detection, path containment, `npm run app` (`http://127.0.0.1:4173` / `:4174`), `docs/GEOSTUDIO_APP.md`. |
-| Automated Tests & Visual QA | Complete | 53/53 Vitest tests (`12` files), `tsc --noEmit` clean, `app:build` clean; live Chrome screenshot pending remote debugging |
+| Phase 6A: Local Application Foundation | Complete & Verified | `@remotion/player@4.0.550` + Vite React UI (`app/`), localhost Node API (`server/geostudio-server.mjs`) with atomic saves, recoverable revisions, `409` optimistic conflict detection, `npm run app`. Commit `bd71402`. |
+| Phase 6B: Script, Audio, Storyboard & Agent Workspace | Complete & Verified | Storyboard CRUD + Lock/Split/Merge/Undo/Redo, Script & Sources Ledger (`script.original.md` preserved), real FFmpeg 96-bin waveform cache + SRT/VTT import, Agent Handoff export + validated Proposal diff/apply, `docs/USER_GUIDE.md`, `docs/AI_AGENT_INTEGRATION.md`. |
+| Automated Tests & Visual QA | Complete | 54/54 Vitest tests (`13` files), `tsc --noEmit` clean, `app:build` clean |
 
 ## Next Milestones
 
-1. **Next up**: Phase 6B (Script, Voiceover, Storyboard & Agent Workspace) — tracked in `docs/ROADMAP_PROGRESS.md`.
-2. Subsequent stages: Phase 6C–6E -> Phase 7A–7D -> Phase 8A–8B.
+1. **In progress**: Phase 6C (Visual Editors, Asset Manager & Theme/Pack Import) — tracked in `docs/ROADMAP_PROGRESS.md`.
+2. Subsequent stages: Phase 6D–6E -> Phase 7A–7D -> Phase 8A–8B.

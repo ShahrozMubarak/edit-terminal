@@ -18,3 +18,4 @@
 
 ## Visual / Browser Review Limitation
 - Automated Chrome DevTools browser screenshot could not connect because Chrome remote debugging (`DevToolsActivePort`) is not enabled on this machine. Enable `chrome://inspect/#remote-debugging` in Chrome to run interactive visual checks later.
+

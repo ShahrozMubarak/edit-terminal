@@ -28,3 +28,4 @@ npm run app:server
 - Project sidebar: list recent projects, create new project, open, duplicate, archive/unarchive, and reload from disk.
 - Center stage: live Remotion `<Player>` with Play/Pause/Seek, scene card strip synced to `sceneStarts`, and real manifest diagnostics badge.
 - Right inspector: edit episode title, switch unified theme (`dark-documentary`, `historical-paper`, `cartoon-editorial`), restore recoverable revisions, and edit selected scene label, headline, duration, narration excerpt, and visual instructions.
+

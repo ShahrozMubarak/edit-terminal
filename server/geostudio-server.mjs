@@ -11,6 +11,8 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import ffmpegPath from 'ffmpeg-static';
+import ffprobeStatic from 'ffprobe-static';
 
 const __filename = fileURLToPath(import.meta.url);
 const DEFAULT_ROOT = path.resolve(path.dirname(__filename), '..');
@@ -161,6 +163,174 @@ export function createGeoStudioServer(options = {}) {
     fs.mkdirSync(revDir, { recursive: true });
     const revPath = path.join(revDir, `rev-${snapshot.meta.revision}.json`);
     writeJsonAtomic(revPath, snapshot);
+  }
+
+  const VALID_SCENE_TYPES = new Set([
+    'world-zoom',
+    'regional-corridor',
+    'maritime-infrastructure',
+    'data-briefing',
+    'bypass-pipelines',
+    'analyst-outro',
+    'cinematic-map-v2',
+    'earth-globe',
+    'earth-to-map',
+    'cartoon-scene',
+    'archival-scene',
+    'graphics-scene',
+  ]);
+
+  const VALID_THEMES = new Set([
+    'dark-documentary',
+    'historical-paper',
+    'cartoon-editorial',
+  ]);
+
+  function validateAndDiffProposal(current, proposal) {
+    const errors = [];
+    if (!proposal || typeof proposal !== 'object' || Array.isArray(proposal)) {
+      return { valid: false, errors: ['Proposal must be a JSON object.'], diff: null };
+    }
+    if (proposal.themeId !== undefined && !VALID_THEMES.has(proposal.themeId)) {
+      errors.push(`Unsupported themeId "${proposal.themeId}".`);
+    }
+
+    const currentScenes = current.storyboard?.scenes ?? [];
+    const currentById = new Map(currentScenes.map((s) => [s.id, s]));
+    const added = [];
+    const updated = [];
+    const lockedSkipped = [];
+    let mergedScenes = [...currentScenes];
+
+    if (proposal.scenes !== undefined) {
+      if (!Array.isArray(proposal.scenes) || proposal.scenes.length === 0) {
+        errors.push('Proposal "scenes" must be a non-empty array when provided.');
+      } else {
+        const nextMap = new Map();
+        for (const s of proposal.scenes) {
+          if (!s || typeof s !== 'object') {
+            errors.push('Each scene in proposal must be an object.');
+            continue;
+          }
+          if (!s.id || typeof s.id !== 'string') {
+            errors.push('Every proposed scene must have a string "id".');
+            continue;
+          }
+          if (!VALID_SCENE_TYPES.has(s.sceneType)) {
+            errors.push(`Scene "${s.id}" has unsupported sceneType "${s.sceneType}".`);
+            continue;
+          }
+          if (typeof s.durationSeconds !== 'number' || s.durationSeconds <= 0) {
+            errors.push(`Scene "${s.id}" must have a positive numeric durationSeconds.`);
+            continue;
+          }
+          if (!s.overlays || typeof s.overlays.title !== 'string') {
+            errors.push(`Scene "${s.id}" must include overlays.title.`);
+            continue;
+          }
+          const existing = currentById.get(s.id);
+          if (existing?.locked) {
+            lockedSkipped.push(s.id);
+            nextMap.set(s.id, existing);
+          } else if (existing) {
+            updated.push(s.id);
+            nextMap.set(s.id, { ...existing, ...s, locked: Boolean(s.locked) });
+          } else {
+            added.push(s.id);
+            nextMap.set(s.id, {
+              label: s.label ?? s.overlays.title,
+              narrationExcerpt: s.narrationExcerpt ?? '',
+              visualInstructions: s.visualInstructions ?? '',
+              locked: false,
+              audioDelayFrames: s.audioDelayFrames ?? 8,
+              audioSourceOffsetSeconds: s.audioSourceOffsetSeconds ?? 0,
+              requiredAssets: s.requiredAssets ?? ['geostudio-theme-tokens'],
+              sourceIds: s.sourceIds ?? [],
+              ...s,
+            });
+          }
+        }
+        // Preserve any locked scenes that were omitted by the proposal
+        for (const existing of currentScenes) {
+          if (existing.locked && !nextMap.has(existing.id)) {
+            lockedSkipped.push(existing.id);
+            nextMap.set(existing.id, existing);
+          }
+        }
+        mergedScenes = Array.from(nextMap.values());
+      }
+    }
+
+    return {
+      valid: errors.length === 0,
+      errors,
+      diff: {
+        themeChange:
+          proposal.themeId && proposal.themeId !== current.meta.themeId
+            ? { from: current.meta.themeId, to: proposal.themeId }
+            : null,
+        added,
+        updated,
+        lockedSkipped: Array.from(new Set(lockedSkipped)),
+        resultingSceneCount: mergedScenes.length,
+      },
+      mergedScenes,
+    };
+  }
+
+  function extractAudioWaveform(relAudioPath, cachePath, bins = 96) {
+    const absAudio = resolveSafeSubpath(publicDir, relAudioPath.replace(/^\/+/, ''));
+    if (!fs.existsSync(absAudio)) {
+      throw Object.assign(new Error(`Audio file not found: ${relAudioPath}`), { status: 404 });
+    }
+    const stat = fs.statSync(absAudio);
+    if (fs.existsSync(cachePath)) {
+      try {
+        const cached = readJson(cachePath);
+        if (cached.source === relAudioPath && cached.mtimeMs === stat.mtimeMs) {
+          return cached;
+        }
+      } catch {
+        // recompute
+      }
+    }
+
+    const probeRaw = execFileSync(
+      ffprobeStatic.path,
+      ['-v', 'error', '-show_entries', 'format=duration', '-of', 'json', absAudio],
+      { encoding: 'utf8' }
+    );
+    const durationSeconds = Number(JSON.parse(probeRaw)?.format?.duration ?? 0);
+
+    // Extract 8 kHz mono 16-bit PCM via bundled ffmpeg-static to compute real peak waveform bins
+    const pcm = execFileSync(
+      ffmpegPath,
+      ['-v', 'error', '-i', absAudio, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'],
+      { maxBuffer: 64 * 1024 * 1024 }
+    );
+    const totalSamples = Math.floor(pcm.length / 2);
+    const samplesPerBin = Math.max(1, Math.floor(totalSamples / bins));
+    const peaks = [];
+    for (let b = 0; b < bins; b++) {
+      let peak = 0;
+      const start = b * samplesPerBin;
+      const end = Math.min(totalSamples, start + samplesPerBin);
+      for (let i = start; i < end; i++) {
+        const v = Math.abs(pcm.readInt16LE(i * 2)) / 32768;
+        if (v > peak) peak = v;
+      }
+      peaks.push(Number(peak.toFixed(3)));
+    }
+
+    const result = {
+      source: relAudioPath,
+      mtimeMs: stat.mtimeMs,
+      durationSeconds: Number(durationSeconds.toFixed(3)),
+      bins,
+      peaks,
+    };
+    writeJsonAtomic(cachePath, result);
+    return result;
   }
 
   const MIME_TYPES = {
@@ -356,6 +526,121 @@ export function createGeoStudioServer(options = {}) {
           };
           writeJsonAtomic(path.join(dir, 'project.json'), nextMeta);
           return sendJson(res, 200, loadProject(id));
+        }
+
+        if (sub === 'import-script' && method === 'POST') {
+          const body = await readBodyJson(req);
+          const text = typeof body.text === 'string' ? body.text : '';
+          if (!text.trim()) {
+            return sendJson(res, 400, { error: 'Script text cannot be empty.' });
+          }
+          const dir = resolveSafeSubpath(projectsRoot, id);
+          const current = loadProject(id);
+          const originalPath = path.join(dir, 'script.original.md');
+          if (!fs.existsSync(originalPath)) {
+            writeTextAtomic(originalPath, current.script || text);
+          }
+          snapshotRevision(dir, {
+            meta: current.meta,
+            script: current.script,
+            storyboard: current.storyboard,
+            narration: current.narration,
+            sources: current.sources,
+          });
+          writeTextAtomic(path.join(dir, 'script.md'), text);
+          const nextMeta = {
+            ...current.meta,
+            revision: (current.meta.revision ?? 1) + 1,
+            updatedAt: new Date().toISOString(),
+          };
+          writeJsonAtomic(path.join(dir, 'project.json'), nextMeta);
+          return sendJson(res, 200, loadProject(id));
+        }
+
+        if (sub === 'import-subtitles' && method === 'POST') {
+          const body = await readBodyJson(req);
+          const srtText = typeof body.content === 'string' ? body.content : '';
+          if (!srtText.trim()) {
+            return sendJson(res, 400, { error: 'Subtitle content cannot be empty.' });
+          }
+          const dir = resolveSafeSubpath(projectsRoot, id);
+          const tmpSrt = path.join(dir, '.tmp-import.srt');
+          writeTextAtomic(tmpSrt, srtText);
+          try {
+            runCli(['import', id, `--srt=${tmpSrt}`]);
+            runCli(['compile', id]);
+          } finally {
+            if (fs.existsSync(tmpSrt)) fs.unlinkSync(tmpSrt);
+          }
+          return sendJson(res, 200, loadProject(id));
+        }
+
+        if (sub === 'waveform' && method === 'GET') {
+          const audioPath = url.searchParams.get('path') ?? '';
+          if (!audioPath) {
+            return sendJson(res, 400, { error: 'Missing ?path= query parameter.' });
+          }
+          const dir = resolveSafeSubpath(projectsRoot, id);
+          const safeKey = audioPath.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const cachePath = path.join(dir, '.cache', `wf-${safeKey}.json`);
+          const waveform = extractAudioWaveform(audioPath, cachePath, 96);
+          return sendJson(res, 200, waveform);
+        }
+
+        if (sub === 'handoff' && method === 'POST') {
+          runCli(['handoff', id]);
+          const dir = resolveSafeSubpath(projectsRoot, id);
+          const handoff = readJson(path.join(dir, 'handoff-storyboard.json'));
+          return sendJson(res, 200, { handoff });
+        }
+
+        if (sub === 'proposals/validate' && method === 'POST') {
+          const body = await readBodyJson(req);
+          const current = loadProject(id);
+          const result = validateAndDiffProposal(current, body.proposal);
+          return sendJson(res, result.valid ? 200 : 400, {
+            valid: result.valid,
+            errors: result.errors,
+            diff: result.diff,
+          });
+        }
+
+        if (sub === 'proposals/apply' && method === 'POST') {
+          const body = await readBodyJson(req);
+          const dir = resolveSafeSubpath(projectsRoot, id);
+          const current = loadProject(id);
+          const result = validateAndDiffProposal(current, body.proposal);
+          if (!result.valid) {
+            return sendJson(res, 400, {
+              valid: false,
+              errors: result.errors,
+              diff: result.diff,
+            });
+          }
+          snapshotRevision(dir, {
+            meta: current.meta,
+            script: current.script,
+            storyboard: current.storyboard,
+            narration: current.narration,
+            sources: current.sources,
+          });
+          const nextMeta = {
+            ...current.meta,
+            themeId: body.proposal.themeId ?? current.meta.themeId,
+            revision: (current.meta.revision ?? 1) + 1,
+            updatedAt: new Date().toISOString(),
+          };
+          writeJsonAtomic(path.join(dir, 'project.json'), nextMeta);
+          writeJsonAtomic(path.join(dir, 'storyboard.json'), {
+            ...current.storyboard,
+            scenes: result.mergedScenes,
+          });
+          runCli(['compile', id]);
+          return sendJson(res, 200, {
+            applied: true,
+            diff: result.diff,
+            project: loadProject(id),
+          });
         }
 
         const revMatch = sub.match(/^revisions\/(\d+)\/restore$/);

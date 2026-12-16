@@ -3,6 +3,12 @@ import { Player, type PlayerRef } from '@remotion/player';
 import { DocumentaryEpisode } from '../src/compositions/DocumentaryEpisode';
 import type { EpisodeManifest } from '../src/schemas/episode';
 import type { ThemeId } from '../src/theme/themes';
+import {
+  AgentHandoffPanel,
+  AudioAndCaptionsPanel,
+  ScriptAndSourcesPanel,
+  type SourceItem,
+} from './components/WorkspacePanels';
 
 interface ProjectSummary {
   projectId: string;
@@ -40,8 +46,12 @@ interface ProjectPayload {
   meta: ProjectSummary;
   script: string;
   storyboard: { schemaVersion: string; scenes: StoryboardScene[] };
-  narration: Record<string, unknown>;
-  sources: Record<string, unknown>;
+  narration: {
+    voiceType?: string;
+    timingSource?: string;
+    [key: string]: unknown;
+  };
+  sources: { schemaVersion?: string; records: SourceItem[] };
   compiled: {
     manifest: EpisodeManifest;
     totalFrames: number;
@@ -64,6 +74,9 @@ export const App: React.FC = () => {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [project, setProject] = useState<ProjectPayload | null>(null);
   const [selectedSceneIdx, setSelectedSceneIdx] = useState(0);
+  const [activeTab, setActiveTab] = useState<'storyboard' | 'script' | 'audio' | 'agent'>('storyboard');
+  const [undoStack, setUndoStack] = useState<StoryboardScene[][]>([]);
+  const [redoStack, setRedoStack] = useState<StoryboardScene[][]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -95,6 +108,8 @@ export const App: React.FC = () => {
       setActiveId(id);
       setProject(data);
       setSelectedSceneIdx(0);
+      setUndoStack([]);
+      setRedoStack([]);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Error loading project.');
     } finally {
@@ -162,6 +177,7 @@ export const App: React.FC = () => {
           },
           script: project.script,
           storyboard: project.storyboard,
+          sources: project.sources,
         }),
       });
       const data = await res.json();
@@ -234,15 +250,144 @@ export const App: React.FC = () => {
     setStatusMsg(`Restored revision ${rev} as rev ${data.meta.revision}.`);
   };
 
+  const commitStoryboardEdit = (nextScenes: StoryboardScene[]) => {
+    if (!project) return;
+    setUndoStack((u) => [...u.slice(-19), project.storyboard.scenes]);
+    setRedoStack([]);
+    setProject({
+      ...project,
+      storyboard: { ...project.storyboard, scenes: nextScenes },
+    });
+  };
+
+  const handleUndo = () => {
+    if (!project || undoStack.length === 0) return;
+    const prev = undoStack[undoStack.length - 1];
+    setUndoStack((u) => u.slice(0, -1));
+    setRedoStack((r) => [...r, project.storyboard.scenes]);
+    setProject({ ...project, storyboard: { ...project.storyboard, scenes: prev } });
+  };
+
+  const handleRedo = () => {
+    if (!project || redoStack.length === 0) return;
+    const next = redoStack[redoStack.length - 1];
+    setRedoStack((r) => r.slice(0, -1));
+    setUndoStack((u) => [...u, project.storyboard.scenes]);
+    setProject({ ...project, storyboard: { ...project.storyboard, scenes: next } });
+  };
+
+  const handleAddScene = () => {
+    if (!project) return;
+    const id = `scene-${Date.now().toString().slice(-5)}`;
+    const newScene: StoryboardScene = {
+      id,
+      label: 'New Graphics Scene',
+      durationSeconds: 6,
+      narrationExcerpt: '',
+      visualInstructions: 'Editable graphics title scene.',
+      sceneType: 'graphics-scene',
+      locked: false,
+      graphics: {
+        mode: 'title-showcase',
+        kicker: 'NEW SCENE',
+        headline: 'New Documentary Beat',
+        subtitle: 'Edit title, narration, and timing in the inspector.',
+        keywords: [],
+      },
+      overlays: {
+        title: 'New Documentary Beat',
+        accent: 'gold',
+        citation: project.meta.title,
+        showSubtitles: true,
+      },
+      requiredAssets: ['geostudio-theme-tokens'],
+      sourceIds: [],
+    };
+    const next = [...project.storyboard.scenes, newScene];
+    commitStoryboardEdit(next);
+    setSelectedSceneIdx(next.length - 1);
+  };
+
+  const handleDuplicateScene = () => {
+    if (!project || !selectedScene) return;
+    const clone: StoryboardScene = {
+      ...structuredClone(selectedScene),
+      id: `${selectedScene.id}-copy-${Date.now().toString().slice(-3)}`,
+      label: `${selectedScene.label} (Copy)`,
+      locked: false,
+    };
+    const next = [...project.storyboard.scenes];
+    next.splice(selectedSceneIdx + 1, 0, clone);
+    commitStoryboardEdit(next);
+    setSelectedSceneIdx(selectedSceneIdx + 1);
+  };
+
+  const handleMoveScene = (delta: -1 | 1) => {
+    if (!project) return;
+    const target = selectedSceneIdx + delta;
+    if (target < 0 || target >= project.storyboard.scenes.length) return;
+    const next = [...project.storyboard.scenes];
+    [next[selectedSceneIdx], next[target]] = [next[target], next[selectedSceneIdx]];
+    commitStoryboardEdit(next);
+    setSelectedSceneIdx(target);
+  };
+
+  const handleSplitScene = () => {
+    if (!project || !selectedScene || selectedScene.locked) return;
+    const half = Math.max(1, Number((selectedScene.durationSeconds / 2).toFixed(1)));
+    const first: StoryboardScene = { ...selectedScene, durationSeconds: half };
+    const second: StoryboardScene = {
+      ...structuredClone(selectedScene),
+      id: `${selectedScene.id}-part2-${Date.now().toString().slice(-3)}`,
+      label: `${selectedScene.label} (Part 2)`,
+      durationSeconds: Math.max(1, Number((selectedScene.durationSeconds - half).toFixed(1))),
+      locked: false,
+    };
+    const next = [...project.storyboard.scenes];
+    next.splice(selectedSceneIdx, 1, first, second);
+    commitStoryboardEdit(next);
+  };
+
+  const handleMergeWithNext = () => {
+    if (!project || !selectedScene || selectedScene.locked) return;
+    const nextScene = project.storyboard.scenes[selectedSceneIdx + 1];
+    if (!nextScene || nextScene.locked || nextScene.sceneType !== selectedScene.sceneType) {
+      setErrorMsg('Merge requires an unlocked adjacent scene of the same sceneType.');
+      return;
+    }
+    const merged: StoryboardScene = {
+      ...selectedScene,
+      durationSeconds: Number((selectedScene.durationSeconds + nextScene.durationSeconds).toFixed(1)),
+      narrationExcerpt: [selectedScene.narrationExcerpt, nextScene.narrationExcerpt]
+        .filter(Boolean)
+        .join(' '),
+    };
+    const next = [...project.storyboard.scenes];
+    next.splice(selectedSceneIdx, 2, merged);
+    commitStoryboardEdit(next);
+  };
+
+  const handleDeleteScene = () => {
+    if (!project || !selectedScene) return;
+    if (selectedScene.locked) {
+      setErrorMsg('Cannot delete a locked scene. Unlock it first.');
+      return;
+    }
+    if (project.storyboard.scenes.length <= 1) {
+      setErrorMsg('Project must retain at least one scene.');
+      return;
+    }
+    const next = project.storyboard.scenes.filter((_, idx) => idx !== selectedSceneIdx);
+    commitStoryboardEdit(next);
+    setSelectedSceneIdx(Math.max(0, selectedSceneIdx - 1));
+  };
+
   const updateSelectedScene = (updater: (scene: StoryboardScene) => StoryboardScene) => {
     if (!project) return;
     const nextScenes = project.storyboard.scenes.map((s, idx) =>
       idx === selectedSceneIdx ? updater(s) : s
     );
-    setProject({
-      ...project,
-      storyboard: { ...project.storyboard, scenes: nextScenes },
-    });
+    commitStoryboardEdit(nextScenes);
   };
 
   const jumpToScene = (idx: number) => {
@@ -262,7 +407,7 @@ export const App: React.FC = () => {
           <span className="gs-brand-dot" />
           <span>GEOSTUDIO</span>
           <span className="gs-mono" style={{ color: 'var(--muted)' }}>
-            LOCAL APP · PHASE 6A
+            LOCAL APP · PHASE 6B
           </span>
         </div>
 
@@ -420,36 +565,165 @@ export const App: React.FC = () => {
               />
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="gs-label" style={{ margin: 0 }}>
-                Storyboard Scenes ({project.storyboard.scenes.length})
-              </span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+              <div style={{ display: 'flex', gap: 6 }}>
+                {(['storyboard', 'script', 'audio', 'agent'] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    className={`gs-btn ${activeTab === tab ? 'gs-btn-primary' : ''}`}
+                    onClick={() => setActiveTab(tab)}
+                  >
+                    {tab === 'storyboard'
+                      ? `Storyboard (${project.storyboard.scenes.length})`
+                      : tab === 'script'
+                        ? 'Script & Sources'
+                        : tab === 'audio'
+                          ? 'Audio & Captions'
+                          : 'Agent Handoff'}
+                  </button>
+                ))}
+              </div>
               <span className="gs-mono" style={{ color: project.compiled.diagnostics.valid ? 'var(--gold)' : 'var(--conflict)' }}>
                 {project.compiled.diagnostics.valid
-                  ? 'MANIFEST VALID · SYNCED WITH CLI'
+                  ? `VALID · ${project.sources?.records?.filter((r) => r.verified).length ?? 0}/${project.sources?.records?.length ?? 0} sources verified`
                   : `DIAGNOSTICS: ${project.compiled.diagnostics.missingAssets.length} missing assets`}
               </span>
             </div>
 
-            <div className="gs-scene-strip">
-              {project.storyboard.scenes.map((scene, idx) => (
-                <button
-                  key={scene.id}
-                  className={`gs-scene-card ${idx === selectedSceneIdx ? 'active' : ''}`}
-                  onClick={() => jumpToScene(idx)}
-                >
-                  <div className="gs-mono" style={{ color: 'var(--gold)', marginBottom: 4 }}>
-                    #{idx + 1} · {scene.sceneType}
-                  </div>
-                  <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>
-                    {scene.label}
-                  </div>
-                  <div className="gs-mono" style={{ color: 'var(--muted)' }}>
-                    {scene.durationSeconds}s · start f{project.compiled.sceneStarts[idx] ?? 0}
-                  </div>
-                </button>
-              ))}
-            </div>
+            {activeTab === 'storyboard' ? (
+              <>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  <button className="gs-btn gs-btn-primary" onClick={handleAddScene}>
+                    + Add Scene
+                  </button>
+                  <button className="gs-btn" onClick={handleDuplicateScene}>
+                    Duplicate
+                  </button>
+                  <button className="gs-btn" onClick={() => handleMoveScene(-1)}>
+                    ← Left
+                  </button>
+                  <button className="gs-btn" onClick={() => handleMoveScene(1)}>
+                    Right →
+                  </button>
+                  <button className="gs-btn" onClick={handleSplitScene}>
+                    Split
+                  </button>
+                  <button className="gs-btn" onClick={handleMergeWithNext}>
+                    Merge Next
+                  </button>
+                  <button
+                    className="gs-btn"
+                    onClick={() =>
+                      updateSelectedScene((s) => ({ ...s, locked: !s.locked }))
+                    }
+                  >
+                    {selectedScene?.locked ? 'Unlock' : 'Lock'}
+                  </button>
+                  <button className="gs-btn gs-btn-danger" onClick={handleDeleteScene}>
+                    Delete
+                  </button>
+                  <button className="gs-btn" onClick={handleUndo} disabled={undoStack.length === 0}>
+                    Undo ({undoStack.length})
+                  </button>
+                  <button className="gs-btn" onClick={handleRedo} disabled={redoStack.length === 0}>
+                    Redo ({redoStack.length})
+                  </button>
+                </div>
+
+                <div className="gs-scene-strip">
+                  {project.storyboard.scenes.map((scene, idx) => (
+                    <button
+                      key={scene.id}
+                      className={`gs-scene-card ${idx === selectedSceneIdx ? 'active' : ''}`}
+                      onClick={() => jumpToScene(idx)}
+                    >
+                      <div className="gs-mono" style={{ color: 'var(--gold)', marginBottom: 4 }}>
+                        #{idx + 1} · {scene.sceneType} {scene.locked ? '· LOCKED' : ''}
+                      </div>
+                      <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>
+                        {scene.label}
+                      </div>
+                      <div className="gs-mono" style={{ color: 'var(--muted)' }}>
+                        {scene.durationSeconds}s · start f{project.compiled.sceneStarts[idx] ?? 0}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : null}
+
+            {activeTab === 'script' ? (
+              <ScriptAndSourcesPanel
+                projectId={project.meta.projectId}
+                script={project.script}
+                sources={project.sources?.records ?? []}
+                onScriptChange={(nextScript) =>
+                  setProject({ ...project, script: nextScript })
+                }
+                onSourcesChange={(nextRecords) =>
+                  setProject({
+                    ...project,
+                    sources: { ...project.sources, records: nextRecords },
+                  })
+                }
+                onImportScriptFile={async (text) => {
+                  const res = await fetch(
+                    `/api/projects/${encodeURIComponent(project.meta.projectId)}/import-script`,
+                    {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ text }),
+                    }
+                  );
+                  const data = await res.json();
+                  if (!res.ok) setErrorMsg(data.error ?? 'Script import failed.');
+                  else {
+                    setProject(data);
+                    setStatusMsg('Imported script (original preserved in script.original.md).');
+                  }
+                }}
+              />
+            ) : null}
+
+            {activeTab === 'audio' ? (
+              <AudioAndCaptionsPanel
+                projectId={project.meta.projectId}
+                voiceType={String(project.narration?.voiceType ?? 'none')}
+                timingSource={String(project.narration?.timingSource ?? 'manual')}
+                selectedAudioPath={
+                  typeof selectedScene?.audioClipPath === 'string'
+                    ? selectedScene.audioClipPath
+                    : undefined
+                }
+                onImportSubtitles={async (content) => {
+                  const res = await fetch(
+                    `/api/projects/${encodeURIComponent(project.meta.projectId)}/import-subtitles`,
+                    {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ content }),
+                    }
+                  );
+                  const data = await res.json();
+                  if (!res.ok) setErrorMsg(data.error ?? 'Subtitle import failed.');
+                  else {
+                    setProject(data);
+                    setStatusMsg('Imported SRT/VTT captions and recompiled timeline.');
+                  }
+                }}
+              />
+            ) : null}
+
+            {activeTab === 'agent' ? (
+              <AgentHandoffPanel
+                projectId={project.meta.projectId}
+                onProposalApplied={(updated) => {
+                  setProject(updated as ProjectPayload);
+                  fetchProjects();
+                  setStatusMsg('Applied validated agent proposal.');
+                }}
+              />
+            ) : null}
           </>
         ) : (
           <div className="gs-card">No project open. Create one from the left sidebar.</div>

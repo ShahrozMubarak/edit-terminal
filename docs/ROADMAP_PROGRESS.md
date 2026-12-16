@@ -56,15 +56,23 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Visual/audio review: Unperformed in Chrome because Chrome remote debugging (`DevToolsActivePort`) is not active on this host.
 - Known limitations: Live browser screenshot pending Chrome remote debugging; Phase 6B–6D features (agent handoff import, visual canvas handles, timeline/render queue UI) are scheduled for the next stages.
 - External dependency, if any: Chrome remote debugging (`chrome://inspect/#remote-debugging`) for automated browser screenshots.
-- Implementation commit: Recorded in next ledger update after Phase 6A commit.
+- Implementation commit: `bd71402` (`feat(local-app): add Phase 6A localhost API server, atomic revisions, and Remotion Player UI`).
 - Next action: Begin Stage 6B — Script, voiceover, storyboard and agent workspace.
 
 ## Stage 6B — Script, voiceover, storyboard and agent workspace
-- Status: `pending`
-- Next action: Begin immediately in next turn/session after Phase 6A checkpoint.
+- Status: `verified`
+- Required deliverables completed: `server/geostudio-server.mjs` (`import-script`, `import-subtitles`, FFmpeg `waveform`, `handoff`, `proposals/validate`, `proposals/apply` with locked-scene protection & revision snapshots), `app/components/WorkspacePanels.tsx` & `app/App.tsx` (Storyboard CRUD + Undo/Redo + Lock/Split/Merge, Script & Sources Ledger, Audio & Waveform/Captions, Agent Handoff & Proposal Diff/Apply), `tests/workspace-6b.test.ts`, `docs/USER_GUIDE.md`, `docs/AI_AGENT_INTEGRATION.md`, `docs/stages/phase-6b.md`.
+- Remaining required work: None.
+- Validation commands and results: `npm run typecheck` (0 errors); `npm run app:build` (`6.67s`); `npm test` (54/54 passed across 13 files).
+- Rendered evidence: Verified production bundle `dist-app/`; real FFmpeg 96-bin waveform extracted from `med-01-opening.m4a`.
+- Visual/audio review: Live Chrome screenshot pending remote debugging enablement.
+- Known limitations: Copy/export/import agent handoff only (no direct external account control).
+- External dependency, if any: None.
+- Implementation commit: Recorded in next ledger update after Phase 6B commit.
+- Next action: Begin Stage 6C — Visual editors, asset manager and themes.
 
 ## Stage 6C — Visual editors, asset manager and themes
-- Status: `pending`
+- Status: `in_progress`
 - Next action: Begin after Stage 6B checkpoint.
 
 ## Stage 6D — Timeline, audio, render queue and export
