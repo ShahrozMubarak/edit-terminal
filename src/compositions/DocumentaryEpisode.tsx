@@ -16,6 +16,7 @@ import { DocumentaryCharacter } from '../components/characters/DocumentaryCharac
 import { AnimatedBarChart } from '../components/charts/AnimatedBarChart';
 import { AnimatedStatCounter } from '../components/charts/AnimatedStatCounter';
 import { RegionalTerrainMap } from '../components/map/RegionalTerrainMap';
+import { CinematicMapV2 } from '../components/map/v2/CinematicMapV2';
 import { CountrySymbol } from '../components/symbols/CountrySymbol';
 import {
   DOCUMENTARY_TRANSITIONS,
@@ -29,6 +30,7 @@ import {
   EpisodeManifest,
   EpisodeManifestSchema,
   EpisodeScene,
+  resolveSceneCameraKeyframes,
 } from '../schemas/episode';
 import { BRAND } from '../theme/brand';
 
@@ -306,6 +308,8 @@ const AnalystOutroSceneView: React.FC<{ scene: EpisodeScene }> = ({ scene }) => 
 
 const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
   const frame = useCurrentFrame();
+  const isMapV2 =
+    scene.sceneType === 'cinematic-map-v2' || Boolean(scene.geo?.mapStyle);
 
   const titleFadeOut =
     scene.sceneType === 'world-zoom'
@@ -314,6 +318,61 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
           extrapolateRight: 'clamp',
         })
       : 0;
+
+  if (isMapV2 && scene.geo) {
+    const geo = scene.geo;
+    const keyframes = resolveSceneCameraKeyframes(
+      scene.camera,
+      scene.durationInFrames
+    );
+    const showSubs =
+      scene.narration.trim().length > 0 && scene.overlays.showSubtitles !== false;
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
+        <CinematicMapV2
+          styleMode={geo.mapStyle ?? 'strategic-dark'}
+          region={geo.region}
+          cameraMode={
+            geo.cameraMode ??
+            (geo.projection === 'world-equirectangular'
+              ? 'global-dive'
+              : 'regional')
+          }
+          keyframes={keyframes}
+          shake={scene.camera?.shake}
+          highlights={geo.highlights}
+          routes={geo.routes}
+          locations={geo.locations}
+          waterLabels={geo.waterLabels}
+          labelSolverZoom={geo.labelZoomRef}
+          kicker={scene.overlays.kicker}
+          headline={scene.overlays.title}
+          subtitle={scene.overlays.subtitle}
+          captionSource={scene.overlays.citation}
+          measurementCallout={geo.measurementCallout}
+          showNarrowestCallout={geo.showNarrowestCallout}
+          regionalRasterPath={geo.regionalRasterPath}
+          worldRasterPath={geo.worldRasterPath}
+          terrainIntensity={geo.terrainIntensity}
+          borderStyle={geo.borderStyle}
+          atmosphereIntensity={geo.atmosphereIntensity}
+          filmGrainIntensity={geo.filmGrainIntensity}
+          showHistoricalChrome={geo.showHistoricalChrome}
+        />
+
+        {showSubs ? (
+          <SubtitleCaption
+            text={scene.narration}
+            startFrame={scene.animation.subtitleStartFrame}
+          />
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
+
+  const showSubs =
+    scene.narration.trim().length > 0 && scene.overlays.showSubtitles !== false;
 
   return (
     <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
@@ -366,10 +425,12 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
       </div>
 
       {/* Bottom Narration Subtitle Bar */}
-      <SubtitleCaption
-        text={scene.narration}
-        startFrame={scene.animation.subtitleStartFrame}
-      />
+      {showSubs ? (
+        <SubtitleCaption
+          text={scene.narration}
+          startFrame={scene.animation.subtitleStartFrame}
+        />
+      ) : null}
     </AbsoluteFill>
   );
 };
@@ -409,20 +470,24 @@ export const DocumentaryEpisode: React.FC<DocumentaryEpisodeProps> = ({
   return (
     <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
       {/* Background Ambient Underscore (ducked cleanly during narration) */}
-      <Audio
-        src={staticFile(manifest.musicTrackPath)}
-        volume={(f) => {
-          const isSpeaking = manifest.scenes.some((s, idx) => {
-            const start = sceneStarts[idx] + s.audio.narrationDelayFrames;
-            const end = start + s.durationInFrames - 25;
-            return f >= start && f <= end;
-          });
-          return isSpeaking ? 0.14 : 0.34;
-        }}
-      />
+      {manifest.musicTrackPath ? (
+        <Audio
+          src={staticFile(manifest.musicTrackPath)}
+          volume={(f) => {
+            const isSpeaking = manifest.scenes.some((s, idx) => {
+              if (!s.audio) return false;
+              const start = sceneStarts[idx] + s.audio.narrationDelayFrames;
+              const end = start + s.durationInFrames - 25;
+              return f >= start && f <= end;
+            });
+            return isSpeaking ? 0.14 : 0.34;
+          }}
+        />
+      ) : null}
 
       {/* Per-Scene Synchronized Narration & SFX Tracks */}
       {manifest.scenes.map((scene, idx) => {
+        if (!scene.audio) return null;
         const sceneStart = sceneStarts[idx];
         return (
           <React.Fragment key={`audio-${scene.id}`}>

@@ -1,15 +1,40 @@
 import React, { useMemo } from 'react';
 import { AbsoluteFill, interpolate, staticFile, useCurrentFrame } from 'remotion';
-import { CameraKeyframe, CameraShakeOptions, evaluateCameraKeyframes, evaluateCameraShake } from '../../../geo/camera';
+import {
+  CameraKeyframe,
+  CameraShakeOptions,
+  evaluateCameraKeyframes,
+  evaluateCameraShake,
+} from '../../../geo/camera';
 import { MapLabelInput } from '../../../geo/labels';
-import { buildHormuzRegionalAtlas, buildWorldEquirectAtlas } from '../../../geo/regionalAtlas';
+import {
+  buildRegionalEquirectAtlas,
+  buildWorldEquirectAtlas,
+} from '../../../geo/regionalAtlas';
+import {
+  computeRegionWorldRect,
+  MapRegionConfig,
+  resolveMapRegion,
+  resolveRegionRasterPath,
+} from '../../../geo/regions';
 import { AnimatedTradeRoute } from '../AnimatedTradeRoute';
 import { CityMarker, CityMarkerVariant } from '../CityMarker';
-import { CountryHighlightLayer, CountryHighlightSpec } from '../CountryHighlightLayer';
+import {
+  CountryHighlightLayer,
+  CountryHighlightSpec,
+} from '../CountryHighlightLayer';
 import { CinematicPostLayer } from './CinematicPostLayer';
-import { FloatingMapLabels, RegionWaterLabels, RegionWaterLabelSpec } from './FloatingMapLabel';
+import {
+  FloatingMapLabels,
+  RegionWaterLabels,
+  RegionWaterLabelSpec,
+} from './FloatingMapLabel';
 import { HistoricalMapChrome } from './HistoricalMapChrome';
-import { MAP_STYLE_THEMES, MapVisualStyle } from './MapStyleThemes';
+import {
+  MAP_STYLE_THEMES,
+  MapBorderMode,
+  MapVisualStyle,
+} from './MapStyleThemes';
 
 export interface V2KeyframeSpec {
   frame: number;
@@ -41,9 +66,24 @@ export interface V2LocationSpec {
   startFrame: number;
 }
 
+export interface V2MeasurementCalloutSpec {
+  from: [number, number];
+  to: [number, number];
+  label: string;
+  startFrame?: number;
+}
+
+export interface V2BorderStyleSpec {
+  mode?: MapBorderMode;
+  color?: string;
+  width?: number;
+}
+
 export interface CinematicMapV2Props {
   styleMode: MapVisualStyle;
-  /** 'global-dive' uses world space (1..8x) and nests high-res regional raster; 'regional' locks straight to 1:10m Gulf space. */
+  /** Preset ID ('hormuz', 'taiwan-strait', 'eastern-europe', 'mediterranean') or inline MapRegionConfig. */
+  region?: string | MapRegionConfig;
+  /** 'global-dive' starts in world equirectangular and nests the high-res regional raster; 'regional' locks directly to 1:10m regional space. */
   cameraMode?: 'global-dive' | 'regional';
   keyframes: readonly V2KeyframeSpec[];
   shake?: CameraShakeOptions;
@@ -56,26 +96,31 @@ export interface CinematicMapV2Props {
   headline?: string;
   subtitle?: string;
   captionSource?: string;
+  showTitleOverlay?: boolean;
+  /** Generalized distance callout between any two [lon, lat] endpoints. */
+  measurementCallout?: V2MeasurementCalloutSpec;
+  /** Backwards-compatible Strait of Hormuz width callout flag (21 nmi / 39 km). */
   showNarrowestCallout?: boolean;
   narrowestStartFrame?: number;
+  /** Optional explicit overrides for raster paths, terrain intensity, borders, atmosphere & grain. */
+  regionalRasterPath?: string;
+  worldRasterPath?: string;
+  terrainIntensity?: number;
+  borderStyle?: V2BorderStyleSpec;
+  atmosphereIntensity?: number;
+  filmGrainIntensity?: number;
+  showHistoricalChrome?: boolean;
 }
 
-// Pixel-exact bounding rectangle of [lon 32..74E, lat 10.375..34N] inside world equirectangular 1920x960@y=60
-const HORMUZ_IN_WORLD_RECT = {
-  x: ((32 + 180) / 360) * 1920, // 1130.6667
-  y: 60 + ((90 - 34) / 180) * 960, // 358.6667
-  width: (42 / 360) * 1920, // 224.0
-  height: (23.625 / 180) * 960, // 126.0
-};
-
 /**
- * Phase 4A Cinematic Map Engine V2:
- * Supports Satellite, Dark Strategic Geopolitical, and Historical Paper styles
- * with global-to-regional equirectangular raster crossfade, floating typography,
- * film grain, atmospheric rim, and historical cartographic chrome.
+ * Phase 4A.1 Universal Cinematic Map Engine V2:
+ * Renders any geographic region from config/presets across Satellite, Dark Strategic,
+ * and Historical Paper styles with sub-pixel 1:10m vector alignment, floating stroke-halo
+ * typography, film grain, atmospheric rim, and historical coastline-only support.
  */
 export const CinematicMapV2: React.FC<CinematicMapV2Props> = ({
   styleMode,
+  region,
   cameraMode = 'regional',
   keyframes,
   shake,
@@ -88,22 +133,48 @@ export const CinematicMapV2: React.FC<CinematicMapV2Props> = ({
   headline,
   subtitle,
   captionSource,
+  showTitleOverlay = true,
+  measurementCallout,
   showNarrowestCallout = false,
   narrowestStartFrame = 60,
+  regionalRasterPath,
+  worldRasterPath,
+  terrainIntensity = 1,
+  borderStyle,
+  atmosphereIntensity = 1,
+  filmGrainIntensity = 1,
+  showHistoricalChrome,
 }) => {
   const frame = useCurrentFrame();
   const theme = MAP_STYLE_THEMES[styleMode];
+  const resolvedRegion = useMemo(() => resolveMapRegion(region), [region]);
   const isGlobalDive = cameraMode === 'global-dive';
+
+  const resolvedRegionalRaster =
+    regionalRasterPath ?? resolveRegionRasterPath(styleMode, resolvedRegion.id);
+  const resolvedWorldRaster = worldRasterPath ?? theme.worldRasterPath;
+  const regionWorldRect = useMemo(
+    () => computeRegionWorldRect(resolvedRegion.bounds),
+    [resolvedRegion]
+  );
+
+  const borderMode: MapBorderMode = borderStyle?.mode ?? theme.defaultBorderMode;
+  const borderColor = borderStyle?.color ?? theme.borderStroke;
+  const borderWidth = borderStyle?.width ?? theme.borderWidth;
+  const useHistoricalChrome = showHistoricalChrome ?? theme.showHistoricalChrome;
+  const rasterOpacity = Math.max(0, Math.min(1, terrainIntensity));
 
   const { worldAtlas, regionalAtlas, primaryAtlas } = useMemo(() => {
     const world = buildWorldEquirectAtlas();
-    const regional = buildHormuzRegionalAtlas();
+    const regional = buildRegionalEquirectAtlas(resolvedRegion, {
+      isoIds: resolvedRegion.isoIds,
+    });
     return {
       worldAtlas: world,
       regionalAtlas: regional,
       primaryAtlas: isGlobalDive ? world : regional,
     };
-  }, [isGlobalDive]);
+  }, [isGlobalDive, resolvedRegion]);
 
   const evaluatedKeyframes: CameraKeyframe[] = useMemo(
     () =>
@@ -124,7 +195,6 @@ export const CinematicMapV2: React.FC<CinematicMapV2Props> = ({
   const uiScale = 1 / Math.pow(Math.max(1, cam.zoom), 0.85);
   const strokeScale = 1 / Math.sqrt(Math.max(1, cam.zoom));
 
-  // Crossfade in crisp high-res regional raster & 1:10m coastlines smoothly as camera dives in
   const regionalBlend = isGlobalDive
     ? interpolate(cam.zoom, [2.0, 3.8], [0, 1], {
         extrapolateLeft: 'clamp',
@@ -156,20 +226,38 @@ export const CinematicMapV2: React.FC<CinematicMapV2Props> = ({
     [projectedLocations]
   );
 
-  const narrowestMeasure = useMemo(() => {
-    if (!showNarrowestCallout) return null;
-    const pNorth = primaryAtlas.projectPoint([56.35, 26.88]);
-    const pSouth = primaryAtlas.projectPoint([56.45, 26.36]);
-    if (!pNorth || !pSouth) return null;
-    return { pNorth, pSouth };
-  }, [primaryAtlas, showNarrowestCallout]);
+  const activeCallout: V2MeasurementCalloutSpec | null = useMemo(() => {
+    if (measurementCallout) return measurementCallout;
+    if (showNarrowestCallout) {
+      return {
+        from: [56.35, 26.88],
+        to: [56.45, 26.36],
+        label: '21 nmi (39 km)',
+        startFrame: narrowestStartFrame,
+      };
+    }
+    return null;
+  }, [measurementCallout, showNarrowestCallout, narrowestStartFrame]);
 
-  const narrowMix = interpolate(
-    frame,
-    [narrowestStartFrame, narrowestStartFrame + 32],
-    [0, 1],
-    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
-  );
+  const calloutMeasure = useMemo(() => {
+    if (!activeCallout) return null;
+    const pFrom = primaryAtlas.projectPoint(activeCallout.from);
+    const pTo = primaryAtlas.projectPoint(activeCallout.to);
+    if (!pFrom || !pTo) return null;
+    return { pFrom, pTo, label: activeCallout.label };
+  }, [primaryAtlas, activeCallout]);
+
+  const calloutStart = activeCallout?.startFrame ?? 60;
+  const calloutMix = activeCallout
+    ? interpolate(frame, [calloutStart, calloutStart + 32], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : 0;
+
+  const safeSlug = resolvedRegion.id.replace(/[^a-z0-9_-]/gi, '-');
+  const featherGradId = `raster-feather-${safeSlug}-${styleMode}`;
+  const featherMaskId = `raster-mask-${safeSlug}-${styleMode}`;
 
   return (
     <AbsoluteFill style={{ backgroundColor: theme.backgroundColor }}>
@@ -180,52 +268,56 @@ export const CinematicMapV2: React.FC<CinematicMapV2Props> = ({
         style={{ display: 'block', backgroundColor: theme.backgroundColor }}
       >
         <defs>
-          <radialGradient id="hormuz-raster-feather" cx="50%" cy="50%" r="50%">
+          <radialGradient id={featherGradId} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#ffffff" stopOpacity={1} />
             <stop offset="76%" stopColor="#ffffff" stopOpacity={1} />
             <stop offset="100%" stopColor="#ffffff" stopOpacity={0} />
           </radialGradient>
-          <mask id="hormuz-raster-mask" maskContentUnits="objectBoundingBox">
-            <rect x={0} y={0} width={1} height={1} fill="url(#hormuz-raster-feather)" />
+          <mask id={featherMaskId} maskContentUnits="objectBoundingBox">
+            <rect x={0} y={0} width={1} height={1} fill={`url(#${featherGradId})`} />
           </mask>
         </defs>
         <g
           transform={`translate(${960 + shakeOff.x}, ${540 + shakeOff.y}) rotate(${cam.rotationDeg + shakeOff.rotationDeg}) scale(${cam.zoom}) translate(${-cam.focusX}, ${-cam.focusY})`}
         >
           {/* Base World or Regional Shaded Relief / Satellite Raster */}
-          {isGlobalDive ? (
-            <>
-              <image
-                href={staticFile(theme.worldRasterPath)}
-                x={0}
-                y={60}
-                width={1920}
-                height={960}
-                preserveAspectRatio="none"
-              />
-              {regionalBlend > 0.01 ? (
+          {rasterOpacity > 0.005 ? (
+            isGlobalDive ? (
+              <>
                 <image
-                  href={staticFile(theme.hormuzRasterPath)}
-                  x={HORMUZ_IN_WORLD_RECT.x}
-                  y={HORMUZ_IN_WORLD_RECT.y}
-                  width={HORMUZ_IN_WORLD_RECT.width}
-                  height={HORMUZ_IN_WORLD_RECT.height}
+                  href={staticFile(resolvedWorldRaster)}
+                  x={0}
+                  y={60}
+                  width={1920}
+                  height={960}
                   preserveAspectRatio="none"
-                  opacity={regionalBlend}
-                  mask="url(#hormuz-raster-mask)"
+                  opacity={rasterOpacity}
                 />
-              ) : null}
-            </>
-          ) : (
-            <image
-              href={staticFile(theme.hormuzRasterPath)}
-              x={0}
-              y={0}
-              width={1920}
-              height={1080}
-              preserveAspectRatio="none"
-            />
-          )}
+                {regionalBlend > 0.01 ? (
+                  <image
+                    href={staticFile(resolvedRegionalRaster)}
+                    x={regionWorldRect.x}
+                    y={regionWorldRect.y}
+                    width={regionWorldRect.width}
+                    height={regionWorldRect.height}
+                    preserveAspectRatio="none"
+                    opacity={regionalBlend * rasterOpacity}
+                    mask={`url(#${featherMaskId})`}
+                  />
+                ) : null}
+              </>
+            ) : (
+              <image
+                href={staticFile(resolvedRegionalRaster)}
+                x={0}
+                y={0}
+                width={1920}
+                height={1080}
+                preserveAspectRatio="none"
+                opacity={rasterOpacity}
+              />
+            )
+          ) : null}
 
           {/* Subtle Ocean Contrast Wash */}
           <rect
@@ -238,46 +330,57 @@ export const CinematicMapV2: React.FC<CinematicMapV2Props> = ({
             pointerEvents="none"
           />
 
-          {/* Base Vector Country Borders & Highlights */}
-          {isGlobalDive ? (
-            <>
+          {/* Base Vector Borders / Highlights (respecting modern vs coastline-only historical mode) */}
+          {borderMode === 'modern' ? (
+            isGlobalDive ? (
+              <>
+                <CountryHighlightLayer
+                  countries={worldAtlas.countries}
+                  countryById={worldAtlas.countryById}
+                  highlights={highlights}
+                  zoom={cam.zoom}
+                  baseFillOpacity={theme.landBaseOpacity}
+                  baseStrokeColor={borderColor}
+                  baseStrokeWidth={borderWidth}
+                />
+                {regionalBlend > 0.05 ? (
+                  <g
+                    opacity={regionalBlend}
+                    transform={`translate(${regionWorldRect.x}, ${regionWorldRect.y}) scale(${regionWorldRect.width / 1920}, ${regionWorldRect.height / 1080})`}
+                  >
+                    <CountryHighlightLayer
+                      countries={regionalAtlas.countries}
+                      countryById={regionalAtlas.countryById}
+                      highlights={[]}
+                      zoom={cam.zoom * (1920 / regionWorldRect.width)}
+                      baseFillOpacity={0.02}
+                      baseStrokeColor={borderColor}
+                      baseStrokeWidth={borderWidth}
+                    />
+                  </g>
+                ) : null}
+              </>
+            ) : (
               <CountryHighlightLayer
-                countries={worldAtlas.countries}
-                countryById={worldAtlas.countryById}
+                countries={regionalAtlas.countries}
+                countryById={regionalAtlas.countryById}
                 highlights={highlights}
                 zoom={cam.zoom}
                 baseFillOpacity={theme.landBaseOpacity}
-                baseStrokeColor={theme.borderStroke}
-                baseStrokeWidth={theme.borderWidth}
+                baseStrokeColor={borderColor}
+                baseStrokeWidth={borderWidth}
               />
-              {regionalBlend > 0.05 ? (
-                <g
-                  opacity={regionalBlend}
-                  transform={`translate(${HORMUZ_IN_WORLD_RECT.x}, ${HORMUZ_IN_WORLD_RECT.y}) scale(${HORMUZ_IN_WORLD_RECT.width / 1920}, ${HORMUZ_IN_WORLD_RECT.height / 1080})`}
-                >
-                  <CountryHighlightLayer
-                    countries={regionalAtlas.countries}
-                    countryById={regionalAtlas.countryById}
-                    highlights={[]}
-                    zoom={cam.zoom * (1920 / HORMUZ_IN_WORLD_RECT.width)}
-                    baseFillOpacity={0.02}
-                    baseStrokeColor={theme.borderStroke}
-                    baseStrokeWidth={theme.borderWidth}
-                  />
-                </g>
-              ) : null}
-            </>
-          ) : (
-            <CountryHighlightLayer
-              countries={regionalAtlas.countries}
-              countryById={regionalAtlas.countryById}
-              highlights={highlights}
-              zoom={cam.zoom}
-              baseFillOpacity={theme.landBaseOpacity}
-              baseStrokeColor={theme.borderStroke}
-              baseStrokeWidth={theme.borderWidth}
+            )
+          ) : borderMode === 'coastline-only' ? (
+            <path
+              d={primaryAtlas.landPath}
+              fill={theme.landBaseTint}
+              fillOpacity={theme.landBaseOpacity}
+              stroke={borderColor}
+              strokeWidth={borderWidth * strokeScale}
+              strokeLinejoin="round"
             />
-          )}
+          ) : null}
 
           {/* Curved Maritime Trade Routes */}
           {routes.map((r) => (
@@ -296,21 +399,33 @@ export const CinematicMapV2: React.FC<CinematicMapV2Props> = ({
             />
           ))}
 
-          {/* Optional Narrowest Width Callout */}
-          {narrowestMeasure && narrowMix > 0.01 ? (
-            <g opacity={narrowMix}>
+          {/* Optional Distance / Chokepoint Callout */}
+          {calloutMeasure && calloutMix > 0.01 ? (
+            <g opacity={calloutMix}>
               <line
-                x1={narrowestMeasure.pNorth[0]}
-                y1={narrowestMeasure.pNorth[1]}
-                x2={narrowestMeasure.pSouth[0]}
-                y2={narrowestMeasure.pSouth[1]}
+                x1={calloutMeasure.pFrom[0]}
+                y1={calloutMeasure.pFrom[1]}
+                x2={calloutMeasure.pTo[0]}
+                y2={calloutMeasure.pTo[1]}
                 stroke={theme.accentColor}
                 strokeWidth={2.2 * strokeScale}
                 strokeDasharray={`${5 * strokeScale} ${3 * strokeScale}`}
               />
+              <circle
+                cx={calloutMeasure.pFrom[0]}
+                cy={calloutMeasure.pFrom[1]}
+                r={3.5 * uiScale}
+                fill={theme.accentColor}
+              />
+              <circle
+                cx={calloutMeasure.pTo[0]}
+                cy={calloutMeasure.pTo[1]}
+                r={3.5 * uiScale}
+                fill={theme.accentColor}
+              />
               <text
-                x={(narrowestMeasure.pNorth[0] + narrowestMeasure.pSouth[0]) / 2 + 12 * uiScale}
-                y={(narrowestMeasure.pNorth[1] + narrowestMeasure.pSouth[1]) / 2 + 4 * uiScale}
+                x={(calloutMeasure.pFrom[0] + calloutMeasure.pTo[0]) / 2 + 12 * uiScale}
+                y={(calloutMeasure.pFrom[1] + calloutMeasure.pTo[1]) / 2 + 4 * uiScale}
                 fill={theme.labelColor}
                 stroke={theme.labelHaloColor}
                 strokeWidth={4 * uiScale}
@@ -319,7 +434,7 @@ export const CinematicMapV2: React.FC<CinematicMapV2Props> = ({
                 fontSize={14 * uiScale}
                 fontWeight={700}
               >
-                21 mi (39 km)
+                {calloutMeasure.label}
               </text>
             </g>
           ) : null}
@@ -360,7 +475,7 @@ export const CinematicMapV2: React.FC<CinematicMapV2Props> = ({
       </svg>
 
       {/* Historical Cartographic Neatline & Compass Rose */}
-      {theme.showHistoricalChrome ? <HistoricalMapChrome /> : null}
+      {useHistoricalChrome ? <HistoricalMapChrome /> : null}
 
       {/* Atmospheric Rim, Vignette, Film Grain & Minimal Floating Title */}
       <CinematicPostLayer
@@ -369,6 +484,10 @@ export const CinematicMapV2: React.FC<CinematicMapV2Props> = ({
         headline={headline}
         subtitle={subtitle}
         captionSource={captionSource}
+        atmosphereIntensity={atmosphereIntensity}
+        filmGrainIntensity={filmGrainIntensity}
+        showTitleOverlay={showTitleOverlay}
+        isHistoricalLayout={useHistoricalChrome}
       />
     </AbsoluteFill>
   );

@@ -7,6 +7,32 @@ export const SceneTypeSchema = z.enum([
   'data-briefing',
   'bypass-pipelines',
   'analyst-outro',
+  'cinematic-map-v2',
+]);
+
+export const MapStyleSchema = z.enum([
+  'satellite',
+  'strategic-dark',
+  'historical-paper',
+]);
+
+export const GeoBoundingBoxSchema = z.object({
+  minLon: z.number(),
+  maxLon: z.number(),
+  minLat: z.number(),
+  maxLat: z.number(),
+});
+
+export const MapRegionSpecSchema = z.union([
+  z.string(),
+  z.object({
+    id: z.string(),
+    name: z.string().optional(),
+    bounds: GeoBoundingBoxSchema,
+    defaultCenter: z.tuple([z.number(), z.number()]).optional(),
+    defaultZoom: z.number().positive().optional(),
+    isoIds: z.array(z.string()).optional(),
+  }),
 ]);
 
 export const CountryHighlightSpecSchema = z.object({
@@ -62,6 +88,29 @@ export const MapLocationSpecSchema = z.object({
   startFrame: z.number().int().min(0),
 });
 
+export const WaterLabelSpecSchema = z.object({
+  id: z.string(),
+  text: z.string(),
+  coordinates: z.tuple([z.number(), z.number()]),
+  angleDeg: z.number().optional(),
+  fontSize: z.number().positive().optional(),
+  startFrame: z.number().int().min(0).optional(),
+  kind: z.enum(['water', 'terrain']).optional(),
+});
+
+export const MeasurementCalloutSpecSchema = z.object({
+  from: z.tuple([z.number(), z.number()]),
+  to: z.tuple([z.number(), z.number()]),
+  label: z.string(),
+  startFrame: z.number().int().min(0).optional(),
+});
+
+export const BorderStyleSpecSchema = z.object({
+  mode: z.enum(['modern', 'coastline-only', 'none']).optional(),
+  color: z.string().optional(),
+  width: z.number().positive().optional(),
+});
+
 export const CameraKeyframeSpecSchema = z.object({
   frame: z.number().int().min(0),
   lonLat: z.tuple([z.number(), z.number()]),
@@ -69,28 +118,59 @@ export const CameraKeyframeSpecSchema = z.object({
   rotationDeg: z.number().optional(),
 });
 
-export const CameraSpecSchema = z.object({
-  keyframes: z.array(CameraKeyframeSpecSchema).min(1),
-  shake: z
-    .object({
-      startFrame: z.number().int().min(0),
-      durationFrames: z.number().int().positive(),
-      intensity: z.number().positive(),
-      mode: z.enum(['subtle', 'impact', 'handheld']),
-    })
-    .optional(),
+export const CameraTargetSchema = z.object({
+  lonLat: z.tuple([z.number(), z.number()]),
+  zoom: z.number().positive(),
+  rotationDeg: z.number().optional(),
 });
 
+export const CameraSpecSchema = z
+  .object({
+    keyframes: z.array(CameraKeyframeSpecSchema).min(1).optional(),
+    start: CameraTargetSchema.optional(),
+    destination: CameraTargetSchema.optional(),
+    shake: z
+      .object({
+        startFrame: z.number().int().min(0),
+        durationFrames: z.number().int().positive(),
+        intensity: z.number().positive(),
+        mode: z.enum(['subtle', 'impact', 'handheld']),
+      })
+      .optional(),
+  })
+  .refine(
+    (cam) =>
+      (cam.keyframes && cam.keyframes.length >= 1) ||
+      (Boolean(cam.start) && Boolean(cam.destination)),
+    {
+      message: 'CameraSpec requires either keyframes or both start and destination.',
+    }
+  );
+
 export const GeoSceneSpecSchema = z.object({
-  projection: z.enum(['world-equirectangular', 'hormuz-regional']),
+  projection: z
+    .enum(['world-equirectangular', 'hormuz-regional', 'regional-equirectangular'])
+    .default('regional-equirectangular'),
+  mapStyle: MapStyleSchema.optional(),
+  cameraMode: z.enum(['global-dive', 'regional']).optional(),
+  region: MapRegionSpecSchema.optional(),
   terrainAssetPath: z.string().optional(),
+  regionalRasterPath: z.string().optional(),
+  worldRasterPath: z.string().optional(),
+  terrainIntensity: z.number().min(0).max(1).optional(),
+  borderStyle: BorderStyleSpecSchema.optional(),
+  atmosphereIntensity: z.number().min(0).max(2).optional(),
+  filmGrainIntensity: z.number().min(0).max(3).optional(),
+  showHistoricalChrome: z.boolean().optional(),
   showShippingLanes: z.boolean().optional(),
   showNarrowestCallout: z.boolean().optional(),
+  measurementCallout: MeasurementCalloutSpecSchema.optional(),
   highlights: z.array(CountryHighlightSpecSchema).default([]),
   routes: z.array(TradeRouteSpecSchema).default([]),
   vessels: z.array(VesselSpecSchema).default([]),
   infrastructure: z.array(InfrastructureMarkerSpecSchema).default([]),
   locations: z.array(MapLocationSpecSchema).default([]),
+  waterLabels: z.array(WaterLabelSpecSchema).default([]),
   labelZoomRef: z.number().positive().default(1.4),
 });
 
@@ -118,6 +198,7 @@ export const OverlaySpecSchema = z.object({
   metricValue: z.string().optional(),
   accent: z.enum(['gold', 'conflict']).default('gold'),
   citation: z.string(),
+  showSubtitles: z.boolean().optional(),
 });
 
 export const DataBriefingSpecSchema = z.object({
@@ -164,7 +245,7 @@ export const EpisodeSceneSchema = z.object({
   startSeconds: z.number().min(0),
   durationSeconds: z.number().positive(),
   durationInFrames: z.number().int().positive(),
-  narration: z.string().min(1),
+  narration: z.string().default(''),
   sceneType: SceneTypeSchema,
   geo: GeoSceneSpecSchema.optional(),
   camera: CameraSpecSchema.optional(),
@@ -178,7 +259,7 @@ export const EpisodeSceneSchema = z.object({
   dataBriefing: DataBriefingSpecSchema.optional(),
   assets: z.array(z.string()).min(1),
   overlays: OverlaySpecSchema,
-  audio: AudioSpecSchema,
+  audio: AudioSpecSchema.optional(),
   sources: z.array(z.string()).min(1),
   transitionOut: TransitionSpecSchema.optional(),
 });
@@ -189,12 +270,43 @@ export const EpisodeManifestSchema = z.object({
   fps: z.number().int().positive(),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  musicTrackPath: z.string(),
+  musicTrackPath: z.string().optional(),
   scenes: z.array(EpisodeSceneSchema).min(1),
 });
 
+export type CameraKeyframeSpec = z.infer<typeof CameraKeyframeSpecSchema>;
 export type EpisodeScene = z.infer<typeof EpisodeSceneSchema>;
 export type EpisodeManifest = z.infer<typeof EpisodeManifestSchema>;
+
+/**
+ * Resolves either explicit keyframes[] or simplified { start, destination } camera targets
+ * into timeline keyframes across the scene duration.
+ */
+export function resolveSceneCameraKeyframes(
+  camera: EpisodeScene['camera'],
+  durationInFrames: number
+): CameraKeyframeSpec[] {
+  if (camera?.keyframes && camera.keyframes.length > 0) {
+    return camera.keyframes;
+  }
+  if (camera?.start && camera?.destination) {
+    return [
+      {
+        frame: 0,
+        lonLat: camera.start.lonLat,
+        zoom: camera.start.zoom,
+        rotationDeg: camera.start.rotationDeg ?? 0,
+      },
+      {
+        frame: Math.max(1, durationInFrames - 1),
+        lonLat: camera.destination.lonLat,
+        zoom: camera.destination.zoom,
+        rotationDeg: camera.destination.rotationDeg ?? 0,
+      },
+    ];
+  }
+  return [{ frame: 0, lonLat: [0, 0], zoom: 1, rotationDeg: 0 }];
+}
 
 export function computeEpisodeDurationFrames(manifest: EpisodeManifest): number {
   const totalSceneFrames = manifest.scenes.reduce(

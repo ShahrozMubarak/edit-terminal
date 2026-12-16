@@ -225,7 +225,7 @@ export const RegionalTerrainMap: React.FC<RegionalTerrainMapProps> = ({ scene })
               />
             ))}
 
-            {/* Narrowest Point Measurement Callout (21 miles / 39 km) */}
+            {/* Narrowest Point Measurement Callout (21 nautical miles / 39 km) */}
             {narrowestMeasure && narrowMix > 0.01 ? (
               <g opacity={narrowMix}>
                 <line
@@ -260,7 +260,7 @@ export const RegionalTerrainMap: React.FC<RegionalTerrainMapProps> = ({ scene })
                   <rect
                     x={0}
                     y={-15}
-                    width={182}
+                    width={196}
                     height={30}
                     rx={4}
                     fill={BRAND.colors.secondaryBackground}
@@ -269,7 +269,7 @@ export const RegionalTerrainMap: React.FC<RegionalTerrainMapProps> = ({ scene })
                     strokeWidth={1.3}
                   />
                   <text
-                    x={91}
+                    x={98}
                     y={5}
                     textAnchor="middle"
                     fill={BRAND.colors.primaryText}
@@ -277,7 +277,7 @@ export const RegionalTerrainMap: React.FC<RegionalTerrainMapProps> = ({ scene })
                     fontSize={13}
                     fontWeight={700}
                   >
-                    21 mi (39 km) WIDE
+                    21 nmi (39 km) WIDE
                   </text>
                 </g>
               </g>

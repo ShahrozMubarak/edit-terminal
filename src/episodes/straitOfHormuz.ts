@@ -122,7 +122,7 @@ export const STRAIT_OF_HORMUZ_MANIFEST: EpisodeManifest =
         durationSeconds: 11.0,
         durationInFrames: 330,
         narration:
-          'At its narrowest point, the Strait of Hormuz measures 21 miles (39 km) wide—with shipping lanes just 2 miles across in each direction.',
+          'At its narrowest point, the Strait of Hormuz measures 21 nautical miles (39 km) wide—with shipping lanes just 2 nautical miles across in each direction.',
         sceneType: 'regional-corridor',
         geo: {
           projection: 'hormuz-regional',
@@ -193,11 +193,11 @@ export const STRAIT_OF_HORMUZ_MANIFEST: EpisodeManifest =
         animation: { parallaxFactor: 0.14, subtitleStartFrame: 8 },
         assets: ['natural-earth-hormuz-relief-50m', 'natural-earth-countries-10m', 'hormuz-sfx-cues'],
         overlays: {
-          title: '21 Miles Wide · Dual 2-Mile Shipping Lanes',
+          title: '21 Nautical Miles Wide · Dual 2-nmi Lanes',
           lowerThirdTag: 'TRAFFIC SEPARATION SCHEME',
-          lowerThirdTitle: '2-Mile Inbound & Outbound Lanes · 2-Mile Buffer Zone',
+          lowerThirdTitle: '2-nmi Inbound & Outbound Lanes · 2-nmi Buffer Zone',
           metricLabel: 'NARROWEST WIDTH',
-          metricValue: '21 mi / 39 km',
+          metricValue: '21 nmi / 39 km',
           accent: 'conflict',
           citation: 'Source: EIA Strait of Hormuz Chokepoint Brief · Natural Earth 1:10m',
         },

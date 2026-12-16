@@ -7,6 +7,10 @@ import {
 import { GeoStudioDemo } from './compositions/GeoStudioDemo';
 import { MAP_SHOWCASE_META, MapShowcase } from './compositions/MapShowcase';
 import { STRAIT_OF_HORMUZ_MANIFEST } from './episodes/straitOfHormuz';
+import {
+  WORLD_REGIONS_SHOWCASE_FRAMES,
+  WORLD_REGIONS_SHOWCASE_MANIFEST,
+} from './episodes/worldRegionsShowcase';
 import { computeEpisodeDurationFrames } from './schemas/episode';
 import {
   CAMERA_DEPTH_SHOWCASE_META,
@@ -108,6 +112,16 @@ export const RemotionRoot: React.FC = () => {
           fps={MAP_V2_STYLE_PREVIEW_META.fps}
           width={MAP_V2_STYLE_PREVIEW_META.width}
           height={MAP_V2_STYLE_PREVIEW_META.height}
+        />
+        <Composition
+          id="WorldRegionsMapShowcase"
+          component={DocumentaryEpisode}
+          durationInFrames={WORLD_REGIONS_SHOWCASE_FRAMES}
+          fps={WORLD_REGIONS_SHOWCASE_MANIFEST.fps}
+          width={WORLD_REGIONS_SHOWCASE_MANIFEST.width}
+          height={WORLD_REGIONS_SHOWCASE_MANIFEST.height}
+          schema={DocumentaryEpisodePropsSchema}
+          defaultProps={{ manifest: WORLD_REGIONS_SHOWCASE_MANIFEST }}
         />
       </Folder>
 

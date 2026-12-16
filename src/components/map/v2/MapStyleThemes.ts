@@ -1,10 +1,13 @@
 import { BRAND } from '../../../theme/brand';
 
 export type MapVisualStyle = 'satellite' | 'strategic-dark' | 'historical-paper';
+export type MapBorderMode = 'modern' | 'coastline-only' | 'none';
 
 export interface MapStyleTheme {
   id: MapVisualStyle;
   label: string;
+  rasterPrefix: 'satellite' | 'strategic' | 'parchment';
+  defaultBorderMode: MapBorderMode;
   worldRasterPath: string;
   hormuzRasterPath: string;
   backgroundColor: string;
@@ -39,6 +42,8 @@ export const MAP_STYLE_THEMES: Record<MapVisualStyle, MapStyleTheme> = {
   satellite: {
     id: 'satellite',
     label: 'Cinematic Satellite',
+    rasterPrefix: 'satellite',
+    defaultBorderMode: 'modern',
     worldRasterPath: 'maps/v2/satellite-world.jpg',
     hormuzRasterPath: 'maps/v2/satellite-hormuz.jpg',
     backgroundColor: '#06111E',
@@ -71,6 +76,8 @@ export const MAP_STYLE_THEMES: Record<MapVisualStyle, MapStyleTheme> = {
   'strategic-dark': {
     id: 'strategic-dark',
     label: 'Dark Strategic Geopolitical',
+    rasterPrefix: 'strategic',
+    defaultBorderMode: 'modern',
     worldRasterPath: 'maps/v2/strategic-world.jpg',
     hormuzRasterPath: 'maps/v2/strategic-hormuz.jpg',
     backgroundColor: BRAND.colors.background,
@@ -103,6 +110,8 @@ export const MAP_STYLE_THEMES: Record<MapVisualStyle, MapStyleTheme> = {
   'historical-paper': {
     id: 'historical-paper',
     label: 'Historical Cartographic Paper',
+    rasterPrefix: 'parchment',
+    defaultBorderMode: 'coastline-only',
     worldRasterPath: 'maps/v2/parchment-world.jpg',
     hormuzRasterPath: 'maps/v2/parchment-hormuz.jpg',
     backgroundColor: '#D6C4A4',

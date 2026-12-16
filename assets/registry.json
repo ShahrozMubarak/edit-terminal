@@ -187,6 +187,105 @@
       "commercialUse": true,
       "attribution": "Original GeoStudio procedural grain texture",
       "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-satellite-taiwan-strait",
+      "type": "raster-satellite",
+      "localPath": "public/maps/v2/satellite-taiwan-strait.jpg",
+      "sourceUrl": "https://visibleearth.nasa.gov/images/73909/december-blue-marble-next-generation-w-topography-and-bathymetry",
+      "upstreamData": "NASA Blue Marble 4K + Natural Earth 50m Relief crop 109..133E x 17.75..31.25N (1920x1080)",
+      "license": "Public Domain (NASA Visible Earth / Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Imagery: NASA Visible Earth · Terrain: Natural Earth (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-strategic-taiwan-strait",
+      "type": "raster-terrain",
+      "localPath": "public/maps/v2/strategic-taiwan-strait.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief dark-geopolitical crop 109..133E x 17.75..31.25N (1920x1080)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-parchment-taiwan-strait",
+      "type": "raster-terrain",
+      "localPath": "public/maps/v2/parchment-taiwan-strait.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief parchment crop 109..133E x 17.75..31.25N (1920x1080)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-satellite-eastern-europe",
+      "type": "raster-satellite",
+      "localPath": "public/maps/v2/satellite-eastern-europe.jpg",
+      "sourceUrl": "https://visibleearth.nasa.gov/images/73909/december-blue-marble-next-generation-w-topography-and-bathymetry",
+      "upstreamData": "NASA Blue Marble 4K + Natural Earth 50m Relief crop 8..44E x 39.375..59.625N (1920x1080)",
+      "license": "Public Domain (NASA Visible Earth / Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Imagery: NASA Visible Earth · Terrain: Natural Earth (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-strategic-eastern-europe",
+      "type": "raster-terrain",
+      "localPath": "public/maps/v2/strategic-eastern-europe.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief dark-geopolitical crop 8..44E x 39.375..59.625N (1920x1080)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-parchment-eastern-europe",
+      "type": "raster-terrain",
+      "localPath": "public/maps/v2/parchment-eastern-europe.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief parchment crop 8..44E x 39.375..59.625N (1920x1080)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-satellite-mediterranean",
+      "type": "raster-satellite",
+      "localPath": "public/maps/v2/satellite-mediterranean.jpg",
+      "sourceUrl": "https://visibleearth.nasa.gov/images/73909/december-blue-marble-next-generation-w-topography-and-bathymetry",
+      "upstreamData": "NASA Blue Marble 4K + Natural Earth 50m Relief crop -8..40E x 24..51N (1920x1080)",
+      "license": "Public Domain (NASA Visible Earth / Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Imagery: NASA Visible Earth · Terrain: Natural Earth (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-strategic-mediterranean",
+      "type": "raster-terrain",
+      "localPath": "public/maps/v2/strategic-mediterranean.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief dark-geopolitical crop -8..40E x 24..51N (1920x1080)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "map-v2-parchment-mediterranean",
+      "type": "raster-terrain",
+      "localPath": "public/maps/v2/parchment-mediterranean.jpg",
+      "sourceUrl": "https://naciscdn.org/naturalearth/50m/raster/GRAY_50M_SR_W.zip",
+      "upstreamData": "Natural Earth 50m Shaded Relief parchment crop -8..40E x 24..51N (1920x1080)",
+      "license": "Public Domain (Natural Earth)",
+      "commercialUse": true,
+      "attribution": "Terrain relief: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-17"
     }
   ]
 }

@@ -33,8 +33,8 @@ export const MAP_V2_SCENE_DURATIONS = {
 const HORMUZ_INBOUND_ROUTE: readonly [number, number][] = [
 	[50.15, 26.64],
 	[52.15, 26.42],
-	[54.45, 26.04],
-	[56.25, 26.52],
+	[54.45, 26.08],
+	[56.25, 26.60],
 	[57.75, 25.25],
 	[59.85, 24.35],
 ];
@@ -42,9 +42,9 @@ const HORMUZ_INBOUND_ROUTE: readonly [number, number][] = [
 const HORMUZ_OUTBOUND_ROUTE: readonly [number, number][] = [
 	[59.45, 24.08],
 	[57.45, 25.08],
-	[56.25, 26.36],
-	[54.65, 25.82],
-	[52.65, 25.62],
+	[56.25, 26.46],
+	[54.65, 25.88],
+	[52.65, 25.68],
 ];
 
 const HISTORICAL_MARITIME_ROUTE: readonly [number, number][] = [
@@ -220,11 +220,15 @@ export const MapV2StrategicDark: React.FC = () => {
 			]}
 			labelSolverZoom={2.0}
 			kicker="STYLE 02 — STRATEGIC GEOPOLITICAL"
-			headline="21 Miles of Global Leverage"
-			subtitle="Dual tanker lanes flanked by rival coastlines"
+			headline="21 Nautical Miles of Leverage"
+			subtitle="Dual TSS tanker lanes (~39 km strait at narrowest point)"
 			captionSource="Vectors: Natural Earth 1:10m · Elevation: 50m Shaded Relief"
-			showNarrowestCallout
-			narrowestStartFrame={55}
+			measurementCallout={{
+				from: [56.35, 26.88],
+				to: [56.45, 26.36],
+				label: '21 nmi (39 km)',
+				startFrame: 55,
+			}}
 		/>
 	);
 };
@@ -233,16 +237,14 @@ export const MapV2HistoricalPaper: React.FC = () => {
 	return (
 		<CinematicMapV2
 			styleMode="historical-paper"
+			region="hormuz"
 			cameraMode="regional"
+			borderStyle={{mode: 'coastline-only'}}
 			keyframes={[
 				{frame: 0, lonLat: [55.2, 25.8], zoom: 1.25},
 				{frame: 150, lonLat: [56.15, 26.2], zoom: 1.55},
 			]}
-			highlights={[
-				{isoId: '364', color: '#8C3B32', startFrame: 12, borderDrawFrames: 36, fillOpacity: 0.24},
-				{isoId: '512', color: '#9C7332', startFrame: 22, borderDrawFrames: 32, fillOpacity: 0.24},
-				{isoId: '682', color: '#7D6A4E', startFrame: 28, borderDrawFrames: 28, fillOpacity: 0.14},
-			]}
+			highlights={[]}
 			routes={[
 				{
 					id: 'hist-trade-lane',
@@ -287,8 +289,8 @@ export const MapV2HistoricalPaper: React.FC = () => {
 			labelSolverZoom={1.35}
 			kicker="STYLE 03 — HISTORICAL ARCHIVAL"
 			headline="The Ancient Maritime Gateway"
-			subtitle="Cartographic parchment & engraved coastal borders"
-			captionSource="Archival Chart Projection · Public Domain Base Relief"
+			subtitle="Cartographic parchment & engraved physical coastlines"
+			captionSource="Physical Coastlines (Modern Borders Omitted) · Natural Earth"
 		/>
 	);
 };

@@ -10,6 +10,10 @@ export interface CinematicPostLayerProps {
   subtitle?: string;
   captionSource?: string;
   enterFrame?: number;
+  atmosphereIntensity?: number;
+  filmGrainIntensity?: number;
+  showTitleOverlay?: boolean;
+  isHistoricalLayout?: boolean;
 }
 
 /**
@@ -23,6 +27,10 @@ export const CinematicPostLayer: React.FC<CinematicPostLayerProps> = ({
   subtitle,
   captionSource,
   enterFrame = 8,
+  atmosphereIntensity = 1,
+  filmGrainIntensity = 1,
+  showTitleOverlay = true,
+  isHistoricalLayout,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -48,26 +56,34 @@ export const CinematicPostLayer: React.FC<CinematicPostLayerProps> = ({
     }
   );
 
+  const useHistoricalPadding = isHistoricalLayout ?? theme.showHistoricalChrome;
+  const atmoMult = Math.max(0, Math.min(2, atmosphereIntensity));
+  const grainOpacity = Math.max(0, Math.min(0.4, theme.grainOpacity * filmGrainIntensity));
+
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
       {/* Subtle Atmospheric Rim / Edge Haze */}
-      <AbsoluteFill
-        style={{
-          background: `radial-gradient(ellipse at 54% 46%, rgba(0,0,0,0) 48%, ${theme.atmosphereColor} 100%)`,
-          opacity: theme.atmosphereOpacity,
-        }}
-      />
+      {atmoMult > 0 ? (
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(ellipse at 54% 46%, rgba(0,0,0,0) 48%, ${theme.atmosphereColor} 100%)`,
+            opacity: Math.min(1, theme.atmosphereOpacity * atmoMult),
+          }}
+        />
+      ) : null}
 
       {/* Controlled Documentary Vignette */}
-      <AbsoluteFill
-        style={{
-          background: `radial-gradient(circle at 50% 48%, rgba(0,0,0,0) 50%, ${theme.vignetteColor} 100%)`,
-          opacity: theme.vignetteOpacity,
-        }}
-      />
+      {atmoMult > 0 ? (
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(circle at 50% 48%, rgba(0,0,0,0) 50%, ${theme.vignetteColor} 100%)`,
+            opacity: Math.min(1, theme.vignetteOpacity * (0.4 + 0.6 * atmoMult)),
+          }}
+        />
+      ) : null}
 
       {/* Soft Corner Gradient Scrim behind Floating Typography (NO boxy panel!) */}
-      {headline ? (
+      {showTitleOverlay && headline ? (
         <div
           style={{
             position: 'absolute',
@@ -82,12 +98,12 @@ export const CinematicPostLayer: React.FC<CinematicPostLayerProps> = ({
       ) : null}
 
       {/* Minimal Floating Documentary Title */}
-      {headline ? (
+      {showTitleOverlay && headline ? (
         <div
           style={{
             position: 'absolute',
-            left: theme.showHistoricalChrome ? 88 : BRAND.layout.safeX,
-            top: theme.showHistoricalChrome ? 76 : BRAND.layout.safeY,
+            left: useHistoricalPadding ? 88 : BRAND.layout.safeX,
+            top: useHistoricalPadding ? 76 : BRAND.layout.safeY,
             maxWidth: 740,
             opacity: titleSpring,
             transform: `translateY(${interpolate(titleSpring, [0, 1], [14, 0])}px)`,
@@ -158,8 +174,8 @@ export const CinematicPostLayer: React.FC<CinematicPostLayerProps> = ({
         <div
           style={{
             position: 'absolute',
-            left: theme.showHistoricalChrome ? 88 : BRAND.layout.safeX,
-            bottom: theme.showHistoricalChrome ? 54 : 36,
+            left: useHistoricalPadding ? 88 : BRAND.layout.safeX,
+            bottom: useHistoricalPadding ? 54 : 36,
             fontFamily: BRAND.fonts.mono,
             fontSize: 13,
             letterSpacing: '0.06em',
@@ -172,15 +188,17 @@ export const CinematicPostLayer: React.FC<CinematicPostLayerProps> = ({
       ) : null}
 
       {/* Deterministic Film Grain Overlay */}
-      <AbsoluteFill
-        style={{
-          backgroundImage: `url(${staticFile('maps/v2/film-grain-tile.png')})`,
-          backgroundRepeat: 'repeat',
-          backgroundPosition: `${grainX}px ${grainY}px`,
-          opacity: theme.grainOpacity,
-          mixBlendMode: 'overlay',
-        }}
-      />
+      {grainOpacity > 0.002 ? (
+        <AbsoluteFill
+          style={{
+            backgroundImage: `url(${staticFile('maps/v2/film-grain-tile.png')})`,
+            backgroundRepeat: 'repeat',
+            backgroundPosition: `${grainX}px ${grainY}px`,
+            opacity: grainOpacity,
+            mixBlendMode: 'overlay',
+          }}
+        />
+      ) : null}
     </AbsoluteFill>
   );
 };
