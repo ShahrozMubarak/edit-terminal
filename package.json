@@ -5,8 +5,9 @@
   "description": "GeoStudio — AI-assisted code-based geopolitical and historical documentary video production environment",
   "scripts": {
     "studio": "remotion studio",
-    "render:demo": "remotion render GeoStudioDemo out/geostudio-demo-1080p.mp4 --concurrency=2",
-    "render:preview": "remotion render GeoStudioDemo out/geostudio-demo-preview-720p.mp4 --scale=0.6667 --crf=28 --concurrency=2",
+    "render:demo": "node scripts/render-video.mjs GeoStudioDemo out/geostudio-demo-1080p.mp4 --crf=18 --concurrency=2",
+    "render:preview": "node scripts/render-video.mjs GeoStudioDemo out/geostudio-demo-preview-720p.mp4 --scale=0.6667 --crf=28 --concurrency=2",
+    "probe": "node scripts/probe-video.mjs",
     "still:demo": "remotion still GeoStudioDemo",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -22,13 +23,15 @@
     "remotion": "4.0.550",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2",
-    "zod": "^3.24.2"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/d3-geo": "^3.1.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@types/topojson-client": "^3.1.5",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
     "typescript": "^5.7.3",
     "vitest": "^3.0.9"
   }
