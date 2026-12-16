@@ -13,3 +13,4 @@
 - `npm run typecheck`: Passed (0 errors).
 - `npm run app:build`: Built `dist-app/` cleanly in `7.57s`.
 - `npm test`: **56 / 56 passed** across 15 test files (including `tests/render-queue-6d.test.ts` proving post-submission edit isolation, cancel/retry from immutable snapshot, and restart recovery to `interrupted`).
+

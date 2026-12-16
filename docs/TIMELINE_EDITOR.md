@@ -7,3 +7,4 @@ The Timeline tab (`app/components/TimelineAndQueuePanel.tsx`) renders directly f
 - **Video Scenes Track**: Proportional scene blocks aligned to exact `sceneStarts[idx] / fps`; clicking any block selects the scene and seeks the Remotion `<Player>` to its start frame.
 - **Audio / Voiceover Track**: Displays scene-linked voiceover clips aligned with the authoritative `audioPlan`.
 - **Captions Track & Overlap Warnings**: Displays compiled SRT/VTT caption cues and surfaces explicit overlap warnings whenever `cue[i].startSeconds < cue[i-1].endSeconds`.
+

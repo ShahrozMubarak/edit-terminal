@@ -16,4 +16,5 @@
 - **Phase 6A Local App Foundation (`bd71402`)**: Built localhost server (`server/geostudio-server.mjs`) + Vite React UI (`app/`) with Remotion `<Player>`, `npm run app`.
 - **Phase 6B Workspace & Agent Handoff (`fe24464`)**: Added Storyboard CRUD/Lock/Split/Merge/Undo/Redo, Script/Sources, FFmpeg 96-bin waveforms + SRT/VTT import, Agent Handoff & Proposal diff/apply.
 - **Phase 6C Visual Editors & Asset Packs (`6ce2498`)**: Added contextual editors, Safe-Margin overlay, Asset Registry, validated Pack Import, Replace/Rollback, reusable templates.
-- **Phase 6D Timeline & Render Queue (2026-12-17)**: Built multi-track Timeline + persistent sequential Render Queue (`server/render-queue.mjs`, immutable snapshots, `interrupted` recovery, cancel/retry, `ffprobe`), 56/56 tests; advancing to Phase 6E.
+- **Phase 6D Timeline & Render Queue (`6e96f3c`)**: Built multi-track Timeline + persistent sequential Render Queue (`server/render-queue.mjs`, immutable snapshots, `interrupted` recovery, cancel/retry).
+- **Phase 6E Production Validation (`v0.6.0-beta.1`, 2026-12-17)**: Delivered `PRODUCTION_READINESS_AUDIT.md`, `GPT_ASSET_GENERATION_BRIEF.md`, verified 720p+1080p H.264+AAC pipeline renders (`29.3 MB`), 56/56 tests, 17/17 skills; next: Phase 7A.

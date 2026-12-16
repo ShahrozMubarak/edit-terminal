@@ -21,10 +21,10 @@
 | Phase 6A: Local Application Foundation | Complete & Verified | `@remotion/player@4.0.550` + Vite React UI (`app/`), localhost Node API (`server/geostudio-server.mjs`) with atomic saves, recoverable revisions, `409` optimistic conflict detection, `npm run app`. Commit `bd71402`. |
 | Phase 6B: Script, Audio, Storyboard & Agent Workspace | Complete & Verified | Storyboard CRUD + Lock/Split/Merge/Undo/Redo, Script & Sources Ledger (`script.original.md` preserved), real FFmpeg 96-bin waveform cache + SRT/VTT import, Agent Handoff export + validated Proposal diff/apply. Commit `fe24464`. |
 | Phase 6C: Visual Editors, Asset Manager & Themes | Complete & Verified | Contextual Map/Earth/Cartoon/Archival/Graphics & Transition editors, Safe-Margin overlay, searchable Asset Registry, validated Pack Import (SVG sanitization, font license check), Asset Replace/Rollback, reusable data-only scene templates. Commit `6ce2498`. |
-| Phase 6D: Timeline, Audio, Render Queue & Export | Complete & Verified | Multi-track Timeline (Video/Audio/Captions with overlap warnings & zoom), persistent sequential Render Queue (`server/render-queue.mjs`) with immutable snapshots, crash-restart `interrupted` recovery, safe `SIGTERM` cancel (`.incomplete`), snapshot retry, and `ffprobe` verification. |
-| Automated Tests & Visual QA | Complete | 56/56 Vitest tests (`15` files), `tsc --noEmit` clean, `app:build` clean |
+| Phase 6D: Timeline, Audio, Render Queue & Export | Complete & Verified | Multi-track Timeline (Video/Audio/Captions with overlap warnings & zoom), persistent sequential Render Queue (`server/render-queue.mjs`) with immutable snapshots, crash-restart `interrupted` recovery, safe `SIGTERM` cancel (`.incomplete`), snapshot retry, and `ffprobe` verification. Commit `6e96f3c`. |
+| Phase 6E: Integration, Reliability & Production Validation | Complete & Verified | `docs/PRODUCTION_READINESS_AUDIT.md`, `docs/GPT_ASSET_GENERATION_BRIEF.md`, verified 720p (`1.47 MB`) + 1080p (`29.3 MB`, `3m13s`) H.264+AAC renders, 56/56 tests, 17/17 skills, local tag `v0.6.0-beta.1`. |
+| Automated Tests & Visual QA | Complete | 56/56 Vitest tests (`15` files), `tsc --noEmit` clean, `app:build` clean, `validate:skills` clean |
 
 ## Next Milestones
 
-1. **In progress**: Phase 6E (Production Readiness Audit, GPT Asset Generation Brief & Beta Validation) — tracked in `docs/ROADMAP_PROGRESS.md`.
-2. Subsequent stages: Phase 7A–7D (Visual Identity & Asset Handoff/Integration) -> Phase 8A–8B (Full Documentary & Batch).
+1. **Next up**: Phase 7A (Visual Identity, Hand-Drawn Spec & `handoffs/phase7/` Package) -> Phase 7B–7D -> Phase 8A–8B. Tracked in `docs/ROADMAP_PROGRESS.md`.

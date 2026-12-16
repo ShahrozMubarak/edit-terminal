@@ -92,16 +92,24 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Visual/audio review: Live Chrome screenshot pending remote debugging enablement.
 - Known limitations: Sequential single-job execution by default (`--concurrency=2` for 16 GB RAM).
 - External dependency, if any: None.
-- Implementation commit: Recorded in next ledger update after Phase 6D commit.
+- Implementation commit: `6e96f3c` (`feat(timeline-queue-6d): add multi-track timeline, persistent render queue with immutable snapshots, and restart recovery`).
 - Next action: Begin Stage 6E — Integration, reliability and production validation.
 
 ## Stage 6E — Integration, reliability and production validation
-- Status: `in_progress`
-- Next action: Begin after Stage 6D checkpoint.
+- Status: `verified`
+- Required deliverables completed: `docs/PRODUCTION_READINESS_AUDIT.md`, `docs/GPT_ASSET_GENERATION_BRIEF.md`, `docs/stages/phase-6e.md`, verified 720p + 1080p master pair for `mediterranean-brief-demo` (H.264 + AAC 48 kHz stereo, zero clipping), full release gate (`typecheck`, `app:build`, `56/56` tests, `17/17` skills), local tag `v0.6.0-beta.1`.
+- Remaining required work: None for software beta gate; live Chrome interactive screenshot remains pending Chrome remote debugging.
+- Validation commands and results: `npm run typecheck` (0 errors); `npm run app:build` (`6.76s`); `npm test` (56/56 passed across 15 files); `npm run validate:skills` (17/17 passed); `npm run geostudio -- qa mediterranean-brief-demo` (both 720p & 1080p verified).
+- Rendered evidence: `projects/mediterranean-brief-demo/out/mediterranean-brief-demo-1080p.mp4` (`1920x1080`, H.264 `yuv420p` 30 fps + AAC 48 kHz stereo, `24.93s`, `29.3 MB`, `3m13s`, `maxVolumeDb: -3.9 dB`) + 720p review (`1.47 MB`).
+- Visual/audio review: Audio measured via `volumedetect` (`-20.3 dB` mean, `-3.9 dB` peak, no clipping); Phase 4A–5 stills visually inspected; live Chrome UI screenshot pending remote debugging.
+- Known limitations: Tested on Intel Mac `Darwin 22.6.0` only (Windows untested); peak RAM unmeasured; uses placeholder geometric cartoon art and provisional macOS TTS until Phases 7–8.
+- External dependency, if any: Owner-supplied caricature reference images (`image.webp`, `image(1).webp`, `image(3).webp`..`image(8).webp`) and external art generation (ChatGPT Work / Nano Banana) for Phase 7B–7D.
+- Implementation commit: Recorded in next ledger update after Phase 6E commit (`v0.6.0-beta.1`).
+- Next action: Begin Stage 7A — Visual identity and asset production specification (and prepare `handoffs/phase7/`).
 
 ## Stage 7A — Visual identity and asset production specification
 - Status: `pending`
-- Next action: Begin after Stage 6E checkpoint.
+- Next action: Begin immediately in next turn/session after Phase 6E beta checkpoint.
 
 ## Stage 7B — Hand-drawn characters, vehicles, buildings and props
 - Status: `pending`
