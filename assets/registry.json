@@ -1,0 +1,27 @@
+{
+  "version": "1.0.0",
+  "assets": [
+    {
+      "id": "natural-earth-countries-110m",
+      "type": "gis-topojson",
+      "localPath": "node_modules/world-atlas/countries-110m.json",
+      "sourceUrl": "https://github.com/topojson/world-atlas",
+      "upstreamData": "Natural Earth 1:110m Cultural Vectors",
+      "license": "Public Domain (Natural Earth) / ISC (world-atlas)",
+      "commercialUse": true,
+      "attribution": "Map data: Natural Earth 110m (Public Domain)",
+      "verifiedDate": "2026-12-16"
+    },
+    {
+      "id": "geostudio-analyst-character-svg",
+      "type": "svg-character-component",
+      "localPath": "src/components/characters/AnalystCharacter.tsx",
+      "sourceUrl": "local://project-original",
+      "upstreamData": "Original GeoStudio parametric SVG cutout character",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio vector component",
+      "verifiedDate": "2026-12-16"
+    }
+  ]
+}
