@@ -7,6 +7,8 @@
     "studio": "remotion studio",
     "render:demo": "node scripts/render-video.mjs GeoStudioDemo out/geostudio-demo-1080p.mp4 --crf=18 --concurrency=2",
     "render:preview": "node scripts/render-video.mjs GeoStudioDemo out/geostudio-demo-preview-720p.mp4 --scale=0.6667 --crf=28 --concurrency=2",
+    "render:map-showcase": "node scripts/render-video.mjs MapShowcase out/map-showcase-30s-1080p.mp4 --crf=18 --concurrency=2",
+    "render:map-preview": "node scripts/render-video.mjs MapShowcase out/map-showcase-30s-preview-720p.mp4 --scale=0.6667 --crf=28 --concurrency=2",
     "probe": "node scripts/probe-video.mjs",
     "still:demo": "remotion still GeoStudioDemo",
     "typecheck": "tsc --noEmit",

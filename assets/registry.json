@@ -13,6 +13,28 @@
       "verifiedDate": "2026-12-16"
     },
     {
+      "id": "natural-earth-countries-50m",
+      "type": "gis-topojson",
+      "localPath": "node_modules/world-atlas/countries-50m.json",
+      "sourceUrl": "https://github.com/topojson/world-atlas",
+      "upstreamData": "Natural Earth 1:50m Cultural Vectors",
+      "license": "Public Domain (Natural Earth) / ISC (world-atlas)",
+      "commercialUse": true,
+      "attribution": "Map data: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-16"
+    },
+    {
+      "id": "natural-earth-land-50m",
+      "type": "gis-topojson",
+      "localPath": "node_modules/world-atlas/land-50m.json",
+      "sourceUrl": "https://github.com/topojson/world-atlas",
+      "upstreamData": "Natural Earth 1:50m Physical Land Vectors",
+      "license": "Public Domain (Natural Earth) / ISC (world-atlas)",
+      "commercialUse": true,
+      "attribution": "Map data: Natural Earth 50m (Public Domain)",
+      "verifiedDate": "2026-12-16"
+    },
+    {
       "id": "geostudio-analyst-character-svg",
       "type": "svg-character-component",
       "localPath": "src/components/characters/AnalystCharacter.tsx",

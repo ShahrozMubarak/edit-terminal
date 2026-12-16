@@ -9,6 +9,9 @@ import type { Feature, FeatureCollection, Geometry, LineString } from 'geojson';
 import { feature } from 'topojson-client';
 import type { Topology } from 'topojson-specification';
 import countries110m from 'world-atlas/countries-110m.json';
+import countries50m from 'world-atlas/countries-50m.json';
+import land110m from 'world-atlas/land-110m.json';
+import land50m from 'world-atlas/land-50m.json';
 
 const EARTH_RADIUS_KM = 6371;
 
@@ -95,13 +98,38 @@ export const MARITIME_ROUTE_COORDS: readonly [number, number][] = [
   [103.82, 1.35], // Singapore
 ];
 
-export function loadWorldCountries(): FeatureCollection<Geometry, { name: string }> {
-  const topology = countries110m as unknown as Topology;
+// Secondary verified maritime feeder corridor: Strait of Hormuz -> Arabian Sea -> Mumbai
+export const HORMUZ_FEEDER_COORDS: readonly [number, number][] = [
+  [56.3, 26.5], // Strait of Hormuz
+  [59.8, 24.0], // Gulf of Oman
+  [66.0, 21.2], // Arabian Sea
+  [72.88, 19.08], // Mumbai
+];
+
+export type AtlasResolution = '110m' | '50m';
+
+export function loadWorldCountries(
+  resolution: AtlasResolution = '110m'
+): FeatureCollection<Geometry, { name: string }> {
+  const raw = resolution === '50m' ? countries50m : countries110m;
+  const topology = raw as unknown as Topology;
   const countriesObj = topology.objects.countries;
   return feature(
     topology,
     countriesObj as Parameters<typeof feature>[1]
   ) as unknown as FeatureCollection<Geometry, { name: string }>;
+}
+
+export function loadWorldLand(
+  resolution: AtlasResolution = '50m'
+): FeatureCollection<Geometry> {
+  const raw = resolution === '50m' ? land50m : land110m;
+  const topology = raw as unknown as Topology;
+  const landObj = topology.objects.land;
+  return feature(
+    topology,
+    landObj as Parameters<typeof feature>[1]
+  ) as unknown as FeatureCollection<Geometry>;
 }
 
 export function sampleGeodesicRoute(
@@ -194,4 +222,97 @@ export function buildProjectedWorldMap(
     corridorCenter: { x: focus[0], y: focus[1] },
     projectPoint: (lonLat: [number, number]) => projection(lonLat),
   };
+}
+
+export interface AtlasCountryPath {
+  id: string;
+  name: string;
+  d: string;
+  centroid: [number, number];
+}
+
+export interface WorldMapAtlas {
+  resolution: AtlasResolution;
+  width: number;
+  height: number;
+  countries: AtlasCountryPath[];
+  countryById: Map<string, AtlasCountryPath>;
+  landPath: string;
+  graticulePath: string;
+  projectPoint: (lonLat: [number, number]) => [number, number] | null;
+  projectLine: (coords: readonly [number, number][]) => string;
+}
+
+const atlasCache = new Map<string, WorldMapAtlas>();
+
+/**
+ * Builds and caches projected SVG paths for Natural Earth countries and landmass.
+ * Caching keeps frame evaluations fast on 16 GB RAM machines.
+ */
+export function buildWorldMapAtlas(
+  resolution: AtlasResolution = '50m',
+  width = 1920,
+  height = 1080
+): WorldMapAtlas {
+  const cacheKey = `${resolution}:${width}x${height}`;
+  const cached = atlasCache.get(cacheKey);
+  if (cached) return cached;
+
+  const countriesGeo = loadWorldCountries(resolution);
+  const landGeo = loadWorldLand(resolution);
+
+  const projection = geoNaturalEarth1().fitExtent(
+    [
+      [50, 70],
+      [width - 50, height - 60],
+    ],
+    { type: 'Sphere' }
+  );
+  const pathGenerator = geoPath(projection);
+  const graticulePath = pathGenerator(geoGraticule10()) ?? '';
+  const landPath = pathGenerator(landGeo) ?? '';
+
+  const countries: AtlasCountryPath[] = [];
+  const countryById = new Map<string, AtlasCountryPath>();
+
+  for (const feat of countriesGeo.features as CountryFeature[]) {
+    const id = String(feat.id ?? '');
+    const name = feat.properties?.name ?? '';
+    const d = pathGenerator(feat) ?? '';
+    const rawCentroid = pathGenerator.centroid(feat);
+    const centroid: [number, number] =
+      Number.isFinite(rawCentroid[0]) && Number.isFinite(rawCentroid[1])
+        ? [rawCentroid[0], rawCentroid[1]]
+        : [width / 2, height / 2];
+    const item = { id, name, d, centroid };
+    countries.push(item);
+    if (id && !countryById.has(id)) {
+      countryById.set(id, item);
+    }
+  }
+
+  const atlas: WorldMapAtlas = {
+    resolution,
+    width,
+    height,
+    countries,
+    countryById,
+    landPath,
+    graticulePath,
+    projectPoint: (lonLat: [number, number]) => projection(lonLat),
+    projectLine: (coords: readonly [number, number][]) => {
+      const lineFeature: Feature<LineString> = {
+        type: 'Feature',
+        properties: {},
+        geometry: {
+          type: 'LineString',
+          coordinates: coords as [number, number][],
+        },
+      };
+      return pathGenerator(lineFeature) ?? '';
+    },
+  };
+
+  atlasCache.set(cacheKey, atlas);
+  return atlas;
 }
