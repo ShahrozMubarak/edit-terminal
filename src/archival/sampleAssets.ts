@@ -1,0 +1,80 @@
+import type { ArchivalAsset } from './archivalSchema';
+
+export const ARCHIVAL_SAMPLE_ASSETS: Record<string, ArchivalAsset> = {
+  vesselCutout: {
+    id: 'archival-demo-vessel-png',
+    src: 'archival/demo-vessel-cutout.png',
+    format: 'png',
+    width: 760,
+    height: 420,
+    hasAlpha: true,
+    provenance: {
+      source: 'GeoStudio Local Generator (scripts/prepare-archival-assets.mjs)',
+      license: 'Project Original (MIT)',
+      attribution: 'Demonstration cutout: GeoStudio Original (MIT)',
+      authenticity: 'demonstration-layout',
+      date: '2026-12-17',
+    },
+  },
+  beaconCutout: {
+    id: 'archival-demo-beacon-png',
+    src: 'archival/demo-beacon-cutout.png',
+    format: 'png',
+    width: 520,
+    height: 520,
+    hasAlpha: true,
+    provenance: {
+      source: 'GeoStudio Local Generator (scripts/prepare-archival-assets.mjs)',
+      license: 'Project Original (MIT)',
+      attribution: 'Demonstration cutout: GeoStudio Original (MIT)',
+      authenticity: 'demonstration-layout',
+      date: '2026-12-17',
+    },
+  },
+  harborPlateJpg: {
+    id: 'archival-demo-harbor-jpg',
+    src: 'archival/demo-harbor-plate.jpg',
+    format: 'jpeg',
+    width: 1600,
+    height: 1000,
+    hasAlpha: false,
+    provenance: {
+      source: 'GeoStudio Local Generator (scripts/prepare-archival-assets.mjs)',
+      license: 'Project Original (MIT)',
+      attribution: 'Demonstration plate: GeoStudio Original (MIT)',
+      authenticity: 'demonstration-layout',
+      date: '2026-12-17',
+    },
+  },
+  modernPortWebp: {
+    id: 'archival-demo-modern-webp',
+    src: 'archival/demo-modern-port.webp',
+    format: 'webp',
+    width: 1600,
+    height: 1000,
+    hasAlpha: false,
+    provenance: {
+      source: 'GeoStudio Local Generator (scripts/prepare-archival-assets.mjs)',
+      license: 'Project Original (MIT)',
+      attribution: 'Demonstration plate: GeoStudio Original (MIT)',
+      authenticity: 'demonstration-layout',
+      date: '2026-12-17',
+    },
+  },
+  archivalStampSvg: {
+    id: 'archival-demo-stamp-svg',
+    src: 'archival/demo-archival-stamp.svg',
+    format: 'svg',
+    width: 240,
+    height: 240,
+    hasAlpha: true,
+    provenance: {
+      source: 'GeoStudio Local Generator (scripts/prepare-archival-assets.mjs)',
+      license: 'Project Original (MIT)',
+      attribution: 'Demonstration emblem: GeoStudio Original (MIT)',
+      authenticity: 'demonstration-layout',
+      date: '2026-12-17',
+    },
+  },
+};
+

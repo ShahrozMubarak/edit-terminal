@@ -12,6 +12,7 @@ import {
 import type { TransitionPresentation } from '@remotion/transitions';
 import { TransitionSeries } from '@remotion/transitions';
 import { z } from 'zod';
+import { ArchivalScene } from '../components/archival/ArchivalScene';
 import { CartoonScene } from '../components/cartoon/CartoonScene';
 import { DocumentaryCharacter } from '../components/characters/DocumentaryCharacter';
 import { AnimatedBarChart } from '../components/charts/AnimatedBarChart';
@@ -320,6 +321,8 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
   const isEarthGlobe = scene.sceneType === 'earth-globe';
   const isCartoonScene =
     scene.sceneType === 'cartoon-scene' && Boolean(scene.cartoon);
+  const isArchivalScene =
+    scene.sceneType === 'archival-scene' && Boolean(scene.archival);
 
   const titleFadeOut =
     scene.sceneType === 'world-zoom'
@@ -429,6 +432,29 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
           showClouds={earth.showClouds}
           cloudOpacity={earth.cloudOpacity}
           borderMode={earth.borderMode}
+          kicker={scene.overlays.kicker}
+          headline={scene.overlays.title}
+          subtitle={scene.overlays.subtitle}
+          captionSource={scene.overlays.citation}
+        />
+        {showSubs ? (
+          <SubtitleCaption
+            text={scene.narration}
+            startFrame={scene.animation.subtitleStartFrame}
+          />
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
+
+  if (isArchivalScene && scene.archival) {
+    const showSubs =
+      scene.narration.trim().length > 0 && scene.overlays.showSubtitles !== false;
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
+        <ArchivalScene
+          spec={scene.archival}
           kicker={scene.overlays.kicker}
           headline={scene.overlays.title}
           subtitle={scene.overlays.subtitle}

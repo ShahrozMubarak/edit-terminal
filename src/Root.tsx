@@ -36,6 +36,10 @@ import {
 } from './compositions/DocumentaryEpisode';
 import { GeoStudioDemo } from './compositions/GeoStudioDemo';
 import { MAP_SHOWCASE_META, MapShowcase } from './compositions/MapShowcase';
+import {
+  ARCHIVAL_SHOWCASE_FRAMES,
+  ARCHIVAL_SHOWCASE_MANIFEST,
+} from './episodes/archivalShowcase';
 import { STRAIT_OF_HORMUZ_MANIFEST } from './episodes/straitOfHormuz';
 import {
   WORLD_REGIONS_SHOWCASE_FRAMES,
@@ -294,6 +298,19 @@ export const RemotionRoot: React.FC = () => {
           fps={CARTOON_SHOWCASE_META.fps}
           width={CARTOON_SHOWCASE_META.width}
           height={CARTOON_SHOWCASE_META.height}
+        />
+      </Folder>
+
+      <Folder name="Archival-V1">
+        <Composition
+          id="ArchivalEngineShowcase"
+          component={DocumentaryEpisode}
+          durationInFrames={ARCHIVAL_SHOWCASE_FRAMES}
+          fps={ARCHIVAL_SHOWCASE_MANIFEST.fps}
+          width={ARCHIVAL_SHOWCASE_MANIFEST.width}
+          height={ARCHIVAL_SHOWCASE_MANIFEST.height}
+          schema={DocumentaryEpisodePropsSchema}
+          defaultProps={{ manifest: ARCHIVAL_SHOWCASE_MANIFEST }}
         />
       </Folder>
 

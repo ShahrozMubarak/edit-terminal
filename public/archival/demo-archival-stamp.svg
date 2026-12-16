@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <circle cx="120" cy="120" r="106" fill="none" stroke="#C85C5C" stroke-width="6" stroke-dasharray="10 5"/>
+  <circle cx="120" cy="120" r="88" fill="rgba(200,92,92,0.08)" stroke="#C85C5C" stroke-width="3"/>
+  <line x1="36" y1="100" x2="204" y2="100" stroke="#C85C5C" stroke-width="2.5"/>
+  <line x1="36" y1="142" x2="204" y2="142" stroke="#C85C5C" stroke-width="2.5"/>
+  <text x="120" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#C85C5C" letter-spacing="2">GEOSTUDIO</text>
+  <text x="120" y="128" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#C85C5C" letter-spacing="2">DEMO PLATE</text>
+  <text x="120" y="168" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#C85C5C" letter-spacing="1.5">MARITIME ARCHIVE</text>
+</svg>

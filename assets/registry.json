@@ -440,6 +440,61 @@
       "commercialUse": true,
       "attribution": "Original GeoStudio Phase 4C cartoon demo asset",
       "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "archival-demo-vessel-png",
+      "type": "archival-cutout-png",
+      "localPath": "public/archival/demo-vessel-cutout.png",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original 760x420 transparent RGBA PNG cargo vessel cutout (demonstration layout)",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Demonstration cutout: GeoStudio Original (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "archival-demo-beacon-png",
+      "type": "archival-cutout-png",
+      "localPath": "public/archival/demo-beacon-cutout.png",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original 520x520 transparent RGBA PNG lighthouse beacon cutout (data-swap demonstration)",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Demonstration cutout: GeoStudio Original (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "archival-demo-harbor-jpg",
+      "type": "archival-photo-jpeg",
+      "localPath": "public/archival/demo-harbor-plate.jpg",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original 1600x1000 demonstration harbor photographic plate (JPEG)",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Demonstration plate: GeoStudio Original (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "archival-demo-modern-webp",
+      "type": "archival-photo-webp",
+      "localPath": "public/archival/demo-modern-port.webp",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original 1600x1000 demonstration twilight modern port plate (WebP)",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Demonstration plate: GeoStudio Original (MIT)",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "archival-demo-stamp-svg",
+      "type": "archival-emblem-svg",
+      "localPath": "public/archival/demo-archival-stamp.svg",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original 240x240 vector SVG archival stamp emblem",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Demonstration emblem: GeoStudio Original (MIT)",
+      "verifiedDate": "2026-12-17"
     }
   ]
 }

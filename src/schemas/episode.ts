@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ArchivalSceneSpecSchema } from '../archival/archivalSchema';
 import { CARTOON_ANIMATION_IDS } from '../cartoon/animations';
 import { Point2DSchema, RigAssetSpecSchema, RigPartIdSchema } from '../cartoon/characterSchema';
 import { CARTOON_EXPRESSIONS } from '../cartoon/expressions';
@@ -15,6 +16,7 @@ export const SceneTypeSchema = z.enum([
   'earth-globe',
   'earth-to-map',
   'cartoon-scene',
+  'archival-scene',
 ]);
 
 export const MapStyleSchema = z.enum([
@@ -553,6 +555,7 @@ export const EpisodeSceneSchema = z.object({
   geo: GeoSceneSpecSchema.optional(),
   earth: EarthSceneSpecSchema.optional(),
   cartoon: CartoonSceneSpecSchema.optional(),
+  archival: ArchivalSceneSpecSchema.optional(),
   camera: CameraSpecSchema.optional(),
   animation: z
     .object({
