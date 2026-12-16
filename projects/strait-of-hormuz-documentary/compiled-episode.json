@@ -1,0 +1,2777 @@
+{
+  "projectId": "strait-of-hormuz-documentary",
+  "revision": 1,
+  "compiledAt": "2026-12-16T22:43:30.353Z",
+  "manifest": {
+    "episodeId": "strait-of-hormuz-documentary",
+    "title": "Geography of the Strait of Hormuz: Chokepoints & Corridors",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "dark-documentary",
+    "scenes": [
+      {
+        "id": "doc-01-opening",
+        "startSeconds": 0,
+        "durationSeconds": 28,
+        "durationInFrames": 840,
+        "narration": "A single narrow waterway between Iran and Oman links the Persian Gulf to the open Indian Ocean, carrying a substantial share of the world's seaborne petroleum and liquefied natural gas.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "title-showcase",
+          "kicker": "GEOSTUDIO DOCUMENTARY · PHASE 8A",
+          "headline": "Geography of the Strait of Hormuz",
+          "subtitle": "How a 21-mile maritime passage connects Persian Gulf energy reserves to global shipping lanes.",
+          "keywords": [
+            "21-mile",
+            "maritime",
+            "energy",
+            "shipping"
+          ],
+          "chapterNumber": "ACT I · GLOBAL ORIENTATION",
+          "lowerThird": {
+            "roleTag": "GEOPOLITICAL BRIEFING",
+            "name": "Strait of Hormuz",
+            "affiliation": "Persian Gulf — Gulf of Oman Corridor",
+            "accent": "gold"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Geography of the Strait of Hormuz",
+          "accent": "gold",
+          "citation": "Source: U.S. EIA World Oil Transit Chokepoints",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-01-opening.m4a",
+          "narrationDelayFrames": 12,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-02-earth-context",
+        "startSeconds": 27.5,
+        "durationSeconds": 28,
+        "durationInFrames": 840,
+        "narration": "Viewed from orbit, the Persian Gulf is an almost enclosed sea. Every export terminal along its shoreline depends on one exit to reach global shipping lanes.",
+        "sceneType": "earth-globe",
+        "earth": {
+          "theme": "strategic-dark",
+          "quality": "low",
+          "renderMode": "2d-fallback",
+          "startLatLon": [
+            24,
+            48
+          ],
+          "destinationLatLon": [
+            26.5,
+            56.25
+          ],
+          "startDistance": 5.6,
+          "destinationDistance": 4.2,
+          "highlights": [],
+          "routes": [],
+          "markers": [
+            {
+              "id": "hormuz-orb",
+              "label": "Strait of Hormuz",
+              "lat": 26.56,
+              "lon": 56.25,
+              "color": "#E5B75B",
+              "startFrame": 12
+            }
+          ],
+          "labels": [],
+          "showClouds": false
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "earth-low-strategic"
+        ],
+        "overlays": {
+          "kicker": "GLOBAL ORIENTATION",
+          "title": "An Enclosed Sea With One Maritime Exit",
+          "accent": "gold",
+          "citation": "Natural Earth 50m (Public Domain)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-02-earth-context.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "matchZoom",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-03-hormuz-chokepoint",
+        "startSeconds": 55,
+        "durationSeconds": 32,
+        "durationInFrames": 960,
+        "narration": "According to the U.S. Energy Information Administration, the Strait of Hormuz narrows to just 21 miles at its narrowest point, with two-mile-wide inbound and outbound shipping lanes separated by a two-mile buffer.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "strategic-dark",
+          "region": "hormuz",
+          "highlights": [
+            {
+              "isoId": "364",
+              "color": "#C85C5C",
+              "startFrame": 12,
+              "fillOpacity": 0.42
+            },
+            {
+              "isoId": "512",
+              "color": "#E5B75B",
+              "startFrame": 24,
+              "fillOpacity": 0.36
+            }
+          ],
+          "routes": [],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.3
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              55.8,
+              26.2
+            ],
+            "zoom": 1.05
+          },
+          "destination": {
+            "lonLat": [
+              56.3,
+              26.55
+            ],
+            "zoom": 1.38
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-strategic-hormuz"
+        ],
+        "overlays": {
+          "kicker": "ACT I · CHOKEPOINT GEOMETRY",
+          "title": "21 Miles Wide at Its Narrowest Point",
+          "subtitle": "2-mile inbound & outbound shipping lanes + 2-mile buffer (U.S. EIA)",
+          "accent": "gold",
+          "citation": "Source: U.S. EIA · Map: Natural Earth 10m",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-03-hormuz-chokepoint.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)",
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "slateWipe",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-04-cartoon-diplomacy",
+        "startSeconds": 86.5,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "Because the shipping lanes pass through territorial waters of Iran and Oman, commercial transit relies on international maritime law, coastal radar, and constant diplomatic risk assessment.",
+        "sceneType": "cartoon-scene",
+        "cartoon": {
+          "environment": "maritime-port",
+          "timeOfDay": "day",
+          "layerAssetOverrides": {
+            "sky": "packs/editorial-environments-v1/env-modern-strait-port.svg"
+          },
+          "actors": [
+            {
+              "id": "doc-envoy",
+              "manifestId": "diplomat-envoy",
+              "x": 660,
+              "y": 840,
+              "scale": 1.18,
+              "facing": "right",
+              "animation": "talk",
+              "expression": "determined"
+            },
+            {
+              "id": "doc-narrator",
+              "manifestId": "historian-narrator",
+              "x": 1240,
+              "y": 840,
+              "scale": 1.18,
+              "facing": "left",
+              "animation": "nod",
+              "expression": "neutral",
+              "partAssetOverrides": {
+                "head": {
+                  "kind": "svg-file",
+                  "src": "packs/editorial-narrator-v1/narrator-head.svg",
+                  "width": 84,
+                  "height": 88,
+                  "offsetX": 0,
+                  "offsetY": 0
+                },
+                "hair": {
+                  "kind": "svg-file",
+                  "src": "packs/editorial-narrator-v1/narrator-hair.svg",
+                  "width": 88,
+                  "height": 52,
+                  "offsetX": 0,
+                  "offsetY": 0
+                },
+                "clothing": {
+                  "kind": "svg-file",
+                  "src": "packs/editorial-narrator-v1/narrator-coat.svg",
+                  "width": 86,
+                  "height": 108,
+                  "offsetX": 0,
+                  "offsetY": 0
+                }
+              }
+            }
+          ],
+          "dialogue": [],
+          "props": [
+            {
+              "id": "doc-tanker",
+              "type": "ship",
+              "x": 960,
+              "y": 640,
+              "scale": 0.9,
+              "facing": "right",
+              "assetSrc": "packs/editorial-narrator-v1/prop-tanker.svg"
+            }
+          ],
+          "effects": []
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "editorial-narrator-head-svg",
+          "editorial-prop-tanker-svg",
+          "editorial-env-modern-port-svg"
+        ],
+        "overlays": {
+          "kicker": "ACT II · MARITIME OPERATIONS",
+          "title": "Territorial Waters & Commercial Transit",
+          "accent": "gold",
+          "citation": "GeoStudio Editorial Vector Pack (Phase 7B/7C)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-04-cartoon-diplomacy.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "paperReveal",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-05-archival-collage",
+        "startSeconds": 116,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "Over the twentieth century, the shift from regional coastal trade to very large crude carriers transformed deep-water anchorages and offshore loading terminals across the Gulf.",
+        "sceneType": "archival-scene",
+        "archival": {
+          "mode": "map-collage",
+          "cameraPanX": 30,
+          "cameraPanY": 8,
+          "showAuthenticityBadge": true,
+          "layers": [],
+          "mapCollage": {
+            "region": "hormuz",
+            "mapStyle": "historical-paper",
+            "mapZoomStart": 1.06,
+            "mapZoomEnd": 1.2,
+            "cutoutLayers": [
+              {
+                "id": "doc-vessel-cutout",
+                "asset": {
+                  "id": "archival-demo-vessel-png",
+                  "src": "archival/demo-vessel-cutout.png",
+                  "format": "png",
+                  "width": 760,
+                  "height": 420,
+                  "hasAlpha": true,
+                  "provenance": {
+                    "source": "GeoStudio Original",
+                    "license": "Project Original (MIT)",
+                    "attribution": "Demonstration cutout: GeoStudio Original (MIT)",
+                    "authenticity": "demonstration-layout"
+                  }
+                },
+                "zIndex": 3,
+                "parallaxDepth": 0.7,
+                "fullBleed": false,
+                "displayWidth": 560,
+                "displayHeight": 310,
+                "transform": {
+                  "x": 1400,
+                  "y": 640,
+                  "scale": 1,
+                  "rotationDeg": -1,
+                  "opacity": 1
+                },
+                "entrance": "slide-left",
+                "entranceStartFrame": 14,
+                "entranceDurationFrames": 24,
+                "cutoutStyle": {
+                  "outlineColor": "#F3EBDC",
+                  "outlineWidth": 3,
+                  "shadowBlur": 26,
+                  "shadowOffsetY": 16,
+                  "shadowOpacity": 0.5
+                }
+              }
+            ],
+            "textBlocks": [
+              {
+                "id": "doc-collage-note",
+                "kicker": "MARITIME EVOLUTION",
+                "heading": "Rise of Supertanker Terminals",
+                "body": "Deep-water offshore loading hubs concentrated exports through one navigable channel.",
+                "x": 80,
+                "y": 650,
+                "maxWidth": 580,
+                "startFrame": 16,
+                "accent": "gold"
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "archival-demo-vessel-png",
+          "map-v2-parchment-hormuz"
+        ],
+        "overlays": {
+          "kicker": "ACT II · MIXED-MEDIA CONTEXT",
+          "title": "From Coastal Dhows to Crude Carriers",
+          "accent": "gold",
+          "citation": "Natural Earth 50m · Demonstration cutout: GeoStudio (MIT)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-05-archival-collage.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)",
+          "GeoStudio Original Editorial Assets (MIT) (2026-12-17)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-06-document-framing",
+        "startSeconds": 145.5,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "Maritime dispatches highlight how insurance underwriters price geopolitical risk almost immediately when regional tensions escalate—even before a single vessel changes route.",
+        "sceneType": "archival-scene",
+        "archival": {
+          "mode": "document-reveal",
+          "cameraPanX": 0,
+          "cameraPanY": 0,
+          "showAuthenticityBadge": true,
+          "layers": [],
+          "document": {
+            "masthead": "Maritime Risk Briefing — Illustrative Summary",
+            "dateLabel": "ILLUSTRATIVE EDITORIAL LAYOUT · NOT A HISTORICAL NEWSPAPER",
+            "headline": "War-Risk Insurance Reacts Faster Than Tanker Rerouting",
+            "subheadline": "Summary of chokepoint pricing mechanics for energy shipping.",
+            "bodyLines": [
+              "1. Freight and war-risk insurance premiums adjust within hours of regional maritime incidents.",
+              "2. Because bypass pipelines cover only a fraction of volume, alternative voyages add days at sea.",
+              "3. Energy markets price both physical disruption and the probability of transit delays."
+            ],
+            "authenticity": "demonstration-layout",
+            "attribution": "Summary layout: GeoStudio Original (MIT)",
+            "paperTone": "ivory",
+            "highlights": [
+              {
+                "id": "hl-ins",
+                "x": 0,
+                "y": 0.03,
+                "width": 0.88,
+                "height": 0.25,
+                "color": "rgba(229, 183, 91, 0.36)",
+                "startFrame": 18,
+                "durationFrames": 26,
+                "calloutLabel": "PRICING MECHANISM"
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "War-Risk Insurance Mechanics",
+          "accent": "gold",
+          "citation": "Demonstration Layout · GeoStudio Original (MIT)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-06-document-framing.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "GeoStudio Original Editorial Assets (MIT) (2026-12-17)"
+        ],
+        "transitionOut": {
+          "type": "slateWipe",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-07-energy-scale",
+        "startSeconds": 175,
+        "durationSeconds": 32,
+        "durationInFrames": 960,
+        "narration": "U.S. EIA estimates report roughly 20 million barrels per day of petroleum liquids moving through the strait in recent years—around one-fifth of global petroleum liquids consumption.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "data-comparison",
+          "kicker": "ACT II · ENERGY FLOW SCALE",
+          "headline": "Roughly One-Fifth of Global Petroleum Liquids",
+          "keywords": [],
+          "stat": {
+            "label": "STRAIT OF HORMUZ FLOW",
+            "value": 20,
+            "unit": "M b/d",
+            "decimals": 0,
+            "source": "U.S. EIA (2024)",
+            "isDemoData": false
+          },
+          "bars": {
+            "title": "Approximate Daily Petroleum Liquids (M b/d)",
+            "unit": "M b/d",
+            "source": "U.S. EIA World Oil Transit Chokepoints (2024)",
+            "isDemoData": false,
+            "items": [
+              {
+                "label": "Strait of Hormuz",
+                "value": 20,
+                "highlight": true
+              },
+              {
+                "label": "Unused Bypass Spare Capacity (est.)",
+                "value": 2.6
+              }
+            ]
+          },
+          "areaComparison": {
+            "title": "Share of Global Liquids (r ∝ √v)",
+            "unit": "%",
+            "source": "U.S. EIA (2024)",
+            "isDemoData": false,
+            "items": [
+              {
+                "label": "Rest of World",
+                "value": 80,
+                "accent": "neutral"
+              },
+              {
+                "label": "Hormuz Transit",
+                "value": 20,
+                "accent": "gold"
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Global Petroleum Liquids Scale",
+          "accent": "gold",
+          "citation": "Source: U.S. EIA World Oil Transit Chokepoints (2024)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-07-energy-scale.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "matchZoom",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-08-satellite-terrain",
+        "startSeconds": 206.5,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "High-resolution satellite relief shows why overland alternatives are difficult: arid plateaus, mountain ridges, and long desert spans separate Gulf oilfields from Red Sea and Gulf of Oman ports.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "satellite",
+          "region": "hormuz",
+          "highlights": [],
+          "routes": [],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.15
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              54,
+              25
+            ],
+            "zoom": 1.04
+          },
+          "destination": {
+            "lonLat": [
+              56.5,
+              25.8
+            ],
+            "zoom": 1.24
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-satellite-hormuz"
+        ],
+        "overlays": {
+          "kicker": "ACT III · TERRAIN CONSTRAINTS",
+          "title": "Why Overland Bypasses Are Difficult",
+          "subtitle": "NASA Blue Marble satellite imagery + Natural Earth 50m relief",
+          "accent": "gold",
+          "citation": "NASA Visible Earth & Natural Earth (Public Domain)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-08-satellite-terrain.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "NASA Visible Earth Blue Marble Next Generation (Public Domain) (2026)",
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-09-bypass-pipelines",
+        "startSeconds": 236,
+        "durationSeconds": 32,
+        "durationInFrames": 960,
+        "narration": "Saudi Arabia's East-West Pipeline to Yanbu and the UAE's Habshan-Fujairah pipeline provide partial overland capacity, yet unused spare pipeline capacity remains far smaller than total strait throughput.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "strategic-dark",
+          "region": "hormuz",
+          "highlights": [
+            {
+              "isoId": "682",
+              "color": "#E5B75B",
+              "startFrame": 12,
+              "fillOpacity": 0.3
+            },
+            {
+              "isoId": "784",
+              "color": "#E5B75B",
+              "startFrame": 22,
+              "fillOpacity": 0.38
+            }
+          ],
+          "routes": [
+            {
+              "id": "uae-fujairah",
+              "coordinates": [
+                [
+                  53.6,
+                  23.9
+                ],
+                [
+                  56.33,
+                  25.13
+                ]
+              ],
+              "color": "#E5B75B",
+              "startFrame": 18,
+              "drawFrames": 42,
+              "strokeWidth": 4,
+              "dashed": true
+            }
+          ],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.2
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              53.5,
+              24.5
+            ],
+            "zoom": 1.06
+          },
+          "destination": {
+            "lonLat": [
+              55.2,
+              24.8
+            ],
+            "zoom": 1.28
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-strategic-hormuz"
+        ],
+        "overlays": {
+          "kicker": "ACT III · PARTIAL BYPASSES",
+          "title": "Overland Pipelines Offer Only Partial Relief",
+          "subtitle": "Saudi East-West (Yanbu) & UAE Habshan–Fujairah corridors",
+          "accent": "gold",
+          "citation": "Source: U.S. EIA · Map: Natural Earth 10m",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-09-bypass-pipelines.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)",
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "paperReveal",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-10-split-comparison",
+        "startSeconds": 267.5,
+        "durationSeconds": 28,
+        "durationInFrames": 840,
+        "narration": "Comparing historical coastline charts with modern port infrastructure shows how geography remains constant even as tanker capacity and global demand multiply.",
+        "sceneType": "archival-scene",
+        "archival": {
+          "mode": "split-compare",
+          "cameraPanX": 0,
+          "cameraPanY": 0,
+          "showAuthenticityBadge": true,
+          "layers": [],
+          "splitComparison": {
+            "leftAsset": {
+              "id": "archival-demo-harbor-jpg",
+              "src": "archival/demo-harbor-plate.jpg",
+              "format": "jpeg",
+              "width": 1600,
+              "height": 1000,
+              "hasAlpha": false,
+              "provenance": {
+                "source": "GeoStudio Original",
+                "license": "Project Original (MIT)",
+                "attribution": "Demonstration plate: GeoStudio Original (MIT)",
+                "authenticity": "demonstration-layout"
+              }
+            },
+            "rightAsset": {
+              "id": "archival-demo-modern-webp",
+              "src": "archival/demo-modern-port.webp",
+              "format": "webp",
+              "width": 1600,
+              "height": 1000,
+              "hasAlpha": false,
+              "provenance": {
+                "source": "GeoStudio Original",
+                "license": "Project Original (MIT)",
+                "attribution": "Demonstration plate: GeoStudio Original (MIT)",
+                "authenticity": "demonstration-layout"
+              }
+            },
+            "leftLabel": "Historical Harbor Plate",
+            "rightLabel": "Modern Port Infrastructure",
+            "orientation": "vertical",
+            "startPercent": 20,
+            "endPercent": 80,
+            "startFrame": 20,
+            "durationFrames": 110
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "archival-demo-harbor-jpg",
+          "archival-demo-modern-webp"
+        ],
+        "overlays": {
+          "kicker": "ACT III · CONSTANT GEOGRAPHY",
+          "title": "Fixed Chokepoints, Expanding Maritime Scale",
+          "accent": "gold",
+          "citation": "Demonstration plates: GeoStudio Original (MIT)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-10-split-comparison.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "GeoStudio Original Editorial Assets (MIT) (2026-12-17)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-11-chronology",
+        "startSeconds": 295,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "From the 1970s energy shocks and 1980s Tanker War to modern LNG expansion and pipeline bypasses, the strait has repeatedly shaped global energy markets.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "timeline-editorial",
+          "kicker": "ACT IV · HISTORICAL MILESTONES",
+          "headline": "Five Decades of Chokepoint Significance",
+          "keywords": [],
+          "timeline": {
+            "title": "Strait of Hormuz Key Milestones",
+            "source": "U.S. EIA & Historical Maritime Records",
+            "isDemoData": false,
+            "events": [
+              {
+                "year": "1970s",
+                "label": "Global Oil Shocks",
+                "detail": "Gulf crude exports become central to global supply."
+              },
+              {
+                "year": "1980s",
+                "label": "Tanker War",
+                "detail": "Commercial shipping faces naval escorts and war-risk spikes.",
+                "highlight": true
+              },
+              {
+                "year": "2012",
+                "label": "Fujairah Bypass",
+                "detail": "UAE opens Habshan–Fujairah overland pipeline to Gulf of Oman."
+              },
+              {
+                "year": "2020s",
+                "label": "LNG & Crude Hub",
+                "detail": "~20M b/d liquids plus major Qatari LNG exports transit daily.",
+                "highlight": true
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Historical Milestones",
+          "accent": "gold",
+          "citation": "Source: U.S. EIA World Oil Transit Chokepoints",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-11-chronology.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      },
+      {
+        "id": "doc-12-closing",
+        "startSeconds": 325,
+        "durationSeconds": 28,
+        "durationInFrames": 840,
+        "narration": "Geography cannot be relocated. Understanding narrow maritime corridors explains why distant coastal straits remain central to modern energy security.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "closing-slate",
+          "headline": "Geography of the Strait of Hormuz",
+          "keywords": [],
+          "closingCredits": {
+            "heading": "Sources & Production Attribution",
+            "lines": [
+              "Energy Statistics: U.S. Energy Information Administration (EIA, 2024)",
+              "Cartography & Imagery: Natural Earth 10m/50m & NASA Visible Earth (Public Domain)",
+              "Illustrations & Layouts: GeoStudio Original Editorial Pack (MIT)",
+              "Audio Notice: Local provisional macOS voiceover (awaiting final human narration)"
+            ],
+            "nextChapterHint": "PRODUCED WITH GEOSTUDIO v0.6.0-beta.1"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Closing Attribution",
+          "accent": "gold",
+          "citation": "GeoStudio Phase 8A Documentary Draft",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-12-closing.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)",
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)",
+          "NASA Visible Earth Blue Marble Next Generation (Public Domain) (2026)"
+        ]
+      }
+    ]
+  },
+  "totalFrames": 10590,
+  "totalDurationSeconds": 353,
+  "sceneStarts": [
+    0,
+    825,
+    1650,
+    2595,
+    3480,
+    4365,
+    5250,
+    6195,
+    7080,
+    8025,
+    8850,
+    9750
+  ],
+  "sceneHashes": {
+    "doc-01-opening": "fec0b765",
+    "doc-02-earth-context": "8319a8fb",
+    "doc-03-hormuz-chokepoint": "72fab164",
+    "doc-04-cartoon-diplomacy": "17366bfd",
+    "doc-05-archival-collage": "ad7eb665",
+    "doc-06-document-framing": "8b4cc78b",
+    "doc-07-energy-scale": "233a2e04",
+    "doc-08-satellite-terrain": "9d67cc1f",
+    "doc-09-bypass-pipelines": "b863cbaa",
+    "doc-10-split-comparison": "d98c4008",
+    "doc-11-chronology": "55e5f764",
+    "doc-12-closing": "8f8724e8"
+  },
+  "audioPlan": {
+    "totalDurationSeconds": 353,
+    "sampleRate": 48000,
+    "channels": 2,
+    "duckingWindows": [
+      {
+        "startSeconds": 0.25,
+        "endSeconds": 27.999999999999996
+      },
+      {
+        "startSeconds": 27.683,
+        "endSeconds": 55.49999999999999
+      },
+      {
+        "startSeconds": 55.183,
+        "endSeconds": 87
+      },
+      {
+        "startSeconds": 86.68299999999999,
+        "endSeconds": 116.5
+      },
+      {
+        "startSeconds": 116.18299999999999,
+        "endSeconds": 146
+      },
+      {
+        "startSeconds": 145.683,
+        "endSeconds": 175.5
+      },
+      {
+        "startSeconds": 175.183,
+        "endSeconds": 207
+      },
+      {
+        "startSeconds": 206.683,
+        "endSeconds": 236.5
+      },
+      {
+        "startSeconds": 236.183,
+        "endSeconds": 268
+      },
+      {
+        "startSeconds": 267.68300000000005,
+        "endSeconds": 295.5
+      },
+      {
+        "startSeconds": 295.18300000000005,
+        "endSeconds": 325
+      },
+      {
+        "startSeconds": 325.18300000000005,
+        "endSeconds": 353
+      }
+    ],
+    "items": [
+      {
+        "id": "vo-doc-01-opening",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-01-opening.m4a",
+        "startSeconds": 0.4,
+        "durationSeconds": 27.45,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-02-earth-context",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-02-earth-context.m4a",
+        "startSeconds": 27.833,
+        "durationSeconds": 27.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-03-hormuz-chokepoint",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-03-hormuz-chokepoint.m4a",
+        "startSeconds": 55.333,
+        "durationSeconds": 31.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-04-cartoon-diplomacy",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-04-cartoon-diplomacy.m4a",
+        "startSeconds": 86.833,
+        "durationSeconds": 29.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-05-archival-collage",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-05-archival-collage.m4a",
+        "startSeconds": 116.333,
+        "durationSeconds": 29.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-06-document-framing",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-06-document-framing.m4a",
+        "startSeconds": 145.833,
+        "durationSeconds": 29.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-07-energy-scale",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-07-energy-scale.m4a",
+        "startSeconds": 175.333,
+        "durationSeconds": 31.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-08-satellite-terrain",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-08-satellite-terrain.m4a",
+        "startSeconds": 206.833,
+        "durationSeconds": 29.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-09-bypass-pipelines",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-09-bypass-pipelines.m4a",
+        "startSeconds": 236.333,
+        "durationSeconds": 31.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-10-split-comparison",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-10-split-comparison.m4a",
+        "startSeconds": 267.833,
+        "durationSeconds": 27.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-11-chronology",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-11-chronology.m4a",
+        "startSeconds": 295.333,
+        "durationSeconds": 29.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-doc-12-closing",
+        "kind": "narration",
+        "path": "audio/projects/strait-of-hormuz-documentary/doc-12-closing.m4a",
+        "startSeconds": 325.333,
+        "durationSeconds": 27.517,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      }
+    ]
+  },
+  "captions": [
+    {
+      "id": "cap-doc-01-opening",
+      "startSeconds": 0.4,
+      "endSeconds": 27.75,
+      "text": "A single narrow waterway between Iran and Oman links the Persian Gulf to the open Indian Ocean, carrying a substantial share of the world's seaborne petroleum and liquefied natural gas.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "A",
+          "startSeconds": 0.4,
+          "endSeconds": 0.753
+        },
+        {
+          "word": "single",
+          "startSeconds": 0.753,
+          "endSeconds": 1.812
+        },
+        {
+          "word": "narrow",
+          "startSeconds": 1.812,
+          "endSeconds": 2.87
+        },
+        {
+          "word": "waterway",
+          "startSeconds": 2.87,
+          "endSeconds": 4.282
+        },
+        {
+          "word": "between",
+          "startSeconds": 4.282,
+          "endSeconds": 5.517
+        },
+        {
+          "word": "Iran",
+          "startSeconds": 5.517,
+          "endSeconds": 6.223
+        },
+        {
+          "word": "and",
+          "startSeconds": 6.223,
+          "endSeconds": 6.752
+        },
+        {
+          "word": "Oman",
+          "startSeconds": 6.752,
+          "endSeconds": 7.458
+        },
+        {
+          "word": "links",
+          "startSeconds": 7.458,
+          "endSeconds": 8.34
+        },
+        {
+          "word": "the",
+          "startSeconds": 8.34,
+          "endSeconds": 8.87
+        },
+        {
+          "word": "Persian",
+          "startSeconds": 8.87,
+          "endSeconds": 10.105
+        },
+        {
+          "word": "Gulf",
+          "startSeconds": 10.105,
+          "endSeconds": 10.811
+        },
+        {
+          "word": "to",
+          "startSeconds": 10.811,
+          "endSeconds": 11.164
+        },
+        {
+          "word": "the",
+          "startSeconds": 11.164,
+          "endSeconds": 11.693
+        },
+        {
+          "word": "open",
+          "startSeconds": 11.693,
+          "endSeconds": 12.399
+        },
+        {
+          "word": "Indian",
+          "startSeconds": 12.399,
+          "endSeconds": 13.457
+        },
+        {
+          "word": "Ocean,",
+          "startSeconds": 13.457,
+          "endSeconds": 14.34
+        },
+        {
+          "word": "carrying",
+          "startSeconds": 14.34,
+          "endSeconds": 15.751
+        },
+        {
+          "word": "a",
+          "startSeconds": 15.751,
+          "endSeconds": 16.104
+        },
+        {
+          "word": "substantial",
+          "startSeconds": 16.104,
+          "endSeconds": 18.045
+        },
+        {
+          "word": "share",
+          "startSeconds": 18.045,
+          "endSeconds": 18.927
+        },
+        {
+          "word": "of",
+          "startSeconds": 18.927,
+          "endSeconds": 19.28
+        },
+        {
+          "word": "the",
+          "startSeconds": 19.28,
+          "endSeconds": 19.81
+        },
+        {
+          "word": "world's",
+          "startSeconds": 19.81,
+          "endSeconds": 20.868
+        },
+        {
+          "word": "seaborne",
+          "startSeconds": 20.868,
+          "endSeconds": 22.28
+        },
+        {
+          "word": "petroleum",
+          "startSeconds": 22.28,
+          "endSeconds": 23.868
+        },
+        {
+          "word": "and",
+          "startSeconds": 23.868,
+          "endSeconds": 24.397
+        },
+        {
+          "word": "liquefied",
+          "startSeconds": 24.397,
+          "endSeconds": 25.985
+        },
+        {
+          "word": "natural",
+          "startSeconds": 25.985,
+          "endSeconds": 27.221
+        },
+        {
+          "word": "gas.",
+          "startSeconds": 27.221,
+          "endSeconds": 27.75
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-02-earth-context",
+      "startSeconds": 27.833,
+      "endSeconds": 55.25,
+      "text": "Viewed from orbit, the Persian Gulf is an almost enclosed sea. Every export terminal along its shoreline depends on one exit to reach global shipping lanes.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Viewed",
+          "startSeconds": 27.833,
+          "endSeconds": 29.118
+        },
+        {
+          "word": "from",
+          "startSeconds": 29.118,
+          "endSeconds": 29.975
+        },
+        {
+          "word": "orbit,",
+          "startSeconds": 29.975,
+          "endSeconds": 31.046
+        },
+        {
+          "word": "the",
+          "startSeconds": 31.046,
+          "endSeconds": 31.689
+        },
+        {
+          "word": "Persian",
+          "startSeconds": 31.689,
+          "endSeconds": 33.188
+        },
+        {
+          "word": "Gulf",
+          "startSeconds": 33.188,
+          "endSeconds": 34.045
+        },
+        {
+          "word": "is",
+          "startSeconds": 34.045,
+          "endSeconds": 34.473
+        },
+        {
+          "word": "an",
+          "startSeconds": 34.473,
+          "endSeconds": 34.901
+        },
+        {
+          "word": "almost",
+          "startSeconds": 34.901,
+          "endSeconds": 36.187
+        },
+        {
+          "word": "enclosed",
+          "startSeconds": 36.187,
+          "endSeconds": 37.9
+        },
+        {
+          "word": "sea.",
+          "startSeconds": 37.9,
+          "endSeconds": 38.543
+        },
+        {
+          "word": "Every",
+          "startSeconds": 38.543,
+          "endSeconds": 39.614
+        },
+        {
+          "word": "export",
+          "startSeconds": 39.614,
+          "endSeconds": 40.899
+        },
+        {
+          "word": "terminal",
+          "startSeconds": 40.899,
+          "endSeconds": 42.612
+        },
+        {
+          "word": "along",
+          "startSeconds": 42.612,
+          "endSeconds": 43.683
+        },
+        {
+          "word": "its",
+          "startSeconds": 43.683,
+          "endSeconds": 44.326
+        },
+        {
+          "word": "shoreline",
+          "startSeconds": 44.326,
+          "endSeconds": 46.254
+        },
+        {
+          "word": "depends",
+          "startSeconds": 46.254,
+          "endSeconds": 47.753
+        },
+        {
+          "word": "on",
+          "startSeconds": 47.753,
+          "endSeconds": 48.182
+        },
+        {
+          "word": "one",
+          "startSeconds": 48.182,
+          "endSeconds": 48.824
+        },
+        {
+          "word": "exit",
+          "startSeconds": 48.824,
+          "endSeconds": 49.681
+        },
+        {
+          "word": "to",
+          "startSeconds": 49.681,
+          "endSeconds": 50.109
+        },
+        {
+          "word": "reach",
+          "startSeconds": 50.109,
+          "endSeconds": 51.18
+        },
+        {
+          "word": "global",
+          "startSeconds": 51.18,
+          "endSeconds": 52.465
+        },
+        {
+          "word": "shipping",
+          "startSeconds": 52.465,
+          "endSeconds": 54.179
+        },
+        {
+          "word": "lanes.",
+          "startSeconds": 54.179,
+          "endSeconds": 55.25
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-03-hormuz-chokepoint",
+      "startSeconds": 55.333,
+      "endSeconds": 86.75,
+      "text": "According to the U.S. Energy Information Administration, the Strait of Hormuz narrows to just 21 miles at its narrowest point, with two-mile-wide inbound and outbound shipping lanes separated by a two-mile buffer.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "According",
+          "startSeconds": 55.333,
+          "endSeconds": 56.949
+        },
+        {
+          "word": "to",
+          "startSeconds": 56.949,
+          "endSeconds": 57.308
+        },
+        {
+          "word": "the",
+          "startSeconds": 57.308,
+          "endSeconds": 57.846
+        },
+        {
+          "word": "U.S.",
+          "startSeconds": 57.846,
+          "endSeconds": 58.205
+        },
+        {
+          "word": "Energy",
+          "startSeconds": 58.205,
+          "endSeconds": 59.283
+        },
+        {
+          "word": "Information",
+          "startSeconds": 59.283,
+          "endSeconds": 61.257
+        },
+        {
+          "word": "Administration,",
+          "startSeconds": 61.257,
+          "endSeconds": 63.771
+        },
+        {
+          "word": "the",
+          "startSeconds": 63.771,
+          "endSeconds": 64.309
+        },
+        {
+          "word": "Strait",
+          "startSeconds": 64.309,
+          "endSeconds": 65.386
+        },
+        {
+          "word": "of",
+          "startSeconds": 65.386,
+          "endSeconds": 65.745
+        },
+        {
+          "word": "Hormuz",
+          "startSeconds": 65.745,
+          "endSeconds": 66.823
+        },
+        {
+          "word": "narrows",
+          "startSeconds": 66.823,
+          "endSeconds": 68.079
+        },
+        {
+          "word": "to",
+          "startSeconds": 68.079,
+          "endSeconds": 68.438
+        },
+        {
+          "word": "just",
+          "startSeconds": 68.438,
+          "endSeconds": 69.156
+        },
+        {
+          "word": "21",
+          "startSeconds": 69.156,
+          "endSeconds": 69.516
+        },
+        {
+          "word": "miles",
+          "startSeconds": 69.516,
+          "endSeconds": 70.413
+        },
+        {
+          "word": "at",
+          "startSeconds": 70.413,
+          "endSeconds": 70.772
+        },
+        {
+          "word": "its",
+          "startSeconds": 70.772,
+          "endSeconds": 71.311
+        },
+        {
+          "word": "narrowest",
+          "startSeconds": 71.311,
+          "endSeconds": 72.927
+        },
+        {
+          "word": "point,",
+          "startSeconds": 72.927,
+          "endSeconds": 73.824
+        },
+        {
+          "word": "with",
+          "startSeconds": 73.824,
+          "endSeconds": 74.542
+        },
+        {
+          "word": "two-mile-wide",
+          "startSeconds": 74.542,
+          "endSeconds": 76.517
+        },
+        {
+          "word": "inbound",
+          "startSeconds": 76.517,
+          "endSeconds": 77.774
+        },
+        {
+          "word": "and",
+          "startSeconds": 77.774,
+          "endSeconds": 78.312
+        },
+        {
+          "word": "outbound",
+          "startSeconds": 78.312,
+          "endSeconds": 79.748
+        },
+        {
+          "word": "shipping",
+          "startSeconds": 79.748,
+          "endSeconds": 81.185
+        },
+        {
+          "word": "lanes",
+          "startSeconds": 81.185,
+          "endSeconds": 82.082
+        },
+        {
+          "word": "separated",
+          "startSeconds": 82.082,
+          "endSeconds": 83.698
+        },
+        {
+          "word": "by",
+          "startSeconds": 83.698,
+          "endSeconds": 84.057
+        },
+        {
+          "word": "a",
+          "startSeconds": 84.057,
+          "endSeconds": 84.416
+        },
+        {
+          "word": "two-mile",
+          "startSeconds": 84.416,
+          "endSeconds": 85.673
+        },
+        {
+          "word": "buffer.",
+          "startSeconds": 85.673,
+          "endSeconds": 86.75
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-04-cartoon-diplomacy",
+      "startSeconds": 86.833,
+      "endSeconds": 116.25,
+      "text": "Because the shipping lanes pass through territorial waters of Iran and Oman, commercial transit relies on international maritime law, coastal radar, and constant diplomatic risk assessment.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Because",
+          "startSeconds": 86.833,
+          "endSeconds": 88.12
+        },
+        {
+          "word": "the",
+          "startSeconds": 88.12,
+          "endSeconds": 88.672
+        },
+        {
+          "word": "shipping",
+          "startSeconds": 88.672,
+          "endSeconds": 90.142
+        },
+        {
+          "word": "lanes",
+          "startSeconds": 90.142,
+          "endSeconds": 91.062
+        },
+        {
+          "word": "pass",
+          "startSeconds": 91.062,
+          "endSeconds": 91.797
+        },
+        {
+          "word": "through",
+          "startSeconds": 91.797,
+          "endSeconds": 93.084
+        },
+        {
+          "word": "territorial",
+          "startSeconds": 93.084,
+          "endSeconds": 95.107
+        },
+        {
+          "word": "waters",
+          "startSeconds": 95.107,
+          "endSeconds": 96.21
+        },
+        {
+          "word": "of",
+          "startSeconds": 96.21,
+          "endSeconds": 96.577
+        },
+        {
+          "word": "Iran",
+          "startSeconds": 96.577,
+          "endSeconds": 97.313
+        },
+        {
+          "word": "and",
+          "startSeconds": 97.313,
+          "endSeconds": 97.864
+        },
+        {
+          "word": "Oman,",
+          "startSeconds": 97.864,
+          "endSeconds": 98.6
+        },
+        {
+          "word": "commercial",
+          "startSeconds": 98.6,
+          "endSeconds": 100.438
+        },
+        {
+          "word": "transit",
+          "startSeconds": 100.438,
+          "endSeconds": 101.725
+        },
+        {
+          "word": "relies",
+          "startSeconds": 101.725,
+          "endSeconds": 102.828
+        },
+        {
+          "word": "on",
+          "startSeconds": 102.828,
+          "endSeconds": 103.196
+        },
+        {
+          "word": "international",
+          "startSeconds": 103.196,
+          "endSeconds": 105.586
+        },
+        {
+          "word": "maritime",
+          "startSeconds": 105.586,
+          "endSeconds": 107.057
+        },
+        {
+          "word": "law,",
+          "startSeconds": 107.057,
+          "endSeconds": 107.609
+        },
+        {
+          "word": "coastal",
+          "startSeconds": 107.609,
+          "endSeconds": 108.896
+        },
+        {
+          "word": "radar,",
+          "startSeconds": 108.896,
+          "endSeconds": 109.815
+        },
+        {
+          "word": "and",
+          "startSeconds": 109.815,
+          "endSeconds": 110.367
+        },
+        {
+          "word": "constant",
+          "startSeconds": 110.367,
+          "endSeconds": 111.837
+        },
+        {
+          "word": "diplomatic",
+          "startSeconds": 111.837,
+          "endSeconds": 113.676
+        },
+        {
+          "word": "risk",
+          "startSeconds": 113.676,
+          "endSeconds": 114.411
+        },
+        {
+          "word": "assessment.",
+          "startSeconds": 114.411,
+          "endSeconds": 116.25
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-05-archival-collage",
+      "startSeconds": 116.333,
+      "endSeconds": 145.75,
+      "text": "Over the twentieth century, the shift from regional coastal trade to very large crude carriers transformed deep-water anchorages and offshore loading terminals across the Gulf.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Over",
+          "startSeconds": 116.333,
+          "endSeconds": 117.123
+        },
+        {
+          "word": "the",
+          "startSeconds": 117.123,
+          "endSeconds": 117.715
+        },
+        {
+          "word": "twentieth",
+          "startSeconds": 117.715,
+          "endSeconds": 119.492
+        },
+        {
+          "word": "century,",
+          "startSeconds": 119.492,
+          "endSeconds": 120.874
+        },
+        {
+          "word": "the",
+          "startSeconds": 120.874,
+          "endSeconds": 121.466
+        },
+        {
+          "word": "shift",
+          "startSeconds": 121.466,
+          "endSeconds": 122.453
+        },
+        {
+          "word": "from",
+          "startSeconds": 122.453,
+          "endSeconds": 123.243
+        },
+        {
+          "word": "regional",
+          "startSeconds": 123.243,
+          "endSeconds": 124.822
+        },
+        {
+          "word": "coastal",
+          "startSeconds": 124.822,
+          "endSeconds": 126.204
+        },
+        {
+          "word": "trade",
+          "startSeconds": 126.204,
+          "endSeconds": 127.192
+        },
+        {
+          "word": "to",
+          "startSeconds": 127.192,
+          "endSeconds": 127.586
+        },
+        {
+          "word": "very",
+          "startSeconds": 127.586,
+          "endSeconds": 128.376
+        },
+        {
+          "word": "large",
+          "startSeconds": 128.376,
+          "endSeconds": 129.363
+        },
+        {
+          "word": "crude",
+          "startSeconds": 129.363,
+          "endSeconds": 130.35
+        },
+        {
+          "word": "carriers",
+          "startSeconds": 130.35,
+          "endSeconds": 131.93
+        },
+        {
+          "word": "transformed",
+          "startSeconds": 131.93,
+          "endSeconds": 134.102
+        },
+        {
+          "word": "deep-water",
+          "startSeconds": 134.102,
+          "endSeconds": 135.879
+        },
+        {
+          "word": "anchorages",
+          "startSeconds": 135.879,
+          "endSeconds": 137.853
+        },
+        {
+          "word": "and",
+          "startSeconds": 137.853,
+          "endSeconds": 138.445
+        },
+        {
+          "word": "offshore",
+          "startSeconds": 138.445,
+          "endSeconds": 140.025
+        },
+        {
+          "word": "loading",
+          "startSeconds": 140.025,
+          "endSeconds": 141.407
+        },
+        {
+          "word": "terminals",
+          "startSeconds": 141.407,
+          "endSeconds": 143.183
+        },
+        {
+          "word": "across",
+          "startSeconds": 143.183,
+          "endSeconds": 144.368
+        },
+        {
+          "word": "the",
+          "startSeconds": 144.368,
+          "endSeconds": 144.96
+        },
+        {
+          "word": "Gulf.",
+          "startSeconds": 144.96,
+          "endSeconds": 145.75
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-06-document-framing",
+      "startSeconds": 145.833,
+      "endSeconds": 175.25,
+      "text": "Maritime dispatches highlight how insurance underwriters price geopolitical risk almost immediately when regional tensions escalate—even before a single vessel changes route.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Maritime",
+          "startSeconds": 145.833,
+          "endSeconds": 147.371
+        },
+        {
+          "word": "dispatches",
+          "startSeconds": 147.371,
+          "endSeconds": 149.294
+        },
+        {
+          "word": "highlight",
+          "startSeconds": 149.294,
+          "endSeconds": 151.024
+        },
+        {
+          "word": "how",
+          "startSeconds": 151.024,
+          "endSeconds": 151.601
+        },
+        {
+          "word": "insurance",
+          "startSeconds": 151.601,
+          "endSeconds": 153.331
+        },
+        {
+          "word": "underwriters",
+          "startSeconds": 153.331,
+          "endSeconds": 155.639
+        },
+        {
+          "word": "price",
+          "startSeconds": 155.639,
+          "endSeconds": 156.6
+        },
+        {
+          "word": "geopolitical",
+          "startSeconds": 156.6,
+          "endSeconds": 158.907
+        },
+        {
+          "word": "risk",
+          "startSeconds": 158.907,
+          "endSeconds": 159.676
+        },
+        {
+          "word": "almost",
+          "startSeconds": 159.676,
+          "endSeconds": 160.83
+        },
+        {
+          "word": "immediately",
+          "startSeconds": 160.83,
+          "endSeconds": 162.945
+        },
+        {
+          "word": "when",
+          "startSeconds": 162.945,
+          "endSeconds": 163.714
+        },
+        {
+          "word": "regional",
+          "startSeconds": 163.714,
+          "endSeconds": 165.252
+        },
+        {
+          "word": "tensions",
+          "startSeconds": 165.252,
+          "endSeconds": 166.79
+        },
+        {
+          "word": "escalate—even",
+          "startSeconds": 166.79,
+          "endSeconds": 169.097
+        },
+        {
+          "word": "before",
+          "startSeconds": 169.097,
+          "endSeconds": 170.251
+        },
+        {
+          "word": "a",
+          "startSeconds": 170.251,
+          "endSeconds": 170.636
+        },
+        {
+          "word": "single",
+          "startSeconds": 170.636,
+          "endSeconds": 171.789
+        },
+        {
+          "word": "vessel",
+          "startSeconds": 171.789,
+          "endSeconds": 172.943
+        },
+        {
+          "word": "changes",
+          "startSeconds": 172.943,
+          "endSeconds": 174.289
+        },
+        {
+          "word": "route.",
+          "startSeconds": 174.289,
+          "endSeconds": 175.25
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-07-energy-scale",
+      "startSeconds": 175.333,
+      "endSeconds": 206.75,
+      "text": "U.S. EIA estimates report roughly 20 million barrels per day of petroleum liquids moving through the strait in recent years—around one-fifth of global petroleum liquids consumption.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "U.S.",
+          "startSeconds": 175.333,
+          "endSeconds": 175.749
+        },
+        {
+          "word": "EIA",
+          "startSeconds": 175.749,
+          "endSeconds": 176.373
+        },
+        {
+          "word": "estimates",
+          "startSeconds": 176.373,
+          "endSeconds": 178.246
+        },
+        {
+          "word": "report",
+          "startSeconds": 178.246,
+          "endSeconds": 179.494
+        },
+        {
+          "word": "roughly",
+          "startSeconds": 179.494,
+          "endSeconds": 180.951
+        },
+        {
+          "word": "20",
+          "startSeconds": 180.951,
+          "endSeconds": 181.367
+        },
+        {
+          "word": "million",
+          "startSeconds": 181.367,
+          "endSeconds": 182.823
+        },
+        {
+          "word": "barrels",
+          "startSeconds": 182.823,
+          "endSeconds": 184.28
+        },
+        {
+          "word": "per",
+          "startSeconds": 184.28,
+          "endSeconds": 184.904
+        },
+        {
+          "word": "day",
+          "startSeconds": 184.904,
+          "endSeconds": 185.528
+        },
+        {
+          "word": "of",
+          "startSeconds": 185.528,
+          "endSeconds": 185.944
+        },
+        {
+          "word": "petroleum",
+          "startSeconds": 185.944,
+          "endSeconds": 187.817
+        },
+        {
+          "word": "liquids",
+          "startSeconds": 187.817,
+          "endSeconds": 189.273
+        },
+        {
+          "word": "moving",
+          "startSeconds": 189.273,
+          "endSeconds": 190.521
+        },
+        {
+          "word": "through",
+          "startSeconds": 190.521,
+          "endSeconds": 191.978
+        },
+        {
+          "word": "the",
+          "startSeconds": 191.978,
+          "endSeconds": 192.602
+        },
+        {
+          "word": "strait",
+          "startSeconds": 192.602,
+          "endSeconds": 193.85
+        },
+        {
+          "word": "in",
+          "startSeconds": 193.85,
+          "endSeconds": 194.266
+        },
+        {
+          "word": "recent",
+          "startSeconds": 194.266,
+          "endSeconds": 195.515
+        },
+        {
+          "word": "years—around",
+          "startSeconds": 195.515,
+          "endSeconds": 197.803
+        },
+        {
+          "word": "one-fifth",
+          "startSeconds": 197.803,
+          "endSeconds": 199.468
+        },
+        {
+          "word": "of",
+          "startSeconds": 199.468,
+          "endSeconds": 199.884
+        },
+        {
+          "word": "global",
+          "startSeconds": 199.884,
+          "endSeconds": 201.132
+        },
+        {
+          "word": "petroleum",
+          "startSeconds": 201.132,
+          "endSeconds": 203.005
+        },
+        {
+          "word": "liquids",
+          "startSeconds": 203.005,
+          "endSeconds": 204.461
+        },
+        {
+          "word": "consumption.",
+          "startSeconds": 204.461,
+          "endSeconds": 206.75
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-08-satellite-terrain",
+      "startSeconds": 206.833,
+      "endSeconds": 236.25,
+      "text": "High-resolution satellite relief shows why overland alternatives are difficult: arid plateaus, mountain ridges, and long desert spans separate Gulf oilfields from Red Sea and Gulf of Oman ports.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "High-resolution",
+          "startSeconds": 206.833,
+          "endSeconds": 209.375
+        },
+        {
+          "word": "satellite",
+          "startSeconds": 209.375,
+          "endSeconds": 211.009
+        },
+        {
+          "word": "relief",
+          "startSeconds": 211.009,
+          "endSeconds": 212.099
+        },
+        {
+          "word": "shows",
+          "startSeconds": 212.099,
+          "endSeconds": 213.007
+        },
+        {
+          "word": "why",
+          "startSeconds": 213.007,
+          "endSeconds": 213.552
+        },
+        {
+          "word": "overland",
+          "startSeconds": 213.552,
+          "endSeconds": 215.004
+        },
+        {
+          "word": "alternatives",
+          "startSeconds": 215.004,
+          "endSeconds": 217.183
+        },
+        {
+          "word": "are",
+          "startSeconds": 217.183,
+          "endSeconds": 217.728
+        },
+        {
+          "word": "difficult:",
+          "startSeconds": 217.728,
+          "endSeconds": 219.362
+        },
+        {
+          "word": "arid",
+          "startSeconds": 219.362,
+          "endSeconds": 220.089
+        },
+        {
+          "word": "plateaus,",
+          "startSeconds": 220.089,
+          "endSeconds": 221.541
+        },
+        {
+          "word": "mountain",
+          "startSeconds": 221.541,
+          "endSeconds": 222.994
+        },
+        {
+          "word": "ridges,",
+          "startSeconds": 222.994,
+          "endSeconds": 224.084
+        },
+        {
+          "word": "and",
+          "startSeconds": 224.084,
+          "endSeconds": 224.628
+        },
+        {
+          "word": "long",
+          "startSeconds": 224.628,
+          "endSeconds": 225.355
+        },
+        {
+          "word": "desert",
+          "startSeconds": 225.355,
+          "endSeconds": 226.444
+        },
+        {
+          "word": "spans",
+          "startSeconds": 226.444,
+          "endSeconds": 227.352
+        },
+        {
+          "word": "separate",
+          "startSeconds": 227.352,
+          "endSeconds": 228.805
+        },
+        {
+          "word": "Gulf",
+          "startSeconds": 228.805,
+          "endSeconds": 229.531
+        },
+        {
+          "word": "oilfields",
+          "startSeconds": 229.531,
+          "endSeconds": 231.166
+        },
+        {
+          "word": "from",
+          "startSeconds": 231.166,
+          "endSeconds": 231.892
+        },
+        {
+          "word": "Red",
+          "startSeconds": 231.892,
+          "endSeconds": 232.437
+        },
+        {
+          "word": "Sea",
+          "startSeconds": 232.437,
+          "endSeconds": 232.981
+        },
+        {
+          "word": "and",
+          "startSeconds": 232.981,
+          "endSeconds": 233.526
+        },
+        {
+          "word": "Gulf",
+          "startSeconds": 233.526,
+          "endSeconds": 234.253
+        },
+        {
+          "word": "of",
+          "startSeconds": 234.253,
+          "endSeconds": 234.616
+        },
+        {
+          "word": "Oman",
+          "startSeconds": 234.616,
+          "endSeconds": 235.342
+        },
+        {
+          "word": "ports.",
+          "startSeconds": 235.342,
+          "endSeconds": 236.25
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-09-bypass-pipelines",
+      "startSeconds": 236.333,
+      "endSeconds": 267.75,
+      "text": "Saudi Arabia's East-West Pipeline to Yanbu and the UAE's Habshan-Fujairah pipeline provide partial overland capacity, yet unused spare pipeline capacity remains far smaller than total strait throughput.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Saudi",
+          "startSeconds": 236.333,
+          "endSeconds": 237.257
+        },
+        {
+          "word": "Arabia's",
+          "startSeconds": 237.257,
+          "endSeconds": 238.551
+        },
+        {
+          "word": "East-West",
+          "startSeconds": 238.551,
+          "endSeconds": 240.029
+        },
+        {
+          "word": "Pipeline",
+          "startSeconds": 240.029,
+          "endSeconds": 241.508
+        },
+        {
+          "word": "to",
+          "startSeconds": 241.508,
+          "endSeconds": 241.877
+        },
+        {
+          "word": "Yanbu",
+          "startSeconds": 241.877,
+          "endSeconds": 242.801
+        },
+        {
+          "word": "and",
+          "startSeconds": 242.801,
+          "endSeconds": 243.356
+        },
+        {
+          "word": "the",
+          "startSeconds": 243.356,
+          "endSeconds": 243.91
+        },
+        {
+          "word": "UAE's",
+          "startSeconds": 243.91,
+          "endSeconds": 244.649
+        },
+        {
+          "word": "Habshan-Fujairah",
+          "startSeconds": 244.649,
+          "endSeconds": 247.421
+        },
+        {
+          "word": "pipeline",
+          "startSeconds": 247.421,
+          "endSeconds": 248.9
+        },
+        {
+          "word": "provide",
+          "startSeconds": 248.9,
+          "endSeconds": 250.193
+        },
+        {
+          "word": "partial",
+          "startSeconds": 250.193,
+          "endSeconds": 251.487
+        },
+        {
+          "word": "overland",
+          "startSeconds": 251.487,
+          "endSeconds": 252.966
+        },
+        {
+          "word": "capacity,",
+          "startSeconds": 252.966,
+          "endSeconds": 254.444
+        },
+        {
+          "word": "yet",
+          "startSeconds": 254.444,
+          "endSeconds": 254.998
+        },
+        {
+          "word": "unused",
+          "startSeconds": 254.998,
+          "endSeconds": 256.107
+        },
+        {
+          "word": "spare",
+          "startSeconds": 256.107,
+          "endSeconds": 257.031
+        },
+        {
+          "word": "pipeline",
+          "startSeconds": 257.031,
+          "endSeconds": 258.51
+        },
+        {
+          "word": "capacity",
+          "startSeconds": 258.51,
+          "endSeconds": 259.988
+        },
+        {
+          "word": "remains",
+          "startSeconds": 259.988,
+          "endSeconds": 261.282
+        },
+        {
+          "word": "far",
+          "startSeconds": 261.282,
+          "endSeconds": 261.836
+        },
+        {
+          "word": "smaller",
+          "startSeconds": 261.836,
+          "endSeconds": 263.13
+        },
+        {
+          "word": "than",
+          "startSeconds": 263.13,
+          "endSeconds": 263.869
+        },
+        {
+          "word": "total",
+          "startSeconds": 263.869,
+          "endSeconds": 264.793
+        },
+        {
+          "word": "strait",
+          "startSeconds": 264.793,
+          "endSeconds": 265.902
+        },
+        {
+          "word": "throughput.",
+          "startSeconds": 265.902,
+          "endSeconds": 267.75
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-10-split-comparison",
+      "startSeconds": 267.833,
+      "endSeconds": 295.25,
+      "text": "Comparing historical coastline charts with modern port infrastructure shows how geography remains constant even as tanker capacity and global demand multiply.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Comparing",
+          "startSeconds": 267.833,
+          "endSeconds": 269.634
+        },
+        {
+          "word": "historical",
+          "startSeconds": 269.634,
+          "endSeconds": 271.635
+        },
+        {
+          "word": "coastline",
+          "startSeconds": 271.635,
+          "endSeconds": 273.436
+        },
+        {
+          "word": "charts",
+          "startSeconds": 273.436,
+          "endSeconds": 274.637
+        },
+        {
+          "word": "with",
+          "startSeconds": 274.637,
+          "endSeconds": 275.438
+        },
+        {
+          "word": "modern",
+          "startSeconds": 275.438,
+          "endSeconds": 276.638
+        },
+        {
+          "word": "port",
+          "startSeconds": 276.638,
+          "endSeconds": 277.439
+        },
+        {
+          "word": "infrastructure",
+          "startSeconds": 277.439,
+          "endSeconds": 280.241
+        },
+        {
+          "word": "shows",
+          "startSeconds": 280.241,
+          "endSeconds": 281.241
+        },
+        {
+          "word": "how",
+          "startSeconds": 281.241,
+          "endSeconds": 281.842
+        },
+        {
+          "word": "geography",
+          "startSeconds": 281.842,
+          "endSeconds": 283.643
+        },
+        {
+          "word": "remains",
+          "startSeconds": 283.643,
+          "endSeconds": 285.044
+        },
+        {
+          "word": "constant",
+          "startSeconds": 285.044,
+          "endSeconds": 286.645
+        },
+        {
+          "word": "even",
+          "startSeconds": 286.645,
+          "endSeconds": 287.445
+        },
+        {
+          "word": "as",
+          "startSeconds": 287.445,
+          "endSeconds": 287.845
+        },
+        {
+          "word": "tanker",
+          "startSeconds": 287.845,
+          "endSeconds": 289.046
+        },
+        {
+          "word": "capacity",
+          "startSeconds": 289.046,
+          "endSeconds": 290.647
+        },
+        {
+          "word": "and",
+          "startSeconds": 290.647,
+          "endSeconds": 291.248
+        },
+        {
+          "word": "global",
+          "startSeconds": 291.248,
+          "endSeconds": 292.448
+        },
+        {
+          "word": "demand",
+          "startSeconds": 292.448,
+          "endSeconds": 293.649
+        },
+        {
+          "word": "multiply.",
+          "startSeconds": 293.649,
+          "endSeconds": 295.25
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-11-chronology",
+      "startSeconds": 295.333,
+      "endSeconds": 324.75,
+      "text": "From the 1970s energy shocks and 1980s Tanker War to modern LNG expansion and pipeline bypasses, the strait has repeatedly shaped global energy markets.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "From",
+          "startSeconds": 295.333,
+          "endSeconds": 296.26
+        },
+        {
+          "word": "the",
+          "startSeconds": 296.26,
+          "endSeconds": 296.954
+        },
+        {
+          "word": "1970s",
+          "startSeconds": 296.954,
+          "endSeconds": 298.113
+        },
+        {
+          "word": "energy",
+          "startSeconds": 298.113,
+          "endSeconds": 299.502
+        },
+        {
+          "word": "shocks",
+          "startSeconds": 299.502,
+          "endSeconds": 300.892
+        },
+        {
+          "word": "and",
+          "startSeconds": 300.892,
+          "endSeconds": 301.587
+        },
+        {
+          "word": "1980s",
+          "startSeconds": 301.587,
+          "endSeconds": 302.745
+        },
+        {
+          "word": "Tanker",
+          "startSeconds": 302.745,
+          "endSeconds": 304.135
+        },
+        {
+          "word": "War",
+          "startSeconds": 304.135,
+          "endSeconds": 304.83
+        },
+        {
+          "word": "to",
+          "startSeconds": 304.83,
+          "endSeconds": 305.293
+        },
+        {
+          "word": "modern",
+          "startSeconds": 305.293,
+          "endSeconds": 306.683
+        },
+        {
+          "word": "LNG",
+          "startSeconds": 306.683,
+          "endSeconds": 307.378
+        },
+        {
+          "word": "expansion",
+          "startSeconds": 307.378,
+          "endSeconds": 309.462
+        },
+        {
+          "word": "and",
+          "startSeconds": 309.462,
+          "endSeconds": 310.157
+        },
+        {
+          "word": "pipeline",
+          "startSeconds": 310.157,
+          "endSeconds": 312.01
+        },
+        {
+          "word": "bypasses,",
+          "startSeconds": 312.01,
+          "endSeconds": 313.863
+        },
+        {
+          "word": "the",
+          "startSeconds": 313.863,
+          "endSeconds": 314.558
+        },
+        {
+          "word": "strait",
+          "startSeconds": 314.558,
+          "endSeconds": 315.948
+        },
+        {
+          "word": "has",
+          "startSeconds": 315.948,
+          "endSeconds": 316.643
+        },
+        {
+          "word": "repeatedly",
+          "startSeconds": 316.643,
+          "endSeconds": 318.959
+        },
+        {
+          "word": "shaped",
+          "startSeconds": 318.959,
+          "endSeconds": 320.349
+        },
+        {
+          "word": "global",
+          "startSeconds": 320.349,
+          "endSeconds": 321.739
+        },
+        {
+          "word": "energy",
+          "startSeconds": 321.739,
+          "endSeconds": 323.129
+        },
+        {
+          "word": "markets.",
+          "startSeconds": 323.129,
+          "endSeconds": 324.75
+        }
+      ]
+    },
+    {
+      "id": "cap-doc-12-closing",
+      "startSeconds": 325.333,
+      "endSeconds": 352.75,
+      "text": "Geography cannot be relocated. Understanding narrow maritime corridors explains why distant coastal straits remain central to modern energy security.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Geography",
+          "startSeconds": 325.333,
+          "endSeconds": 327.246
+        },
+        {
+          "word": "cannot",
+          "startSeconds": 327.246,
+          "endSeconds": 328.521
+        },
+        {
+          "word": "be",
+          "startSeconds": 328.521,
+          "endSeconds": 328.946
+        },
+        {
+          "word": "relocated.",
+          "startSeconds": 328.946,
+          "endSeconds": 330.859
+        },
+        {
+          "word": "Understanding",
+          "startSeconds": 330.859,
+          "endSeconds": 333.622
+        },
+        {
+          "word": "narrow",
+          "startSeconds": 333.622,
+          "endSeconds": 334.897
+        },
+        {
+          "word": "maritime",
+          "startSeconds": 334.897,
+          "endSeconds": 336.597
+        },
+        {
+          "word": "corridors",
+          "startSeconds": 336.597,
+          "endSeconds": 338.51
+        },
+        {
+          "word": "explains",
+          "startSeconds": 338.51,
+          "endSeconds": 340.21
+        },
+        {
+          "word": "why",
+          "startSeconds": 340.21,
+          "endSeconds": 340.848
+        },
+        {
+          "word": "distant",
+          "startSeconds": 340.848,
+          "endSeconds": 342.336
+        },
+        {
+          "word": "coastal",
+          "startSeconds": 342.336,
+          "endSeconds": 343.824
+        },
+        {
+          "word": "straits",
+          "startSeconds": 343.824,
+          "endSeconds": 345.311
+        },
+        {
+          "word": "remain",
+          "startSeconds": 345.311,
+          "endSeconds": 346.586
+        },
+        {
+          "word": "central",
+          "startSeconds": 346.586,
+          "endSeconds": 348.074
+        },
+        {
+          "word": "to",
+          "startSeconds": 348.074,
+          "endSeconds": 348.499
+        },
+        {
+          "word": "modern",
+          "startSeconds": 348.499,
+          "endSeconds": 349.775
+        },
+        {
+          "word": "energy",
+          "startSeconds": 349.775,
+          "endSeconds": 351.05
+        },
+        {
+          "word": "security.",
+          "startSeconds": 351.05,
+          "endSeconds": 352.75
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "valid": true,
+    "missingAssets": [],
+    "unsupportedFields": [],
+    "unresolvedFacts": [],
+    "incompleteAlignments": []
+  }
+}

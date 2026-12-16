@@ -1,0 +1,470 @@
+{
+  "projectId": "eastern-europe-corridors-draft",
+  "revision": 1,
+  "compiledAt": "2026-12-16T22:44:39.120Z",
+  "manifest": {
+    "episodeId": "eastern-europe-corridors-draft",
+    "title": "Eastern Europe Transit Corridors (Batch Draft)",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "cartoon-editorial",
+    "scenes": [
+      {
+        "id": "ee-01-opening",
+        "startSeconds": 0,
+        "durationSeconds": 10,
+        "durationInFrames": 300,
+        "narration": "Across Eastern Europe, rail corridors, river basins, and flatland plains shape trade and logistics.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "title-showcase",
+          "kicker": "PHASE 8B BATCH · PROJECT 04",
+          "headline": "Eastern Europe Transit Corridors",
+          "subtitle": "Demonstrating a third distinct region and cartoon-editorial theme with zero engine edits.",
+          "keywords": [
+            "Eastern",
+            "Europe",
+            "corridors"
+          ],
+          "chapterNumber": "BATCH REUSE PROOF · CARTOON EDITORIAL"
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Eastern Europe Transit Corridors",
+          "accent": "gold",
+          "citation": "GeoStudio Phase 8B Batch Draft",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/eastern-europe-corridors-draft/ee-01-opening.m4a",
+          "narrationDelayFrames": 8,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m / 1:10m (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "slateWipe",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "ee-02-map",
+        "startSeconds": 9.5,
+        "durationSeconds": 11,
+        "durationInFrames": 330,
+        "narration": "Using the existing eastern-europe preset loads Natural Earth vectors and shaded relief immediately.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "strategic-dark",
+          "region": "eastern-europe",
+          "highlights": [],
+          "routes": [],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.15
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              26,
+              49.5
+            ],
+            "zoom": 1.04
+          },
+          "destination": {
+            "lonLat": [
+              27.5,
+              49.8
+            ],
+            "zoom": 1.22
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-strategic-eastern-europe"
+        ],
+        "overlays": {
+          "kicker": "EASTERN EUROPE PRESET",
+          "title": "Reusable Regional Cartography",
+          "accent": "gold",
+          "citation": "Natural Earth 50m / 10m (Public Domain)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/eastern-europe-corridors-draft/ee-02-map.m4a",
+          "narrationDelayFrames": 8,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m / 1:10m (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      },
+      {
+        "id": "ee-03-closing",
+        "startSeconds": 20.5,
+        "durationSeconds": 9.5,
+        "durationInFrames": 285,
+        "narration": "Each new episode lives in its own project folder without duplicating the rendering engine.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "closing-slate",
+          "headline": "Repeatable Production Confirmed",
+          "keywords": [],
+          "closingCredits": {
+            "heading": "Phase 8B Multi-Region Batch",
+            "lines": [
+              "Project: projects/eastern-europe-corridors-draft/",
+              "Theme: cartoon-editorial · Region: eastern-europe"
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Batch Reuse Confirmed",
+          "accent": "gold",
+          "citation": "GeoStudio Phase 8B",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/eastern-europe-corridors-draft/ee-03-closing.m4a",
+          "narrationDelayFrames": 8,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth 1:50m / 1:10m (Public Domain) (2026)"
+        ]
+      }
+    ]
+  },
+  "totalFrames": 900,
+  "totalDurationSeconds": 30,
+  "sceneStarts": [
+    0,
+    285,
+    615
+  ],
+  "sceneHashes": {
+    "ee-01-opening": "62af2d3b",
+    "ee-02-map": "8c5e5d75",
+    "ee-03-closing": "b2ae5319"
+  },
+  "audioPlan": {
+    "totalDurationSeconds": 30,
+    "sampleRate": 48000,
+    "channels": 2,
+    "duckingWindows": [
+      {
+        "startSeconds": 0.11700000000000002,
+        "endSeconds": 10
+      },
+      {
+        "startSeconds": 9.616999999999999,
+        "endSeconds": 20.5
+      },
+      {
+        "startSeconds": 20.617,
+        "endSeconds": 30
+      }
+    ],
+    "items": [
+      {
+        "id": "vo-ee-01-opening",
+        "kind": "narration",
+        "path": "audio/projects/eastern-europe-corridors-draft/ee-01-opening.m4a",
+        "startSeconds": 0.267,
+        "durationSeconds": 9.583,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-ee-02-map",
+        "kind": "narration",
+        "path": "audio/projects/eastern-europe-corridors-draft/ee-02-map.m4a",
+        "startSeconds": 9.767,
+        "durationSeconds": 10.583,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-ee-03-closing",
+        "kind": "narration",
+        "path": "audio/projects/eastern-europe-corridors-draft/ee-03-closing.m4a",
+        "startSeconds": 20.767,
+        "durationSeconds": 9.083,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      }
+    ]
+  },
+  "captions": [
+    {
+      "id": "cap-ee-01-opening",
+      "startSeconds": 0.267,
+      "endSeconds": 9.75,
+      "text": "Across Eastern Europe, rail corridors, river basins, and flatland plains shape trade and logistics.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Across",
+          "startSeconds": 0.267,
+          "endSeconds": 0.961
+        },
+        {
+          "word": "Eastern",
+          "startSeconds": 0.961,
+          "endSeconds": 1.77
+        },
+        {
+          "word": "Europe,",
+          "startSeconds": 1.77,
+          "endSeconds": 2.464
+        },
+        {
+          "word": "rail",
+          "startSeconds": 2.464,
+          "endSeconds": 2.927
+        },
+        {
+          "word": "corridors,",
+          "startSeconds": 2.927,
+          "endSeconds": 3.968
+        },
+        {
+          "word": "river",
+          "startSeconds": 3.968,
+          "endSeconds": 4.546
+        },
+        {
+          "word": "basins,",
+          "startSeconds": 4.546,
+          "endSeconds": 5.24
+        },
+        {
+          "word": "and",
+          "startSeconds": 5.24,
+          "endSeconds": 5.587
+        },
+        {
+          "word": "flatland",
+          "startSeconds": 5.587,
+          "endSeconds": 6.512
+        },
+        {
+          "word": "plains",
+          "startSeconds": 6.512,
+          "endSeconds": 7.206
+        },
+        {
+          "word": "shape",
+          "startSeconds": 7.206,
+          "endSeconds": 7.784
+        },
+        {
+          "word": "trade",
+          "startSeconds": 7.784,
+          "endSeconds": 8.362
+        },
+        {
+          "word": "and",
+          "startSeconds": 8.362,
+          "endSeconds": 8.709
+        },
+        {
+          "word": "logistics.",
+          "startSeconds": 8.709,
+          "endSeconds": 9.75
+        }
+      ]
+    },
+    {
+      "id": "cap-ee-02-map",
+      "startSeconds": 9.767,
+      "endSeconds": 20.25,
+      "text": "Using the existing eastern-europe preset loads Natural Earth vectors and shaded relief immediately.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Using",
+          "startSeconds": 9.767,
+          "endSeconds": 10.384
+        },
+        {
+          "word": "the",
+          "startSeconds": 10.384,
+          "endSeconds": 10.754
+        },
+        {
+          "word": "existing",
+          "startSeconds": 10.754,
+          "endSeconds": 11.74
+        },
+        {
+          "word": "eastern-europe",
+          "startSeconds": 11.74,
+          "endSeconds": 13.344
+        },
+        {
+          "word": "preset",
+          "startSeconds": 13.344,
+          "endSeconds": 14.084
+        },
+        {
+          "word": "loads",
+          "startSeconds": 14.084,
+          "endSeconds": 14.7
+        },
+        {
+          "word": "Natural",
+          "startSeconds": 14.7,
+          "endSeconds": 15.563
+        },
+        {
+          "word": "Earth",
+          "startSeconds": 15.563,
+          "endSeconds": 16.18
+        },
+        {
+          "word": "vectors",
+          "startSeconds": 16.18,
+          "endSeconds": 17.043
+        },
+        {
+          "word": "and",
+          "startSeconds": 17.043,
+          "endSeconds": 17.413
+        },
+        {
+          "word": "shaded",
+          "startSeconds": 17.413,
+          "endSeconds": 18.153
+        },
+        {
+          "word": "relief",
+          "startSeconds": 18.153,
+          "endSeconds": 18.893
+        },
+        {
+          "word": "immediately.",
+          "startSeconds": 18.893,
+          "endSeconds": 20.25
+        }
+      ]
+    },
+    {
+      "id": "cap-ee-03-closing",
+      "startSeconds": 20.767,
+      "endSeconds": 29.75,
+      "text": "Each new episode lives in its own project folder without duplicating the rendering engine.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "Each",
+          "startSeconds": 20.767,
+          "endSeconds": 21.24
+        },
+        {
+          "word": "new",
+          "startSeconds": 21.24,
+          "endSeconds": 21.594
+        },
+        {
+          "word": "episode",
+          "startSeconds": 21.594,
+          "endSeconds": 22.422
+        },
+        {
+          "word": "lives",
+          "startSeconds": 22.422,
+          "endSeconds": 23.013
+        },
+        {
+          "word": "in",
+          "startSeconds": 23.013,
+          "endSeconds": 23.249
+        },
+        {
+          "word": "its",
+          "startSeconds": 23.249,
+          "endSeconds": 23.604
+        },
+        {
+          "word": "own",
+          "startSeconds": 23.604,
+          "endSeconds": 23.958
+        },
+        {
+          "word": "project",
+          "startSeconds": 23.958,
+          "endSeconds": 24.786
+        },
+        {
+          "word": "folder",
+          "startSeconds": 24.786,
+          "endSeconds": 25.495
+        },
+        {
+          "word": "without",
+          "startSeconds": 25.495,
+          "endSeconds": 26.322
+        },
+        {
+          "word": "duplicating",
+          "startSeconds": 26.322,
+          "endSeconds": 27.622
+        },
+        {
+          "word": "the",
+          "startSeconds": 27.622,
+          "endSeconds": 27.977
+        },
+        {
+          "word": "rendering",
+          "startSeconds": 27.977,
+          "endSeconds": 29.041
+        },
+        {
+          "word": "engine.",
+          "startSeconds": 29.041,
+          "endSeconds": 29.75
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "valid": true,
+    "missingAssets": [],
+    "unsupportedFields": [],
+    "unresolvedFacts": [],
+    "incompleteAlignments": []
+  }
+}

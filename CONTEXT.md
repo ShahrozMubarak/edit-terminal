@@ -17,4 +17,5 @@
 - **Phase 6B Workspace & Agent Handoff (`fe24464`)**: Added Storyboard CRUD/Lock/Split/Merge/Undo/Redo, Script/Sources, FFmpeg 96-bin waveforms + SRT/VTT import, Agent Handoff & Proposal diff/apply.
 - **Phase 6C Visual Editors & Asset Packs (`6ce2498`)**: Added contextual editors, Safe-Margin overlay, Asset Registry, validated Pack Import, Replace/Rollback, reusable templates.
 - **Phase 6D Timeline & Render Queue (`6e96f3c`)**: Built multi-track Timeline + persistent sequential Render Queue (`server/render-queue.mjs`, immutable snapshots, `interrupted` recovery, cancel/retry).
-- **Phase 6E Production Validation (`v0.6.0-beta.1`, 2026-12-17)**: Delivered `PRODUCTION_READINESS_AUDIT.md`, `GPT_ASSET_GENERATION_BRIEF.md`, verified 720p+1080p H.264+AAC pipeline renders (`29.3 MB`), 56/56 tests, 17/17 skills; next: Phase 7A.
+- **Phase 6E Production Validation (`2f77b53`, `v0.6.0-beta.1`)**: Delivered `PRODUCTION_READINESS_AUDIT.md`, `GPT_ASSET_GENERATION_BRIEF.md`, 720p+1080p H.264+AAC renders (`29.3 MB`).
+- **Phases 7A–8B Visual Identity, Editorial Packs & Documentary Batch (2026-12-17)**: Built `VISUAL_IDENTITY.md`, `handoffs/phase7/`, 8 genuine editorial vector SVGs (`public/packs/`), 5m53s `strait-of-hormuz-documentary` + `delivery/`, 4 batch projects across 4 regions & 3 themes, `PRODUCTION_PLAYBOOK.md`, 59/59 tests; roadmap complete.

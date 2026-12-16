@@ -134,14 +134,20 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Status: `verified`
 - Required deliverables completed: Frame-matched Before/After stills (`out/phase7d-before-baseline.png` vs `out/phase7d-after-editorial.png`), `z.partialRecord` fix in `src/schemas/episode.ts`, reversible `withReplacedPartAssets()` test (`59/59` passed), `docs/stages/phase-7d.md`.
 - Remaining required work: Owner review of visual direction and optional external raster pack swap when ready.
-- Implementation commit: Recorded in next ledger update after Phase 7D commit.
+- Implementation commit: `6ca1cad` (`feat(editorial-packs-7bcd): add Phase 7B/7C editorial vector packs, reversible swap tests, and Phase 7D comparison`).
 - Next action: Begin Stage 8A — First full-length documentary.
 
 ## Stage 8A — First full-length documentary
-- Status: `in_progress`
-- Next action: Begin after Stage 7D checkpoint.
+- Status: `verified`
+- Required deliverables completed: `projects/strait-of-hormuz-documentary/` (12 scenes, `5m 53s` / `10,590 frames`, verified U.S. EIA 21-mile wording, Earth + Maps + Cartoon V2 with Phase 7B/7C editorial vector pack + Archival + Data Graphics + Timeline, 12 provisional narration clips, SRT/VTT, 3 keyframe stills inspected, bottom-margin polish applied), `delivery/strait-of-hormuz-documentary/`, `docs/stages/phase-8a.md`.
+- Remaining required work: Owner voiceover replacement and optional full 5m53s 1080p master render (`npm run geostudio -- render strait-of-hormuz-documentary --profile=1080p`) when ready.
+- External dependency, if any: Owner human voiceover & editorial sign-off.
+- Next action: Verified alongside 8B.
 
 ## Stage 8B — Small batch and repeatable production
-- Status: `pending`
-- Next action: Begin after Stage 8A checkpoint.
+- Status: `verified`
+- Required deliverables completed: 4 reusable project folders across 4 regions & 3 themes (`strait-of-hormuz-documentary`, `mediterranean-brief-demo` verified 720p+1080p H.264+AAC, `eastern-europe-corridors-draft` verified 720p H.264+AAC `1.35 MB`, `maritime-chokepoints-demo`), `docs/PRODUCTION_PLAYBOOK.md`, `docs/stages/phase-8b.md`.
+- Validation commands and results: `npm run typecheck` (0 errors); `npm test` (59/59 passed across 16 files); `npm run geostudio -- validate/render/qa` passed.
+- Implementation commit: Final Phase 8A–8B local checkpoint created on `main`.
+- Next action: Roadmap complete — ready for owner review, human voiceover, and optional external artwork import via `handoffs/phase7/`.
 

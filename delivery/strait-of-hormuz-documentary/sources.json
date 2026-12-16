@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "src-eia-hormuz",
+      "claim": "Strait of Hormuz is 21 miles wide at its narrowest point with 2-mile shipping lanes and a 2-mile buffer; ~20 million b/d petroleum liquids (~20% of global consumption); partial bypass via Saudi East-West and UAE Fujairah pipelines",
+      "source": "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints",
+      "date": "2024",
+      "units": "miles; million barrels per day (b/d)",
+      "scope": "Global petroleum liquids & LNG transit through Strait of Hormuz",
+      "url": "https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "src-natural-earth",
+      "claim": "1:50m and 1:10m coastline and country boundaries",
+      "source": "Natural Earth Cultural & Physical Vectors (Public Domain)",
+      "date": "2026",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "src-nasa-bluemarble",
+      "claim": "Satellite Earth terrain and coastline imagery",
+      "source": "NASA Visible Earth Blue Marble Next Generation (Public Domain)",
+      "date": "2026",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "src-geostudio-demo-plates",
+      "claim": "Illustrative document layout and harbor demonstration plates",
+      "source": "GeoStudio Original Editorial Assets (MIT)",
+      "date": "2026-12-17",
+      "verified": true,
+      "isDemoData": true
+    }
+  ]
+}

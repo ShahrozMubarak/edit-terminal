@@ -1,0 +1,189 @@
+{
+  "totalDurationSeconds": 353,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0.25,
+      "endSeconds": 27.999999999999996
+    },
+    {
+      "startSeconds": 27.683,
+      "endSeconds": 55.49999999999999
+    },
+    {
+      "startSeconds": 55.183,
+      "endSeconds": 87
+    },
+    {
+      "startSeconds": 86.68299999999999,
+      "endSeconds": 116.5
+    },
+    {
+      "startSeconds": 116.18299999999999,
+      "endSeconds": 146
+    },
+    {
+      "startSeconds": 145.683,
+      "endSeconds": 175.5
+    },
+    {
+      "startSeconds": 175.183,
+      "endSeconds": 207
+    },
+    {
+      "startSeconds": 206.683,
+      "endSeconds": 236.5
+    },
+    {
+      "startSeconds": 236.183,
+      "endSeconds": 268
+    },
+    {
+      "startSeconds": 267.68300000000005,
+      "endSeconds": 295.5
+    },
+    {
+      "startSeconds": 295.18300000000005,
+      "endSeconds": 325
+    },
+    {
+      "startSeconds": 325.18300000000005,
+      "endSeconds": 353
+    }
+  ],
+  "items": [
+    {
+      "id": "vo-doc-01-opening",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-01-opening.m4a",
+      "startSeconds": 0.4,
+      "durationSeconds": 27.45,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-02-earth-context",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-02-earth-context.m4a",
+      "startSeconds": 27.833,
+      "durationSeconds": 27.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-03-hormuz-chokepoint",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-03-hormuz-chokepoint.m4a",
+      "startSeconds": 55.333,
+      "durationSeconds": 31.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-04-cartoon-diplomacy",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-04-cartoon-diplomacy.m4a",
+      "startSeconds": 86.833,
+      "durationSeconds": 29.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-05-archival-collage",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-05-archival-collage.m4a",
+      "startSeconds": 116.333,
+      "durationSeconds": 29.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-06-document-framing",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-06-document-framing.m4a",
+      "startSeconds": 145.833,
+      "durationSeconds": 29.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-07-energy-scale",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-07-energy-scale.m4a",
+      "startSeconds": 175.333,
+      "durationSeconds": 31.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-08-satellite-terrain",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-08-satellite-terrain.m4a",
+      "startSeconds": 206.833,
+      "durationSeconds": 29.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-09-bypass-pipelines",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-09-bypass-pipelines.m4a",
+      "startSeconds": 236.333,
+      "durationSeconds": 31.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-10-split-comparison",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-10-split-comparison.m4a",
+      "startSeconds": 267.833,
+      "durationSeconds": 27.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-11-chronology",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-11-chronology.m4a",
+      "startSeconds": 295.333,
+      "durationSeconds": 29.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-doc-12-closing",
+      "kind": "narration",
+      "path": "audio/projects/strait-of-hormuz-documentary/doc-12-closing.m4a",
+      "startSeconds": 325.333,
+      "durationSeconds": 27.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    }
+  ]
+}

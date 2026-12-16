@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.267 --> 00:00:09.750
+Across Eastern Europe, rail corridors, river basins, and flatland plains shape trade and logistics.
+
+00:00:09.767 --> 00:00:20.250
+Using the existing eastern-europe preset loads Natural Earth vectors and shaded relief immediately.
+
+00:00:20.767 --> 00:00:29.750
+Each new episode lives in its own project folder without duplicating the rendering engine.

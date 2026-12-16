@@ -1,0 +1,913 @@
+{
+  "manifest": {
+    "episodeId": "strait-of-hormuz-documentary",
+    "title": "Geography of the Strait of Hormuz: Chokepoints & Corridors",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "dark-documentary",
+    "scenes": [
+      {
+        "id": "doc-01-opening",
+        "startSeconds": 0,
+        "durationSeconds": 28,
+        "durationInFrames": 840,
+        "narration": "A single narrow waterway between Iran and Oman links the Persian Gulf to the open Indian Ocean, carrying a substantial share of the world's seaborne petroleum and liquefied natural gas.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "title-showcase",
+          "kicker": "GEOSTUDIO DOCUMENTARY · PHASE 8A",
+          "headline": "Geography of the Strait of Hormuz",
+          "subtitle": "How a 21-mile maritime passage connects Persian Gulf energy reserves to global shipping lanes.",
+          "keywords": [
+            "21-mile",
+            "maritime",
+            "energy",
+            "shipping"
+          ],
+          "chapterNumber": "ACT I · GLOBAL ORIENTATION",
+          "lowerThird": {
+            "roleTag": "GEOPOLITICAL BRIEFING",
+            "name": "Strait of Hormuz",
+            "affiliation": "Persian Gulf — Gulf of Oman Corridor",
+            "accent": "gold"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Geography of the Strait of Hormuz",
+          "accent": "gold",
+          "citation": "Source: U.S. EIA World Oil Transit Chokepoints",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-01-opening.m4a",
+          "narrationDelayFrames": 12,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-02-earth-context",
+        "startSeconds": 27.5,
+        "durationSeconds": 28,
+        "durationInFrames": 840,
+        "narration": "Viewed from orbit, the Persian Gulf is an almost enclosed sea. Every export terminal along its shoreline depends on one exit to reach global shipping lanes.",
+        "sceneType": "earth-globe",
+        "earth": {
+          "theme": "strategic-dark",
+          "quality": "low",
+          "renderMode": "2d-fallback",
+          "startLatLon": [
+            24,
+            48
+          ],
+          "destinationLatLon": [
+            26.5,
+            56.25
+          ],
+          "startDistance": 5.6,
+          "destinationDistance": 4.2,
+          "highlights": [],
+          "routes": [],
+          "markers": [
+            {
+              "id": "hormuz-orb",
+              "label": "Strait of Hormuz",
+              "lat": 26.56,
+              "lon": 56.25,
+              "color": "#E5B75B",
+              "startFrame": 12
+            }
+          ],
+          "labels": [],
+          "showClouds": false
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "earth-low-strategic"
+        ],
+        "overlays": {
+          "kicker": "GLOBAL ORIENTATION",
+          "title": "An Enclosed Sea With One Maritime Exit",
+          "accent": "gold",
+          "citation": "Natural Earth 50m (Public Domain)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-02-earth-context.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "matchZoom",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-03-hormuz-chokepoint",
+        "startSeconds": 55,
+        "durationSeconds": 32,
+        "durationInFrames": 960,
+        "narration": "According to the U.S. Energy Information Administration, the Strait of Hormuz narrows to just 21 miles at its narrowest point, with two-mile-wide inbound and outbound shipping lanes separated by a two-mile buffer.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "strategic-dark",
+          "region": "hormuz",
+          "highlights": [
+            {
+              "isoId": "364",
+              "color": "#C85C5C",
+              "startFrame": 12,
+              "fillOpacity": 0.42
+            },
+            {
+              "isoId": "512",
+              "color": "#E5B75B",
+              "startFrame": 24,
+              "fillOpacity": 0.36
+            }
+          ],
+          "routes": [],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.3
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              55.8,
+              26.2
+            ],
+            "zoom": 1.05
+          },
+          "destination": {
+            "lonLat": [
+              56.3,
+              26.55
+            ],
+            "zoom": 1.38
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-strategic-hormuz"
+        ],
+        "overlays": {
+          "kicker": "ACT I · CHOKEPOINT GEOMETRY",
+          "title": "21 Miles Wide at Its Narrowest Point",
+          "subtitle": "2-mile inbound & outbound shipping lanes + 2-mile buffer (U.S. EIA)",
+          "accent": "gold",
+          "citation": "Source: U.S. EIA · Map: Natural Earth 10m",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-03-hormuz-chokepoint.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)",
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "slateWipe",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-04-cartoon-diplomacy",
+        "startSeconds": 86.5,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "Because the shipping lanes pass through territorial waters of Iran and Oman, commercial transit relies on international maritime law, coastal radar, and constant diplomatic risk assessment.",
+        "sceneType": "cartoon-scene",
+        "cartoon": {
+          "environment": "maritime-port",
+          "timeOfDay": "day",
+          "layerAssetOverrides": {
+            "sky": "packs/editorial-environments-v1/env-modern-strait-port.svg"
+          },
+          "actors": [
+            {
+              "id": "doc-envoy",
+              "manifestId": "diplomat-envoy",
+              "x": 660,
+              "y": 840,
+              "scale": 1.18,
+              "facing": "right",
+              "animation": "talk",
+              "expression": "determined"
+            },
+            {
+              "id": "doc-narrator",
+              "manifestId": "historian-narrator",
+              "x": 1240,
+              "y": 840,
+              "scale": 1.18,
+              "facing": "left",
+              "animation": "nod",
+              "expression": "neutral",
+              "partAssetOverrides": {
+                "head": {
+                  "kind": "svg-file",
+                  "src": "packs/editorial-narrator-v1/narrator-head.svg",
+                  "width": 84,
+                  "height": 88,
+                  "offsetX": 0,
+                  "offsetY": 0
+                },
+                "hair": {
+                  "kind": "svg-file",
+                  "src": "packs/editorial-narrator-v1/narrator-hair.svg",
+                  "width": 88,
+                  "height": 52,
+                  "offsetX": 0,
+                  "offsetY": 0
+                },
+                "clothing": {
+                  "kind": "svg-file",
+                  "src": "packs/editorial-narrator-v1/narrator-coat.svg",
+                  "width": 86,
+                  "height": 108,
+                  "offsetX": 0,
+                  "offsetY": 0
+                }
+              }
+            }
+          ],
+          "dialogue": [],
+          "props": [
+            {
+              "id": "doc-tanker",
+              "type": "ship",
+              "x": 960,
+              "y": 640,
+              "scale": 0.9,
+              "facing": "right",
+              "assetSrc": "packs/editorial-narrator-v1/prop-tanker.svg"
+            }
+          ],
+          "effects": []
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "editorial-narrator-head-svg",
+          "editorial-prop-tanker-svg",
+          "editorial-env-modern-port-svg"
+        ],
+        "overlays": {
+          "kicker": "ACT II · MARITIME OPERATIONS",
+          "title": "Territorial Waters & Commercial Transit",
+          "accent": "gold",
+          "citation": "GeoStudio Editorial Vector Pack (Phase 7B/7C)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-04-cartoon-diplomacy.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "paperReveal",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-05-archival-collage",
+        "startSeconds": 116,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "Over the twentieth century, the shift from regional coastal trade to very large crude carriers transformed deep-water anchorages and offshore loading terminals across the Gulf.",
+        "sceneType": "archival-scene",
+        "archival": {
+          "mode": "map-collage",
+          "cameraPanX": 30,
+          "cameraPanY": 8,
+          "showAuthenticityBadge": true,
+          "layers": [],
+          "mapCollage": {
+            "region": "hormuz",
+            "mapStyle": "historical-paper",
+            "mapZoomStart": 1.06,
+            "mapZoomEnd": 1.2,
+            "cutoutLayers": [
+              {
+                "id": "doc-vessel-cutout",
+                "asset": {
+                  "id": "archival-demo-vessel-png",
+                  "src": "archival/demo-vessel-cutout.png",
+                  "format": "png",
+                  "width": 760,
+                  "height": 420,
+                  "hasAlpha": true,
+                  "provenance": {
+                    "source": "GeoStudio Original",
+                    "license": "Project Original (MIT)",
+                    "attribution": "Demonstration cutout: GeoStudio Original (MIT)",
+                    "authenticity": "demonstration-layout"
+                  }
+                },
+                "zIndex": 3,
+                "parallaxDepth": 0.7,
+                "fullBleed": false,
+                "displayWidth": 560,
+                "displayHeight": 310,
+                "transform": {
+                  "x": 1400,
+                  "y": 640,
+                  "scale": 1,
+                  "rotationDeg": -1,
+                  "opacity": 1
+                },
+                "entrance": "slide-left",
+                "entranceStartFrame": 14,
+                "entranceDurationFrames": 24,
+                "cutoutStyle": {
+                  "outlineColor": "#F3EBDC",
+                  "outlineWidth": 3,
+                  "shadowBlur": 26,
+                  "shadowOffsetY": 16,
+                  "shadowOpacity": 0.5
+                }
+              }
+            ],
+            "textBlocks": [
+              {
+                "id": "doc-collage-note",
+                "kicker": "MARITIME EVOLUTION",
+                "heading": "Rise of Supertanker Terminals",
+                "body": "Deep-water offshore loading hubs concentrated exports through one navigable channel.",
+                "x": 80,
+                "y": 650,
+                "maxWidth": 580,
+                "startFrame": 16,
+                "accent": "gold"
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "archival-demo-vessel-png",
+          "map-v2-parchment-hormuz"
+        ],
+        "overlays": {
+          "kicker": "ACT II · MIXED-MEDIA CONTEXT",
+          "title": "From Coastal Dhows to Crude Carriers",
+          "accent": "gold",
+          "citation": "Natural Earth 50m · Demonstration cutout: GeoStudio (MIT)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-05-archival-collage.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)",
+          "GeoStudio Original Editorial Assets (MIT) (2026-12-17)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-06-document-framing",
+        "startSeconds": 145.5,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "Maritime dispatches highlight how insurance underwriters price geopolitical risk almost immediately when regional tensions escalate—even before a single vessel changes route.",
+        "sceneType": "archival-scene",
+        "archival": {
+          "mode": "document-reveal",
+          "cameraPanX": 0,
+          "cameraPanY": 0,
+          "showAuthenticityBadge": true,
+          "layers": [],
+          "document": {
+            "masthead": "Maritime Risk Briefing — Illustrative Summary",
+            "dateLabel": "ILLUSTRATIVE EDITORIAL LAYOUT · NOT A HISTORICAL NEWSPAPER",
+            "headline": "War-Risk Insurance Reacts Faster Than Tanker Rerouting",
+            "subheadline": "Summary of chokepoint pricing mechanics for energy shipping.",
+            "bodyLines": [
+              "1. Freight and war-risk insurance premiums adjust within hours of regional maritime incidents.",
+              "2. Because bypass pipelines cover only a fraction of volume, alternative voyages add days at sea.",
+              "3. Energy markets price both physical disruption and the probability of transit delays."
+            ],
+            "authenticity": "demonstration-layout",
+            "attribution": "Summary layout: GeoStudio Original (MIT)",
+            "paperTone": "ivory",
+            "highlights": [
+              {
+                "id": "hl-ins",
+                "x": 0,
+                "y": 0.03,
+                "width": 0.88,
+                "height": 0.25,
+                "color": "rgba(229, 183, 91, 0.36)",
+                "startFrame": 18,
+                "durationFrames": 26,
+                "calloutLabel": "PRICING MECHANISM"
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "War-Risk Insurance Mechanics",
+          "accent": "gold",
+          "citation": "Demonstration Layout · GeoStudio Original (MIT)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-06-document-framing.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "GeoStudio Original Editorial Assets (MIT) (2026-12-17)"
+        ],
+        "transitionOut": {
+          "type": "slateWipe",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-07-energy-scale",
+        "startSeconds": 175,
+        "durationSeconds": 32,
+        "durationInFrames": 960,
+        "narration": "U.S. EIA estimates report roughly 20 million barrels per day of petroleum liquids moving through the strait in recent years—around one-fifth of global petroleum liquids consumption.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "data-comparison",
+          "kicker": "ACT II · ENERGY FLOW SCALE",
+          "headline": "Roughly One-Fifth of Global Petroleum Liquids",
+          "keywords": [],
+          "stat": {
+            "label": "STRAIT OF HORMUZ FLOW",
+            "value": 20,
+            "unit": "M b/d",
+            "decimals": 0,
+            "source": "U.S. EIA (2024)",
+            "isDemoData": false
+          },
+          "bars": {
+            "title": "Approximate Daily Petroleum Liquids (M b/d)",
+            "unit": "M b/d",
+            "source": "U.S. EIA World Oil Transit Chokepoints (2024)",
+            "isDemoData": false,
+            "items": [
+              {
+                "label": "Strait of Hormuz",
+                "value": 20,
+                "highlight": true
+              },
+              {
+                "label": "Unused Bypass Spare Capacity (est.)",
+                "value": 2.6
+              }
+            ]
+          },
+          "areaComparison": {
+            "title": "Share of Global Liquids (r ∝ √v)",
+            "unit": "%",
+            "source": "U.S. EIA (2024)",
+            "isDemoData": false,
+            "items": [
+              {
+                "label": "Rest of World",
+                "value": 80,
+                "accent": "neutral"
+              },
+              {
+                "label": "Hormuz Transit",
+                "value": 20,
+                "accent": "gold"
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Global Petroleum Liquids Scale",
+          "accent": "gold",
+          "citation": "Source: U.S. EIA World Oil Transit Chokepoints (2024)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-07-energy-scale.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "matchZoom",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-08-satellite-terrain",
+        "startSeconds": 206.5,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "High-resolution satellite relief shows why overland alternatives are difficult: arid plateaus, mountain ridges, and long desert spans separate Gulf oilfields from Red Sea and Gulf of Oman ports.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "satellite",
+          "region": "hormuz",
+          "highlights": [],
+          "routes": [],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.15
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              54,
+              25
+            ],
+            "zoom": 1.04
+          },
+          "destination": {
+            "lonLat": [
+              56.5,
+              25.8
+            ],
+            "zoom": 1.24
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-satellite-hormuz"
+        ],
+        "overlays": {
+          "kicker": "ACT III · TERRAIN CONSTRAINTS",
+          "title": "Why Overland Bypasses Are Difficult",
+          "subtitle": "NASA Blue Marble satellite imagery + Natural Earth 50m relief",
+          "accent": "gold",
+          "citation": "NASA Visible Earth & Natural Earth (Public Domain)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-08-satellite-terrain.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "NASA Visible Earth Blue Marble Next Generation (Public Domain) (2026)",
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-09-bypass-pipelines",
+        "startSeconds": 236,
+        "durationSeconds": 32,
+        "durationInFrames": 960,
+        "narration": "Saudi Arabia's East-West Pipeline to Yanbu and the UAE's Habshan-Fujairah pipeline provide partial overland capacity, yet unused spare pipeline capacity remains far smaller than total strait throughput.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "strategic-dark",
+          "region": "hormuz",
+          "highlights": [
+            {
+              "isoId": "682",
+              "color": "#E5B75B",
+              "startFrame": 12,
+              "fillOpacity": 0.3
+            },
+            {
+              "isoId": "784",
+              "color": "#E5B75B",
+              "startFrame": 22,
+              "fillOpacity": 0.38
+            }
+          ],
+          "routes": [
+            {
+              "id": "uae-fujairah",
+              "coordinates": [
+                [
+                  53.6,
+                  23.9
+                ],
+                [
+                  56.33,
+                  25.13
+                ]
+              ],
+              "color": "#E5B75B",
+              "startFrame": 18,
+              "drawFrames": 42,
+              "strokeWidth": 4,
+              "dashed": true
+            }
+          ],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "labelZoomRef": 1.2
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              53.5,
+              24.5
+            ],
+            "zoom": 1.06
+          },
+          "destination": {
+            "lonLat": [
+              55.2,
+              24.8
+            ],
+            "zoom": 1.28
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "map-v2-strategic-hormuz"
+        ],
+        "overlays": {
+          "kicker": "ACT III · PARTIAL BYPASSES",
+          "title": "Overland Pipelines Offer Only Partial Relief",
+          "subtitle": "Saudi East-West (Yanbu) & UAE Habshan–Fujairah corridors",
+          "accent": "gold",
+          "citation": "Source: U.S. EIA · Map: Natural Earth 10m",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-09-bypass-pipelines.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)",
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)"
+        ],
+        "transitionOut": {
+          "type": "paperReveal",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-10-split-comparison",
+        "startSeconds": 267.5,
+        "durationSeconds": 28,
+        "durationInFrames": 840,
+        "narration": "Comparing historical coastline charts with modern port infrastructure shows how geography remains constant even as tanker capacity and global demand multiply.",
+        "sceneType": "archival-scene",
+        "archival": {
+          "mode": "split-compare",
+          "cameraPanX": 0,
+          "cameraPanY": 0,
+          "showAuthenticityBadge": true,
+          "layers": [],
+          "splitComparison": {
+            "leftAsset": {
+              "id": "archival-demo-harbor-jpg",
+              "src": "archival/demo-harbor-plate.jpg",
+              "format": "jpeg",
+              "width": 1600,
+              "height": 1000,
+              "hasAlpha": false,
+              "provenance": {
+                "source": "GeoStudio Original",
+                "license": "Project Original (MIT)",
+                "attribution": "Demonstration plate: GeoStudio Original (MIT)",
+                "authenticity": "demonstration-layout"
+              }
+            },
+            "rightAsset": {
+              "id": "archival-demo-modern-webp",
+              "src": "archival/demo-modern-port.webp",
+              "format": "webp",
+              "width": 1600,
+              "height": 1000,
+              "hasAlpha": false,
+              "provenance": {
+                "source": "GeoStudio Original",
+                "license": "Project Original (MIT)",
+                "attribution": "Demonstration plate: GeoStudio Original (MIT)",
+                "authenticity": "demonstration-layout"
+              }
+            },
+            "leftLabel": "Historical Harbor Plate",
+            "rightLabel": "Modern Port Infrastructure",
+            "orientation": "vertical",
+            "startPercent": 20,
+            "endPercent": 80,
+            "startFrame": 20,
+            "durationFrames": 110
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "archival-demo-harbor-jpg",
+          "archival-demo-modern-webp"
+        ],
+        "overlays": {
+          "kicker": "ACT III · CONSTANT GEOGRAPHY",
+          "title": "Fixed Chokepoints, Expanding Maritime Scale",
+          "accent": "gold",
+          "citation": "Demonstration plates: GeoStudio Original (MIT)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-10-split-comparison.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "GeoStudio Original Editorial Assets (MIT) (2026-12-17)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "doc-11-chronology",
+        "startSeconds": 295,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "From the 1970s energy shocks and 1980s Tanker War to modern LNG expansion and pipeline bypasses, the strait has repeatedly shaped global energy markets.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "timeline-editorial",
+          "kicker": "ACT IV · HISTORICAL MILESTONES",
+          "headline": "Five Decades of Chokepoint Significance",
+          "keywords": [],
+          "timeline": {
+            "title": "Strait of Hormuz Key Milestones",
+            "source": "U.S. EIA & Historical Maritime Records",
+            "isDemoData": false,
+            "events": [
+              {
+                "year": "1970s",
+                "label": "Global Oil Shocks",
+                "detail": "Gulf crude exports become central to global supply."
+              },
+              {
+                "year": "1980s",
+                "label": "Tanker War",
+                "detail": "Commercial shipping faces naval escorts and war-risk spikes.",
+                "highlight": true
+              },
+              {
+                "year": "2012",
+                "label": "Fujairah Bypass",
+                "detail": "UAE opens Habshan–Fujairah overland pipeline to Gulf of Oman."
+              },
+              {
+                "year": "2020s",
+                "label": "LNG & Crude Hub",
+                "detail": "~20M b/d liquids plus major Qatari LNG exports transit daily.",
+                "highlight": true
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Historical Milestones",
+          "accent": "gold",
+          "citation": "Source: U.S. EIA World Oil Transit Chokepoints",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-11-chronology.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      },
+      {
+        "id": "doc-12-closing",
+        "startSeconds": 325,
+        "durationSeconds": 28,
+        "durationInFrames": 840,
+        "narration": "Geography cannot be relocated. Understanding narrow maritime corridors explains why distant coastal straits remain central to modern energy security.",
+        "sceneType": "graphics-scene",
+        "graphics": {
+          "mode": "closing-slate",
+          "headline": "Geography of the Strait of Hormuz",
+          "keywords": [],
+          "closingCredits": {
+            "heading": "Sources & Production Attribution",
+            "lines": [
+              "Energy Statistics: U.S. Energy Information Administration (EIA, 2024)",
+              "Cartography & Imagery: Natural Earth 10m/50m & NASA Visible Earth (Public Domain)",
+              "Illustrations & Layouts: GeoStudio Original Editorial Pack (MIT)",
+              "Audio Notice: Local provisional macOS voiceover (awaiting final human narration)"
+            ],
+            "nextChapterHint": "PRODUCED WITH GEOSTUDIO v0.6.0-beta.1"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Closing Attribution",
+          "accent": "gold",
+          "citation": "GeoStudio Phase 8A Documentary Draft",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/strait-of-hormuz-documentary/doc-12-closing.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)",
+          "Natural Earth Cultural & Physical Vectors (Public Domain) (2026)",
+          "NASA Visible Earth Blue Marble Next Generation (Public Domain) (2026)"
+        ]
+      }
+    ]
+  }
+}

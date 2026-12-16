@@ -33,7 +33,7 @@ export const GraphicsScene: React.FC<GraphicsSceneProps> = ({
     <AbsoluteFill
       style={{
         backgroundColor: theme.colors.background,
-        padding: `${theme.spacing.safeY}px ${theme.spacing.safeX}px ${spec.captions?.length ? 116 : theme.spacing.safeY}px ${theme.spacing.safeX}px`,
+        padding: `${theme.spacing.safeY}px ${theme.spacing.safeX}px 128px ${theme.spacing.safeX}px`,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',

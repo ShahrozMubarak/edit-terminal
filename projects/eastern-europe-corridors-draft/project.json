@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "eastern-europe-corridors-draft",
+  "title": "Eastern Europe Transit Corridors (Batch Draft)",
+  "description": "",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "themeId": "cartoon-editorial",
+  "defaultRegion": "eastern-europe",
+  "revision": 1,
+  "createdAt": "2026-12-16T22:41:28.277Z",
+  "updatedAt": "2026-12-16T22:41:28.277Z",
+  "archived": false
+}

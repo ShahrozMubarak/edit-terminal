@@ -1,0 +1,47 @@
+{
+  "projectId": "eastern-europe-corridors-draft",
+  "checkedAt": "2026-12-16T22:44:39.301Z",
+  "diagnostics": {
+    "valid": true,
+    "missingAssets": [],
+    "unsupportedFields": [],
+    "unresolvedFacts": [],
+    "incompleteAlignments": []
+  },
+  "totalFrames": 900,
+  "totalDurationSeconds": 30,
+  "audioCheck": {
+    "meanVolumeDb": -21.1,
+    "maxVolumeDb": -3.9,
+    "clippingDetected": false
+  },
+  "mediaChecks": [
+    {
+      "file": "eastern-europe-corridors-draft-720p.mp4",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1280,
+            "height": 720,
+            "pix_fmt": "yuv420p",
+            "r_frame_rate": "30/1"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "29.980000",
+          "size": "1346483"
+        }
+      }
+    }
+  ]
+}

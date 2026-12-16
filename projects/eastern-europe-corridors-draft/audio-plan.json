@@ -1,0 +1,54 @@
+{
+  "totalDurationSeconds": 30,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0.11700000000000002,
+      "endSeconds": 10
+    },
+    {
+      "startSeconds": 9.616999999999999,
+      "endSeconds": 20.5
+    },
+    {
+      "startSeconds": 20.617,
+      "endSeconds": 30
+    }
+  ],
+  "items": [
+    {
+      "id": "vo-ee-01-opening",
+      "kind": "narration",
+      "path": "audio/projects/eastern-europe-corridors-draft/ee-01-opening.m4a",
+      "startSeconds": 0.267,
+      "durationSeconds": 9.583,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-ee-02-map",
+      "kind": "narration",
+      "path": "audio/projects/eastern-europe-corridors-draft/ee-02-map.m4a",
+      "startSeconds": 9.767,
+      "durationSeconds": 10.583,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-ee-03-closing",
+      "kind": "narration",
+      "path": "audio/projects/eastern-europe-corridors-draft/ee-03-closing.m4a",
+      "startSeconds": 20.767,
+      "durationSeconds": 9.083,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    }
+  ]
+}

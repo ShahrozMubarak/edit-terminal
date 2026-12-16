@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenes": [
+    {
+      "id": "ee-01-opening",
+      "label": "Eastern Europe Opening",
+      "durationSeconds": 10,
+      "narrationExcerpt": "Across Eastern Europe, rail corridors, river basins, and flatland plains shape trade and logistics.",
+      "visualInstructions": "Cartoon editorial theme opening title.",
+      "sceneType": "graphics-scene",
+      "locked": false,
+      "audioDelayFrames": 8,
+      "audioSourceOffsetSeconds": 0,
+      "graphics": {
+        "mode": "title-showcase",
+        "kicker": "PHASE 8B BATCH · PROJECT 04",
+        "headline": "Eastern Europe Transit Corridors",
+        "subtitle": "Demonstrating a third distinct region and cartoon-editorial theme with zero engine edits.",
+        "keywords": [
+          "Eastern",
+          "Europe",
+          "corridors"
+        ],
+        "chapterNumber": "BATCH REUSE PROOF · CARTOON EDITORIAL"
+      },
+      "overlays": {
+        "title": "Eastern Europe Transit Corridors",
+        "accent": "gold",
+        "citation": "GeoStudio Phase 8B Batch Draft",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "geostudio-theme-tokens"
+      ],
+      "sourceIds": [
+        "src-natural-earth"
+      ],
+      "transitionOut": {
+        "type": "slateWipe",
+        "durationInFrames": 15
+      },
+      "audioClipPath": "audio/projects/eastern-europe-corridors-draft/ee-01-opening.m4a"
+    },
+    {
+      "id": "ee-02-map",
+      "label": "Eastern Europe Map",
+      "durationSeconds": 11,
+      "narrationExcerpt": "Using the existing eastern-europe preset loads Natural Earth vectors and shaded relief immediately.",
+      "visualInstructions": "Strategic dark map over eastern-europe.",
+      "sceneType": "cinematic-map-v2",
+      "locked": false,
+      "audioDelayFrames": 8,
+      "audioSourceOffsetSeconds": 0,
+      "geo": {
+        "projection": "regional-equirectangular",
+        "mapStyle": "strategic-dark",
+        "region": "eastern-europe",
+        "highlights": [],
+        "routes": [],
+        "vessels": [],
+        "infrastructure": [],
+        "locations": [],
+        "waterLabels": [],
+        "labelZoomRef": 1.15
+      },
+      "camera": {
+        "start": {
+          "lonLat": [
+            26,
+            49.5
+          ],
+          "zoom": 1.04
+        },
+        "destination": {
+          "lonLat": [
+            27.5,
+            49.8
+          ],
+          "zoom": 1.22
+        }
+      },
+      "overlays": {
+        "kicker": "EASTERN EUROPE PRESET",
+        "title": "Reusable Regional Cartography",
+        "accent": "gold",
+        "citation": "Natural Earth 50m / 10m (Public Domain)",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "map-v2-strategic-eastern-europe"
+      ],
+      "sourceIds": [
+        "src-natural-earth"
+      ],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      },
+      "audioClipPath": "audio/projects/eastern-europe-corridors-draft/ee-02-map.m4a"
+    },
+    {
+      "id": "ee-03-closing",
+      "label": "Batch Reuse Confirmed",
+      "durationSeconds": 9.5,
+      "narrationExcerpt": "Each new episode lives in its own project folder without duplicating the rendering engine.",
+      "visualInstructions": "Closing slate.",
+      "sceneType": "graphics-scene",
+      "locked": false,
+      "audioDelayFrames": 8,
+      "audioSourceOffsetSeconds": 0,
+      "graphics": {
+        "mode": "closing-slate",
+        "headline": "Repeatable Production Confirmed",
+        "keywords": [],
+        "closingCredits": {
+          "heading": "Phase 8B Multi-Region Batch",
+          "lines": [
+            "Project: projects/eastern-europe-corridors-draft/",
+            "Theme: cartoon-editorial · Region: eastern-europe"
+          ]
+        }
+      },
+      "overlays": {
+        "title": "Batch Reuse Confirmed",
+        "accent": "gold",
+        "citation": "GeoStudio Phase 8B",
+        "showSubtitles": true
+      },
+      "requiredAssets": [
+        "geostudio-theme-tokens"
+      ],
+      "sourceIds": [
+        "src-natural-earth"
+      ],
+      "audioClipPath": "audio/projects/eastern-europe-corridors-draft/ee-03-closing.m4a"
+    }
+  ]
+}
