@@ -310,10 +310,13 @@ export const TimelinePanel: React.FC<{
 export const RenderQueuePanel: React.FC<{
   projectId: string;
   selectedSceneId?: string;
-}> = ({ projectId, selectedSceneId }) => {
+  isDirty?: boolean;
+  onSaveBeforeExport?: () => Promise<void>;
+}> = ({ projectId, selectedSceneId, isDirty = false, onSaveBeforeExport }) => {
   const [jobs, setJobs] = useState<RenderJob[]>([]);
   const [profile, setProfile] = useState<'still' | 'scene-720p' | '720p' | '1080p'>('still');
   const [msg, setMsg] = useState<string | null>(null);
+  const [savingBeforeExport, setSavingBeforeExport] = useState(false);
 
   const loadJobs = useCallback(async () => {
     const res = await fetch('/api/render-queue');
@@ -351,6 +354,38 @@ export const RenderQueuePanel: React.FC<{
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      {isDirty ? (
+        <div
+          className="gs-banner-error"
+          style={{
+            background: '#fffbeb',
+            borderColor: '#fde68a',
+            color: '#92400e',
+          }}
+        >
+          <span>
+            Unsaved storyboard edits are visible in preview only. Save &amp; recompile before exporting so the final video matches your timeline.
+          </span>
+          {onSaveBeforeExport ? (
+            <button
+              type="button"
+              className="gs-btn gs-btn-pill gs-btn-ink"
+              disabled={savingBeforeExport}
+              onClick={async () => {
+                setSavingBeforeExport(true);
+                try {
+                  await onSaveBeforeExport();
+                } finally {
+                  setSavingBeforeExport(false);
+                }
+              }}
+            >
+              {savingBeforeExport ? 'Saving…' : 'Save & recompile'}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
       <div
         style={{
           background: 'var(--surface)',

@@ -150,7 +150,13 @@ export function createGeoStudioServer(options = {}) {
     }
 
     const compiledPath = path.join(dir, 'compiled-episode.json');
-    if (!fs.existsSync(compiledPath)) {
+    const sourceFiles = ['project.json', 'storyboard.json', 'narration.json', 'sources.json']
+      .map((name) => path.join(dir, name))
+      .filter((p) => fs.existsSync(p));
+    const compiledMtimeMs = fs.existsSync(compiledPath) ? fs.statSync(compiledPath).mtimeMs : 0;
+    const isCompileStale =
+      !compiledMtimeMs || sourceFiles.some((p) => fs.statSync(p).mtimeMs > compiledMtimeMs);
+    if (isCompileStale) {
       runCli(['compile', id]);
     }
 
@@ -381,11 +387,31 @@ export function createGeoStudioServer(options = {}) {
     }
   }
 
+  function applyLocalCors(req, res) {
+    const origin = req.headers?.origin;
+    if (
+      typeof origin === 'string' &&
+      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)
+    ) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    }
+  }
+
   const server = http.createServer(async (req, res) => {
     try {
+      applyLocalCors(req, res);
       const url = new URL(req.url ?? '/', 'http://127.0.0.1');
       const pathname = decodeURIComponent(url.pathname);
       const method = req.method ?? 'GET';
+
+      if (method === 'OPTIONS') {
+        res.writeHead(204);
+        res.end();
+        return;
+      }
 
       if (pathname === '/api/health' && method === 'GET') {
         return sendJson(res, 200, { ok: true, service: 'geostudio-local-server' });

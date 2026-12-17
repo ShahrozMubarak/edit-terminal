@@ -1,8 +1,9 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Player, type PlayerRef } from '@remotion/player';
 import { DocumentaryEpisode } from '../src/compositions/DocumentaryEpisode';
 import type { EpisodeManifest } from '../src/schemas/episode';
 import type { ThemeId } from '../src/theme/themes';
+import { clampSceneIndex, compileLiveProject } from './lib/liveCompiler';
 import { AssetManagerPanel } from './components/AssetManagerPanel';
 import {
   AiIcon,
@@ -181,6 +182,31 @@ export const App: React.FC = () => {
     }
   }, []);
 
+  const formatNetworkError = useCallback((err: unknown, fallback: string) => {
+    const raw = err instanceof Error ? err.message : fallback;
+    if (/failed to fetch|networkerror|load failed/i.test(raw)) {
+      return 'Local GeoStudio API server is unreachable. Confirm "npm run app" is running, then click Retry.';
+    }
+    return raw;
+  }, []);
+
+  const retryConnection = useCallback(async () => {
+    setLoading(true);
+    setErrorMsg(null);
+    try {
+      const list = await fetchProjects();
+      const targetId = activeId ?? (list.find((p) => !p.archived) ?? list[0])?.projectId;
+      if (targetId) {
+        await openProject(targetId);
+        return;
+      }
+      setLoading(false);
+    } catch (err) {
+      setErrorMsg(formatNetworkError(err, 'Server unreachable.'));
+      setLoading(false);
+    }
+  }, [activeId, fetchProjects, formatNetworkError, openProject]);
+
   useEffect(() => {
     fetchProjects()
       .then((list) => {
@@ -189,10 +215,10 @@ export const App: React.FC = () => {
         setLoading(false);
       })
       .catch((err) => {
-        setErrorMsg(err instanceof Error ? err.message : 'Server unreachable.');
+        setErrorMsg(formatNetworkError(err, 'Server unreachable.'));
         setLoading(false);
       });
-  }, [fetchProjects, openProject]);
+  }, [fetchProjects, formatNetworkError, openProject]);
 
   // Close Project Switcher / Export Modal cleanly on Escape or outside click
   useEffect(() => {
@@ -479,17 +505,36 @@ export const App: React.FC = () => {
     setSelectedSceneIdx(Math.max(0, selectedSceneIdx - 1));
   };
 
+  const safeSelectedIdx = clampSceneIndex(
+    selectedSceneIdx,
+    project?.storyboard.scenes.length ?? 0
+  );
+
+  useEffect(() => {
+    if (project && safeSelectedIdx !== selectedSceneIdx) {
+      setSelectedSceneIdx(safeSelectedIdx);
+    }
+  }, [project, safeSelectedIdx, selectedSceneIdx]);
+
+  const liveCompilation = useMemo(() => {
+    if (!project) return null;
+    return compileLiveProject(project);
+  }, [project]);
+
+  const liveCompiled = liveCompilation?.bundle ?? project?.compiled ?? null;
+
   const updateSelectedScene = (updater: (scene: StoryboardScene) => StoryboardScene) => {
     if (!project) return;
     const nextScenes = project.storyboard.scenes.map((s, idx) =>
-      idx === selectedSceneIdx ? updater(s) : s
+      idx === safeSelectedIdx ? updater(s) : s
     );
     commitStoryboardEdit(nextScenes);
   };
 
   const jumpToScene = (idx: number) => {
-    setSelectedSceneIdx(idx);
-    const startFrame = project?.compiled.sceneStarts[idx] ?? 0;
+    const clamped = clampSceneIndex(idx, project?.storyboard.scenes.length ?? 0);
+    setSelectedSceneIdx(clamped);
+    const startFrame = liveCompiled?.sceneStarts[clamped] ?? 0;
     playerRef.current?.seekTo(startFrame);
   };
 
@@ -503,7 +548,7 @@ export const App: React.FC = () => {
   };
 
   const visibleProjects = projects.filter((p) => (showArchived ? true : !p.archived));
-  const selectedScene = project?.storyboard.scenes[selectedSceneIdx] ?? null;
+  const selectedScene = project?.storyboard.scenes[safeSelectedIdx] ?? null;
 
   const toolItems: Array<{ id: ToolTab; label: string; icon: React.ReactNode }> = [
     { id: 'scenes', label: 'Scenes', icon: <ScenesIcon size={18} /> },
@@ -543,9 +588,9 @@ export const App: React.FC = () => {
             <span className="gs-project-trigger-title">
               {project ? project.meta.title : 'Select project'}
             </span>
-            {project ? (
+            {project && liveCompiled ? (
               <span className="gs-project-trigger-meta">
-                {formatDurationClock(project.compiled.totalDurationSeconds)}
+                {formatDurationClock(liveCompiled.totalDurationSeconds)}
               </span>
             ) : null}
             <ChevronDownIcon size={14} />
@@ -678,16 +723,16 @@ export const App: React.FC = () => {
         </div>
 
         <div className="gs-topbar-right">
-          {project ? (
+          {project && liveCompiled ? (
             <>
               <span
                 className={`gs-pill ${
-                  project.compiled.diagnostics.valid ? 'gs-pill-ok' : 'gs-pill-danger'
+                  liveCompiled.diagnostics.valid ? 'gs-pill-ok' : 'gs-pill-danger'
                 }`}
               >
-                {project.compiled.diagnostics.valid
+                {liveCompiled.diagnostics.valid
                   ? `Ready · ${project.sources?.records?.filter((r) => r.verified).length ?? 0}/${project.sources?.records?.length ?? 0} verified`
-                  : `${project.compiled.diagnostics.missingAssets.length} missing`}
+                  : `${liveCompiled.diagnostics.missingAssets.length} missing`}
               </span>
               <button
                 type="button"
@@ -767,7 +812,7 @@ export const App: React.FC = () => {
                         <button
                           key={scene.id}
                           type="button"
-                          className={`gs-scene-row ${idx === selectedSceneIdx ? 'active' : ''}`}
+                          className={`gs-scene-row ${idx === safeSelectedIdx ? 'active' : ''}`}
                           onClick={() => jumpToScene(idx)}
                         >
                           <div style={{ minWidth: 0 }}>
@@ -881,19 +926,17 @@ export const App: React.FC = () => {
 
         {/* 2C. Center Cinema Player Stage */}
         <main className="gs-stage">
-          {errorMsg ? (
+          {errorMsg || liveCompilation?.error ? (
             <div className="gs-banner-error">
-              <span>{errorMsg}</span>
+              <span>{errorMsg ?? liveCompilation?.error}</span>
               <div style={{ display: 'flex', gap: 6 }}>
-                {activeId ? (
-                  <button
-                    type="button"
-                    className="gs-btn"
-                    onClick={() => openProject(activeId)}
-                  >
-                    Reload
-                  </button>
-                ) : null}
+                <button
+                  type="button"
+                  className="gs-btn"
+                  onClick={retryConnection}
+                >
+                  {activeId ? 'Reload' : 'Retry'}
+                </button>
                 <button
                   type="button"
                   className="gs-btn gs-btn-ghost gs-btn-icon"
@@ -920,17 +963,17 @@ export const App: React.FC = () => {
 
           {loading ? (
             <div className="gs-card">Loading workspace…</div>
-          ) : project ? (
+          ) : project && liveCompiled ? (
             <>
               <div className="gs-player-wrap">
                 <Player
                   ref={playerRef}
                   component={DocumentaryEpisode}
-                  inputProps={{ manifest: project.compiled.manifest }}
-                  durationInFrames={Math.max(1, project.compiled.totalFrames)}
-                  fps={project.compiled.manifest.fps}
-                  compositionWidth={project.compiled.manifest.width}
-                  compositionHeight={project.compiled.manifest.height}
+                  inputProps={{ manifest: liveCompiled.manifest }}
+                  durationInFrames={Math.max(1, liveCompiled.totalFrames)}
+                  fps={liveCompiled.manifest.fps}
+                  compositionWidth={liveCompiled.manifest.width}
+                  compositionHeight={liveCompiled.manifest.height}
                   controls
                   style={{ width: '100%', height: '100%' }}
                 />
@@ -972,15 +1015,15 @@ export const App: React.FC = () => {
                   </button>
                   {selectedScene ? (
                     <span className="gs-pill">
-                      Scene {selectedSceneIdx + 1} · {selectedScene.label}
+                      Scene {safeSelectedIdx + 1} · {selectedScene.label}
                     </span>
                   ) : null}
                 </div>
 
                 <span className="gs-mono" style={{ color: 'var(--muted)' }}>
-                  {project.compiled.manifest.width}×{project.compiled.manifest.height} ·{' '}
-                  {project.compiled.manifest.fps} fps ·{' '}
-                  {formatDurationClock(project.compiled.totalDurationSeconds)}
+                  {liveCompiled.manifest.width}×{liveCompiled.manifest.height} ·{' '}
+                  {liveCompiled.manifest.fps} fps ·{' '}
+                  {formatDurationClock(liveCompiled.totalDurationSeconds)}
                 </span>
               </div>
             </>
@@ -1336,15 +1379,15 @@ export const App: React.FC = () => {
           </div>
         </div>
 
-        {project ? (
+        {project && liveCompiled ? (
           <TimelinePanel
-            fps={project.compiled.manifest.fps}
-            totalDurationSeconds={project.compiled.totalDurationSeconds}
+            fps={liveCompiled.manifest.fps}
+            totalDurationSeconds={liveCompiled.totalDurationSeconds}
             pxPerSec={pxPerSec}
             scenes={project.storyboard.scenes as any}
-            sceneStarts={project.compiled.sceneStarts}
-            captions={project.compiled.captions ?? []}
-            selectedSceneIdx={selectedSceneIdx}
+            sceneStarts={liveCompiled.sceneStarts}
+            captions={liveCompiled.captions ?? []}
+            selectedSceneIdx={safeSelectedIdx}
             onSelectScene={jumpToScene}
             onSeekFrame={(f) => playerRef.current?.seekTo(f)}
           />
@@ -1387,6 +1430,8 @@ export const App: React.FC = () => {
             <RenderQueuePanel
               projectId={project.meta.projectId}
               selectedSceneId={selectedScene?.id}
+              isDirty={isDirty}
+              onSaveBeforeExport={handleSaveProject}
             />
           </div>
         </div>

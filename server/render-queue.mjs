@@ -6,6 +6,57 @@ import ffprobeStatic from 'ffprobe-static';
 const ACTIVE_STATES = new Set(['preparing', 'rendering', 'encoding', 'verifying']);
 const VALID_PROFILES = new Set(['still', 'scene-720p', '720p', '1080p']);
 
+/** Build deterministic CLI spawn parameters for a queued render job snapshot. */
+export function buildRenderArgs({ rootDir, renderScript, npxCmd, job, snap }) {
+  if (job.profile === 'still') {
+    const idx = job.sceneId
+      ? Math.max(0, snap.manifest.scenes.findIndex((s) => s.id === job.sceneId))
+      : 0;
+    const midFrame =
+      (snap.sceneStarts[idx] ?? 0) +
+      Math.floor((snap.manifest.scenes[idx]?.durationInFrames ?? 30) / 2);
+    return {
+      cmd: npxCmd,
+      args: [
+        'remotion',
+        'still',
+        'DocumentaryEpisode',
+        job.outputPath,
+        `--frame=${midFrame}`,
+        `--props=${job.propsSnapshotPath}`,
+      ],
+    };
+  }
+
+  const args = [
+    renderScript,
+    'DocumentaryEpisode',
+    job.outputPath,
+    `--props=${job.propsSnapshotPath}`,
+    `--crf=${job.profile === '1080p' ? '18' : '26'}`,
+    '--concurrency=2',
+    `--fps=${snap.manifest.fps ?? 30}`,
+  ];
+  if (job.profile === '720p' || job.profile === 'scene-720p') {
+    args.push('--scale=0.6667');
+  }
+  if (job.profile === 'scene-720p' && job.sceneId) {
+    const idx = snap.manifest.scenes.findIndex((s) => s.id === job.sceneId);
+    if (idx >= 0) {
+      const start = snap.sceneStarts[idx] ?? 0;
+      const end = start + snap.manifest.scenes[idx].durationInFrames - 1;
+      args.push(`--frames=${start}-${end}`);
+    }
+  }
+  if (job.profile === '720p' || job.profile === '1080p') {
+    const masterAudioPath = path.join(rootDir, 'projects', job.projectId, 'out', 'master-audio.wav');
+    if (fs.existsSync(masterAudioPath)) {
+      args.push(`--audio=${masterAudioPath}`);
+    }
+  }
+  return { cmd: process.execPath, args };
+}
+
 function readJson(p) {
   return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
@@ -181,48 +232,7 @@ export function createRenderQueue({ rootDir, autoStart = true }) {
     persist();
 
     const snap = readJson(job.snapshotPath);
-    let cmd;
-    let args;
-
-    if (job.profile === 'still') {
-      const idx = job.sceneId
-        ? Math.max(0, snap.manifest.scenes.findIndex((s) => s.id === job.sceneId))
-        : 0;
-      const midFrame =
-        (snap.sceneStarts[idx] ?? 0) +
-        Math.floor((snap.manifest.scenes[idx]?.durationInFrames ?? 30) / 2);
-      cmd = npxCmd;
-      args = [
-        'remotion',
-        'still',
-        'DocumentaryEpisode',
-        job.outputPath,
-        `--frame=${midFrame}`,
-        `--props=${job.propsSnapshotPath}`,
-      ];
-    } else {
-      cmd = process.execPath;
-      args = [
-        renderScript,
-        'DocumentaryEpisode',
-        job.outputPath,
-        `--props=${job.propsSnapshotPath}`,
-        `--crf=${job.profile === '1080p' ? '18' : '26'}`,
-        '--concurrency=2',
-        `--fps=${snap.manifest.fps ?? 30}`,
-      ];
-      if (job.profile === '720p' || job.profile === 'scene-720p') {
-        args.push('--scale=0.6667');
-      }
-      if (job.profile === 'scene-720p' && job.sceneId) {
-        const idx = snap.manifest.scenes.findIndex((s) => s.id === job.sceneId);
-        if (idx >= 0) {
-          const start = snap.sceneStarts[idx] ?? 0;
-          const end = start + snap.manifest.scenes[idx].durationInFrames - 1;
-          args.push(`--frames=${start}-${end}`);
-        }
-      }
-    }
+    const { cmd, args } = buildRenderArgs({ rootDir, renderScript, npxCmd, job, snap });
 
     job.status = 'rendering';
     job.updatedAt = new Date().toISOString();
