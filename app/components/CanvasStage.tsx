@@ -33,6 +33,7 @@ export interface CanvasStageProps {
   previewQuality: PreviewQuality;
   onChangePreviewQuality: (q: PreviewQuality) => void;
   onSeekToFrame?: (frame: number) => void;
+  onFrameChange?: (frame: number) => void;
 }
 
 type CanvasZoom = 'fit' | '0.5' | '1' | '1.5' | '2';
@@ -51,6 +52,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
   previewQuality,
   onChangePreviewQuality,
   onSeekToFrame,
+  onFrameChange,
 }) => {
   const stageContainerRef = useRef<HTMLDivElement>(null);
   const [currentFrame, setCurrentFrame] = useState(0);
@@ -73,6 +75,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
     if (!p) return;
     const onFrame = (e: { detail: { frame: number } }) => {
       setCurrentFrame(e.detail.frame);
+      onFrameChange?.(e.detail.frame);
     };
     const onPlay = () => setIsPlaying(true);
     const onPause = () => setIsPlaying(false);
@@ -84,7 +87,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
       p.removeEventListener('play', onPlay);
       p.removeEventListener('pause', onPause);
     };
-  }, [playerRef, manifest.episodeId]);
+  }, [playerRef, manifest.episodeId, onFrameChange]);
 
   const stepFrames = (delta: number) => {
     const p = playerRef.current;
@@ -93,6 +96,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
     const target = Math.max(0, Math.min(safeTotalFrames - 1, cur + delta));
     p.seekTo(target);
     setCurrentFrame(target);
+    onFrameChange?.(target);
     onSeekToFrame?.(target);
   };
 

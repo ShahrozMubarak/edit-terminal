@@ -682,21 +682,33 @@ textarea {
 }
 
 .gs-timeline-toolbar {
-  height: 42px;
-  padding: 0 14px;
+  height: 40px;
+  padding: 0 10px;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
   flex-shrink: 0;
   overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gs-timeline-toolbar .gs-btn:not(.gs-btn-icon) {
+  padding: 0 8px;
+  font-size: 11.5px;
+  height: 28px;
+}
+
+.gs-timeline-toolbar .gs-btn-icon {
+  width: 26px;
+  height: 26px;
 }
 
 .gs-toolbar-group {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   flex-shrink: 0;
 }
 
@@ -1172,27 +1184,90 @@ textarea {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
+  grid-template-columns: 112px minmax(0, 1fr);
   overflow: hidden;
 }
 
 .gs-timeline-labels {
   background: var(--surface);
   border-right: 1px solid var(--border);
-  padding-top: 26px;
+  padding-top: 30px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .gs-track-label {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 10px;
-  font-size: 11px;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 7px;
+  font-size: 10.5px;
   font-weight: 600;
   color: var(--muted);
+}
+
+.gs-track-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.gs-track-mini-btn {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.gs-track-mini-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.gs-trim-handle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+  background: transparent;
+  transition: background 120ms var(--ease);
+}
+
+.gs-trim-handle:hover {
+  background: rgba(101, 120, 232, 0.45);
+}
+
+.gs-marker-pin {
+  position: absolute;
+  top: 12px;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%) rotate(45deg);
+  border: 1px solid #ffffff;
+  background: #f59e0b;
+  cursor: pointer;
+  padding: 0;
+  z-index: 6;
+}
+
+.gs-marker-pin.chapter {
+  background: var(--accent);
+  border-radius: 2px;
 }
 
 .gs-timeline-scroll {

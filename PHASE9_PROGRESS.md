@@ -9,9 +9,9 @@ Status labels: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `IMPLEMENTED` | `VERI
 | --- | --- | --- | --- | --- |
 | 9A | Technical audit and critical bug fixes | VERIFIED | 8e8a472 | Live storyboard/timeline/player sync, server stale-compile refresh, `/api/health` + localhost CORS, queue `--audio` preservation, retry UX |
 | 9B | Professional application design system | VERIFIED | ebde3b5 | Charcoal/deep navy studio tokens (`#101216`/`#191C22`/`#6578E8`), dual light/dark toggle, expanded SVG icon set, reusable UI primitives, WCAG AA tests |
-| 9C | Professional editing workspace | VERIFIED | pending-commit | 7-mode workspace switcher, resizable 4-panel layout persisted in localStorage, zoom/pan/guides/frame-stepping CanvasStage, scene search & filters, 6-tab Inspector |
-| 9D | Advanced multi-track timeline | IN_PROGRESS | — | Video/overlay/character/text/subtitles/VO/music/SFX tracks, trim/split/ripple/snap/markers, waveforms, grouped undo |
-| 9E | Direct visual canvas editing | NOT_STARTED | — | Selection box, drag/resize/rotate handles, coordinate mapping, geographic marker preservation |
+| 9C | Professional editing workspace | VERIFIED | 3fc44ef | 7-mode workspace switcher, resizable 4-panel layout persisted in localStorage, zoom/pan/guides/frame-stepping CanvasStage, scene search & filters, 6-tab Inspector |
+| 9D | Advanced multi-track timeline | VERIFIED | pending-commit | 5-track NLE timeline (`V1`/`G1`/`T1`/`A1`/`A2`), cached FFmpeg waveforms, trim handles, drag reorder, playhead split, copy/paste/ripple delete, markers, In/Out range |
+| 9E | Direct visual canvas editing | IN_PROGRESS | — | Selection box, drag/resize/rotate handles, coordinate mapping, geographic marker preservation |
 | 9F | Professional keyframes and graph editor | NOT_STARTED | — | Frame-deterministic keyframe tracks, Bézier easing, value/speed graph, motion presets |
 | 9G | Effects, transitions and motion graphics | NOT_STARTED | — | Non-destructive effect stack, previewable transitions, title/lower-third presets |
 | 9H | Professional audio editor | NOT_STARTED | — | Multi-track audio, waveforms, automation, FFmpeg loudness/ducking/mixing |
@@ -109,4 +109,34 @@ Status labels: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `IMPLEMENTED` | `VERI
   - `npm run app:build`: `dist-app/` built cleanly
   - `npm run validate:skills`: `17 / 17` skills passed
   - Live Browser QA (`http://127.0.0.1:4173/`): verified all 7 modes & Delivery view, frame stepping `00:00:00 · f0` -> `00:00:02 · f2` -> `00:00:00 · f0`, alignment guides, `960×540` 1/2 preview scaling, scene filters, full non-truncated 6-tab Inspector labels, and `1280×800` / `1440×900` zero horizontal overflow (`<header>` 1280px, `Save` & `Export` inside viewport, `0` offscreen controls, `0` console errors, `0` failed requests).
-- **Exact Next Action**: Implement Stage 9D (`src/pipeline/compiler.ts` crossfade caption clamp, `app/lib/timelineOps.ts`, upgraded 5-track `TimelinePanel` with live waveforms/markers/trim/drag-reorder/In-Out range, and `tests/phase9d-timeline.test.ts`).
+- **Git Checkpoint**: `3fc44ef`
+- **Exact Next Action**: Proceed to Stage 9D.
+
+---
+
+## Stage 9D — Advanced Multi-Track Timeline
+
+- **Status**: `VERIFIED`
+- **Completed Features**:
+  - Updated `src/pipeline/compiler.ts` to clamp transition-overlap caption end timestamps against `nextSceneStartSec - 0.05`, eliminating spurious caption-overlap warnings on crossfade/slateWipe/paperReveal scenes.
+  - Created `app/lib/timelineOps.ts` providing integer frame conversions (`secondsToFrames`, `framesToSeconds`), `snapFrame`, `splitSceneAtPlayhead`, `reorderScenes`, `trimSceneFrames`, `rippleDeleteScenes`, and `pasteScenesAfter`.
+  - Upgraded `app/components/TimelineAndQueuePanel.tsx` & `app/styles.css` to a 5-track workspace (`V1 Scenes` with category colors + transition badges + drag reorder + right-edge trim handle + multi-select, `G1 Layers`, `T1 Subtitles`, `A1 Voice` with deduplicated/cached real FFmpeg peak waveform SVG bars, `A2 Music` bed + SFX), track Lock (`L`) / Mute (`M`) headers, clickable markers/chapters, and In/Out range highlighting.
+  - Wired live playhead frame sync (`onFrameChange`) in `app/components/CanvasStage.tsx` and NLE toolbar actions (`Split`, `Copy`, `Paste`, `Ripple Delete`, `Snap`, `+ Marker`, `+ Chapter`, `In`, `Out`, `Clear I/O`) in `app/App.tsx`.
+  - Created `docs/ADVANCED_TIMELINE.md` and `tests/phase9d-timeline.test.ts`.
+- **Modified Files**:
+  - `src/pipeline/compiler.ts`
+  - `app/lib/timelineOps.ts`
+  - `app/components/CanvasStage.tsx`
+  - `app/components/TimelineAndQueuePanel.tsx`
+  - `app/App.tsx`
+  - `app/styles.css`
+  - `docs/ADVANCED_TIMELINE.md`
+  - `tests/phase9d-timeline.test.ts`
+  - `PHASE9_PROGRESS.md`
+- **Verification**:
+  - `npm run typecheck`: clean exit 0
+  - `npm test`: `76 / 76` passing across `20` test files (4 new Phase 9D timeline/compiler regression tests)
+  - `npm run app:build`: `dist-app/` built cleanly
+  - `npm run validate:skills`: `17 / 17` skills validated
+  - Live Browser QA (`http://127.0.0.1:4173/`): verified zero caption overlap banner on `five-day-fast-explainer`, all 5 track headers + `480` SVG waveform bars on `A1`, strictly `5` waveform GET calls (`1` per clip, `0` duplicates), In/Out range highlight & Clear I/O, `+ Marker` pin + playhead `Split` (`5` -> `6` scenes), `Copy`/`Paste` (`6` -> `7`), `Undo` × 2 (`7` -> `5` / `0:30`), `0` out-of-bounds controls on both `1440×900` and `1280×800`, `0` console errors, `0` failed requests.
+- **Exact Next Action**: Plan & execute Stage 9E (Direct visual canvas editing: selectable overlay/object boxes, drag/resize/rotate handles, 16:9 composition coordinate mapping, schema-persisted layer coordinates & geographic marker preservation).

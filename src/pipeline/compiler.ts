@@ -276,7 +276,12 @@ export function compileProject(params: {
 
     if (scene.narrationExcerpt.trim().length > 0) {
       const capStart = Number((startSec + delaySec).toFixed(3));
-      const capEnd = Number(Math.max(capStart + 0.5, startSec + durSec - 0.25).toFixed(3));
+      const nextSceneStartSec =
+        idx + 1 < sceneStarts.length ? sceneStarts[idx + 1] / fps : totalDurationSeconds;
+      const maxEnd = Math.max(capStart + 0.2, nextSceneStartSec - 0.05);
+      const capEnd = Number(
+        Math.min(maxEnd, Math.max(capStart + 0.35, startSec + durSec - 0.25)).toFixed(3)
+      );
       generatedCaptions.push({
         id: `cap-${scene.id}`,
         startSeconds: capStart,

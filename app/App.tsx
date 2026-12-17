@@ -4,6 +4,15 @@ import type { EpisodeManifest } from '../src/schemas/episode';
 import type { ThemeId } from '../src/theme/themes';
 import { clampSceneIndex, compileLiveProject } from './lib/liveCompiler';
 import {
+  pasteScenesAfter,
+  reorderScenes,
+  rippleDeleteScenes,
+  splitSceneAtPlayhead,
+  trimSceneFrames,
+  type TimelineMarker,
+  type TimelineRange,
+} from './lib/timelineOps';
+import {
   clampLayoutPrefs,
   filterScenes,
   INSPECTOR_TABS,
@@ -192,6 +201,12 @@ export const App: React.FC = () => {
 
   const [undoStack, setUndoStack] = useState<StoryboardScene[][]>([]);
   const [redoStack, setRedoStack] = useState<StoryboardScene[][]>([]);
+  const [currentFrame, setCurrentFrame] = useState(0);
+  const [selectedIndices, setSelectedIndices] = useState<number[]>([0]);
+  const [clipboardScenes, setClipboardScenes] = useState<StoryboardScene[]>([]);
+  const [snapEnabled, setSnapEnabled] = useState(true);
+  const [markers, setMarkers] = useState<TimelineMarker[]>([]);
+  const [range, setRange] = useState<TimelineRange>({ inFrame: null, outFrame: null });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -224,6 +239,10 @@ export const App: React.FC = () => {
       setActiveId(id);
       setProject(data);
       setSelectedSceneIdx(0);
+      setSelectedIndices([0]);
+      setCurrentFrame(0);
+      setMarkers([]);
+      setRange({ inFrame: null, outFrame: null });
       setUndoStack([]);
       setRedoStack([]);
       setIsDirty(false);
@@ -509,19 +528,75 @@ export const App: React.FC = () => {
   };
 
   const handleSplitScene = () => {
-    if (!project || !selectedScene || selectedScene.locked) return;
-    const half = Math.max(1, Number((selectedScene.durationSeconds / 2).toFixed(1)));
-    const first: StoryboardScene = { ...selectedScene, durationSeconds: half };
-    const second: StoryboardScene = {
-      ...structuredClone(selectedScene),
-      id: `${selectedScene.id}-part2-${Date.now().toString().slice(-3)}`,
-      label: `${selectedScene.label} (Part 2)`,
-      durationSeconds: Math.max(1, Number((selectedScene.durationSeconds - half).toFixed(1))),
-      locked: false,
-    };
-    const next = [...project.storyboard.scenes];
-    next.splice(selectedSceneIdx, 1, first, second);
-    commitStoryboardEdit(next);
+    if (!project || !selectedScene) return;
+    const fps = liveCompiled?.manifest.fps ?? project.meta.fps ?? 30;
+    const starts = liveCompiled?.sceneStarts ?? [0];
+    const result = splitSceneAtPlayhead(
+      project.storyboard.scenes as any,
+      starts,
+      currentFrame,
+      fps,
+      safeSelectedIdx
+    );
+    if (result.error) {
+      setErrorMsg(result.error);
+      return;
+    }
+    commitStoryboardEdit(result.scenes as StoryboardScene[]);
+    setSelectedSceneIdx(result.splitIndex);
+    setSelectedIndices([result.splitIndex]);
+  };
+
+  const handleReorderScenes = (fromIdx: number, toIdx: number) => {
+    if (!project || fromIdx === toIdx) return;
+    const next = reorderScenes(project.storyboard.scenes as any, fromIdx, toIdx);
+    commitStoryboardEdit(next as StoryboardScene[]);
+    setSelectedSceneIdx(toIdx);
+    setSelectedIndices([toIdx]);
+  };
+
+  const handleTrimScene = (sceneIdx: number, nextFrames: number) => {
+    if (!project) return;
+    const fps = liveCompiled?.manifest.fps ?? project.meta.fps ?? 30;
+    const res = trimSceneFrames(project.storyboard.scenes as any, sceneIdx, nextFrames, fps);
+    if (res.error) {
+      setErrorMsg(res.error);
+      return;
+    }
+    commitStoryboardEdit(res.scenes as StoryboardScene[]);
+  };
+
+  const handleCopySelected = () => {
+    if (!project) return;
+    const indices = selectedIndices.length > 0 ? selectedIndices : [safeSelectedIdx];
+    const copied = indices
+      .filter((i) => i >= 0 && i < project.storyboard.scenes.length)
+      .map((i) => structuredClone(project.storyboard.scenes[i]));
+    if (copied.length > 0) {
+      setClipboardScenes(copied);
+      setStatusMsg(`Copied ${copied.length} scene${copied.length > 1 ? 's' : ''}.`);
+    }
+  };
+
+  const handlePasteAfter = () => {
+    if (!project || clipboardScenes.length === 0) return;
+    const next = pasteScenesAfter(
+      project.storyboard.scenes as any,
+      clipboardScenes as any,
+      safeSelectedIdx
+    );
+    commitStoryboardEdit(next as StoryboardScene[]);
+    setStatusMsg(`Pasted ${clipboardScenes.length} scene${clipboardScenes.length > 1 ? 's' : ''}.`);
+  };
+
+  const handleAddMarker = (kind: 'marker' | 'chapter') => {
+    const id = `${kind}-${Date.now().toString().slice(-4)}`;
+    const label =
+      kind === 'chapter'
+        ? `Chapter ${markers.filter((m) => m.kind === 'chapter').length + 1}`
+        : `Marker ${markers.filter((m) => m.kind === 'marker').length + 1}`;
+    setMarkers((prev) => [...prev, { id, frame: currentFrame, label, kind }]);
+    setStatusMsg(`Added ${label} at frame ${currentFrame}.`);
   };
 
   const handleMergeWithNext = () => {
@@ -545,17 +620,19 @@ export const App: React.FC = () => {
 
   const handleDeleteScene = () => {
     if (!project || !selectedScene) return;
-    if (selectedScene.locked) {
-      setErrorMsg('Unlock the scene before deleting it.');
+    const targets = selectedIndices.length > 1 ? selectedIndices : [safeSelectedIdx];
+    const res = rippleDeleteScenes(project.storyboard.scenes as any, targets);
+    if (res.error) {
+      setErrorMsg(res.error);
       return;
     }
-    if (project.storyboard.scenes.length <= 1) {
-      setErrorMsg('At least one scene is required.');
-      return;
+    commitStoryboardEdit(res.scenes as StoryboardScene[]);
+    const nextIdx = Math.max(0, Math.min(safeSelectedIdx, res.scenes.length - 1));
+    setSelectedSceneIdx(nextIdx);
+    setSelectedIndices([nextIdx]);
+    if (res.skippedLocked > 0) {
+      setStatusMsg(`Ripple deleted ${res.deletedCount} scene(s); skipped ${res.skippedLocked} locked.`);
     }
-    const next = project.storyboard.scenes.filter((_, idx) => idx !== selectedSceneIdx);
-    commitStoryboardEdit(next);
-    setSelectedSceneIdx(Math.max(0, selectedSceneIdx - 1));
   };
 
   const safeSelectedIdx = clampSceneIndex(
@@ -584,10 +661,31 @@ export const App: React.FC = () => {
     commitStoryboardEdit(nextScenes);
   };
 
-  const jumpToScene = (idx: number) => {
-    const clamped = clampSceneIndex(idx, project?.storyboard.scenes.length ?? 0);
+  const jumpToScene = (idx: number, opts?: { multi?: boolean; range?: boolean }) => {
+    const count = project?.storyboard.scenes.length ?? 0;
+    const clamped = clampSceneIndex(idx, count);
+    if (opts?.multi) {
+      setSelectedIndices((prev) => {
+        const exists = prev.includes(clamped);
+        const next = exists ? prev.filter((i) => i !== clamped) : [...prev, clamped];
+        return next.length > 0 ? next : [clamped];
+      });
+      setSelectedSceneIdx(clamped);
+      return;
+    }
+    if (opts?.range) {
+      const start = Math.min(safeSelectedIdx, clamped);
+      const end = Math.max(safeSelectedIdx, clamped);
+      const next: number[] = [];
+      for (let i = start; i <= end; i++) next.push(i);
+      setSelectedIndices(next);
+      setSelectedSceneIdx(clamped);
+      return;
+    }
     setSelectedSceneIdx(clamped);
+    setSelectedIndices([clamped]);
     const startFrame = liveCompiled?.sceneStarts[clamped] ?? 0;
+    setCurrentFrame(startFrame);
     playerRef.current?.seekTo(startFrame);
   };
 
@@ -1238,6 +1336,7 @@ export const App: React.FC = () => {
                 }
                 previewQuality={layoutPrefs.previewQuality}
                 onChangePreviewQuality={(q) => updateLayoutPrefs(() => ({ previewQuality: q }))}
+                onFrameChange={setCurrentFrame}
               />
             )
           ) : (
@@ -1770,14 +1869,90 @@ export const App: React.FC = () => {
             </button>
             <button
               type="button"
+              className="gs-btn gs-btn-ghost"
+              onClick={handleCopySelected}
+              disabled={!selectedScene}
+              title="Copy selected scene(s)"
+            >
+              <CopyIcon size={14} />
+              <span>Copy</span>
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost"
+              onClick={handlePasteAfter}
+              disabled={!project || clipboardScenes.length === 0}
+              title="Paste copied scene(s) after selection"
+            >
+              <span>Paste</span>
+            </button>
+            <button
+              type="button"
               className="gs-btn gs-btn-ghost gs-btn-icon"
               onClick={handleDeleteScene}
-              disabled={!selectedScene || selectedScene.locked}
-              title="Delete selected scene"
+              disabled={!selectedScene}
+              title="Ripple delete selected scene(s)"
               style={{ color: 'var(--danger-text)' }}
             >
               <TrashIcon size={14} />
             </button>
+
+            <span className="gs-divider-v" style={{ margin: '0 4px' }} />
+
+            <button
+              type="button"
+              className={`gs-btn gs-btn-sm ${snapEnabled ? 'gs-btn-accent' : 'gs-btn-ghost'}`}
+              onClick={() => setSnapEnabled((v) => !v)}
+              title="Toggle clip & marker snapping"
+            >
+              Snap
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-sm"
+              onClick={() => handleAddMarker('marker')}
+              disabled={!project}
+              title="Add timeline marker at playhead"
+            >
+              + Marker
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-sm"
+              onClick={() => handleAddMarker('chapter')}
+              disabled={!project}
+              title="Add chapter marker at playhead"
+            >
+              + Chapter
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-sm"
+              onClick={() => setRange((r) => ({ ...r, inFrame: currentFrame }))}
+              disabled={!project}
+              title="Set In point at playhead"
+            >
+              In
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-sm"
+              onClick={() => setRange((r) => ({ ...r, outFrame: currentFrame }))}
+              disabled={!project}
+              title="Set Out point at playhead"
+            >
+              Out
+            </button>
+            {range.inFrame !== null || range.outFrame !== null ? (
+              <button
+                type="button"
+                className="gs-btn gs-btn-ghost gs-btn-sm"
+                onClick={() => setRange({ inFrame: null, outFrame: null })}
+                title="Clear In/Out range"
+              >
+                Clear I/O
+              </button>
+            ) : null}
 
             <span className="gs-divider-v" style={{ margin: '0 4px' }} />
 
@@ -1823,15 +1998,32 @@ export const App: React.FC = () => {
 
         {project && liveCompiled ? (
           <TimelinePanel
+            projectId={project.meta.projectId}
             fps={liveCompiled.manifest.fps}
             totalDurationSeconds={liveCompiled.totalDurationSeconds}
+            totalFrames={liveCompiled.totalFrames}
+            currentFrame={currentFrame}
             pxPerSec={pxPerSec}
+            snapEnabled={snapEnabled}
             scenes={project.storyboard.scenes as any}
             sceneStarts={liveCompiled.sceneStarts}
             captions={liveCompiled.captions ?? []}
+            musicTrackPath={
+              typeof project.narration?.musicTrackPath === 'string'
+                ? project.narration.musicTrackPath
+                : undefined
+            }
             selectedSceneIdx={safeSelectedIdx}
+            selectedIndices={selectedIndices}
+            markers={markers}
+            range={range}
             onSelectScene={jumpToScene}
-            onSeekFrame={(f) => playerRef.current?.seekTo(f)}
+            onSeekFrame={(f) => {
+              setCurrentFrame(f);
+              playerRef.current?.seekTo(f);
+            }}
+            onReorderScenes={handleReorderScenes}
+            onTrimScene={handleTrimScene}
           />
         ) : (
           <div style={{ padding: 24, color: 'var(--muted)' }}>No timeline loaded.</div>
