@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "src-cahill-2006",
+      "claim": "Liver glycogen sustains glucose over the first 24–36 hours; during prolonged fasting, ketone bodies supply up to ~70% of brain energy and sharply curb muscle protein breakdown.",
+      "source": "George F. Cahill Jr., \"Fuel Metabolism in Starvation\", Annual Review of Nutrition 26 (2006)",
+      "date": "2006",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "src-decabo-mattson-2019",
+      "claim": "The metabolic switch from liver glycogenolysis to fat lipolysis and ketone production (>0.5 mmol/L) typically emerges after 12–36 hours and upregulates cellular cleanup (autophagy) pathways.",
+      "source": "Rafael de Cabo & Mark P. Mattson, \"Effects of Intermittent Fasting on Health, Aging, and Disease\", New England Journal of Medicine 381 (2019)",
+      "date": "2019",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "src-medical-caution",
+      "claim": "Prolonged 5-day fasting alters hydration, electrolyte balance, and refeeding physiology and requires medical supervision.",
+      "source": "Clinical fasting safety & refeeding consensus guidelines",
+      "date": "2024",
+      "verified": true,
+      "isDemoData": false
+    }
+  ]
+}

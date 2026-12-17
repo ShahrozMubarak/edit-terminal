@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1240" viewBox="0 0 2200 1240">
+  <defs>
+    <linearGradient id="labWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#081423"/>
+      <stop offset="72%" stop-color="#101F33"/>
+      <stop offset="100%" stop-color="#0D1A2B"/>
+    </linearGradient>
+    <radialGradient id="labGlow" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#1C395E" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#081423" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Architectural dark documentary wall -->
+  <rect width="2200" height="1240" fill="url(#labWall)"/>
+  <rect width="2200" height="920" fill="url(#labGlow)"/>
+
+  <!-- Subtle architectural grid bays -->
+  <g stroke="#22364F" stroke-width="2" opacity="0.5">
+    <line x1="360" y1="80" x2="360" y2="860"/>
+    <line x1="1840" y1="80" x2="1840" y2="860"/>
+    <line x1="140" y1="540" x2="2060" y2="540"/>
+  </g>
+
+  <!-- Central wall physiology chart panel (framed behind characters) -->
+  <rect x="660" y="210" width="880" height="330" rx="14" fill="#0B1829" stroke="#2D4563" stroke-width="3"/>
+  <line x1="700" y1="265" x2="1500" y2="265" stroke="#22364F" stroke-width="2"/>
+
+  <!-- Glycogen gauge arc (left) -->
+  <circle cx="870" cy="400" r="88" fill="none" stroke="#1F344D" stroke-width="14"/>
+  <path d="M 796 446 A 88 88 0 1 1 944 446" fill="none" stroke="#C85C5C" stroke-width="14" stroke-linecap="round" opacity="0.88"/>
+  <circle cx="870" cy="400" r="56" fill="none" stroke="#34495E" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- Glucose-to-ketone switch curve (center) -->
+  <path d="M 1010 345 C 1070 348, 1110 420, 1190 452" fill="none" stroke="#C85C5C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 1010 452 C 1080 448, 1125 365, 1190 342" fill="none" stroke="#E5B75B" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="1100" cy="396" r="7" fill="#F1F5F9"/>
+
+  <!-- Ketone ring gauge (right) -->
+  <circle cx="1330" cy="400" r="88" fill="none" stroke="#1F344D" stroke-width="14"/>
+  <path d="M 1256 446 A 88 88 0 1 1 1412 374" fill="none" stroke="#E5B75B" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="1330" cy="400" r="56" fill="none" stroke="#34495E" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- Studio floor plane aligned under groundY (~880 in 2200x1240 space) -->
+  <rect x="0" y="880" width="2200" height="360" fill="#132236"/>
+  <line x1="0" y1="880" x2="2200" y2="880" stroke="#E5B75B" stroke-opacity="0.35" stroke-width="4"/>
+  <rect x="340" y="920" width="1520" height="220" rx="18" fill="#182B42" stroke="#2B425B" stroke-width="2"/>
+</svg>

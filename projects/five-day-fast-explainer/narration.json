@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0.0",
+  "voiceType": "local-provisional",
+  "voiceNotes": "Temporary local macOS Speech Synthesis (Daniel) for review drafts — NOT user-approved production voice.",
+  "musicGain": 0.16,
+  "musicDuckGain": 0.08,
+  "timingSource": "estimated",
+  "cues": []
+}

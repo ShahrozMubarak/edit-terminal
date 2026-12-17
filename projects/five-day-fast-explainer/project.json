@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "five-day-fast-explainer",
+  "title": "What Happens When You Don't Eat for 5 Days",
+  "description": "30-second animated physiology explainer tracing liver glycogen depletion, lipolysis, ketone fuel switching, protein sparing, and deep ketosis across a 120-hour fast.",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "themeId": "dark-documentary",
+  "defaultRegion": "hormuz",
+  "revision": 1,
+  "createdAt": "2026-12-17T00:05:00.000Z",
+  "updatedAt": "2026-12-17T00:05:00.000Z",
+  "archived": false
+}

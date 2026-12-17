@@ -583,6 +583,17 @@
       "commercialUse": true,
       "attribution": "Original GeoStudio Phase 7 Editorial Vector Pack (MIT)",
       "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "fasting-bg-metabolic-lab-svg",
+      "type": "environment-bg-svg",
+      "localPath": "public/packs/fasting-physiology-v1/bg-metabolic-lab.svg",
+      "sourceUrl": "local://synthesized-original",
+      "upstreamData": "Original 2200x1240 metabolic physiology laboratory vector backdrop",
+      "license": "Project Original (MIT)",
+      "commercialUse": true,
+      "attribution": "Original GeoStudio Visual Asset (MIT)",
+      "verifiedDate": "2026-12-17"
     }
   ]
 }

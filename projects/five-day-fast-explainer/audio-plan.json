@@ -1,0 +1,84 @@
+{
+  "totalDurationSeconds": 30,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0,
+      "endSeconds": 5
+    },
+    {
+      "startSeconds": 4.55,
+      "endSeconds": 11.000000000000002
+    },
+    {
+      "startSeconds": 10.549999999999999,
+      "endSeconds": 18
+    },
+    {
+      "startSeconds": 17.55,
+      "endSeconds": 25
+    },
+    {
+      "startSeconds": 24.483,
+      "endSeconds": 29.999999999999996
+    }
+  ],
+  "items": [
+    {
+      "id": "vo-fast-01-hook",
+      "kind": "narration",
+      "path": "audio/projects/five-day-fast-explainer/fast-01-hook.m4a",
+      "startSeconds": 0.133,
+      "durationSeconds": 4.717,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-fast-02-day1-2",
+      "kind": "narration",
+      "path": "audio/projects/five-day-fast-explainer/fast-02-day1-2.m4a",
+      "startSeconds": 4.7,
+      "durationSeconds": 6.15,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-fast-03-day2-3-ketosis",
+      "kind": "narration",
+      "path": "audio/projects/five-day-fast-explainer/fast-03-day2-3-ketosis.m4a",
+      "startSeconds": 10.7,
+      "durationSeconds": 7.15,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-fast-04-day4-5-timeline",
+      "kind": "narration",
+      "path": "audio/projects/five-day-fast-explainer/fast-04-day4-5-timeline.m4a",
+      "startSeconds": 17.7,
+      "durationSeconds": 7.15,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-fast-05-closing",
+      "kind": "narration",
+      "path": "audio/projects/five-day-fast-explainer/fast-05-closing.m4a",
+      "startSeconds": 24.633,
+      "durationSeconds": 5.217,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    }
+  ]
+}
