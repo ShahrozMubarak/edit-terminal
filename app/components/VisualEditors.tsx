@@ -24,20 +24,18 @@ export const ContextualSceneEditor: React.FC<{
   onSaveTemplate: () => Promise<void>;
 }> = ({ scene, onChange, onSaveTemplate }) => {
   return (
-    <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span className="gs-label" style={{ margin: 0 }}>
-          Visual Controls · {scene.sceneType}
-        </span>
-        <button className="gs-btn" onClick={onSaveTemplate}>
-          Save Template
+    <div className="gs-section">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+        <span className="gs-section-title">Visual controls</span>
+        <button type="button" className="gs-btn" onClick={onSaveTemplate}>
+          Save template
         </button>
       </div>
 
       {/* Transition Out Control (shared across all scene types) */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: 8 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 0.7fr', gap: 8 }}>
         <div>
-          <label className="gs-label">Transition Out</label>
+          <label className="gs-label">Transition out</label>
           <select
             className="gs-select"
             value={scene.transitionOut?.type ?? 'cut'}
@@ -54,11 +52,11 @@ export const ContextualSceneEditor: React.FC<{
           >
             <option value="cut">Cut (0 overlap)</option>
             <option value="fade">Fade</option>
-            <option value="slateWipe">Slate Wipe</option>
-            <option value="wipeLeft">Wipe Left</option>
-            <option value="slideRight">Slide Right</option>
-            <option value="matchZoom">Match Zoom</option>
-            <option value="paperReveal">Paper Reveal</option>
+            <option value="slateWipe">Slate wipe</option>
+            <option value="wipeLeft">Wipe left</option>
+            <option value="slideRight">Slide right</option>
+            <option value="matchZoom">Match zoom</option>
+            <option value="paperReveal">Paper reveal</option>
           </select>
         </div>
         <div>
@@ -87,7 +85,7 @@ export const ContextualSceneEditor: React.FC<{
       {scene.sceneType === 'cinematic-map-v2' && scene.geo ? (
         <>
           <div>
-            <label className="gs-label">Map Region Preset</label>
+            <label className="gs-label">Region preset</label>
             <select
               className="gs-select"
               value={typeof scene.geo.region === 'string' ? scene.geo.region : 'hormuz'}
@@ -102,7 +100,7 @@ export const ContextualSceneEditor: React.FC<{
             </select>
           </div>
           <div>
-            <label className="gs-label">Map Style</label>
+            <label className="gs-label">Map style</label>
             <select
               className="gs-select"
               value={scene.geo.mapStyle ?? 'strategic-dark'}
@@ -117,7 +115,7 @@ export const ContextualSceneEditor: React.FC<{
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             <div>
-              <label className="gs-label">Start Zoom</label>
+              <label className="gs-label">Start zoom</label>
               <input
                 className="gs-input"
                 type="number"
@@ -140,7 +138,7 @@ export const ContextualSceneEditor: React.FC<{
               />
             </div>
             <div>
-              <label className="gs-label">End Zoom</label>
+              <label className="gs-label">End zoom</label>
               <input
                 className="gs-input"
                 type="number"
@@ -170,7 +168,7 @@ export const ContextualSceneEditor: React.FC<{
       {scene.sceneType === 'earth-globe' && scene.earth ? (
         <>
           <div>
-            <label className="gs-label">Earth Theme</label>
+            <label className="gs-label">Earth theme</label>
             <select
               className="gs-select"
               value={scene.earth.theme ?? 'strategic-dark'}
@@ -184,7 +182,7 @@ export const ContextualSceneEditor: React.FC<{
             </select>
           </div>
           <div>
-            <label className="gs-label">Render Mode</label>
+            <label className="gs-label">Render mode</label>
             <select
               className="gs-select"
               value={scene.earth.renderMode ?? 'webgl'}
@@ -215,16 +213,16 @@ export const ContextualSceneEditor: React.FC<{
                   }))
                 }
               >
-                <option value="maritime-port">Maritime Port</option>
-                <option value="meeting-room">Meeting Room</option>
-                <option value="historical-village">Historical Village</option>
-                <option value="desert-landscape">Desert Landscape</option>
-                <option value="medieval-castle">Medieval Castle</option>
-                <option value="modern-city">Modern City</option>
+                <option value="maritime-port">Maritime port</option>
+                <option value="meeting-room">Meeting room</option>
+                <option value="historical-village">Historical village</option>
+                <option value="desert-landscape">Desert landscape</option>
+                <option value="medieval-castle">Medieval castle</option>
+                <option value="modern-city">Modern city</option>
               </select>
             </div>
             <div>
-              <label className="gs-label">Time of Day</label>
+              <label className="gs-label">Time of day</label>
               <select
                 className="gs-select"
                 value={scene.cartoon.timeOfDay ?? 'day'}
@@ -245,7 +243,7 @@ export const ContextualSceneEditor: React.FC<{
           {Array.isArray(scene.cartoon.actors) && scene.cartoon.actors[0] ? (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
               <div>
-                <label className="gs-label">Lead Expression</label>
+                <label className="gs-label">Lead expression</label>
                 <select
                   className="gs-select"
                   value={scene.cartoon.actors[0].expression ?? 'neutral'}
@@ -265,7 +263,7 @@ export const ContextualSceneEditor: React.FC<{
                 </select>
               </div>
               <div>
-                <label className="gs-label">Lead Animation</label>
+                <label className="gs-label">Lead animation</label>
                 <select
                   className="gs-select"
                   value={scene.cartoon.actors[0].animation ?? 'idle'}
@@ -284,8 +282,8 @@ export const ContextualSceneEditor: React.FC<{
                   ))}
                 </select>
               </div>
-              <div style={{ gridColumn: '1 / -1' }} className="gs-mono">
-                Rig Slots ({RIG_PART_IDS.length}): {RIG_PART_IDS.slice(0, 6).join(', ')}…
+              <div style={{ gridColumn: '1 / -1', color: 'var(--muted)' }} className="gs-mono">
+                Rig slots ({RIG_PART_IDS.length}): {RIG_PART_IDS.slice(0, 5).join(', ')}…
               </div>
             </div>
           ) : null}
@@ -297,7 +295,7 @@ export const ContextualSceneEditor: React.FC<{
         <>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             <div>
-              <label className="gs-label">Camera Pan X</label>
+              <label className="gs-label">Camera pan X</label>
               <input
                 className="gs-input"
                 type="number"
@@ -311,7 +309,7 @@ export const ContextualSceneEditor: React.FC<{
               />
             </div>
             <div>
-              <label className="gs-label">Camera Pan Y</label>
+              <label className="gs-label">Camera pan Y</label>
               <input
                 className="gs-input"
                 type="number"
@@ -325,7 +323,7 @@ export const ContextualSceneEditor: React.FC<{
               />
             </div>
           </div>
-          <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12 }}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, cursor: 'pointer' }}>
             <input
               type="checkbox"
               checked={scene.archival.showAuthenticityBadge !== false}
@@ -336,7 +334,7 @@ export const ContextualSceneEditor: React.FC<{
                 }))
               }
             />
-            Show Provenance Authenticity Badge
+            Show provenance authenticity badge
           </label>
         </>
       ) : null}
@@ -345,7 +343,7 @@ export const ContextualSceneEditor: React.FC<{
       {scene.sceneType === 'graphics-scene' && scene.graphics ? (
         <>
           <div>
-            <label className="gs-label">Graphics Headline</label>
+            <label className="gs-label">Graphics headline</label>
             <input
               className="gs-input"
               value={scene.graphics.headline ?? ''}
@@ -360,7 +358,7 @@ export const ContextualSceneEditor: React.FC<{
           {scene.graphics.stat ? (
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
               <div>
-                <label className="gs-label">Stat Value</label>
+                <label className="gs-label">Stat value</label>
                 <input
                   className="gs-input"
                   type="number"
@@ -377,7 +375,7 @@ export const ContextualSceneEditor: React.FC<{
                 />
               </div>
               <div>
-                <label className="gs-label">Stat Unit</label>
+                <label className="gs-label">Stat unit</label>
                 <input
                   className="gs-input"
                   value={scene.graphics.stat.unit}
@@ -399,4 +397,3 @@ export const ContextualSceneEditor: React.FC<{
     </div>
   );
 };
-

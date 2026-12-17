@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { LockIcon, RefreshIcon } from './Icons';
 
 interface RenderJob {
   jobId: string;
@@ -17,11 +18,13 @@ interface RenderJob {
 export const TimelinePanel: React.FC<{
   fps: number;
   totalDurationSeconds: number;
+  pxPerSec: number;
   scenes: Array<{
     id: string;
     label: string;
     sceneType: string;
     durationSeconds: number;
+    locked?: boolean;
     audioClipPath?: string;
     transitionOut?: { type: string; durationInFrames: number };
   }>;
@@ -29,19 +32,21 @@ export const TimelinePanel: React.FC<{
   captions: Array<{ id: string; startSeconds: number; endSeconds: number; text: string }>;
   selectedSceneIdx: number;
   onSelectScene: (idx: number) => void;
+  onSeekFrame?: (frame: number) => void;
 }> = ({
   fps,
   totalDurationSeconds,
+  pxPerSec,
   scenes,
   sceneStarts,
   captions,
   selectedSceneIdx,
   onSelectScene,
+  onSeekFrame,
 }) => {
-  const [pxPerSec, setPxPerSec] = useState(28);
-  const totalWidth = Math.max(640, Math.round(totalDurationSeconds * pxPerSec));
+  const totalWidth = Math.max(760, Math.round(totalDurationSeconds * pxPerSec) + 40);
 
-  // Detect caption overlaps
+  // Detect caption overlaps cleanly
   const captionOverlaps: string[] = [];
   for (let i = 1; i < captions.length; i++) {
     if (captions[i].startSeconds < captions[i - 1].endSeconds) {
@@ -49,42 +54,86 @@ export const TimelinePanel: React.FC<{
     }
   }
 
+  const stepSec = pxPerSec >= 34 ? 2 : pxPerSec >= 18 ? 5 : 10;
   const rulerMarks: number[] = [];
-  const stepSec = pxPerSec >= 30 ? 2 : 5;
   for (let s = 0; s <= Math.ceil(totalDurationSeconds); s += stepSec) {
     rulerMarks.push(s);
   }
 
+  const playheadSec = (sceneStarts[selectedSceneIdx] ?? 0) / Math.max(1, fps);
+  const playheadX = playheadSec * pxPerSec;
+
+  const handleRulerClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!onSeekFrame) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const clickX = Math.max(0, e.clientX - rect.left);
+    const sec = Math.min(totalDurationSeconds, clickX / pxPerSec);
+    onSeekFrame(Math.round(sec * fps));
+  };
+
   return (
-    <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span className="gs-label" style={{ margin: 0 }}>
-          Multi-Track Timeline ({totalDurationSeconds}s · {fps} FPS)
-        </span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <span className="gs-mono" style={{ color: 'var(--muted)' }}>
-            Zoom
-          </span>
-          <input
-            type="range"
-            min={12}
-            max={64}
-            value={pxPerSec}
-            onChange={(e) => setPxPerSec(Number(e.target.value))}
+    <div className="gs-timeline-body">
+      {/* Left Fixed Track Labels */}
+      <div className="gs-timeline-labels">
+        <div className="gs-track-label" style={{ height: 48 }}>
+          <span
+            style={{
+              width: 7,
+              height: 7,
+              borderRadius: 99,
+              background: 'var(--accent)',
+              flexShrink: 0,
+            }}
           />
+          <span>V1</span>
+        </div>
+        <div className="gs-track-label" style={{ height: 32 }}>
+          <span
+            style={{
+              width: 7,
+              height: 7,
+              borderRadius: 99,
+              background: 'var(--track-audio-ink)',
+              flexShrink: 0,
+            }}
+          />
+          <span>A1</span>
+        </div>
+        <div className="gs-track-label" style={{ height: 28 }}>
+          <span
+            style={{
+              width: 7,
+              height: 7,
+              borderRadius: 99,
+              background: 'var(--track-caption-ink)',
+              flexShrink: 0,
+            }}
+          />
+          <span>T1</span>
         </div>
       </div>
 
-      {captionOverlaps.length > 0 ? (
-        <div className="gs-banner-error">
-          Caption overlap warning: {captionOverlaps.join(', ')}
-        </div>
-      ) : null}
+      {/* Right Scrollable Tracks Canvas */}
+      <div className="gs-timeline-scroll">
+        {captionOverlaps.length > 0 ? (
+          <div className="gs-banner-error" style={{ margin: '6px 0' }}>
+            Caption overlap: {captionOverlaps.join(', ')}
+          </div>
+        ) : null}
 
-      <div style={{ overflowX: 'auto', background: 'var(--bg)', borderRadius: 6, padding: 10, border: '1px solid var(--border)' }}>
-        <div style={{ width: totalWidth, position: 'relative' }}>
-          {/* Ruler */}
-          <div style={{ position: 'relative', height: 22, borderBottom: '1px solid var(--border)', marginBottom: 8 }}>
+        <div style={{ width: totalWidth, position: 'relative', minHeight: 158 }}>
+          {/* Interactive Time Ruler */}
+          <div
+            onClick={handleRulerClick}
+            title="Click ruler to seek preview"
+            style={{
+              position: 'relative',
+              height: 24,
+              borderBottom: '1px solid var(--border)',
+              marginBottom: 8,
+              cursor: onSeekFrame ? 'pointer' : 'default',
+            }}
+          >
             {rulerMarks.map((s) => (
               <div
                 key={s}
@@ -92,9 +141,13 @@ export const TimelinePanel: React.FC<{
                 style={{
                   position: 'absolute',
                   left: s * pxPerSec,
-                  top: 0,
+                  top: 4,
                   color: 'var(--muted)',
-                  fontSize: 10,
+                  fontSize: 10.5,
+                  borderLeft: '1px solid var(--border-strong)',
+                  paddingLeft: 4,
+                  height: 16,
+                  userSelect: 'none',
                 }}
               >
                 {s}s
@@ -102,47 +155,94 @@ export const TimelinePanel: React.FC<{
             ))}
           </div>
 
-          {/* Video / Scene Track */}
-          <div className="gs-mono" style={{ color: 'var(--muted)', marginBottom: 4 }}>
-            VIDEO SCENES
+          {/* Vertical Playhead Line aligned with selected scene start */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: playheadX,
+              top: 2,
+              bottom: 4,
+              width: 2,
+              background: 'var(--accent)',
+              zIndex: 4,
+              pointerEvents: 'none',
+            }}
+          >
+            <div
+              style={{
+                width: 10,
+                height: 10,
+                borderRadius: 3,
+                background: 'var(--accent)',
+                transform: 'translate(-4px, 0)',
+              }}
+            />
           </div>
-          <div style={{ position: 'relative', height: 44, marginBottom: 10 }}>
+
+          {/* V1 — Video / Scenes Track */}
+          <div style={{ position: 'relative', height: 48, marginBottom: 6 }}>
             {scenes.map((scene, idx) => {
               const startSec = (sceneStarts[idx] ?? 0) / fps;
-              const widthPx = Math.max(40, scene.durationSeconds * pxPerSec);
+              const widthPx = Math.max(44, scene.durationSeconds * pxPerSec - 2);
+              const active = idx === selectedSceneIdx;
               return (
                 <button
                   key={scene.id}
+                  type="button"
                   onClick={() => onSelectScene(idx)}
+                  title={`${scene.label} (${scene.durationSeconds}s)`}
                   style={{
                     position: 'absolute',
                     left: startSec * pxPerSec,
-                    width: widthPx - 2,
-                    height: 40,
-                    background: idx === selectedSceneIdx ? 'rgba(229, 183, 91, 0.24)' : 'var(--surface)',
-                    border: `1px solid ${idx === selectedSceneIdx ? 'var(--gold)' : 'var(--border)'}`,
-                    borderRadius: 4,
-                    color: 'var(--text)',
+                    width: widthPx,
+                    height: 44,
+                    background: active ? 'var(--track-video-active)' : 'var(--track-video-bg)',
+                    border: `${active ? 1.5 : 1}px solid ${active ? 'var(--accent)' : 'var(--track-video-border)'}`,
+                    borderRadius: 8,
+                    color: 'var(--ink)',
                     textAlign: 'left',
-                    padding: '4px 8px',
+                    padding: '4px 9px',
                     overflow: 'hidden',
-                    whiteSpace: 'nowrap',
-                    textOverflow: 'ellipsis',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 6,
                     cursor: 'pointer',
-                    fontSize: 11,
+                    fontSize: 12,
                   }}
                 >
-                  <strong>{scene.label}</strong> ({scene.durationSeconds}s)
+                  <span
+                    style={{
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                      fontWeight: active ? 650 : 550,
+                    }}
+                  >
+                    {idx + 1}. {scene.label}
+                  </span>
+                  <span
+                    className="gs-mono"
+                    style={{
+                      color: 'var(--muted)',
+                      fontSize: 10.5,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 3,
+                      flexShrink: 0,
+                    }}
+                  >
+                    {scene.locked ? <LockIcon size={11} /> : null}
+                    {scene.durationSeconds}s
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          {/* Audio Track */}
-          <div className="gs-mono" style={{ color: 'var(--muted)', marginBottom: 4 }}>
-            AUDIO / VOICEOVER TRACK
-          </div>
-          <div style={{ position: 'relative', height: 28, marginBottom: 10 }}>
+          {/* A1 — Audio / Voiceover Track */}
+          <div style={{ position: 'relative', height: 32, marginBottom: 6 }}>
             {scenes.map((scene, idx) => {
               if (!scene.audioClipPath) return null;
               const startSec = (sceneStarts[idx] ?? 0) / fps;
@@ -150,31 +250,32 @@ export const TimelinePanel: React.FC<{
                 <div
                   key={`aud-${scene.id}`}
                   className="gs-mono"
+                  title={scene.audioClipPath}
                   style={{
                     position: 'absolute',
                     left: startSec * pxPerSec,
                     width: Math.max(30, scene.durationSeconds * pxPerSec - 4),
-                    height: 24,
-                    background: 'rgba(56, 189, 248, 0.18)',
-                    border: '1px solid rgba(56, 189, 248, 0.45)',
-                    borderRadius: 4,
-                    padding: '3px 6px',
-                    fontSize: 10,
+                    height: 28,
+                    background: 'var(--track-audio-bg)',
+                    border: '1px solid var(--track-audio-border)',
+                    color: 'var(--track-audio-ink)',
+                    borderRadius: 7,
+                    padding: '5px 8px',
+                    fontSize: 10.5,
+                    fontWeight: 600,
                     overflow: 'hidden',
                     whiteSpace: 'nowrap',
+                    textOverflow: 'ellipsis',
                   }}
                 >
-                  VO: {scene.id}
+                  VO · {scene.id}
                 </div>
               );
             })}
           </div>
 
-          {/* Captions Track */}
-          <div className="gs-mono" style={{ color: 'var(--muted)', marginBottom: 4 }}>
-            CAPTIONS ({captions.length} cues)
-          </div>
-          <div style={{ position: 'relative', height: 26 }}>
+          {/* T1 — Captions Track */}
+          <div style={{ position: 'relative', height: 28 }}>
             {captions.map((cue) => (
               <div
                 key={cue.id}
@@ -184,12 +285,13 @@ export const TimelinePanel: React.FC<{
                   position: 'absolute',
                   left: cue.startSeconds * pxPerSec,
                   width: Math.max(24, (cue.endSeconds - cue.startSeconds) * pxPerSec),
-                  height: 22,
-                  background: 'rgba(229, 183, 91, 0.16)',
-                  border: '1px solid rgba(229, 183, 91, 0.45)',
-                  borderRadius: 3,
-                  padding: '2px 5px',
-                  fontSize: 10,
+                  height: 24,
+                  background: 'var(--track-caption-bg)',
+                  border: '1px solid var(--track-caption-border)',
+                  color: 'var(--track-caption-ink)',
+                  borderRadius: 6,
+                  padding: '3px 7px',
+                  fontSize: 10.5,
                   overflow: 'hidden',
                   whiteSpace: 'nowrap',
                   textOverflow: 'ellipsis',
@@ -240,7 +342,7 @@ export const RenderQueuePanel: React.FC<{
     });
     const data = await res.json();
     if (res.ok) {
-      setMsg(`Queued ${data.job.jobId} (${profile}, immutable snapshot rev ${data.job.revision}).`);
+      setMsg(`Queued ${data.job.jobId} (${profile}, snapshot rev ${data.job.revision}).`);
       await loadJobs();
     } else {
       setMsg(data.error ?? 'Failed to queue job.');
@@ -248,96 +350,135 @@ export const RenderQueuePanel: React.FC<{
   };
 
   return (
-    <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-        <span className="gs-label" style={{ margin: 0 }}>
-          Local Render Queue (Sequential · Immutable Snapshots)
-        </span>
-        <div style={{ display: 'flex', gap: 8 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div
+        style={{
+          background: 'var(--surface)',
+          border: '1px solid var(--border)',
+          borderRadius: 12,
+          padding: 12,
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'flex-end',
+          gap: 10,
+        }}
+      >
+        <div style={{ flex: '1 1 200px' }}>
+          <label className="gs-label">Export format &amp; resolution</label>
           <select
             className="gs-select"
-            style={{ width: 170 }}
             value={profile}
             onChange={(e) => setProfile(e.target.value as any)}
           >
-            <option value="still">Keyframe Still (PNG)</option>
-            <option value="scene-720p">Selected Scene (720p)</option>
-            <option value="720p">Full Review (720p)</option>
-            <option value="1080p">Final Master (1080p)</option>
+            <option value="still">Keyframe still (PNG)</option>
+            <option value="scene-720p">Selected scene (720p MP4)</option>
+            <option value="720p">Full review draft (720p MP4)</option>
+            <option value="1080p">Final master (1080p MP4)</option>
           </select>
-          <button className="gs-btn gs-btn-primary" onClick={submit}>
-            Queue Export
+        </div>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button type="button" className="gs-btn gs-btn-pill gs-btn-accent" onClick={submit}>
+            Start export
           </button>
-          <button className="gs-btn" onClick={loadJobs}>
-            Refresh
+          <button
+            type="button"
+            className="gs-btn gs-btn-ghost gs-btn-icon"
+            onClick={loadJobs}
+            title="Refresh queue"
+          >
+            <RefreshIcon size={16} />
           </button>
         </div>
       </div>
 
       {msg ? <div className="gs-banner-ok">{msg}</div> : null}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 240, overflowY: 'auto' }}>
-        {jobs.length === 0 ? (
-          <div className="gs-mono" style={{ color: 'var(--muted)' }}>
-            No render jobs queued yet.
-          </div>
-        ) : (
-          jobs.map((j) => (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <span className="gs-label" style={{ margin: 0 }}>
+          Render queue ({jobs.length})
+        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 280, overflowY: 'auto' }}>
+          {jobs.length === 0 ? (
             <div
-              key={j.jobId}
               style={{
-                padding: '8px 10px',
-                borderRadius: 6,
-                background: 'var(--bg)',
-                border: '1px solid var(--border)',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: 8,
+                padding: 18,
+                textAlign: 'center',
+                color: 'var(--muted)',
+                background: 'var(--surface)',
+                borderRadius: 10,
+                border: '1px dashed var(--border)',
               }}
             >
-              <div>
-                <div className="gs-mono" style={{ fontWeight: 700 }}>
-                  {j.jobId} · {j.projectId} ({j.profile}, rev {j.revision})
-                </div>
-                <div className="gs-mono" style={{ color: 'var(--muted)' }}>
-                  status={j.status} · {j.progress}% · ETA: {j.eta}
-                  {j.error ? ` · ${j.error}` : ''}
-                </div>
-              </div>
-              <div style={{ display: 'flex', gap: 6 }}>
-                {j.status === 'queued' || j.status === 'rendering' || j.status === 'preparing' ? (
-                  <button
-                    className="gs-btn gs-btn-danger"
-                    onClick={async () => {
-                      await fetch(`/api/render-queue/${encodeURIComponent(j.jobId)}/cancel`, {
-                        method: 'POST',
-                      });
-                      await loadJobs();
-                    }}
-                  >
-                    Cancel
-                  </button>
-                ) : null}
-                {j.status === 'failed' || j.status === 'cancelled' || j.status === 'interrupted' ? (
-                  <button
-                    className="gs-btn"
-                    onClick={async () => {
-                      await fetch(`/api/render-queue/${encodeURIComponent(j.jobId)}/retry`, {
-                        method: 'POST',
-                      });
-                      await loadJobs();
-                    }}
-                  >
-                    Retry Snapshot
-                  </button>
-                ) : null}
-              </div>
+              No exports queued yet. Choose a format above to render locally.
             </div>
-          ))
-        )}
+          ) : (
+            jobs.map((j) => {
+              const statusPillClass =
+                j.status === 'completed'
+                  ? 'gs-pill-ok'
+                  : j.status === 'failed' || j.status === 'cancelled' || j.status === 'interrupted'
+                    ? 'gs-pill-danger'
+                    : 'gs-pill-accent';
+              return (
+                <div
+                  key={j.jobId}
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: 10,
+                    background: 'var(--surface)',
+                    border: '1px solid var(--border)',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: 10,
+                  }}
+                >
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+                      <span style={{ fontWeight: 600, fontSize: 13 }}>{j.projectId}</span>
+                      <span className={`gs-pill ${statusPillClass}`}>{j.status}</span>
+                    </div>
+                    <div className="gs-mono" style={{ color: 'var(--muted)' }}>
+                      {j.profile} · rev {j.revision} · {j.progress}% · ETA {j.eta}
+                      {j.error ? ` · ${j.error}` : ''}
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
+                    {j.status === 'queued' || j.status === 'rendering' || j.status === 'preparing' ? (
+                      <button
+                        type="button"
+                        className="gs-btn gs-btn-danger"
+                        onClick={async () => {
+                          await fetch(`/api/render-queue/${encodeURIComponent(j.jobId)}/cancel`, {
+                            method: 'POST',
+                          });
+                          await loadJobs();
+                        }}
+                      >
+                        Cancel
+                      </button>
+                    ) : null}
+                    {j.status === 'failed' || j.status === 'cancelled' || j.status === 'interrupted' ? (
+                      <button
+                        type="button"
+                        className="gs-btn"
+                        onClick={async () => {
+                          await fetch(`/api/render-queue/${encodeURIComponent(j.jobId)}/retry`, {
+                            method: 'POST',
+                          });
+                          await loadJobs();
+                        }}
+                      >
+                        Retry
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
       </div>
     </div>
   );
 };
-

@@ -18,7 +18,7 @@
 | Script/Sources, FFmpeg 96-bin Waveform, SRT Import, Agent Handoff & Proposal Diff/Apply | **verified** | `tests/workspace-6b.test.ts` (including locked-scene protection) |
 | Asset Pack Import (SVG sanitization, font license checks), Replace/Rollback, Scene Templates | **verified** | `tests/visual-editors-6c.test.ts` |
 | Persistent Sequential Render Queue (immutable snapshots, restart `interrupted` recovery, cancel/retry) | **verified** | `tests/render-queue-6d.test.ts` |
-| Local App UI (`app/`) Interactive Chrome Visual Walkthrough | **verified** | Tested live via headless Chromium (`1440×900` desktop & `390×844` mobile) at `http://127.0.0.1:4173/`; 4 projects loaded (`200 OK`), `<Player>` rendered cleanly, all tabs (`Storyboard`, `Timeline`, `Script & Sources`, `Assets & Packs`, `Render Queue`) verified with `0` console errors and `0` overflow; Vite bundle split into `vendor-react` (`221.9 kB`), `index` (`356.1 kB`), `vendor-remotion` (`479.8 kB`), `vendor-three` (`933.8 kB`), and `vendor-geo` (`8.24 MB` offline TopoJSON) |
+| Local App UI (`app/`) Interactive Chrome Visual Walkthrough | **verified** | Redesigned CapCut 4-zone pure-white UI (`@fontsource-variable/inter`) verified via headless Chromium at `1440×900` desktop & `390×844` mobile (`http://127.0.0.1:4173/`); verified Project Switcher, drawer collapse/tools (`Scenes`, `Script`, `Audio`, `Assets`, `AI`), `V1`/`A1`/`T1` timeline clip selection, `Scene \| Project` inspector, and `Export` modal with `0` console errors and `0` horizontal overflow |
 | Premium Hand-Drawn Character & Environment Artwork | **optional/deferred (Phase 7)** | Currently uses geometric placeholder SVGs + sample PNG/SVG swap proofs |
 
 ## 2. Security & Reliability Audit (Local Application)

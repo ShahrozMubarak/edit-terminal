@@ -4,6 +4,33 @@ import { DocumentaryEpisode } from '../src/compositions/DocumentaryEpisode';
 import type { EpisodeManifest } from '../src/schemas/episode';
 import type { ThemeId } from '../src/theme/themes';
 import { AssetManagerPanel } from './components/AssetManagerPanel';
+import {
+  AiIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  AssetsIcon,
+  AudioIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  CloseIcon,
+  CopyIcon,
+  ExportIcon,
+  LockIcon,
+  MergeIcon,
+  PlusIcon,
+  RedoIcon,
+  RefreshIcon,
+  SafeFrameIcon,
+  ScenesIcon,
+  ScriptIcon,
+  SidebarToggleIcon,
+  SplitIcon,
+  TrashIcon,
+  UndoIcon,
+  UnlockIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
+} from './components/Icons';
 import { RenderQueuePanel, TimelinePanel } from './components/TimelineAndQueuePanel';
 import { ContextualSceneEditor } from './components/VisualEditors';
 import {
@@ -72,14 +99,43 @@ interface ProjectPayload {
   revisions: number[];
 }
 
+type ToolTab = 'scenes' | 'script' | 'audio' | 'assets' | 'ai';
+
+const SCENE_TYPE_LABEL: Record<string, string> = {
+  'graphics-scene': 'Graphics',
+  'earth-globe': '3D Earth',
+  'cinematic-map-v2': 'Map',
+  'cartoon-scene': 'Cartoon',
+  'archival-scene': 'Archival',
+  'data-briefing': 'Data',
+  'analyst-outro': 'Outro',
+  'world-zoom': 'World Map',
+};
+
+function formatDurationClock(totalSeconds: number): string {
+  const sec = Math.max(0, Math.round(totalSeconds));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
 export const App: React.FC = () => {
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
   const [showArchived, setShowArchived] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [project, setProject] = useState<ProjectPayload | null>(null);
   const [selectedSceneIdx, setSelectedSceneIdx] = useState(0);
-  const [activeTab, setActiveTab] = useState<'storyboard' | 'timeline' | 'script' | 'audio' | 'assets' | 'render' | 'agent'>('storyboard');
+
+  // CapCut-style workspace navigation & overlays
+  const [activeTool, setActiveTool] = useState<ToolTab>('scenes');
+  const [drawerOpen, setDrawerOpen] = useState(true);
+  const [inspectorTab, setInspectorTab] = useState<'scene' | 'project'>('scene');
+  const [projectMenuOpen, setProjectMenuOpen] = useState(false);
+  const [exportModalOpen, setExportModalOpen] = useState(false);
   const [showSafeMargins, setShowSafeMargins] = useState(false);
+  const [pxPerSec, setPxPerSec] = useState(28);
+  const [isDirty, setIsDirty] = useState(false);
+
   const [undoStack, setUndoStack] = useState<StoryboardScene[][]>([]);
   const [redoStack, setRedoStack] = useState<StoryboardScene[][]>([]);
   const [loading, setLoading] = useState(true);
@@ -94,6 +150,7 @@ export const App: React.FC = () => {
   const [newTheme, setNewTheme] = useState<ThemeId>('dark-documentary');
 
   const playerRef = useRef<PlayerRef>(null);
+  const projectMenuRef = useRef<HTMLDivElement>(null);
 
   const fetchProjects = useCallback(async () => {
     const res = await fetch('/api/projects');
@@ -115,6 +172,8 @@ export const App: React.FC = () => {
       setSelectedSceneIdx(0);
       setUndoStack([]);
       setRedoStack([]);
+      setIsDirty(false);
+      setProjectMenuOpen(false);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Error loading project.');
     } finally {
@@ -134,6 +193,31 @@ export const App: React.FC = () => {
         setLoading(false);
       });
   }, [fetchProjects, openProject]);
+
+  // Close Project Switcher / Export Modal cleanly on Escape or outside click
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setProjectMenuOpen(false);
+        setExportModalOpen(false);
+      }
+    };
+    const onMouseDown = (e: MouseEvent) => {
+      if (
+        projectMenuOpen &&
+        projectMenuRef.current &&
+        !projectMenuRef.current.contains(e.target as Node)
+      ) {
+        setProjectMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('mousedown', onMouseDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('mousedown', onMouseDown);
+    };
+  }, [projectMenuOpen]);
 
   const handleCreateProject = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -157,9 +241,11 @@ export const App: React.FC = () => {
       setProject(data);
       setSelectedSceneIdx(0);
       setShowCreateForm(false);
+      setProjectMenuOpen(false);
+      setIsDirty(false);
       setNewId('');
       setNewTitle('');
-      setStatusMsg(`Created project "${data.meta.projectId}".`);
+      setStatusMsg(`Created "${data.meta.title}".`);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Create failed.');
     }
@@ -188,8 +274,9 @@ export const App: React.FC = () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? 'Save failed.');
       setProject(data);
+      setIsDirty(false);
       await fetchProjects();
-      setStatusMsg(`Saved & recompiled rev ${data.meta.revision}.`);
+      setStatusMsg(`Saved changes (rev ${data.meta.revision}).`);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Save failed.');
     } finally {
@@ -216,6 +303,7 @@ export const App: React.FC = () => {
     await fetchProjects();
     setActiveId(data.meta.projectId);
     setProject(data);
+    setIsDirty(false);
     setStatusMsg(`Duplicated to "${data.meta.projectId}".`);
   };
 
@@ -236,7 +324,7 @@ export const App: React.FC = () => {
     }
     setProject(data);
     await fetchProjects();
-    setStatusMsg(data.meta.archived ? 'Project archived.' : 'Project restored from archive.');
+    setStatusMsg(data.meta.archived ? 'Project archived.' : 'Project restored.');
   };
 
   const handleRestoreRevision = async (rev: number) => {
@@ -251,14 +339,16 @@ export const App: React.FC = () => {
       return;
     }
     setProject(data);
+    setIsDirty(false);
     await fetchProjects();
-    setStatusMsg(`Restored revision ${rev} as rev ${data.meta.revision}.`);
+    setStatusMsg(`Restored revision ${rev}.`);
   };
 
   const commitStoryboardEdit = (nextScenes: StoryboardScene[]) => {
     if (!project) return;
     setUndoStack((u) => [...u.slice(-19), project.storyboard.scenes]);
     setRedoStack([]);
+    setIsDirty(true);
     setProject({
       ...project,
       storyboard: { ...project.storyboard, scenes: nextScenes },
@@ -270,6 +360,7 @@ export const App: React.FC = () => {
     const prev = undoStack[undoStack.length - 1];
     setUndoStack((u) => u.slice(0, -1));
     setRedoStack((r) => [...r, project.storyboard.scenes]);
+    setIsDirty(true);
     setProject({ ...project, storyboard: { ...project.storyboard, scenes: prev } });
   };
 
@@ -278,6 +369,7 @@ export const App: React.FC = () => {
     const next = redoStack[redoStack.length - 1];
     setRedoStack((r) => r.slice(0, -1));
     setUndoStack((u) => [...u, project.storyboard.scenes]);
+    setIsDirty(true);
     setProject({ ...project, storyboard: { ...project.storyboard, scenes: next } });
   };
 
@@ -357,7 +449,7 @@ export const App: React.FC = () => {
     if (!project || !selectedScene || selectedScene.locked) return;
     const nextScene = project.storyboard.scenes[selectedSceneIdx + 1];
     if (!nextScene || nextScene.locked || nextScene.sceneType !== selectedScene.sceneType) {
-      setErrorMsg('Merge requires an unlocked adjacent scene of the same sceneType.');
+      setErrorMsg('Merge requires an unlocked adjacent scene of the same type.');
       return;
     }
     const merged: StoryboardScene = {
@@ -375,11 +467,11 @@ export const App: React.FC = () => {
   const handleDeleteScene = () => {
     if (!project || !selectedScene) return;
     if (selectedScene.locked) {
-      setErrorMsg('Cannot delete a locked scene. Unlock it first.');
+      setErrorMsg('Unlock the scene before deleting it.');
       return;
     }
     if (project.storyboard.scenes.length <= 1) {
-      setErrorMsg('Project must retain at least one scene.');
+      setErrorMsg('At least one scene is required.');
       return;
     }
     const next = project.storyboard.scenes.filter((_, idx) => idx !== selectedSceneIdx);
@@ -401,550 +493,904 @@ export const App: React.FC = () => {
     playerRef.current?.seekTo(startFrame);
   };
 
+  const handleSelectTool = (tool: ToolTab) => {
+    if (activeTool === tool) {
+      setDrawerOpen((open) => !open);
+    } else {
+      setActiveTool(tool);
+      setDrawerOpen(true);
+    }
+  };
+
   const visibleProjects = projects.filter((p) => (showArchived ? true : !p.archived));
   const selectedScene = project?.storyboard.scenes[selectedSceneIdx] ?? null;
 
+  const toolItems: Array<{ id: ToolTab; label: string; icon: React.ReactNode }> = [
+    { id: 'scenes', label: 'Scenes', icon: <ScenesIcon size={18} /> },
+    { id: 'script', label: 'Script', icon: <ScriptIcon size={18} /> },
+    { id: 'audio', label: 'Audio', icon: <AudioIcon size={18} /> },
+    { id: 'assets', label: 'Assets', icon: <AssetsIcon size={18} /> },
+    { id: 'ai', label: 'AI', icon: <AiIcon size={18} /> },
+  ];
+
+  const drawerTitles: Record<ToolTab, string> = {
+    scenes: `Scenes (${project?.storyboard.scenes.length ?? 0})`,
+    script: 'Script & Sources',
+    audio: 'Audio & Captions',
+    assets: 'Asset Library',
+    ai: 'AI Assistant Handoff',
+  };
+
   return (
     <div className="gs-shell">
-      {/* Top Bar */}
+      {/* 1. Minimalist Top Bar */}
       <header className="gs-topbar">
-        <div className="gs-brand">
-          <span className="gs-brand-dot" />
-          <span>GEOSTUDIO</span>
-          <span className="gs-mono" style={{ color: 'var(--muted)' }}>
-            LOCAL APP · PHASE 6D
-          </span>
+        <div className="gs-topbar-left" ref={projectMenuRef}>
+          <div className="gs-brand">
+            <span className="gs-brand-mark">G</span>
+            <span>GeoStudio</span>
+          </div>
+
+          <span className="gs-divider-v" />
+
+          <button
+            type="button"
+            className="gs-project-trigger"
+            onClick={() => setProjectMenuOpen((v) => !v)}
+            aria-expanded={projectMenuOpen}
+            title="Switch or create documentary project"
+          >
+            <span className="gs-project-trigger-title">
+              {project ? project.meta.title : 'Select project'}
+            </span>
+            {project ? (
+              <span className="gs-project-trigger-meta">
+                {formatDurationClock(project.compiled.totalDurationSeconds)}
+              </span>
+            ) : null}
+            <ChevronDownIcon size={14} />
+          </button>
+
+          {/* Project Switcher Dropdown */}
+          {projectMenuOpen ? (
+            <div className="gs-popover" role="dialog" aria-label="Projects">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="gs-section-title">Projects ({visibleProjects.length})</span>
+                <button
+                  type="button"
+                  className="gs-btn gs-btn-pill gs-btn-ink"
+                  onClick={() => setShowCreateForm((v) => !v)}
+                >
+                  {showCreateForm ? 'Cancel' : '+ New'}
+                </button>
+              </div>
+
+              {showCreateForm ? (
+                <form
+                  onSubmit={handleCreateProject}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 8,
+                    padding: 10,
+                    background: 'var(--surface)',
+                    borderRadius: 10,
+                    border: '1px solid var(--border)',
+                  }}
+                >
+                  <div>
+                    <label className="gs-label">Project ID</label>
+                    <input
+                      className="gs-input"
+                      placeholder="e.g. suez-canal-brief"
+                      value={newId}
+                      onChange={(e) => setNewId(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="gs-label">Title</label>
+                    <input
+                      className="gs-input"
+                      placeholder="Documentary title"
+                      value={newTitle}
+                      onChange={(e) => setNewTitle(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                    <div>
+                      <label className="gs-label">Region</label>
+                      <select
+                        className="gs-select"
+                        value={newRegion}
+                        onChange={(e) => setNewRegion(e.target.value)}
+                      >
+                        <option value="hormuz">Strait of Hormuz</option>
+                        <option value="mediterranean">Mediterranean</option>
+                        <option value="taiwan-strait">Taiwan Strait</option>
+                        <option value="eastern-europe">Eastern Europe</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="gs-label">Theme</label>
+                      <select
+                        className="gs-select"
+                        value={newTheme}
+                        onChange={(e) => setNewTheme(e.target.value as ThemeId)}
+                      >
+                        <option value="dark-documentary">Dark Documentary</option>
+                        <option value="historical-paper">Historical Paper</option>
+                        <option value="cartoon-editorial">Cartoon Editorial</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="submit" className="gs-btn gs-btn-pill gs-btn-accent">
+                    Create project
+                  </button>
+                </form>
+              ) : null}
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 280, overflowY: 'auto' }}>
+                {visibleProjects.map((p) => (
+                  <button
+                    key={p.projectId}
+                    type="button"
+                    className={`gs-scene-row ${p.projectId === activeId ? 'active' : ''}`}
+                    onClick={() => openProject(p.projectId)}
+                  >
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontWeight: 600, fontSize: 13 }}>{p.title}</div>
+                      <div className="gs-mono" style={{ color: 'var(--muted)', marginTop: 2 }}>
+                        {p.sceneCount} scenes · {formatDurationClock(p.totalDurationSeconds)}
+                      </div>
+                    </div>
+                    {p.projectId === activeId ? (
+                      <span style={{ color: 'var(--accent)' }}>
+                        <CheckIcon size={15} />
+                      </span>
+                    ) : null}
+                  </button>
+                ))}
+              </div>
+
+              <label
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  fontSize: 12,
+                  color: 'var(--muted)',
+                  cursor: 'pointer',
+                  paddingTop: 4,
+                  borderTop: '1px solid var(--border)',
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={showArchived}
+                  onChange={(e) => setShowArchived(e.target.checked)}
+                />
+                Show archived projects
+              </label>
+            </div>
+          ) : null}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="gs-topbar-right">
           {project ? (
             <>
-              <span className="gs-mono" style={{ color: 'var(--muted)' }}>
-                {project.meta.projectId} · rev {project.meta.revision} ·{' '}
-                {project.compiled.totalDurationSeconds}s ({project.compiled.totalFrames}f)
+              <span
+                className={`gs-pill ${
+                  project.compiled.diagnostics.valid ? 'gs-pill-ok' : 'gs-pill-danger'
+                }`}
+              >
+                {project.compiled.diagnostics.valid
+                  ? `Ready · ${project.sources?.records?.filter((r) => r.verified).length ?? 0}/${project.sources?.records?.length ?? 0} verified`
+                  : `${project.compiled.diagnostics.missingAssets.length} missing`}
               </span>
-              <button className="gs-btn" onClick={() => openProject(project.meta.projectId)}>
-                Reload Disk
+              <button
+                type="button"
+                className="gs-btn gs-btn-ghost gs-btn-icon"
+                onClick={() => openProject(project.meta.projectId)}
+                title="Reload from disk"
+              >
+                <RefreshIcon size={15} />
               </button>
               <button
-                className="gs-btn gs-btn-primary"
+                type="button"
+                className="gs-btn gs-btn-pill gs-btn-ink"
                 onClick={handleSaveProject}
                 disabled={saving}
               >
-                {saving ? 'Saving…' : 'Save & Recompile'}
+                {saving ? 'Saving…' : isDirty ? 'Save •' : 'Save'}
+              </button>
+              <button
+                type="button"
+                className="gs-btn gs-btn-pill gs-btn-accent"
+                onClick={() => setExportModalOpen(true)}
+              >
+                <ExportIcon size={14} />
+                <span>Export</span>
               </button>
             </>
           ) : null}
         </div>
       </header>
 
-      {/* Left Sidebar: Project Navigation */}
-      <aside className="gs-sidebar">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span className="gs-label" style={{ margin: 0 }}>
-            Projects ({visibleProjects.length})
-          </span>
-          <button
-            className="gs-btn gs-btn-primary"
-            onClick={() => setShowCreateForm((v) => !v)}
-          >
-            {showCreateForm ? 'Cancel' : '+ New'}
-          </button>
-        </div>
-
-        {showCreateForm ? (
-          <form className="gs-card" onSubmit={handleCreateProject} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div>
-              <label className="gs-label">Project ID</label>
-              <input
-                className="gs-input"
-                placeholder="e.g. suez-canal-brief"
-                value={newId}
-                onChange={(e) => setNewId(e.target.value)}
-                required
-              />
-            </div>
-            <div>
-              <label className="gs-label">Title</label>
-              <input
-                className="gs-input"
-                placeholder="Documentary title"
-                value={newTitle}
-                onChange={(e) => setNewTitle(e.target.value)}
-                required
-              />
-            </div>
-            <div>
-              <label className="gs-label">Region</label>
-              <select
-                className="gs-select"
-                value={newRegion}
-                onChange={(e) => setNewRegion(e.target.value)}
-              >
-                <option value="hormuz">Strait of Hormuz</option>
-                <option value="mediterranean">Mediterranean</option>
-                <option value="taiwan-strait">Taiwan Strait</option>
-                <option value="eastern-europe">Eastern Europe</option>
-              </select>
-            </div>
-            <div>
-              <label className="gs-label">Theme</label>
-              <select
-                className="gs-select"
-                value={newTheme}
-                onChange={(e) => setNewTheme(e.target.value as ThemeId)}
-              >
-                <option value="dark-documentary">Dark Documentary</option>
-                <option value="historical-paper">Historical Paper</option>
-                <option value="cartoon-editorial">Cartoon Editorial</option>
-              </select>
-            </div>
-            <button type="submit" className="gs-btn gs-btn-primary">
-              Create Project
-            </button>
-          </form>
-        ) : null}
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {visibleProjects.map((p) => (
+      {/* 2. Middle 3-Pane CapCut Workspace */}
+      <div className={`gs-workspace ${drawerOpen ? '' : 'drawer-collapsed'}`}>
+        {/* 2A. Vertical Icon Rail */}
+        <nav className="gs-rail" aria-label="Studio tools">
+          {toolItems.map((item) => (
             <button
-              key={p.projectId}
-              className="gs-card"
-              onClick={() => openProject(p.projectId)}
-              style={{
-                textAlign: 'left',
-                cursor: 'pointer',
-                color: 'var(--text)',
-                borderColor: p.projectId === activeId ? 'var(--gold)' : 'var(--border)',
-              }}
+              key={item.id}
+              type="button"
+              className={`gs-rail-btn ${activeTool === item.id && drawerOpen ? 'active' : ''}`}
+              onClick={() => handleSelectTool(item.id)}
             >
-              <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 4 }}>
-                {p.title}
-              </div>
-              <div className="gs-mono" style={{ color: 'var(--muted)' }}>
-                {p.projectId} · {p.sceneCount} scenes · {p.totalDurationSeconds}s
-              </div>
+              {item.icon}
+              <span>{item.label}</span>
             </button>
           ))}
-        </div>
+        </nav>
 
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--muted)', marginTop: 'auto' }}>
-          <input
-            type="checkbox"
-            checked={showArchived}
-            onChange={(e) => setShowArchived(e.target.checked)}
-          />
-          Show archived projects
-        </label>
-      </aside>
+        {/* 2B. Collapsible Resource Drawer */}
+        <aside className="gs-drawer" aria-label="Tool drawer">
+          <div className="gs-drawer-head">
+            <span className="gs-drawer-title">{drawerTitles[activeTool]}</span>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-icon"
+              onClick={() => setDrawerOpen(false)}
+              title="Collapse sidebar"
+            >
+              <SidebarToggleIcon size={15} />
+            </button>
+          </div>
 
-      {/* Center Stage: Live Remotion Player + Scene Strip */}
-      <main className="gs-stage">
-        {errorMsg ? (
-          <div className="gs-banner-error">
-            <span>{errorMsg}</span>
-            {activeId ? (
-              <button className="gs-btn" onClick={() => openProject(activeId)}>
-                Reload Latest
+          <div className="gs-drawer-body">
+            {project ? (
+              <>
+                {activeTool === 'scenes' ? (
+                  <>
+                    <button
+                      type="button"
+                      className="gs-btn gs-btn-pill gs-btn-ink"
+                      onClick={handleAddScene}
+                    >
+                      <PlusIcon size={14} />
+                      <span>Add scene</span>
+                    </button>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                      {project.storyboard.scenes.map((scene, idx) => (
+                        <button
+                          key={scene.id}
+                          type="button"
+                          className={`gs-scene-row ${idx === selectedSceneIdx ? 'active' : ''}`}
+                          onClick={() => jumpToScene(idx)}
+                        >
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontWeight: 600, fontSize: 12.5 }}>
+                              {idx + 1}. {scene.label}
+                            </div>
+                            <div
+                              className="gs-mono"
+                              style={{ color: 'var(--muted)', marginTop: 2 }}
+                            >
+                              {SCENE_TYPE_LABEL[scene.sceneType] ?? scene.sceneType} ·{' '}
+                              {scene.durationSeconds}s
+                            </div>
+                          </div>
+                          {scene.locked ? (
+                            <span style={{ color: 'var(--muted)', flexShrink: 0 }}>
+                              <LockIcon size={13} />
+                            </span>
+                          ) : null}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : null}
+
+                {activeTool === 'script' ? (
+                  <ScriptAndSourcesPanel
+                    projectId={project.meta.projectId}
+                    script={project.script}
+                    sources={project.sources?.records ?? []}
+                    onScriptChange={(nextScript) => {
+                      setIsDirty(true);
+                      setProject({ ...project, script: nextScript });
+                    }}
+                    onSourcesChange={(nextRecords) => {
+                      setIsDirty(true);
+                      setProject({
+                        ...project,
+                        sources: { ...project.sources, records: nextRecords },
+                      });
+                    }}
+                    onImportScriptFile={async (text) => {
+                      const res = await fetch(
+                        `/api/projects/${encodeURIComponent(project.meta.projectId)}/import-script`,
+                        {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ text }),
+                        }
+                      );
+                      const data = await res.json();
+                      if (!res.ok) setErrorMsg(data.error ?? 'Script import failed.');
+                      else {
+                        setProject(data);
+                        setIsDirty(false);
+                        setStatusMsg('Imported script (original preserved).');
+                      }
+                    }}
+                  />
+                ) : null}
+
+                {activeTool === 'audio' ? (
+                  <AudioAndCaptionsPanel
+                    projectId={project.meta.projectId}
+                    voiceType={String(project.narration?.voiceType ?? 'none')}
+                    timingSource={String(project.narration?.timingSource ?? 'manual')}
+                    selectedAudioPath={
+                      typeof selectedScene?.audioClipPath === 'string'
+                        ? selectedScene.audioClipPath
+                        : undefined
+                    }
+                    onImportSubtitles={async (content) => {
+                      const res = await fetch(
+                        `/api/projects/${encodeURIComponent(project.meta.projectId)}/import-subtitles`,
+                        {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ content }),
+                        }
+                      );
+                      const data = await res.json();
+                      if (!res.ok) setErrorMsg(data.error ?? 'Subtitle import failed.');
+                      else {
+                        setProject(data);
+                        setIsDirty(false);
+                        setStatusMsg('Imported and synced captions.');
+                      }
+                    }}
+                  />
+                ) : null}
+
+                {activeTool === 'assets' ? <AssetManagerPanel /> : null}
+
+                {activeTool === 'ai' ? (
+                  <AgentHandoffPanel
+                    projectId={project.meta.projectId}
+                    onProposalApplied={(updated) => {
+                      setProject(updated as ProjectPayload);
+                      setIsDirty(false);
+                      fetchProjects();
+                      setStatusMsg('Applied validated agent proposal.');
+                    }}
+                  />
+                ) : null}
+              </>
+            ) : (
+              <div style={{ color: 'var(--muted)' }}>No project loaded.</div>
+            )}
+          </div>
+        </aside>
+
+        {/* 2C. Center Cinema Player Stage */}
+        <main className="gs-stage">
+          {errorMsg ? (
+            <div className="gs-banner-error">
+              <span>{errorMsg}</span>
+              <div style={{ display: 'flex', gap: 6 }}>
+                {activeId ? (
+                  <button
+                    type="button"
+                    className="gs-btn"
+                    onClick={() => openProject(activeId)}
+                  >
+                    Reload
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  className="gs-btn gs-btn-ghost gs-btn-icon"
+                  onClick={() => setErrorMsg(null)}
+                >
+                  <CloseIcon size={14} />
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {statusMsg ? (
+            <div className="gs-banner-ok" style={{ width: 'min(100%, 720px)' }}>
+              <span>{statusMsg}</span>
+              <button
+                type="button"
+                className="gs-btn gs-btn-ghost gs-btn-icon"
+                onClick={() => setStatusMsg(null)}
+              >
+                <CloseIcon size={14} />
               </button>
+            </div>
+          ) : null}
+
+          {loading ? (
+            <div className="gs-card">Loading workspace…</div>
+          ) : project ? (
+            <>
+              <div className="gs-player-wrap">
+                <Player
+                  ref={playerRef}
+                  component={DocumentaryEpisode}
+                  inputProps={{ manifest: project.compiled.manifest }}
+                  durationInFrames={Math.max(1, project.compiled.totalFrames)}
+                  fps={project.compiled.manifest.fps}
+                  compositionWidth={project.compiled.manifest.width}
+                  compositionHeight={project.compiled.manifest.height}
+                  controls
+                  style={{ width: '100%', height: '100%' }}
+                />
+                {showSafeMargins ? (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: '4.17%',
+                      right: '4.17%',
+                      top: '5.93%',
+                      bottom: '5.93%',
+                      border: '1.5px dashed rgba(37, 99, 235, 0.85)',
+                      pointerEvents: 'none',
+                    }}
+                  />
+                ) : null}
+              </div>
+
+              <div className="gs-stage-bar">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  {!drawerOpen ? (
+                    <button
+                      type="button"
+                      className="gs-btn gs-btn-ghost"
+                      onClick={() => setDrawerOpen(true)}
+                      title="Show sidebar"
+                    >
+                      <SidebarToggleIcon size={14} />
+                      <span>Panel</span>
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    className={`gs-btn ${showSafeMargins ? 'gs-btn-accent' : 'gs-btn-ghost'}`}
+                    onClick={() => setShowSafeMargins((v) => !v)}
+                  >
+                    <SafeFrameIcon size={14} />
+                    <span>Safe frame</span>
+                  </button>
+                  {selectedScene ? (
+                    <span className="gs-pill">
+                      Scene {selectedSceneIdx + 1} · {selectedScene.label}
+                    </span>
+                  ) : null}
+                </div>
+
+                <span className="gs-mono" style={{ color: 'var(--muted)' }}>
+                  {project.compiled.manifest.width}×{project.compiled.manifest.height} ·{' '}
+                  {project.compiled.manifest.fps} fps ·{' '}
+                  {formatDurationClock(project.compiled.totalDurationSeconds)}
+                </span>
+              </div>
+            </>
+          ) : (
+            <div className="gs-card">Select or create a project to start editing.</div>
+          )}
+        </main>
+
+        {/* 2D. Right Inspector */}
+        <aside className="gs-inspector" aria-label="Inspector">
+          <div className="gs-inspector-head">
+            <div className="gs-segmented">
+              <button
+                type="button"
+                className={`gs-segmented-btn ${inspectorTab === 'scene' ? 'active' : ''}`}
+                onClick={() => setInspectorTab('scene')}
+              >
+                Scene
+              </button>
+              <button
+                type="button"
+                className={`gs-segmented-btn ${inspectorTab === 'project' ? 'active' : ''}`}
+                onClick={() => setInspectorTab('project')}
+              >
+                Project
+              </button>
+            </div>
+          </div>
+
+          <div className="gs-inspector-body">
+            {project ? (
+              inspectorTab === 'scene' ? (
+                selectedScene ? (
+                  <>
+                    <div className="gs-section">
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span className="gs-section-title">Scene properties</span>
+                        <span className="gs-pill">
+                          {SCENE_TYPE_LABEL[selectedScene.sceneType] ?? selectedScene.sceneType}
+                        </span>
+                      </div>
+
+                      <div>
+                        <label className="gs-label">Scene label</label>
+                        <input
+                          className="gs-input"
+                          value={selectedScene.label}
+                          onChange={(e) =>
+                            updateSelectedScene((s) => ({ ...s, label: e.target.value }))
+                          }
+                        />
+                      </div>
+
+                      <div>
+                        <label className="gs-label">Overlay headline</label>
+                        <input
+                          className="gs-input"
+                          value={selectedScene.overlays.title}
+                          onChange={(e) =>
+                            updateSelectedScene((s) => ({
+                              ...s,
+                              overlays: { ...s.overlays, title: e.target.value },
+                            }))
+                          }
+                        />
+                      </div>
+
+                      <div>
+                        <label className="gs-label">Duration (seconds)</label>
+                        <input
+                          className="gs-input"
+                          type="number"
+                          min={1}
+                          max={120}
+                          step={0.5}
+                          value={selectedScene.durationSeconds}
+                          onChange={(e) =>
+                            updateSelectedScene((s) => ({
+                              ...s,
+                              durationSeconds: Math.max(1, Number(e.target.value) || 1),
+                            }))
+                          }
+                        />
+                      </div>
+
+                      <div>
+                        <label className="gs-label">Narration</label>
+                        <textarea
+                          className="gs-textarea"
+                          rows={3}
+                          value={selectedScene.narrationExcerpt}
+                          onChange={(e) =>
+                            updateSelectedScene((s) => ({
+                              ...s,
+                              narrationExcerpt: e.target.value,
+                            }))
+                          }
+                        />
+                      </div>
+
+                      <div>
+                        <label className="gs-label">Visual notes</label>
+                        <textarea
+                          className="gs-textarea"
+                          rows={2}
+                          value={selectedScene.visualInstructions}
+                          onChange={(e) =>
+                            updateSelectedScene((s) => ({
+                              ...s,
+                              visualInstructions: e.target.value,
+                            }))
+                          }
+                        />
+                      </div>
+                    </div>
+
+                    <ContextualSceneEditor
+                      scene={selectedScene as any}
+                      onChange={updateSelectedScene}
+                      onSaveTemplate={async () => {
+                        const res = await fetch('/api/templates', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            name: `${selectedScene.label} Template`,
+                            scene: selectedScene,
+                          }),
+                        });
+                        if (res.ok) {
+                          setStatusMsg(`Saved template for "${selectedScene.label}".`);
+                        } else {
+                          setErrorMsg('Failed to save template.');
+                        }
+                      }}
+                    />
+                  </>
+                ) : (
+                  <div style={{ color: 'var(--muted)' }}>Select a scene to edit its settings.</div>
+                )
+              ) : (
+                <div className="gs-section">
+                  <span className="gs-section-title">Episode settings</span>
+                  <div>
+                    <label className="gs-label">Episode title</label>
+                    <input
+                      className="gs-input"
+                      value={project.meta.title}
+                      onChange={(e) => {
+                        setIsDirty(true);
+                        setProject({
+                          ...project,
+                          meta: { ...project.meta, title: e.target.value },
+                        });
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <label className="gs-label">Documentary theme</label>
+                    <select
+                      className="gs-select"
+                      value={project.meta.themeId}
+                      onChange={(e) => {
+                        setIsDirty(true);
+                        setProject({
+                          ...project,
+                          meta: { ...project.meta, themeId: e.target.value as ThemeId },
+                        });
+                      }}
+                    >
+                      <option value="dark-documentary">Dark Documentary</option>
+                      <option value="historical-paper">Historical Paper</option>
+                      <option value="cartoon-editorial">Cartoon Editorial</option>
+                    </select>
+                  </div>
+                  {project.revisions.length > 0 ? (
+                    <div>
+                      <label className="gs-label">Restore revision</label>
+                      <select
+                        className="gs-select"
+                        defaultValue=""
+                        onChange={(e) => {
+                          if (e.target.value) handleRestoreRevision(Number(e.target.value));
+                        }}
+                      >
+                        <option value="">Choose revision snapshot…</option>
+                        {project.revisions.map((r) => (
+                          <option key={r} value={r}>
+                            Revision {r}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  ) : null}
+                  <div style={{ display: 'flex', gap: 8, paddingTop: 6 }}>
+                    <button
+                      type="button"
+                      className="gs-btn"
+                      onClick={handleDuplicate}
+                      style={{ flex: 1 }}
+                    >
+                      Duplicate
+                    </button>
+                    <button
+                      type="button"
+                      className="gs-btn gs-btn-danger"
+                      onClick={handleToggleArchive}
+                      style={{ flex: 1 }}
+                    >
+                      {project.meta.archived ? 'Restore' : 'Archive'}
+                    </button>
+                  </div>
+                </div>
+              )
             ) : null}
           </div>
-        ) : null}
-        {statusMsg ? <div className="gs-banner-ok">{statusMsg}</div> : null}
+        </aside>
+      </div>
 
-        {loading ? (
-          <div className="gs-card">Loading project…</div>
-        ) : project ? (
-          <>
-            <div className="gs-player-wrap" style={{ position: 'relative' }}>
-              <Player
-                ref={playerRef}
-                component={DocumentaryEpisode}
-                inputProps={{ manifest: project.compiled.manifest }}
-                durationInFrames={Math.max(1, project.compiled.totalFrames)}
-                fps={project.compiled.manifest.fps}
-                compositionWidth={project.compiled.manifest.width}
-                compositionHeight={project.compiled.manifest.height}
-                controls
-                style={{ width: '100%', height: '100%' }}
-              />
-              {showSafeMargins ? (
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: '4.17%',
-                    right: '4.17%',
-                    top: '5.93%',
-                    bottom: '5.93%',
-                    border: '1px dashed rgba(229, 183, 91, 0.75)',
-                    pointerEvents: 'none',
-                  }}
-                />
-              ) : null}
-            </div>
+      {/* 3. Persistent Bottom CapCut Multi-Track Timeline */}
+      <section className="gs-timeline-dock" aria-label="Timeline">
+        <div className="gs-timeline-toolbar">
+          <div className="gs-toolbar-group">
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-icon"
+              onClick={handleUndo}
+              disabled={undoStack.length === 0}
+              title={`Undo (${undoStack.length})`}
+            >
+              <UndoIcon size={15} />
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-icon"
+              onClick={handleRedo}
+              disabled={redoStack.length === 0}
+              title={`Redo (${redoStack.length})`}
+            >
+              <RedoIcon size={15} />
+            </button>
 
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {(['storyboard', 'timeline', 'script', 'audio', 'assets', 'render', 'agent'] as const).map((tab) => (
-                  <button
-                    key={tab}
-                    className={`gs-btn ${activeTab === tab ? 'gs-btn-primary' : ''}`}
-                    onClick={() => setActiveTab(tab)}
-                  >
-                    {tab === 'storyboard'
-                      ? `Storyboard (${project.storyboard.scenes.length})`
-                      : tab === 'timeline'
-                        ? 'Timeline'
-                        : tab === 'script'
-                          ? 'Script & Sources'
-                          : tab === 'audio'
-                            ? 'Audio & Captions'
-                            : tab === 'assets'
-                              ? 'Assets & Packs'
-                              : tab === 'render'
-                                ? 'Render Queue'
-                                : 'Agent Handoff'}
-                  </button>
-                ))}
-                <button
-                  className={`gs-btn ${showSafeMargins ? 'gs-btn-primary' : ''}`}
-                  onClick={() => setShowSafeMargins((v) => !v)}
-                >
-                  Safe Margins
-                </button>
-              </div>
-              <span className="gs-mono" style={{ color: project.compiled.diagnostics.valid ? 'var(--gold)' : 'var(--conflict)' }}>
-                {project.compiled.diagnostics.valid
-                  ? `VALID · ${project.sources?.records?.filter((r) => r.verified).length ?? 0}/${project.sources?.records?.length ?? 0} sources verified`
-                  : `DIAGNOSTICS: ${project.compiled.diagnostics.missingAssets.length} missing assets`}
-              </span>
-            </div>
+            <span className="gs-divider-v" style={{ margin: '0 4px' }} />
 
-            {activeTab === 'storyboard' ? (
-              <>
-                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                  <button className="gs-btn gs-btn-primary" onClick={handleAddScene}>
-                    + Add Scene
-                  </button>
-                  <button className="gs-btn" onClick={handleDuplicateScene}>
-                    Duplicate
-                  </button>
-                  <button className="gs-btn" onClick={() => handleMoveScene(-1)}>
-                    ← Left
-                  </button>
-                  <button className="gs-btn" onClick={() => handleMoveScene(1)}>
-                    Right →
-                  </button>
-                  <button className="gs-btn" onClick={handleSplitScene}>
-                    Split
-                  </button>
-                  <button className="gs-btn" onClick={handleMergeWithNext}>
-                    Merge Next
-                  </button>
-                  <button
-                    className="gs-btn"
-                    onClick={() =>
-                      updateSelectedScene((s) => ({ ...s, locked: !s.locked }))
-                    }
-                  >
-                    {selectedScene?.locked ? 'Unlock' : 'Lock'}
-                  </button>
-                  <button className="gs-btn gs-btn-danger" onClick={handleDeleteScene}>
-                    Delete
-                  </button>
-                  <button className="gs-btn" onClick={handleUndo} disabled={undoStack.length === 0}>
-                    Undo ({undoStack.length})
-                  </button>
-                  <button className="gs-btn" onClick={handleRedo} disabled={redoStack.length === 0}>
-                    Redo ({redoStack.length})
-                  </button>
-                </div>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost"
+              onClick={handleSplitScene}
+              disabled={!selectedScene || selectedScene.locked}
+              title="Split selected scene"
+            >
+              <SplitIcon size={14} />
+              <span>Split</span>
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost"
+              onClick={handleDuplicateScene}
+              disabled={!selectedScene}
+              title="Duplicate selected scene"
+            >
+              <CopyIcon size={14} />
+              <span>Duplicate</span>
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-icon"
+              onClick={() => handleMoveScene(-1)}
+              disabled={!project || selectedSceneIdx === 0}
+              title="Move scene left"
+            >
+              <ArrowLeftIcon size={14} />
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-icon"
+              onClick={() => handleMoveScene(1)}
+              disabled={!project || selectedSceneIdx >= project.storyboard.scenes.length - 1}
+              title="Move scene right"
+            >
+              <ArrowRightIcon size={14} />
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost"
+              onClick={handleMergeWithNext}
+              disabled={!selectedScene || selectedScene.locked}
+              title="Merge with next scene"
+            >
+              <MergeIcon size={14} />
+              <span>Merge</span>
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-icon"
+              onClick={() =>
+                updateSelectedScene((s) => ({ ...s, locked: !s.locked }))
+              }
+              disabled={!selectedScene}
+              title={selectedScene?.locked ? 'Unlock scene' : 'Lock scene'}
+            >
+              {selectedScene?.locked ? <UnlockIcon size={14} /> : <LockIcon size={14} />}
+            </button>
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-icon"
+              onClick={handleDeleteScene}
+              disabled={!selectedScene || selectedScene.locked}
+              title="Delete selected scene"
+              style={{ color: 'var(--danger-text)' }}
+            >
+              <TrashIcon size={14} />
+            </button>
 
-                <div className="gs-scene-strip">
-                  {project.storyboard.scenes.map((scene, idx) => (
-                    <button
-                      key={scene.id}
-                      className={`gs-scene-card ${idx === selectedSceneIdx ? 'active' : ''}`}
-                      onClick={() => jumpToScene(idx)}
-                    >
-                      <div className="gs-mono" style={{ color: 'var(--gold)', marginBottom: 4 }}>
-                        #{idx + 1} · {scene.sceneType} {scene.locked ? '· LOCKED' : ''}
-                      </div>
-                      <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>
-                        {scene.label}
-                      </div>
-                      <div className="gs-mono" style={{ color: 'var(--muted)' }}>
-                        {scene.durationSeconds}s · start f{project.compiled.sceneStarts[idx] ?? 0}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </>
-            ) : null}
+            <span className="gs-divider-v" style={{ margin: '0 4px' }} />
 
-            {activeTab === 'timeline' ? (
-              <TimelinePanel
-                fps={project.compiled.manifest.fps}
-                totalDurationSeconds={project.compiled.totalDurationSeconds}
-                scenes={project.storyboard.scenes as any}
-                sceneStarts={project.compiled.sceneStarts}
-                captions={project.compiled.captions ?? []}
-                selectedSceneIdx={selectedSceneIdx}
-                onSelectScene={jumpToScene}
-              />
-            ) : null}
+            <button
+              type="button"
+              className="gs-btn gs-btn-pill"
+              onClick={handleAddScene}
+              disabled={!project}
+            >
+              <PlusIcon size={13} />
+              <span>Add scene</span>
+            </button>
+          </div>
 
-            {activeTab === 'render' ? (
-              <RenderQueuePanel
-                projectId={project.meta.projectId}
-                selectedSceneId={selectedScene?.id}
-              />
-            ) : null}
+          <div className="gs-toolbar-group">
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-icon"
+              onClick={() => setPxPerSec((z) => Math.max(10, z - 4))}
+              title="Zoom out timeline"
+            >
+              <ZoomOutIcon size={15} />
+            </button>
+            <input
+              type="range"
+              aria-label="Timeline zoom"
+              min={10}
+              max={64}
+              value={pxPerSec}
+              onChange={(e) => setPxPerSec(Number(e.target.value))}
+              style={{ width: 96, accentColor: 'var(--accent)' }}
+            />
+            <button
+              type="button"
+              className="gs-btn gs-btn-ghost gs-btn-icon"
+              onClick={() => setPxPerSec((z) => Math.min(64, z + 4))}
+              title="Zoom in timeline"
+            >
+              <ZoomInIcon size={15} />
+            </button>
+          </div>
+        </div>
 
-            {activeTab === 'script' ? (
-              <ScriptAndSourcesPanel
-                projectId={project.meta.projectId}
-                script={project.script}
-                sources={project.sources?.records ?? []}
-                onScriptChange={(nextScript) =>
-                  setProject({ ...project, script: nextScript })
-                }
-                onSourcesChange={(nextRecords) =>
-                  setProject({
-                    ...project,
-                    sources: { ...project.sources, records: nextRecords },
-                  })
-                }
-                onImportScriptFile={async (text) => {
-                  const res = await fetch(
-                    `/api/projects/${encodeURIComponent(project.meta.projectId)}/import-script`,
-                    {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({ text }),
-                    }
-                  );
-                  const data = await res.json();
-                  if (!res.ok) setErrorMsg(data.error ?? 'Script import failed.');
-                  else {
-                    setProject(data);
-                    setStatusMsg('Imported script (original preserved in script.original.md).');
-                  }
-                }}
-              />
-            ) : null}
-
-            {activeTab === 'audio' ? (
-              <AudioAndCaptionsPanel
-                projectId={project.meta.projectId}
-                voiceType={String(project.narration?.voiceType ?? 'none')}
-                timingSource={String(project.narration?.timingSource ?? 'manual')}
-                selectedAudioPath={
-                  typeof selectedScene?.audioClipPath === 'string'
-                    ? selectedScene.audioClipPath
-                    : undefined
-                }
-                onImportSubtitles={async (content) => {
-                  const res = await fetch(
-                    `/api/projects/${encodeURIComponent(project.meta.projectId)}/import-subtitles`,
-                    {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({ content }),
-                    }
-                  );
-                  const data = await res.json();
-                  if (!res.ok) setErrorMsg(data.error ?? 'Subtitle import failed.');
-                  else {
-                    setProject(data);
-                    setStatusMsg('Imported SRT/VTT captions and recompiled timeline.');
-                  }
-                }}
-              />
-            ) : null}
-
-            {activeTab === 'assets' ? <AssetManagerPanel /> : null}
-
-            {activeTab === 'agent' ? (
-              <AgentHandoffPanel
-                projectId={project.meta.projectId}
-                onProposalApplied={(updated) => {
-                  setProject(updated as ProjectPayload);
-                  fetchProjects();
-                  setStatusMsg('Applied validated agent proposal.');
-                }}
-              />
-            ) : null}
-          </>
-        ) : (
-          <div className="gs-card">No project open. Create one from the left sidebar.</div>
-        )}
-      </main>
-
-      {/* Right Inspector */}
-      <aside className="gs-inspector">
         {project ? (
-          <>
-            <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <span className="gs-label" style={{ margin: 0 }}>
-                Project Settings
-              </span>
+          <TimelinePanel
+            fps={project.compiled.manifest.fps}
+            totalDurationSeconds={project.compiled.totalDurationSeconds}
+            pxPerSec={pxPerSec}
+            scenes={project.storyboard.scenes as any}
+            sceneStarts={project.compiled.sceneStarts}
+            captions={project.compiled.captions ?? []}
+            selectedSceneIdx={selectedSceneIdx}
+            onSelectScene={jumpToScene}
+            onSeekFrame={(f) => playerRef.current?.seekTo(f)}
+          />
+        ) : (
+          <div style={{ padding: 24, color: 'var(--muted)' }}>No timeline loaded.</div>
+        )}
+      </section>
+
+      {/* 4. CapCut-Style Export Modal */}
+      {exportModalOpen && project ? (
+        <div
+          className="gs-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Export video"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setExportModalOpen(false);
+          }}
+        >
+          <div className="gs-modal">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <label className="gs-label">Episode Title</label>
-                <input
-                  className="gs-input"
-                  value={project.meta.title}
-                  onChange={(e) =>
-                    setProject({
-                      ...project,
-                      meta: { ...project.meta, title: e.target.value },
-                    })
-                  }
-                />
-              </div>
-              <div>
-                <label className="gs-label">Unified Theme</label>
-                <select
-                  className="gs-select"
-                  value={project.meta.themeId}
-                  onChange={(e) =>
-                    setProject({
-                      ...project,
-                      meta: { ...project.meta, themeId: e.target.value as ThemeId },
-                    })
-                  }
-                >
-                  <option value="dark-documentary">Dark Documentary</option>
-                  <option value="historical-paper">Historical Paper</option>
-                  <option value="cartoon-editorial">Cartoon Editorial</option>
-                </select>
-              </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button className="gs-btn" onClick={handleDuplicate} style={{ flex: 1 }}>
-                  Duplicate
-                </button>
-                <button className="gs-btn gs-btn-danger" onClick={handleToggleArchive} style={{ flex: 1 }}>
-                  {project.meta.archived ? 'Unarchive' : 'Archive'}
-                </button>
-              </div>
-              {project.revisions.length > 0 ? (
-                <div>
-                  <label className="gs-label">Recoverable Revisions</label>
-                  <select
-                    className="gs-select"
-                    defaultValue=""
-                    onChange={(e) => {
-                      if (e.target.value) handleRestoreRevision(Number(e.target.value));
-                    }}
-                  >
-                    <option value="">Restore previous revision…</option>
-                    {project.revisions.map((r) => (
-                      <option key={r} value={r}>
-                        Revision {r}
-                      </option>
-                    ))}
-                  </select>
+                <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: '-0.02em' }}>
+                  Export — {project.meta.title}
                 </div>
-              ) : null}
+                <div style={{ fontSize: 12.5, color: 'var(--muted)', marginTop: 2 }}>
+                  Local sequential render queue with immutable project snapshots
+                </div>
+              </div>
+              <button
+                type="button"
+                className="gs-btn gs-btn-ghost gs-btn-icon"
+                onClick={() => setExportModalOpen(false)}
+                title="Close export dialog"
+              >
+                <CloseIcon size={16} />
+              </button>
             </div>
 
-            {selectedScene ? (
-              <>
-              <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <span className="gs-label" style={{ margin: 0 }}>
-                  Scene Inspector · {selectedScene.id}
-                </span>
-                <div>
-                  <label className="gs-label">Scene Label</label>
-                  <input
-                    className="gs-input"
-                    value={selectedScene.label}
-                    onChange={(e) =>
-                      updateSelectedScene((s) => ({ ...s, label: e.target.value }))
-                    }
-                  />
-                </div>
-                <div>
-                  <label className="gs-label">Overlay Headline</label>
-                  <input
-                    className="gs-input"
-                    value={selectedScene.overlays.title}
-                    onChange={(e) =>
-                      updateSelectedScene((s) => ({
-                        ...s,
-                        overlays: { ...s.overlays, title: e.target.value },
-                      }))
-                    }
-                  />
-                </div>
-                <div>
-                  <label className="gs-label">Duration (seconds)</label>
-                  <input
-                    className="gs-input"
-                    type="number"
-                    min={1}
-                    max={120}
-                    step={0.5}
-                    value={selectedScene.durationSeconds}
-                    onChange={(e) =>
-                      updateSelectedScene((s) => ({
-                        ...s,
-                        durationSeconds: Math.max(1, Number(e.target.value) || 1),
-                      }))
-                    }
-                  />
-                </div>
-                <div>
-                  <label className="gs-label">Narration Excerpt</label>
-                  <textarea
-                    className="gs-textarea"
-                    rows={3}
-                    value={selectedScene.narrationExcerpt}
-                    onChange={(e) =>
-                      updateSelectedScene((s) => ({
-                        ...s,
-                        narrationExcerpt: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-                <div>
-                  <label className="gs-label">Visual Instructions</label>
-                  <textarea
-                    className="gs-textarea"
-                    rows={2}
-                    value={selectedScene.visualInstructions}
-                    onChange={(e) =>
-                      updateSelectedScene((s) => ({
-                        ...s,
-                        visualInstructions: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-              </div>
-              <ContextualSceneEditor
-                scene={selectedScene as any}
-                onChange={updateSelectedScene}
-                onSaveTemplate={async () => {
-                  const res = await fetch('/api/templates', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                      name: `${selectedScene.label} Template`,
-                      scene: selectedScene,
-                    }),
-                  });
-                  if (res.ok) setStatusMsg(`Saved reusable template for "${selectedScene.label}".`);
-                  else setErrorMsg('Failed to save template.');
-                }}
-              />
-              </>
-            ) : null}
-          </>
-        ) : null}
-      </aside>
+            <RenderQueuePanel
+              projectId={project.meta.projectId}
+              selectedSceneId={selectedScene?.id}
+            />
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 };
-

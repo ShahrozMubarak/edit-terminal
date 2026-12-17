@@ -10,6 +10,7 @@ interface RegisteredAsset {
 }
 
 export const AssetManagerPanel: React.FC = () => {
+  const [subTab, setSubTab] = useState<'registry' | 'import'>('registry');
   const [assets, setAssets] = useState<RegisteredAsset[]>([]);
   const [query, setQuery] = useState('');
   const [packJson, setPackJson] = useState('');
@@ -53,7 +54,7 @@ export const AssetManagerPanel: React.FC = () => {
         setErr(data.error ?? 'Pack import rejected.');
         return;
       }
-      setMsg(`Imported ${data.imported.length} asset(s) from pack "${data.packId}".`);
+      setMsg(`Imported ${data.imported.length} asset(s) from "${data.packId}".`);
       setPackJson('');
       await loadAssets();
     } catch {
@@ -64,76 +65,93 @@ export const AssetManagerPanel: React.FC = () => {
   const missingCount = assets.filter((a) => !a.exists).length;
 
   return (
-    <div className="gs-assets-grid">
-      <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-          <span className="gs-label" style={{ margin: 0 }}>
-            Asset Registry ({assets.length} total · {missingCount} missing)
-          </span>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div className="gs-segmented">
+        <button
+          type="button"
+          className={`gs-segmented-btn ${subTab === 'registry' ? 'active' : ''}`}
+          onClick={() => setSubTab('registry')}
+        >
+          Registry ({assets.length})
+        </button>
+        <button
+          type="button"
+          className={`gs-segmented-btn ${subTab === 'import' ? 'active' : ''}`}
+          onClick={() => setSubTab('import')}
+        >
+          Import pack
+        </button>
+      </div>
+
+      {subTab === 'registry' ? (
+        <div className="gs-section">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span className="gs-label" style={{ margin: 0 }}>
+              Verified local assets
+            </span>
+            <span className={`gs-pill ${missingCount === 0 ? 'gs-pill-ok' : 'gs-pill-danger'}`}>
+              {missingCount === 0 ? 'All ready' : `${missingCount} missing`}
+            </span>
+          </div>
           <input
             className="gs-input"
-            style={{ width: 'min(220px, 100%)', flex: '1 1 160px', maxWidth: 240 }}
             placeholder="Filter by ID, type, path…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 260, overflowY: 'auto' }}>
-          {filtered.map((a) => (
-            <div
-              key={a.id}
-              style={{
-                padding: '8px 10px',
-                borderRadius: 6,
-                background: 'var(--bg)',
-                border: `1px solid ${a.exists ? 'var(--border)' : 'var(--conflict)'}`,
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: 8,
-                minWidth: 0,
-              }}
-            >
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontWeight: 700, fontSize: 12, overflowWrap: 'anywhere' }}>
-                  {a.id}{' '}
-                  <span className="gs-mono" style={{ color: 'var(--gold)' }}>
-                    [{a.type}]
-                  </span>
-                </div>
-                <div className="gs-mono" style={{ color: 'var(--muted)', overflowWrap: 'anywhere' }}>
-                  {a.localPath} · {a.license}
-                </div>
-              </div>
-              <span
-                className="gs-mono"
-                style={{ color: a.exists ? '#86efac' : 'var(--conflict)', flexShrink: 0 }}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 340, overflowY: 'auto' }}>
+            {filtered.map((a) => (
+              <div
+                key={a.id}
+                className="gs-card"
+                style={{
+                  padding: '8px 10px',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'flex-start',
+                  gap: 8,
+                  minWidth: 0,
+                }}
               >
-                {a.exists ? 'OK' : 'MISSING'}
-              </span>
-            </div>
-          ))}
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 600, fontSize: 12, overflowWrap: 'anywhere' }}>
+                    {a.id}
+                  </div>
+                  <div
+                    className="gs-mono"
+                    style={{ color: 'var(--muted)', overflowWrap: 'anywhere', marginTop: 2 }}
+                  >
+                    {a.type} · {a.localPath}
+                  </div>
+                </div>
+                <span className={`gs-pill ${a.exists ? 'gs-pill-ok' : 'gs-pill-danger'}`}>
+                  {a.exists ? 'OK' : 'Missing'}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-
-      <div className="gs-card" style={{ display: 'flex', flexDirection: 'column', gap: 10, minWidth: 0 }}>
-        <span className="gs-label" style={{ margin: 0 }}>
-          Import Validated Asset Pack (JSON Manifest)
-        </span>
-        <textarea
-          className="gs-textarea gs-mono"
-          rows={8}
-          placeholder='{"packId":"sample-pack","assets":[{"id":"my-icon","filename":"icon.svg","source":"local","license":"MIT","svgContent":"<svg .../>"}]}'
-          value={packJson}
-          onChange={(e) => setPackJson(e.target.value)}
-        />
-        <button className="gs-btn gs-btn-primary" onClick={handleImportPack}>
-          Validate &amp; Import Pack
-        </button>
-        {msg ? <div className="gs-banner-ok">{msg}</div> : null}
-        {err ? <div className="gs-banner-error">{err}</div> : null}
-      </div>
+      ) : (
+        <div className="gs-section">
+          <label className="gs-label">Asset pack JSON manifest</label>
+          <textarea
+            className="gs-textarea gs-mono"
+            rows={10}
+            placeholder='{"packId":"sample-pack","assets":[{"id":"my-icon","filename":"icon.svg","source":"local","license":"MIT","svgContent":"<svg .../>"}]}'
+            value={packJson}
+            onChange={(e) => setPackJson(e.target.value)}
+          />
+          <button
+            type="button"
+            className="gs-btn gs-btn-pill gs-btn-ink"
+            onClick={handleImportPack}
+          >
+            Validate &amp; import pack
+          </button>
+          {msg ? <div className="gs-banner-ok">{msg}</div> : null}
+          {err ? <div className="gs-banner-error">{err}</div> : null}
+        </div>
+      )}
     </div>
   );
 };
-
