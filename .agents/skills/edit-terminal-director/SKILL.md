@@ -9,7 +9,7 @@ description: >-
 
 # Edit Terminal Director — Living Visual Storytelling & Motion Skill
 
-This skill encodes the owner's direct visual standards and reference library (`docs/references/style-board/ref-01.jpg`–`ref-28.jpg`, `docs/references/characters/`). It is a living skill designed to be enhanced as additional reference frames and direction notes are added.
+This skill encodes the owner's direct visual standards and reference library (`docs/references/style-board/ref-01.jpg`–`ref-33.jpg`, `docs/references/characters/`). It is a living skill designed to be enhanced as additional reference frames and direction notes are added.
 
 ---
 
@@ -31,6 +31,10 @@ Choose the visual grammar that best matches the beat—never force unrelated top
 | **Live Data & Zoom Insets** | Synchronized curve draw-on + glowing tracking dot + circular zoom inset + bold `~11 YR` callout pills | `ref-21.jpg` | Custom animated SVG chart + inset |
 | **Hardware Cutaways & Grids** | 3D cutaway model with side callout panel (`3000 BUNCHES`) or color-coded grid cards with mystery `?` hook | `ref-22.jpg`, `ref-24.jpg` | Three.js / R3F + clean side overlay |
 | **Satire, Diplomacy & Dialogue** | 2D hand-inked editorial caricature characters moving & posing in 2D space | `ref-14.jpg`–`ref-16.jpg`, `ref-25.jpg`–`ref-28.jpg` | `CartoonScene` + custom pose sheets |
+| **UI-to-Map Morph** | Minimalist search/prompt pill morphing directly into a flat vector map with location ring and popping pin badges | Pinterest `Search Bar -> Map` | Custom React/Remotion UI + Map morph |
+| **Systems & Automation Flows** | Modular nodes linked by curved bezier splines with fast moving signal pulses (restyled in solid colors, no neon) | `ref-30.jpg` | Custom SVG spline & node flow |
+| **Causal Stacks & Branching** | Vertical flow: bold statement/stage (`RISK`) → minimalist UI/progress or live line chart (`RESULT`) → branching icons or `?` hook | `ref-31.jpg`, `ref-32.jpg` | Custom vertical flow component |
+| **3D Realism & Screen Depth** | Detailed 3D focal subject with internal light (`ref-29`) or focal chart screen with foreground silhouettes (`ref-33`) | `ref-29.jpg`, `ref-33.jpg` | Three.js / R3F + foreground depth layer |
 
 ---
 
@@ -56,6 +60,12 @@ When scenes feature political leaders or human actors (`ref-14`–`ref-16`, `ref
    - Whenever adding a map highlight, marker, or overlay onto a target country or region, **zoom and pan the camera smoothly into that target area** as the overlay lands—do not leave the camera static while overlays pop in.
 3. **Snappy Transitions & Overlays**:
    - Keep transitions and overlay entrances crisp (`8–12` frames with `Easing.bezier(0.22, 1, 0.36, 1)`) so edits feel fast, intentional, and energetic rather than sluggish.
+4. **High-Speed Micro-Motion**:
+   - Keep UI morphs, pin pops, and spline pulses snappy (`6–10` frames) so edits feel fast, kinetic, and alive.
+
+### Solid Color Discipline & Selective Restraint
+- **Solid Colors First (No Cheap Neon)**: Never copy dark neon corner glows from SaaS/fintech templates. Restyle node graphs, causal cards, and UI morphs in **clean solid colors** (matte slate, warm ivory, solid crimson/gold/cobalt/emerald); reserve subtle glow strictly for rare focal highlights or map borders.
+- **Selective Arrangement ("Don't Use All in All Places")**: Never cram every visual style into one video. Treat the style board (`ref-01`–`ref-33`) as a curated menu and select only the 2–3 complementary styles that best serve a given story.
 
 ---
 
@@ -82,3 +92,4 @@ Combine three consistent asset sources inside Edit Terminal:
 ## 6. Living Skill Changelog
 
 - **v1.0 (2026-12-17)**: Initialized from 28 owner reference frames (`docs/references/style-board/ref-01.jpg`–`ref-28.jpg`) and 7 leader pose sheets (`docs/references/characters/`), codifying the 5 geopolitical/investigative styles, science/3D/data motion graphics patterns, 2D editorial caricature rules, 3-second pacing rule, and zoom-to-overlay choreography.
+- **v1.1 (2026-12-17)**: Added 5 reference frames (`ref-29.jpg`–`ref-33.jpg`) and Pinterest `Search Bar -> Map` motion-UI study; added UI-to-map morph, node-and-spline flow, vertical causal stack, and 3D/screen-depth patterns; codified **solid colors over cheap neon**, high-speed `6–10` frame micro-motion, and selective style arrangement.
