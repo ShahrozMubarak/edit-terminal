@@ -5,9 +5,10 @@ This repository is the authoritative instruction and code workspace for **Edit T
 ## Mandatory Creative Pre-Flight (Read Before Every Video)
 
 Before creating, storyboarding, or rendering any new video, you **MUST** read:
-1. `docs/PROFESSIONAL_EDITING_RULES.md`
-2. `docs/CINEMATIC_DIRECTION.md`
-3. `docs/VISUAL_QUALITY_CHECKLIST.md`
+1. `.agents/skills/edit-terminal-director/SKILL.md` (visual routing, 2D caricature characters, 3-second pacing, zoom-to-overlay rules, style board `docs/references/style-board/`)
+2. `docs/PROFESSIONAL_EDITING_RULES.md`
+3. `docs/CINEMATIC_DIRECTION.md`
+4. `docs/VISUAL_QUALITY_CHECKLIST.md`
 
 Technical MP4 export success is **not** creative approval. Every video must pass the 12-step creative review and 1–10 visual quality audit with inspected frames.
 
@@ -15,7 +16,7 @@ All compatible agents (**Antigravity**, **OpenAI Codex**, Claude Code, Cursor, C
 
 ## Workspace Layout
 
-- `.agents/skills/` — 17 cross-agent skills (3 official third-party + 14 consolidated GeoStudio skills)
+- `.agents/skills/` — 18 cross-agent skills (3 official third-party + 14 consolidated GeoStudio skills + `edit-terminal-director`)
 - `src/theme/brand.ts` — Centralized visual identity tokens
 - `src/geo/` — Offline D3-Geo / TopoJSON / World Atlas helpers
 - `src/components/` — Reusable maps, SVG characters, charts, and documentary UI
@@ -30,6 +31,7 @@ Load only the 1–3 skills relevant to your current task:
 
 | Task | Activate Skills in `.agents/skills/` |
 | --- | --- |
+| Overall creative direction, visual routing, fast pacing & style board | `edit-terminal-director` |
 | Remotion setup, compositions, Studio, rendering | `remotion-best-practices`, `geostudio-motion-cinema` |
 | Camera moves, transitions, easing, timeline pacing | `geostudio-motion-cinema` |
 | 2D maps, ISO country highlights, geodesic routes, labels | `geostudio-cartography-gis` |
