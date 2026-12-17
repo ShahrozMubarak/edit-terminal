@@ -34,6 +34,28 @@ Use this skill for accurate, offline, deterministic 2D/projected maps in Remotio
 5. **Disputed Territories**: Render de jure / de facto or contested boundaries with dashed strokes (`strokeDasharray="6 4"`) and neutral annotation rather than taking an unstated editorial stance.
 6. **Geographic Labels**: Render dark translucent pills (`#081423` at ~88% opacity, `#E5B75B` or `#F1F5F9` border/text) with clean leader offsets so labels never collide with pins or coasts.
 
+## Cinematic Map Animation & Overlay Choreography
+
+When animating geopolitical maps (learned from high-retention documentary pacing):
+
+1. **3-Tier Territory State Choreography**:
+   - Keep inactive base landmasses neutral/desaturated (`#4A4A4A`–`#5A5A5A`) over muted slate seas (`#8E9296`–`#A0A4A8`) so active territories read instantly.
+   - **Pop-Out Lift**: Briefly flash a newly named country bright white (`#FFFFFF`) with an elevated drop shadow so it lifts off the map plane before settling into its solid faction color.
+   - **State-Flip Transitions**: Smoothly interpolate a territory's fill/border color when control or alliances shift rather than hard-cutting the map.
+2. **Standalone Country Cutouts**:
+   - Lift verified `world-atlas` polygons onto dark radial/grid backdrops as floating 2.5D stickers with a heavy drop shadow, thick white border, or flag/pattern mask for isolated national focus.
+3. **2.5D Tilted Map Plane & Pre-Overlay Framing**:
+   - Apply an optional `15°–22°` backward 3D perspective tilt with subtle top/bottom edge DOF blur to add depth without distorting regional recognition.
+   - Always zoom/pan to frame the target theater *before* or *as* overlays land; use continuous camera travel across adjacent theaters and cutaway resets (presenter or archival clip) before jumping to distant continents.
+4. **Layered Overlays & Tactical Sequencing**:
+   - **Callout Pins**: Solid `#111` rectangular pills with white bold uppercase sans text and a small directional pointer stem anchored directly to the territory or city.
+   - **Portrait & Icon Badges**: Circular B&W leader bust cutouts with soft drop shadows seated atop their capital/territory, plus compact circular unit/sector icon badges along seas or borders.
+   - **Sequential Tactical Prongs**: Numbered square origin badges (`1`, `2`, `3`) driving stroke-outlined draw-on curved/straight arrows sequentially toward labeled targets, plus animated dotted frontier traces (`EASTERN BORDER`).
+5. **Motivated Map Transitions & Rhythm**:
+   - Bridge into maps via spotlight/sight-cone matte reveals or clean cuts; hold continuous map stages for `15–40s` while layering a new visual beat every `3–6s`, punctuated by archival newsreel breathers (`COURTESY:` credit).
+6. **Solid-Color Discipline**:
+   - Prefer clean solid faction fills over cheap neon bloom; reserve subtle outer glow strictly for rare focal borders.
+
 ## References
 
 - See [ISO Codes & Projections Reference](./references/iso-and-projections.md) for projection choices and verified corridor waypoints.
