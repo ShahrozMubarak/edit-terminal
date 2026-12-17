@@ -9,7 +9,7 @@ description: >-
 
 # Edit Terminal Director — Living Visual Storytelling & Motion Skill
 
-This skill encodes the owner's direct visual standards and reference library (`docs/references/style-board/ref-01.jpg`–`ref-33.jpg`, `docs/references/characters/`). It is a living skill designed to be enhanced as additional reference frames and direction notes are added.
+This skill encodes the owner's direct visual standards and reference library (`docs/references/style-board/ref-01.jpg`–`ref-36.png`, `docs/references/characters/`). It is a living skill designed to be enhanced as additional reference frames and direction notes are added.
 
 ---
 
@@ -35,6 +35,8 @@ Choose the visual grammar that best matches the beat—never force unrelated top
 | **Systems & Automation Flows** | Modular nodes linked by curved bezier splines with fast moving signal pulses (restyled in solid colors, no neon) | `ref-30.jpg` | Custom SVG spline & node flow |
 | **Causal Stacks & Branching** | Vertical flow: bold statement/stage (`RISK`) → minimalist UI/progress or live line chart (`RESULT`) → branching icons or `?` hook | `ref-31.jpg`, `ref-32.jpg` | Custom vertical flow component |
 | **3D Realism & Screen Depth** | Detailed 3D focal subject with internal light (`ref-29`) or focal chart screen with foreground silhouettes (`ref-33`) | `ref-29.jpg`, `ref-33.jpg` | Three.js / R3F + foreground depth layer |
+| **Comedic History / Satire (On-Demand Comedy Mode)** | Handmade PNG reaction gags (googly eyes, blush, sweat drops) on B&W archival photos, satirical newspaper front pages, and personified country shapes with hand-drawn stick arms & legs | `ref-34.png`–`ref-36.png`, OverSimplified study | `ArchivalScene` / `CartoonScene` + handmade PNG gag overlays |
+| **2.5D Parallax Documentary Collage** | 3-plane Z-depth compositing (outward-drifting dark foreground silhouettes + midground focal portrait/3D map bars + atmospheric background) and tilted 3D map planes with edge DOF blur | MagnatesMedia study | Multi-plane parallax stage + 3D map bars |
 
 ---
 
@@ -50,6 +52,12 @@ When scenes feature political leaders or human actors (`ref-14`–`ref-16`, `ref
    - Drive characters in 2D with pose swaps, arm gestures, subtle breathing/head nods, lean-ins, and smooth horizontal staging—never leave a character frozen on screen while narration plays.
    - Maintain consistent visual styling across characters in the same scene.
 
+### On-Demand Comedy Mode (OverSimplified Craft)
+When the user asks to make a video funny (even alongside standard/average-quality or full-quality animations), **keep all core animations, maps, and motion intact** while layering comedic timing and handmade gags:
+- **Handmade PNG Reaction Overlays**: Paste deliberate MS Paint-style googly eyes, pink blush marks, sweat drops, or absurd hats/props onto serious B&W archival portraits (`ref-34.png`).
+- **Personified Country Silhouettes**: Add simple hand-drawn black stick arms and legs + flag badges to territory polygons (`ref-36.png`) for physical comedy (running, backing away, flexing).
+- **Satirical Props & Deadpan Literalism**: Drop B&W archival cutouts directly into simple 2D cartoon settings, or flash satirical newspaper headlines (`ref-35.png`) paired with deadpan narration and snappy hard cuts.
+
 ---
 
 ## 3. Fast Pacing & Motivated Camera Choreography
@@ -62,6 +70,8 @@ When scenes feature political leaders or human actors (`ref-14`–`ref-16`, `ref
    - Keep transitions and overlay entrances crisp (`8–12` frames with `Easing.bezier(0.22, 1, 0.36, 1)`) so edits feel fast, intentional, and energetic rather than sluggish.
 4. **High-Speed Micro-Motion**:
    - Keep UI morphs, pin pops, and spline pulses snappy (`6–10` frames) so edits feel fast, kinetic, and alive.
+5. **2-Second Opening & 3-Plane Parallax Pacing (MagnatesMedia Craft)**:
+   - Open with an establishing hook beat that transitions within ~2 seconds (`0:02 -> 0:04 -> 0:06`), driving continuous 2.5D depth where dark foreground silhouettes drift outward as midground focal portraits/3D map bars scale inward.
 
 ### Solid Color Discipline & Selective Restraint
 - **Solid Colors First (No Cheap Neon)**: Never copy dark neon corner glows from SaaS/fintech templates. Restyle node graphs, causal cards, and UI morphs in **clean solid colors** (matte slate, warm ivory, solid crimson/gold/cobalt/emerald); reserve subtle glow strictly for rare focal highlights or map borders.
@@ -93,3 +103,4 @@ Combine three consistent asset sources inside Edit Terminal:
 
 - **v1.0 (2026-12-17)**: Initialized from 28 owner reference frames (`docs/references/style-board/ref-01.jpg`–`ref-28.jpg`) and 7 leader pose sheets (`docs/references/characters/`), codifying the 5 geopolitical/investigative styles, science/3D/data motion graphics patterns, 2D editorial caricature rules, 3-second pacing rule, and zoom-to-overlay choreography.
 - **v1.1 (2026-12-17)**: Added 5 reference frames (`ref-29.jpg`–`ref-33.jpg`) and Pinterest `Search Bar -> Map` motion-UI study; added UI-to-map morph, node-and-spline flow, vertical causal stack, and 3D/screen-depth patterns; codified **solid colors over cheap neon**, high-speed `6–10` frame micro-motion, and selective style arrangement.
+- **v1.2 (2026-12-17)**: Added 3 OverSimplified comedy screenshots (`ref-34.png`–`ref-36.png`) plus YouTube studies of OverSimplified (`WW1`) and MagnatesMedia (`Rockefeller`); added **On-Demand Comedy Mode** (handmade PNG eyes/legs/blush/sweat-drop gags and satirical newspapers while keeping core animations intact) and **2.5D 3-plane parallax collage & 2-second opening pacing**.
