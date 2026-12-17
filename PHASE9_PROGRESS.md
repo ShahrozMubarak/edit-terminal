@@ -8,9 +8,9 @@ Status labels: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `IMPLEMENTED` | `VERI
 | Stage | Title | Status | Checkpoint | Notes |
 | --- | --- | --- | --- | --- |
 | 9A | Technical audit and critical bug fixes | VERIFIED | 8e8a472 | Live storyboard/timeline/player sync, server stale-compile refresh, `/api/health` + localhost CORS, queue `--audio` preservation, retry UX |
-| 9B | Professional application design system | VERIFIED | pending-commit | Charcoal/deep navy studio tokens (`#101216`/`#191C22`/`#6578E8`), dual light/dark toggle, expanded SVG icon set, reusable UI primitives, WCAG AA tests |
-| 9C | Professional editing workspace | IN_PROGRESS | — | Multi-workspace modes, resizable 4-panel layout, central canvas zoom/pan/safe-margins, inspector tabs |
-| 9D | Advanced multi-track timeline | NOT_STARTED | — | Video/overlay/character/text/subtitles/VO/music/SFX tracks, trim/split/ripple/snap/markers, waveforms, grouped undo |
+| 9B | Professional application design system | VERIFIED | ebde3b5 | Charcoal/deep navy studio tokens (`#101216`/`#191C22`/`#6578E8`), dual light/dark toggle, expanded SVG icon set, reusable UI primitives, WCAG AA tests |
+| 9C | Professional editing workspace | VERIFIED | pending-commit | 7-mode workspace switcher, resizable 4-panel layout persisted in localStorage, zoom/pan/guides/frame-stepping CanvasStage, scene search & filters, 6-tab Inspector |
+| 9D | Advanced multi-track timeline | IN_PROGRESS | — | Video/overlay/character/text/subtitles/VO/music/SFX tracks, trim/split/ripple/snap/markers, waveforms, grouped undo |
 | 9E | Direct visual canvas editing | NOT_STARTED | — | Selection box, drag/resize/rotate handles, coordinate mapping, geographic marker preservation |
 | 9F | Professional keyframes and graph editor | NOT_STARTED | — | Frame-deterministic keyframe tracks, Bézier easing, value/speed graph, motion presets |
 | 9G | Effects, transitions and motion graphics | NOT_STARTED | — | Non-destructive effect stack, previewable transitions, title/lower-third presets |
@@ -82,4 +82,31 @@ Status labels: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `IMPLEMENTED` | `VERI
   - `npm run app:build`: `dist-app/` built cleanly
   - `npm run validate:skills`: `17 / 17` skills validated
   - Live Browser QA (`http://127.0.0.1:4173/`): verified Pro Dark default (`#101216` / `#191C22`), collapsible `PropertyGroup` (`aria-expanded` toggle), `NumericScrubber` duration live sync + undo, dark/light theme toggle, clean layout on both `1440×900` and `1280×800` with `0` horizontal overflow, `0` clipped controls, `0` console errors, `0` failed requests.
-- **Exact Next Action**: Plan & execute Stage 9C (Professional editing workspace: 7 workspace modes, resizable panels persisted to `localStorage`, central canvas zoom/pan/fit-to-view/alignment-guides/resolution/frame-stepping/loop playback, expanded inspector tabs).
+- **Git Checkpoint**: `ebde3b5`
+- **Exact Next Action**: Proceed to Stage 9C.
+
+---
+
+## Stage 9C — Professional Editing Workspace
+
+- **Status**: `VERIFIED`
+- **Completed Features**:
+  - Created `app/lib/workspaceLayout.ts` defining all 7 `WORKSPACE_MODES` (`Media`, `Script`, `Editing`, `Animation`, `Audio`, `Color`, `Delivery`), 6 `INSPECTOR_TABS` (`Transform`, `Look`, `Motion`, `Effects`, `Audio`, `Meta`), `clampLayoutPrefs` / `loadLayoutPrefs` / `saveLayoutPrefs` (`localStorage`), integer `formatTimecode(frame, fps)`, and `filterScenes()`.
+  - Created `app/components/CanvasStage.tsx` with zoom presets (`Fit`, `50%`, `100%`, `150%`, `200%`), drag-panning, fullscreen toggle, action/title Safe Margins, Rule-of-Thirds & center Alignment Guides, Preview Quality scaling (`Full`, `1/2`, `1/4`), Play/Pause, `-1f`/`+1f` frame stepping, Loop toggle, and live `frameupdate` `MM:SS:FF` timecode display.
+  - Upgraded `app/App.tsx` and `app/styles.css` with inline topbar project rename, 7-mode workspace switcher, quick Undo/Redo, pointer-capture panel resizers (`drawerWidth`, `inspectorWidth`, `timelineHeight`), left drawer scene search & category filter pills, dedicated in-stage `Delivery` workspace, and a 2-row × 3-column 6-tab Inspector.
+  - Created `docs/WORKSPACE_GUIDE.md` and `tests/phase9c-workspace.test.ts`.
+- **Modified Files**:
+  - `app/lib/workspaceLayout.ts`
+  - `app/components/CanvasStage.tsx`
+  - `app/App.tsx`
+  - `app/styles.css`
+  - `docs/WORKSPACE_GUIDE.md`
+  - `tests/phase9c-workspace.test.ts`
+  - `PHASE9_PROGRESS.md`
+- **Verification**:
+  - `npm run typecheck`: clean exit 0
+  - `npm test`: `72 / 72` passing across `19` test files (4 new Phase 9C workspace/timecode/filter tests)
+  - `npm run app:build`: `dist-app/` built cleanly
+  - `npm run validate:skills`: `17 / 17` skills passed
+  - Live Browser QA (`http://127.0.0.1:4173/`): verified all 7 modes & Delivery view, frame stepping `00:00:00 · f0` -> `00:00:02 · f2` -> `00:00:00 · f0`, alignment guides, `960×540` 1/2 preview scaling, scene filters, full non-truncated 6-tab Inspector labels, and `1280×800` / `1440×900` zero horizontal overflow (`<header>` 1280px, `Save` & `Export` inside viewport, `0` offscreen controls, `0` console errors, `0` failed requests).
+- **Exact Next Action**: Implement Stage 9D (`src/pipeline/compiler.ts` crossfade caption clamp, `app/lib/timelineOps.ts`, upgraded 5-track `TimelinePanel` with live waveforms/markers/trim/drag-reorder/In-Out range, and `tests/phase9d-timeline.test.ts`).
