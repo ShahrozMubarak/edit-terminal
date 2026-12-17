@@ -1,4 +1,4 @@
-# GeoStudio Project Context
+# Edit Terminal Project Context (formerly GeoStudio)
 
 - **Purpose**: Code-based geopolitical & historical documentary engine (Remotion + React + TypeScript + D3-Geo + Three.js + FK SVG/PNG Cartoon Rig).
 - **Root Docs**: `AGENTS.md`, `PROJECT_STATUS.md`, `docs/ROADMAP_PROGRESS.md`, `docs/ARCHITECTURE.md`, `docs/MAP_ENGINE_V2.md`, `docs/EARTH_ENGINE.md`, `docs/CARTOON_ENGINE.md`, `docs/ARCHIVAL_ENGINE.md`.
@@ -22,3 +22,4 @@
 - **Overall Polish (`f93f0fa`)**: Fixed FK `pivot` scaling + Phase 7B/7C Hormuz narrator/backdrop/tanker alignment, `GraphicsScene` caption clearance & boilerplate removal, split `vite.config.ts` chunks, 61/61 tests.
 - **CapCut Pure-White App UI (`01e0236`)**: Installed `@fontsource-variable/inter`, built `app/components/Icons.tsx`, restyled `app/` into CapCut 4-zone workspace on `#FFFFFF`/`#F7F8FA`/`#111318`/`#2563EB` (Project Switcher, collapsible tool rail/drawer, `Scene|Project` inspector, persistent `V1`/`A1`/`T1` timeline, Export modal), browser-verified desktop (`1440×900`) & mobile (`390×844`, `0` overflow).
 - **30s 5-Day Fast Explainer (2026-12-17)**: Built & exported `projects/five-day-fast-explainer/` (`5` scenes, `900` frames / `30s`, `public/packs/fasting-physiology-v1/bg-metabolic-lab.svg`, Cahill 2006 & de Cabo/Mattson NEJM 2019 sources, VO+captions, `1080p` `3.0 MB` H.264+AAC verified via `geostudio qa`).
+- **Phase 9 Cinematic Scene Engine (2026-12-17)**: Added `cinematic-scene` (`src/cinematic/`, `src/components/cinematic/` with 5 templates, 3-layer parallax, clip-path masks, SVG & Three.js `KetoneBrain3D` illustrations, `heroAssetPath` override for ChatGPT Work art). Recreated `projects/five-day-fast-explainer/` (`1080p` `15.1 MB` `29.99s` H.264+AAC) with clinical risk framing; original preserved in `out/original-v1/`. `78/78` tests, `typecheck` & `qa` clean.

@@ -1,6 +1,6 @@
 {
   "projectId": "five-day-fast-explainer",
-  "checkedAt": "2026-12-17T00:09:31.450Z",
+  "checkedAt": "2026-12-17T12:14:32.228Z",
   "diagnostics": {
     "valid": true,
     "missingAssets": [],
@@ -11,8 +11,8 @@
   "totalFrames": 900,
   "totalDurationSeconds": 30,
   "audioCheck": {
-    "meanVolumeDb": -19.6,
-    "maxVolumeDb": -3.7,
+    "meanVolumeDb": -19.7,
+    "maxVolumeDb": -3.9,
     "clippingDetected": false
   },
   "mediaChecks": [
@@ -38,8 +38,8 @@
           }
         ],
         "format": {
-          "duration": "29.926000",
-          "size": "3197151"
+          "duration": "29.901000",
+          "size": "15031241"
         }
       }
     }

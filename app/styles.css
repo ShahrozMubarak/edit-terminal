@@ -648,6 +648,97 @@ textarea {
   border-radius: 999px;
 }
 
+.gs-canvas-editor-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: auto;
+}
+
+.gs-snap-line-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #f59e0b;
+  pointer-events: none;
+}
+
+.gs-snap-line-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #f59e0b;
+  pointer-events: none;
+}
+
+.gs-canvas-box {
+  position: absolute;
+  border: 1.5px dashed rgba(240, 242, 246, 0.55);
+  cursor: move;
+  user-select: none;
+}
+
+.gs-canvas-box.actor {
+  border-color: rgba(245, 158, 11, 0.78);
+}
+
+.gs-canvas-box.selected {
+  border: 1.5px solid var(--accent);
+  background: rgba(101, 120, 232, 0.08);
+}
+
+.gs-canvas-box-tag {
+  position: absolute;
+  left: 0;
+  top: -18px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(16, 18, 22, 0.88);
+  color: #f0f2f6;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.gs-canvas-anchor {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.gs-canvas-resize-handle {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+  border: 1.5px solid #ffffff;
+  cursor: nwse-resize;
+}
+
+.gs-canvas-rotate-handle {
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #e5b75b;
+  border: 1.5px solid #101216;
+  transform: translateX(-50%);
+  cursor: grab;
+}
+
 .gs-category-pills {
   display: flex;
   flex-wrap: wrap;

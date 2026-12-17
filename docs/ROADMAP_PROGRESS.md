@@ -149,5 +149,26 @@ Baseline reconciled on **2026-12-17** against Git commit `c3ed474` (`main`, 39/3
 - Required deliverables completed: 4 reusable project folders across 4 regions & 3 themes (`strait-of-hormuz-documentary`, `mediterranean-brief-demo` verified 720p+1080p H.264+AAC, `eastern-europe-corridors-draft` verified 720p H.264+AAC `1.35 MB`, `maritime-chokepoints-demo`), `docs/PRODUCTION_PLAYBOOK.md`, `docs/stages/phase-8b.md`.
 - Validation commands and results: `npm run typecheck` (0 errors); `npm test` (59/59 passed across 16 files); `npm run geostudio -- validate/render/qa` passed.
 - Implementation commit: Final Phase 8A–8B local checkpoint created on `main`.
-- Next action: Roadmap complete — ready for owner review, human voiceover, and optional external artwork import via `handoffs/phase7/`.
+- Next action: Begin Stage 9 — Cinematic Scene Engine & Visual Storytelling Upgrade.
+
+---
+
+## Stage 9 — Cinematic Scene Engine & Visual Storytelling Upgrade
+- Status: `verified`
+- Benchmark Review (`projects/five-day-fast-explainer/` v1 — `out/original-v1/five-day-fast-explainer-1080p.mp4`, `29.93s`, `3.0 MB`):
+  - **Technical Rendering Benchmark (Passed)**: `1920x1080` H.264 `yuv420p` at `30 fps`, AAC `48 kHz` stereo, `-19.6 dB` mean / `-3.7 dB` peak (zero clipping), `0` missing assets, `0` schema errors.
+  - **Creative Quality Benchmark (Failed)**:
+    1. *Dashboard & Slide Aesthetic*: Scenes 1, 3, 4, and 5 relied on `graphics-scene` (`title-showcase`, `data-comparison`, `timeline-editorial`, `closing-slate`), producing SaaS-style metric cards, bordered boxes, and static presentation slides over empty `#081423` voids.
+    2. *Weak Focal Points & Tiny Subjects*: Scene 2 (`cartoon-scene`) placed small characters in front of a dim backdrop with a floating speech bubble and a small top-center donut card instead of a large, subject-focused anatomical illustration.
+    3. *Flat Composition & Missing Depth*: No multi-layer parallax separation, no directional/radial lighting hierarchy, no clip-path masking reveals, and no camera choreography in `graphics-scene` beats.
+    4. *Over-reliance on Geopolitical Templates*: Applied documentary lower-thirds, citation pills, and geopolitical briefing layouts to a human physiology explainer.
+    5. *Incomplete Risk Framing*: Opening and middle beats focused heavily on metabolic fuel switching while under-emphasizing clinical risks of prolonged fasting (electrolyte depletion, hypoglycemia, arrhythmia, refeeding syndrome, medical contraindications).
+- Required deliverables completed:
+  - `src/cinematic/cinematicSchema.ts`, `cinematic-scene` in `src/schemas/episode.ts`, `src/pipeline/projectSchema.ts`, `src/pipeline/compiler.ts`, `src/compositions/DocumentaryEpisode.tsx`, `scripts/geostudio-cli.mjs`, `server/geostudio-server.mjs`.
+  - `src/components/cinematic/CinematicScene.tsx` (5 reusable templates: `hero-focus`, `split-reveal`, `process-sequence`, `warning-spotlight`, `editorial-closing` with 3-layer parallax, clip-path mask reveals, radial spotlighting, and vignette).
+  - `src/components/cinematic/CinematicVisualRegistry.tsx` + `src/components/cinematic/illustrations/FastingSvgIllustrations.tsx` + `KetoneBrain3D.tsx` (`@remotion/three` `ThreeCanvas` + 2D fallback), preserving `heroAssetPath` external ChatGPT Work artwork overrides.
+  - Recreated `projects/five-day-fast-explainer/` (`5` scenes, `900` frames / `30s`) with medically verified Cahill (2006) & de Cabo/Mattson (NEJM, 2019) physiology and prolonged fasting risk framing, plus preserved original under `projects/five-day-fast-explainer/out/original-v1/`.
+- Validation commands and results: `npm run typecheck` (`0` errors); `npm test` (`78/78` passed across `21` files); `npm run validate:skills` (`17/17` passed); `npm run geostudio -- qa five-day-fast-explainer` (`valid: true`, `1920x1080` H.264 `yuv420p` 30 fps + AAC 48 kHz stereo, `29.99s`, `15.1 MB`, `-19.0 dB` mean / `-3.9 dB` peak, zero clipping).
+- Visual/audio review: All 5 keyframe preview stills + 3 extracted MP4 frames inspected visually; VO clip durations verified within scene windows.
+- Next action: Ready for owner side-by-side comparison (`out/original-v1/` vs `out/five-day-fast-explainer-1080p.mp4`).
 

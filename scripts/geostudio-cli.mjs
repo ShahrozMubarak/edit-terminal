@@ -204,6 +204,7 @@ function compileProjectOnDisk(id) {
     'cartoon-scene',
     'archival-scene',
     'graphics-scene',
+    'cinematic-scene',
   ]);
 
   const assetExists = buildAssetResolver();
@@ -234,6 +235,7 @@ function compileProjectOnDisk(id) {
         cartoon: scene.cartoon,
         archival: scene.archival,
         graphics: scene.graphics,
+        cinematic: scene.cinematic,
         camera: scene.camera,
         overlays: scene.overlays,
         transitionOut: scene.transitionOut,
@@ -251,6 +253,9 @@ function compileProjectOnDisk(id) {
     }
     if (scene.sceneType === 'graphics-scene' && !scene.graphics) {
       unsupportedFields.push(`Scene "${scene.id}" missing graphics payload.`);
+    }
+    if (scene.sceneType === 'cinematic-scene' && !scene.cinematic) {
+      unsupportedFields.push(`Scene "${scene.id}" missing cinematic payload.`);
     }
     if (scene.sceneType === 'cinematic-map-v2' && !scene.geo) {
       unsupportedFields.push(`Scene "${scene.id}" missing geo payload.`);
@@ -313,6 +318,7 @@ function compileProjectOnDisk(id) {
       cartoon: scene.cartoon,
       archival: scene.archival,
       graphics: scene.graphics,
+      cinematic: scene.cinematic,
       camera: scene.camera,
       character: scene.character,
       dataBriefing: scene.dataBriefing,

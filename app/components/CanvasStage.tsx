@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Player, type PlayerRef } from '@remotion/player';
 import { DocumentaryEpisode } from '../../src/compositions/DocumentaryEpisode';
-import type { EpisodeManifest } from '../../src/schemas/episode';
+import type { CanvasLayer, EpisodeManifest } from '../../src/schemas/episode';
 import {
   formatTimecode,
   PREVIEW_QUALITY_SCALE,
   type PreviewQuality,
 } from '../lib/workspaceLayout';
+import { CanvasEditorOverlay, type CartoonActorHandle } from './CanvasEditorOverlay';
 import {
   LayersIcon,
   MaximizeIcon,
@@ -34,6 +35,12 @@ export interface CanvasStageProps {
   onChangePreviewQuality: (q: PreviewQuality) => void;
   onSeekToFrame?: (frame: number) => void;
   onFrameChange?: (frame: number) => void;
+  canvasLayers?: CanvasLayer[];
+  cartoonActors?: CartoonActorHandle[];
+  selectedLayerIds?: string[];
+  onSelectLayerIds?: (ids: string[]) => void;
+  onCommitLayers?: (nextLayers: CanvasLayer[]) => void;
+  onCommitActorPos?: (actorIndex: number, x: number, y: number) => void;
 }
 
 type CanvasZoom = 'fit' | '0.5' | '1' | '1.5' | '2';
@@ -53,6 +60,12 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
   onChangePreviewQuality,
   onSeekToFrame,
   onFrameChange,
+  canvasLayers = [],
+  cartoonActors = [],
+  selectedLayerIds = [],
+  onSelectLayerIds,
+  onCommitLayers,
+  onCommitActorPos,
 }) => {
   const stageContainerRef = useRef<HTMLDivElement>(null);
   const [currentFrame, setCurrentFrame] = useState(0);
@@ -60,6 +73,7 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
   const [isLooping, setIsLooping] = useState(false);
   const [showSafeMargins, setShowSafeMargins] = useState(false);
   const [showGuides, setShowGuides] = useState(false);
+  const [editCanvasMode, setEditCanvasMode] = useState(false);
   const [zoom, setZoom] = useState<CanvasZoom>('fit');
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const dragPanRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(
@@ -173,6 +187,18 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
             controls
             style={{ width: '100%', height: '100%' }}
           />
+          {editCanvasMode && onCommitLayers && onSelectLayerIds ? (
+            <CanvasEditorOverlay
+              compWidth={manifest.width}
+              compHeight={manifest.height}
+              layers={canvasLayers}
+              cartoonActors={cartoonActors}
+              selectedLayerIds={selectedLayerIds}
+              onSelectLayerIds={onSelectLayerIds}
+              onCommitLayers={onCommitLayers}
+              onCommitActorPos={onCommitActorPos}
+            />
+          ) : null}
         </div>
 
         {/* Rule-of-Thirds & Center Alignment Guides */}
@@ -289,6 +315,15 @@ export const CanvasStage: React.FC<CanvasStageProps> = ({
           >
             <LayersIcon size={14} />
             <span>Guides</span>
+          </button>
+
+          <button
+            type="button"
+            className={`gs-btn gs-btn-sm ${editCanvasMode ? 'gs-btn-accent' : 'gs-btn-ghost'}`}
+            onClick={() => setEditCanvasMode((v) => !v)}
+            title="Toggle direct canvas object handles (drag, resize, rotate)"
+          >
+            <span>Edit Canvas</span>
           </button>
         </div>
 

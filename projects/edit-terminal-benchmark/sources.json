@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "src-eia-hormuz-2024",
+      "claim": "Roughly 20 million barrels per day of petroleum liquids (~20% of global consumption) transit the Strait of Hormuz, whose shipping lanes narrow to roughly 21 miles.",
+      "source": "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints",
+      "date": "2024",
+      "verified": true,
+      "isDemoData": false
+    }
+  ]
+}

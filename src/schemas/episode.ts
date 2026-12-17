@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ArchivalSceneSpecSchema } from '../archival/archivalSchema';
+import { CinematicSceneSpecSchema } from '../cinematic/cinematicSchema';
 import { CARTOON_ANIMATION_IDS } from '../cartoon/animations';
 import { Point2DSchema, RigAssetSpecSchema, RigPartIdSchema } from '../cartoon/characterSchema';
 import { CARTOON_EXPRESSIONS } from '../cartoon/expressions';
@@ -20,6 +21,7 @@ export const SceneTypeSchema = z.enum([
   'cartoon-scene',
   'archival-scene',
   'graphics-scene',
+  'cinematic-scene',
 ]);
 
 export const MapStyleSchema = z.enum([
@@ -559,6 +561,28 @@ export const CartoonSceneSpecSchema = z.object({
     .optional(),
 });
 
+export const CanvasLayerSchema = z.object({
+  id: z.string().min(1),
+  kind: z.enum(['text', 'image', 'badge']),
+  label: z.string().min(1),
+  x: z.number(),
+  y: z.number(),
+  width: z.number().positive(),
+  height: z.number().positive(),
+  scale: z.number().positive().default(1),
+  rotationDeg: z.number().default(0),
+  opacity: z.number().min(0).max(1).default(1),
+  anchorX: z.number().min(0).max(1).default(0.5),
+  anchorY: z.number().min(0).max(1).default(0.5),
+  zIndex: z.number().int().default(10),
+  visible: z.boolean().default(true),
+  locked: z.boolean().default(false),
+  text: z.string().optional(),
+  assetPath: z.string().optional(),
+  color: z.string().optional(),
+  fontSize: z.number().positive().optional(),
+});
+
 export const EpisodeSceneSchema = z.object({
   id: z.string(),
   startSeconds: z.number().min(0),
@@ -571,6 +595,7 @@ export const EpisodeSceneSchema = z.object({
   cartoon: CartoonSceneSpecSchema.optional(),
   archival: ArchivalSceneSpecSchema.optional(),
   graphics: GraphicsSceneSpecSchema.optional(),
+  cinematic: CinematicSceneSpecSchema.optional(),
   camera: CameraSpecSchema.optional(),
   animation: z
     .object({
@@ -582,6 +607,7 @@ export const EpisodeSceneSchema = z.object({
   dataBriefing: DataBriefingSpecSchema.optional(),
   assets: z.array(z.string()).min(1),
   overlays: OverlaySpecSchema,
+  canvasLayers: z.array(CanvasLayerSchema).optional(),
   audio: AudioSpecSchema.optional(),
   sources: z.array(z.string()).min(1),
   transitionOut: TransitionSpecSchema.optional(),
@@ -599,6 +625,7 @@ export const EpisodeManifestSchema = z.object({
   scenes: z.array(EpisodeSceneSchema).min(1),
 });
 
+export type CanvasLayer = z.infer<typeof CanvasLayerSchema>;
 export type CameraKeyframeSpec = z.infer<typeof CameraKeyframeSpecSchema>;
 export type EarthSceneSpec = z.infer<typeof EarthSceneSpecSchema>;
 export type EpisodeScene = z.infer<typeof EpisodeSceneSchema>;

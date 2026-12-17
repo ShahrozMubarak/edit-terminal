@@ -1,8 +1,8 @@
 {
-  "name": "geostudio",
+  "name": "edit-terminal",
   "version": "0.1.0",
   "private": true,
-  "description": "GeoStudio — AI-assisted code-based geopolitical and historical documentary video production environment",
+  "description": "Edit Terminal — AI-assisted code-based documentary, motion graphics, and visual storytelling engine",
   "scripts": {
     "studio": "remotion studio",
     "render:demo": "node scripts/render-video.mjs GeoStudioDemo out/geostudio-demo-1080p.mp4 --crf=18 --concurrency=2",

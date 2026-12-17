@@ -1,0 +1,69 @@
+{
+  "totalDurationSeconds": 20,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0,
+      "endSeconds": 5
+    },
+    {
+      "startSeconds": 4.483,
+      "endSeconds": 10
+    },
+    {
+      "startSeconds": 9.482999999999999,
+      "endSeconds": 14.999999999999998
+    },
+    {
+      "startSeconds": 14.482999999999999,
+      "endSeconds": 19.999999999999996
+    }
+  ],
+  "items": [
+    {
+      "id": "vo-bench-01-hook",
+      "kind": "narration",
+      "path": "audio/projects/edit-terminal-benchmark/bench-01-hook.m4a",
+      "startSeconds": 0.133,
+      "durationSeconds": 4.717,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-bench-02-corridor",
+      "kind": "narration",
+      "path": "audio/projects/edit-terminal-benchmark/bench-02-corridor.m4a",
+      "startSeconds": 4.633,
+      "durationSeconds": 5.217,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-bench-03-scale-ivory",
+      "kind": "narration",
+      "path": "audio/projects/edit-terminal-benchmark/bench-03-scale-ivory.m4a",
+      "startSeconds": 9.633,
+      "durationSeconds": 5.217,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-bench-04-closing",
+      "kind": "narration",
+      "path": "audio/projects/edit-terminal-benchmark/bench-04-closing.m4a",
+      "startSeconds": 14.633,
+      "durationSeconds": 5.217,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    }
+  ]
+}

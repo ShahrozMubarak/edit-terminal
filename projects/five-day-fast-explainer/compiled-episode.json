@@ -1,7 +1,7 @@
 {
   "projectId": "five-day-fast-explainer",
   "revision": 1,
-  "compiledAt": "2026-12-17T00:09:31.327Z",
+  "compiledAt": "2026-12-17T12:14:32.130Z",
   "manifest": {
     "episodeId": "five-day-fast-explainer",
     "title": "What Happens When You Don't Eat for 5 Days",
@@ -15,26 +15,44 @@
         "startSeconds": 0,
         "durationSeconds": 5,
         "durationInFrames": 150,
-        "narration": "What happens inside your body if you stop eating for five days?",
-        "sceneType": "graphics-scene",
-        "graphics": {
-          "mode": "title-showcase",
-          "kicker": "HUMAN PHYSIOLOGY · 120-HOUR FAST",
+        "narration": "What happens inside human metabolism during five days without food, and where do the medical risks begin?",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "hero-focus",
+          "kicker": "HUMAN PHYSIOLOGY · HOURS 0–120",
           "headline": "5 Days Without Food",
-          "subtitle": "Inside the metabolic switch from liver glucose to ketone fuel.",
-          "keywords": [
-            "metabolic",
+          "subtitle": "How the human body switches from liver glucose to ketone fuel—and why prolonged fasting carries clinical risks.",
+          "highlightWords": [
             "glucose",
-            "ketone"
+            "ketone",
+            "clinical",
+            "risks"
           ],
-          "chapterNumber": "HOURS 0 — 120",
-          "chapterSubtitle": "Fuel shift mapped by Cahill (2006) & de Cabo and Mattson (NEJM, 2019)",
-          "lowerThird": {
-            "roleTag": "PHYSIOLOGY EXPLAINER",
-            "name": "Five-Day Water Fast",
-            "affiliation": "Liver Glycogen -> Fat & Ketone Fuel",
-            "accent": "gold"
-          }
+          "callout": {
+            "label": "PHYSIOLOGICAL SCOPE",
+            "detail": "Educational overview · Not medical advice"
+          },
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "fasting-clock-body",
+            "heroScale": 1,
+            "accentTone": "gold"
+          },
+          "camera": {
+            "startZoom": 1,
+            "endZoom": 1.07,
+            "panX": -18,
+            "panY": -8,
+            "tiltDeg": 0
+          },
+          "lighting": {
+            "spotlightX": 68,
+            "spotlightY": 44,
+            "intensity": 0.85,
+            "vignette": 0.62,
+            "grainOpacity": 0.04
+          },
+          "sourceLabel": "Cahill (Annu. Rev. Nutr., 2006) · de Cabo & Mattson (NEJM, 2019)"
         },
         "animation": {
           "parallaxFactor": 0.16,
@@ -68,155 +86,69 @@
         "startSeconds": 4.5,
         "durationSeconds": 6.5,
         "durationInFrames": 195,
-        "narration": "In the first day and a half, insulin falls and your liver empties its stored glycogen.",
-        "sceneType": "cartoon-scene",
-        "cartoon": {
-          "environment": "meeting-room",
-          "timeOfDay": "day",
-          "layerAssetOverrides": {
-            "fullBackdrop": "packs/fasting-physiology-v1/bg-metabolic-lab.svg"
+        "narration": "In the first 24 to 36 hours, insulin falls and your liver empties its stored glycogen reserves.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "split-reveal",
+          "kicker": "DAY 1 · HOURS 0 TO 36",
+          "headline": "Glycogen Runs Dry",
+          "subtitle": "As insulin drops, hepatic glycogenolysis sustains blood glucose until liver reserves empty around 24 to 36 hours.",
+          "highlightWords": [
+            "insulin",
+            "glycogen",
+            "24",
+            "36"
+          ],
+          "callout": {
+            "value": "24–36h",
+            "label": "Liver glycogen depletion window",
+            "detail": "Cahill (2006)"
           },
-          "actors": [
-            {
-              "id": "fasting-subject",
-              "manifestId": "citizen-worker",
-              "x": 660,
-              "y": 840,
-              "scale": 1.18,
-              "facing": "right",
-              "animationClips": [
-                {
-                  "id": "idle",
-                  "startFrame": 0,
-                  "durationFrames": 58
-                },
-                {
-                  "id": "shrug",
-                  "startFrame": 58,
-                  "durationFrames": 64
-                },
-                {
-                  "id": "surprised",
-                  "startFrame": 122,
-                  "durationFrames": 88
-                }
-              ],
-              "expressionKeyframes": [
-                {
-                  "frame": 0,
-                  "expression": "neutral"
-                },
-                {
-                  "frame": 60,
-                  "expression": "confused"
-                },
-                {
-                  "frame": 125,
-                  "expression": "worried",
-                  "exaggeration": 1.2
-                }
-              ]
-            },
-            {
-              "id": "fasting-narrator",
-              "manifestId": "historian-narrator",
-              "x": 1240,
-              "y": 840,
-              "scale": 1.18,
-              "facing": "left",
-              "animation": "talk",
-              "expression": "determined",
-              "accessory": "none",
-              "heldObject": "pointer",
-              "partAssetOverrides": {
-                "head": {
-                  "kind": "svg-file",
-                  "src": "packs/editorial-narrator-v1/narrator-head.svg",
-                  "width": 118,
-                  "height": 118,
-                  "offsetX": 0,
-                  "offsetY": 0,
-                  "pivot": {
-                    "x": 59,
-                    "y": 104
-                  }
-                },
-                "hair": {
-                  "kind": "svg-file",
-                  "src": "packs/editorial-narrator-v1/narrator-hair.svg",
-                  "width": 122,
-                  "height": 92,
-                  "offsetX": 0,
-                  "offsetY": -8,
-                  "pivot": {
-                    "x": 61,
-                    "y": 50
-                  }
-                },
-                "clothing": {
-                  "kind": "svg-file",
-                  "src": "packs/editorial-narrator-v1/narrator-coat.svg",
-                  "width": 112,
-                  "height": 124,
-                  "offsetX": 0,
-                  "offsetY": 0,
-                  "pivot": {
-                    "x": 56,
-                    "y": 60
-                  }
-                }
-              }
-            }
-          ],
-          "dialogue": [
-            {
-              "id": "line-glycogen",
-              "speakerId": "fasting-narrator",
-              "text": "Liver glycogen empties around 24 to 36 hours.",
-              "startFrame": 16,
-              "durationFrames": 135,
-              "expression": "determined",
-              "bubbleDirection": "right"
-            }
-          ],
-          "effects": [
-            {
-              "id": "fx-sweat",
-              "kind": "sweat-drop",
-              "x": 728,
-              "y": 470,
-              "startFrame": 115,
-              "durationFrames": 70
-            }
-          ]
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "liver-glycogen-depletion",
+            "heroScale": 1,
+            "accentTone": "conflict"
+          },
+          "camera": {
+            "startZoom": 1,
+            "endZoom": 1.08,
+            "panX": -24,
+            "panY": 0,
+            "tiltDeg": 0
+          },
+          "lighting": {
+            "spotlightX": 66,
+            "spotlightY": 46,
+            "intensity": 0.82,
+            "vignette": 0.68,
+            "grainOpacity": 0.04
+          },
+          "sourceLabel": "Cahill (Annu. Rev. Nutr., 2006)"
         },
         "animation": {
           "parallaxFactor": 0.16,
           "subtitleStartFrame": 8
         },
         "assets": [
-          "fasting-bg-metabolic-lab-svg",
-          "editorial-narrator-head-svg",
-          "editorial-narrator-hair-svg",
-          "editorial-narrator-coat-svg"
+          "geostudio-theme-tokens"
         ],
         "overlays": {
-          "kicker": "DAY 1 · HOURS 0 TO 36",
           "title": "Glycogen Runs Dry",
-          "accent": "gold",
+          "accent": "conflict",
           "citation": "Cahill (Annu. Rev. Nutr., 2006)",
           "showSubtitles": true
         },
         "audio": {
           "narrationPath": "audio/projects/five-day-fast-explainer/fast-02-day1-2.m4a",
-          "narrationDelayFrames": 6,
+          "narrationDelayFrames": 4,
           "sfxDelayFrames": 0
         },
         "sources": [
           "George F. Cahill Jr., \"Fuel Metabolism in Starvation\", Annual Review of Nutrition 26 (2006) (2006)"
         ],
         "transitionOut": {
-          "type": "slateWipe",
+          "type": "fade",
           "durationInFrames": 15
         }
       },
@@ -225,66 +157,45 @@
         "startSeconds": 10.5,
         "durationSeconds": 7.5,
         "durationInFrames": 225,
-        "narration": "By days two and three, fat converts into ketones, supplying up to seventy percent of brain energy.",
-        "sceneType": "graphics-scene",
-        "graphics": {
-          "mode": "data-comparison",
-          "kicker": "DAYS 2 TO 3 · THE METABOLIC SWITCH",
-          "headline": "From Blood Glucose to Ketone Fuel",
-          "keywords": [],
-          "stat": {
-            "label": "NUTRITIONAL KETOSIS",
-            "value": 0.5,
-            "unit": "mmol/L+",
-            "decimals": 1,
-            "source": "de Cabo & Mattson (NEJM, 2019)",
-            "isDemoData": false
+        "narration": "By days two and three, fat breakdown produces ketone bodies that supply up to seventy percent of brain energy.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "split-reveal",
+          "kicker": "DAYS 2 TO 3 · METABOLIC SWITCH",
+          "headline": "Ketones Fuel the Brain",
+          "subtitle": "Adipose lipolysis feeds hepatic ketogenesis above 0.5 mmol/L, supplying up to 70% of brain energy during prolonged fasting.",
+          "highlightWords": [
+            "ketogenesis",
+            "0.5",
+            "70%",
+            "brain"
+          ],
+          "callout": {
+            "value": "≤70%",
+            "label": "Brain energy from ketone bodies",
+            "detail": "Cahill (2006)"
           },
-          "bars": {
-            "title": "Typical Onset Hours",
-            "unit": "hrs",
-            "source": "de Cabo & Mattson (NEJM, 2019)",
-            "isDemoData": false,
-            "items": [
-              {
-                "label": "Insulin drops & fat release rises",
-                "value": 12
-              },
-              {
-                "label": "Liver glycogen depleted",
-                "value": 24,
-                "highlight": true
-              },
-              {
-                "label": "Ketones exceed 0.5 mmol/L",
-                "value": 48,
-                "highlight": true
-              },
-              {
-                "label": "Deep ketosis & protein sparing",
-                "value": 72,
-                "highlight": true
-              }
-            ]
+          "visual": {
+            "kind": "threejs-scene",
+            "threeSceneId": "ketone-brain-3d",
+            "heroScale": 1,
+            "accentTone": "gold"
           },
-          "areaComparison": {
-            "title": "Prolonged Fast Brain Fuel (r ∝ √v)",
-            "unit": "%",
-            "source": "Cahill (Annu. Rev. Nutr., 2006)",
-            "isDemoData": false,
-            "items": [
-              {
-                "label": "Ketone Bodies (up to)",
-                "value": 70,
-                "accent": "gold"
-              },
-              {
-                "label": "Glucose (gluconeogenesis)",
-                "value": 30,
-                "accent": "neutral"
-              }
-            ]
-          }
+          "camera": {
+            "startZoom": 1,
+            "endZoom": 1.06,
+            "panX": -14,
+            "panY": 0,
+            "tiltDeg": 0
+          },
+          "lighting": {
+            "spotlightX": 68,
+            "spotlightY": 44,
+            "intensity": 0.88,
+            "vignette": 0.64,
+            "grainOpacity": 0.04
+          },
+          "sourceLabel": "Cahill (2006) · de Cabo & Mattson (NEJM, 2019)"
         },
         "animation": {
           "parallaxFactor": 0.16,
@@ -294,14 +205,14 @@
           "geostudio-theme-tokens"
         ],
         "overlays": {
-          "title": "From Blood Glucose to Ketone Fuel",
+          "title": "Ketones Fuel the Brain",
           "accent": "gold",
           "citation": "Cahill (2006) · de Cabo & Mattson (NEJM, 2019)",
           "showSubtitles": true
         },
         "audio": {
           "narrationPath": "audio/projects/five-day-fast-explainer/fast-03-day2-3-ketosis.m4a",
-          "narrationDelayFrames": 6,
+          "narrationDelayFrames": 4,
           "sfxDelayFrames": 0
         },
         "sources": [
@@ -309,7 +220,7 @@
           "Rafael de Cabo & Mark P. Mattson, \"Effects of Intermittent Fasting on Health, Aging, and Disease\", New England Journal of Medicine 381 (2019) (2019)"
         ],
         "transitionOut": {
-          "type": "paperReveal",
+          "type": "fade",
           "durationInFrames": 15
         }
       },
@@ -318,42 +229,59 @@
         "startSeconds": 17.5,
         "durationSeconds": 7.5,
         "durationInFrames": 225,
-        "narration": "By days four and five, deep ketosis spares muscle and raises cellular cleanup, while electrolytes stay critical.",
-        "sceneType": "graphics-scene",
-        "graphics": {
-          "mode": "timeline-editorial",
-          "kicker": "DAYS 1 TO 5 · 120-HOUR PROGRESSION",
-          "headline": "How Your Body Adapts Over Five Days",
-          "keywords": [],
-          "timeline": {
-            "title": "5-Day Fasting Physiology",
-            "source": "Cahill (2006); de Cabo & Mattson (NEJM, 2019)",
-            "isDemoData": false,
-            "events": [
-              {
-                "year": "Day 1",
-                "label": "Glycogen Depletion",
-                "detail": "Insulin falls; liver glycogen sustains glucose (12–36h)."
-              },
-              {
-                "year": "Day 2",
-                "label": "Lipolysis & Ketones",
-                "detail": "Fat breaks into fatty acids; blood ketones pass 0.5 mmol/L."
-              },
-              {
-                "year": "Day 3",
-                "label": "Protein Sparing",
-                "detail": "Brain shifts to ketones, slowing muscle breakdown; autophagy rises.",
-                "highlight": true
-              },
-              {
-                "year": "Days 4–5",
-                "label": "Deep Ketosis (3–6 mmol/L)",
-                "detail": "Steady fat-adapted state; hydration, electrolytes & refeeding stay vital.",
-                "highlight": true
-              }
-            ]
-          }
+        "narration": "Across days four and five, deep ketosis spares muscle protein, but dehydration and electrolyte loss escalate.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "process-sequence",
+          "kicker": "DAYS 1 TO 5 · CONTINUOUS ADAPTATION",
+          "headline": "Deep Ketosis & Rising Strain",
+          "stages": [
+            {
+              "step": "DAY 1",
+              "title": "Glycogen Depletion",
+              "detail": "Insulin falls; liver glycogen exhausts by 24–36h.",
+              "accent": "gold"
+            },
+            {
+              "step": "DAY 2",
+              "title": "Lipolysis & Ketones",
+              "detail": "Fatty acids mobilize; blood ketones cross 0.5 mmol/L.",
+              "accent": "gold"
+            },
+            {
+              "step": "DAY 3",
+              "title": "Protein Sparing",
+              "detail": "Brain shifts to ketones; muscle catabolism slows.",
+              "accent": "neutral"
+            },
+            {
+              "step": "DAYS 4–5",
+              "title": "Electrolyte Strain",
+              "detail": "Ketones reach 3–6 mmol/L; fluid & sodium loss rise.",
+              "accent": "conflict"
+            }
+          ],
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "fuel-shift-wave",
+            "heroScale": 1,
+            "accentTone": "gold"
+          },
+          "camera": {
+            "startZoom": 1,
+            "endZoom": 1.04,
+            "panX": 0,
+            "panY": -8,
+            "tiltDeg": 0
+          },
+          "lighting": {
+            "spotlightX": 50,
+            "spotlightY": 48,
+            "intensity": 0.78,
+            "vignette": 0.65,
+            "grainOpacity": 0.04
+          },
+          "sourceLabel": "Cahill (2006) · de Cabo & Mattson (NEJM, 2019)"
         },
         "animation": {
           "parallaxFactor": 0.16,
@@ -363,20 +291,19 @@
           "geostudio-theme-tokens"
         ],
         "overlays": {
-          "title": "How Your Body Adapts Over Five Days",
+          "title": "Deep Ketosis & Rising Strain",
           "accent": "gold",
-          "citation": "Cahill (2006); de Cabo & Mattson (NEJM, 2019)",
+          "citation": "Cahill (2006) · de Cabo & Mattson (NEJM, 2019)",
           "showSubtitles": true
         },
         "audio": {
           "narrationPath": "audio/projects/five-day-fast-explainer/fast-04-day4-5-timeline.m4a",
-          "narrationDelayFrames": 6,
+          "narrationDelayFrames": 4,
           "sfxDelayFrames": 0
         },
         "sources": [
           "George F. Cahill Jr., \"Fuel Metabolism in Starvation\", Annual Review of Nutrition 26 (2006) (2006)",
-          "Rafael de Cabo & Mark P. Mattson, \"Effects of Intermittent Fasting on Health, Aging, and Disease\", New England Journal of Medicine 381 (2019) (2019)",
-          "Clinical fasting safety & refeeding consensus guidelines (2024)"
+          "Rafael de Cabo & Mark P. Mattson, \"Effects of Intermittent Fasting on Health, Aging, and Disease\", New England Journal of Medicine 381 (2019) (2019)"
         ],
         "transitionOut": {
           "type": "fade",
@@ -388,21 +315,60 @@
         "startSeconds": 24.5,
         "durationSeconds": 5.5,
         "durationInFrames": 165,
-        "narration": "Five days without food reshapes human metabolism.",
-        "sceneType": "graphics-scene",
-        "graphics": {
-          "mode": "closing-slate",
-          "headline": "5 Days Without Food",
-          "keywords": [],
-          "closingCredits": {
-            "heading": "Summary & Medical Sources",
-            "lines": [
-              "Fuel shift: Liver glycogen (Day 1) -> Fat lipolysis & ketones (Days 2–5)",
-              "Safety note: Prolonged fasting carries electrolyte and refeeding risks.",
-              "Sources: Cahill (Annu. Rev. Nutr., 2006) · de Cabo & Mattson (NEJM, 2019)"
-            ],
-            "nextChapterHint": "EDUCATIONAL EXPLAINER · NOT MEDICAL ADVICE"
-          }
+        "narration": "Prolonged fasting risks hypoglycemia, arrhythmia, and refeeding syndrome, and requires medical supervision.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "warning-spotlight",
+          "kicker": "CLINICAL SAFETY · NOT RECOMMENDED UNSUPERVISED",
+          "headline": "Prolonged Fasting Risks",
+          "subtitle": "Multi-day fasting is not benign and is contraindicated in pregnancy, diabetes on medication, or eating disorders.",
+          "highlightWords": [
+            "contraindicated",
+            "electrolyte",
+            "refeeding"
+          ],
+          "stages": [
+            {
+              "step": "RISK 01",
+              "title": "Electrolyte Depletion & Arrhythmia",
+              "detail": "Sodium, potassium, and magnesium loss can trigger dizziness or cardiac rhythm disturbance.",
+              "accent": "conflict"
+            },
+            {
+              "step": "RISK 02",
+              "title": "Hypoglycemia & Orthostatic Drop",
+              "detail": "Dangerous blood sugar drops and fainting, especially with glucose-lowering drugs.",
+              "accent": "conflict"
+            },
+            {
+              "step": "RISK 03",
+              "title": "Refeeding Syndrome",
+              "detail": "Rapidly restarting carbohydrates can cause severe phosphate and fluid shifts.",
+              "accent": "gold"
+            }
+          ],
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "fasting-risks-clinical",
+            "heroScale": 1,
+            "accentTone": "conflict"
+          },
+          "camera": {
+            "startZoom": 1,
+            "endZoom": 1.06,
+            "panX": 14,
+            "panY": 0,
+            "tiltDeg": 0
+          },
+          "lighting": {
+            "spotlightX": 30,
+            "spotlightY": 48,
+            "intensity": 0.85,
+            "vignette": 0.72,
+            "grainOpacity": 0.045
+          },
+          "medicalDisclaimer": "EDUCATIONAL EXPLAINER · MEDICAL SUPERVISION REQUIRED FOR PROLONGED FASTS",
+          "sourceLabel": "Clinical fasting & refeeding guidelines · Cahill (2006) · NEJM (2019)"
         },
         "animation": {
           "parallaxFactor": 0.16,
@@ -412,9 +378,9 @@
           "geostudio-theme-tokens"
         ],
         "overlays": {
-          "title": "5 Days Without Food",
-          "accent": "gold",
-          "citation": "GeoStudio Physiology Explainer",
+          "title": "Prolonged Fasting Risks",
+          "accent": "conflict",
+          "citation": "Cahill (2006) · de Cabo & Mattson (NEJM, 2019) · Clinical Safety Guidelines",
           "showSubtitles": true
         },
         "audio": {
@@ -428,7 +394,7 @@
           "Clinical fasting safety & refeeding consensus guidelines (2024)"
         ],
         "transitionOut": {
-          "type": "cut",
+          "type": "fade",
           "durationInFrames": 0
         }
       }
@@ -444,11 +410,11 @@
     735
   ],
   "sceneHashes": {
-    "fast-01-hook": "11c58337",
-    "fast-02-day1-2": "3cfb1ef4",
-    "fast-03-day2-3-ketosis": "5e395c3a",
-    "fast-04-day4-5-timeline": "9e033835",
-    "fast-05-closing": "7abc9c93"
+    "fast-01-hook": "d6c4443e",
+    "fast-02-day1-2": "e7943b76",
+    "fast-03-day2-3-ketosis": "7ef8a8f7",
+    "fast-04-day4-5-timeline": "ad428491",
+    "fast-05-closing": "d67d3ebe"
   },
   "audioPlan": {
     "totalDurationSeconds": 30,
@@ -460,16 +426,16 @@
         "endSeconds": 5
       },
       {
-        "startSeconds": 4.55,
-        "endSeconds": 11.000000000000002
+        "startSeconds": 4.483,
+        "endSeconds": 11
       },
       {
-        "startSeconds": 10.549999999999999,
-        "endSeconds": 18
+        "startSeconds": 10.482999999999999,
+        "endSeconds": 17.999999999999996
       },
       {
-        "startSeconds": 17.55,
-        "endSeconds": 25
+        "startSeconds": 17.483,
+        "endSeconds": 24.999999999999996
       },
       {
         "startSeconds": 24.483,
@@ -492,8 +458,8 @@
         "id": "vo-fast-02-day1-2",
         "kind": "narration",
         "path": "audio/projects/five-day-fast-explainer/fast-02-day1-2.m4a",
-        "startSeconds": 4.7,
-        "durationSeconds": 6.15,
+        "startSeconds": 4.633,
+        "durationSeconds": 6.217,
         "sourceOffsetSeconds": 0,
         "gain": 1,
         "fadeInSeconds": 0.02,
@@ -503,8 +469,8 @@
         "id": "vo-fast-03-day2-3-ketosis",
         "kind": "narration",
         "path": "audio/projects/five-day-fast-explainer/fast-03-day2-3-ketosis.m4a",
-        "startSeconds": 10.7,
-        "durationSeconds": 7.15,
+        "startSeconds": 10.633,
+        "durationSeconds": 7.217,
         "sourceOffsetSeconds": 0,
         "gain": 1,
         "fadeInSeconds": 0.02,
@@ -514,8 +480,8 @@
         "id": "vo-fast-04-day4-5-timeline",
         "kind": "narration",
         "path": "audio/projects/five-day-fast-explainer/fast-04-day4-5-timeline.m4a",
-        "startSeconds": 17.7,
-        "durationSeconds": 7.15,
+        "startSeconds": 17.633,
+        "durationSeconds": 7.217,
         "sourceOffsetSeconds": 0,
         "gain": 1,
         "fadeInSeconds": 0.02,
@@ -539,344 +505,379 @@
       "id": "cap-fast-01-hook",
       "startSeconds": 0.133,
       "endSeconds": 4.75,
-      "text": "What happens inside your body if you stop eating for five days?",
+      "text": "What happens inside human metabolism during five days without food, and where do the medical risks begin?",
       "timingSource": "estimated",
       "words": [
         {
           "word": "What",
           "startSeconds": 0.133,
-          "endSeconds": 0.495
+          "endSeconds": 0.345
         },
         {
           "word": "happens",
-          "startSeconds": 0.495,
-          "endSeconds": 1.129
+          "startSeconds": 0.345,
+          "endSeconds": 0.717
         },
         {
           "word": "inside",
-          "startSeconds": 1.129,
-          "endSeconds": 1.672
+          "startSeconds": 0.717,
+          "endSeconds": 1.035
         },
         {
-          "word": "your",
-          "startSeconds": 1.672,
-          "endSeconds": 2.034
+          "word": "human",
+          "startSeconds": 1.035,
+          "endSeconds": 1.301
         },
         {
-          "word": "body",
-          "startSeconds": 2.034,
-          "endSeconds": 2.396
+          "word": "metabolism",
+          "startSeconds": 1.301,
+          "endSeconds": 1.831
         },
         {
-          "word": "if",
-          "startSeconds": 2.396,
-          "endSeconds": 2.577
-        },
-        {
-          "word": "you",
-          "startSeconds": 2.577,
-          "endSeconds": 2.849
-        },
-        {
-          "word": "stop",
-          "startSeconds": 2.849,
-          "endSeconds": 3.211
-        },
-        {
-          "word": "eating",
-          "startSeconds": 3.211,
-          "endSeconds": 3.754
-        },
-        {
-          "word": "for",
-          "startSeconds": 3.754,
-          "endSeconds": 4.026
+          "word": "during",
+          "startSeconds": 1.831,
+          "endSeconds": 2.15
         },
         {
           "word": "five",
-          "startSeconds": 4.026,
-          "endSeconds": 4.388
+          "startSeconds": 2.15,
+          "endSeconds": 2.362
         },
         {
-          "word": "days?",
-          "startSeconds": 4.388,
+          "word": "days",
+          "startSeconds": 2.362,
+          "endSeconds": 2.574
+        },
+        {
+          "word": "without",
+          "startSeconds": 2.574,
+          "endSeconds": 2.946
+        },
+        {
+          "word": "food,",
+          "startSeconds": 2.946,
+          "endSeconds": 3.158
+        },
+        {
+          "word": "and",
+          "startSeconds": 3.158,
+          "endSeconds": 3.317
+        },
+        {
+          "word": "where",
+          "startSeconds": 3.317,
+          "endSeconds": 3.582
+        },
+        {
+          "word": "do",
+          "startSeconds": 3.582,
+          "endSeconds": 3.689
+        },
+        {
+          "word": "the",
+          "startSeconds": 3.689,
+          "endSeconds": 3.848
+        },
+        {
+          "word": "medical",
+          "startSeconds": 3.848,
+          "endSeconds": 4.219
+        },
+        {
+          "word": "risks",
+          "startSeconds": 4.219,
+          "endSeconds": 4.485
+        },
+        {
+          "word": "begin?",
+          "startSeconds": 4.485,
           "endSeconds": 4.75
         }
       ]
     },
     {
       "id": "cap-fast-02-day1-2",
-      "startSeconds": 4.7,
+      "startSeconds": 4.633,
       "endSeconds": 10.75,
-      "text": "In the first day and a half, insulin falls and your liver empties its stored glycogen.",
+      "text": "In the first 24 to 36 hours, insulin falls and your liver empties its stored glycogen reserves.",
       "timingSource": "estimated",
       "words": [
         {
           "word": "In",
-          "startSeconds": 4.7,
-          "endSeconds": 4.873
+          "startSeconds": 4.633,
+          "endSeconds": 4.792
         },
         {
           "word": "the",
-          "startSeconds": 4.873,
-          "endSeconds": 5.132
+          "startSeconds": 4.792,
+          "endSeconds": 5.03
         },
         {
           "word": "first",
-          "startSeconds": 5.132,
-          "endSeconds": 5.564
+          "startSeconds": 5.03,
+          "endSeconds": 5.427
         },
         {
-          "word": "day",
-          "startSeconds": 5.564,
-          "endSeconds": 5.824
+          "word": "24",
+          "startSeconds": 5.427,
+          "endSeconds": 5.586
         },
         {
-          "word": "and",
-          "startSeconds": 5.824,
-          "endSeconds": 6.083
+          "word": "to",
+          "startSeconds": 5.586,
+          "endSeconds": 5.745
         },
         {
-          "word": "a",
-          "startSeconds": 6.083,
-          "endSeconds": 6.256
+          "word": "36",
+          "startSeconds": 5.745,
+          "endSeconds": 5.904
         },
         {
-          "word": "half,",
-          "startSeconds": 6.256,
-          "endSeconds": 6.601
+          "word": "hours,",
+          "startSeconds": 5.904,
+          "endSeconds": 6.301
         },
         {
           "word": "insulin",
-          "startSeconds": 6.601,
-          "endSeconds": 7.206
+          "startSeconds": 6.301,
+          "endSeconds": 6.857
         },
         {
           "word": "falls",
-          "startSeconds": 7.206,
-          "endSeconds": 7.639
+          "startSeconds": 6.857,
+          "endSeconds": 7.255
         },
         {
           "word": "and",
-          "startSeconds": 7.639,
-          "endSeconds": 7.898
+          "startSeconds": 7.255,
+          "endSeconds": 7.493
         },
         {
           "word": "your",
-          "startSeconds": 7.898,
-          "endSeconds": 8.244
+          "startSeconds": 7.493,
+          "endSeconds": 7.811
         },
         {
           "word": "liver",
-          "startSeconds": 8.244,
-          "endSeconds": 8.676
+          "startSeconds": 7.811,
+          "endSeconds": 8.208
         },
         {
           "word": "empties",
-          "startSeconds": 8.676,
-          "endSeconds": 9.281
+          "startSeconds": 8.208,
+          "endSeconds": 8.764
         },
         {
           "word": "its",
-          "startSeconds": 9.281,
-          "endSeconds": 9.54
+          "startSeconds": 8.764,
+          "endSeconds": 9.002
         },
         {
           "word": "stored",
-          "startSeconds": 9.54,
-          "endSeconds": 10.059
+          "startSeconds": 9.002,
+          "endSeconds": 9.479
         },
         {
-          "word": "glycogen.",
-          "startSeconds": 10.059,
+          "word": "glycogen",
+          "startSeconds": 9.479,
+          "endSeconds": 10.114
+        },
+        {
+          "word": "reserves.",
+          "startSeconds": 10.114,
           "endSeconds": 10.75
         }
       ]
     },
     {
       "id": "cap-fast-03-day2-3-ketosis",
-      "startSeconds": 10.7,
+      "startSeconds": 10.633,
       "endSeconds": 17.75,
-      "text": "By days two and three, fat converts into ketones, supplying up to seventy percent of brain energy.",
+      "text": "By days two and three, fat breakdown produces ketone bodies that supply up to seventy percent of brain energy.",
       "timingSource": "estimated",
       "words": [
         {
           "word": "By",
-          "startSeconds": 10.7,
-          "endSeconds": 10.878
+          "startSeconds": 10.633,
+          "endSeconds": 10.791
         },
         {
           "word": "days",
-          "startSeconds": 10.878,
-          "endSeconds": 11.235
+          "startSeconds": 10.791,
+          "endSeconds": 11.107
         },
         {
           "word": "two",
-          "startSeconds": 11.235,
-          "endSeconds": 11.503
+          "startSeconds": 11.107,
+          "endSeconds": 11.345
         },
         {
           "word": "and",
-          "startSeconds": 11.503,
-          "endSeconds": 11.771
+          "startSeconds": 11.345,
+          "endSeconds": 11.582
         },
         {
           "word": "three,",
-          "startSeconds": 11.771,
-          "endSeconds": 12.217
+          "startSeconds": 11.582,
+          "endSeconds": 11.977
         },
         {
           "word": "fat",
-          "startSeconds": 12.217,
-          "endSeconds": 12.485
+          "startSeconds": 11.977,
+          "endSeconds": 12.215
         },
         {
-          "word": "converts",
-          "startSeconds": 12.485,
-          "endSeconds": 13.199
+          "word": "breakdown",
+          "startSeconds": 12.215,
+          "endSeconds": 12.926
         },
         {
-          "word": "into",
-          "startSeconds": 13.199,
-          "endSeconds": 13.556
+          "word": "produces",
+          "startSeconds": 12.926,
+          "endSeconds": 13.559
         },
         {
-          "word": "ketones,",
-          "startSeconds": 13.556,
-          "endSeconds": 14.18
+          "word": "ketone",
+          "startSeconds": 13.559,
+          "endSeconds": 14.033
         },
         {
-          "word": "supplying",
-          "startSeconds": 14.18,
-          "endSeconds": 14.984
+          "word": "bodies",
+          "startSeconds": 14.033,
+          "endSeconds": 14.508
+        },
+        {
+          "word": "that",
+          "startSeconds": 14.508,
+          "endSeconds": 14.824
+        },
+        {
+          "word": "supply",
+          "startSeconds": 14.824,
+          "endSeconds": 15.299
         },
         {
           "word": "up",
-          "startSeconds": 14.984,
-          "endSeconds": 15.162
+          "startSeconds": 15.299,
+          "endSeconds": 15.457
         },
         {
           "word": "to",
-          "startSeconds": 15.162,
-          "endSeconds": 15.341
+          "startSeconds": 15.457,
+          "endSeconds": 15.615
         },
         {
           "word": "seventy",
-          "startSeconds": 15.341,
-          "endSeconds": 15.965
+          "startSeconds": 15.615,
+          "endSeconds": 16.168
         },
         {
           "word": "percent",
-          "startSeconds": 15.965,
-          "endSeconds": 16.59
+          "startSeconds": 16.168,
+          "endSeconds": 16.722
         },
         {
           "word": "of",
-          "startSeconds": 16.59,
-          "endSeconds": 16.768
+          "startSeconds": 16.722,
+          "endSeconds": 16.88
         },
         {
           "word": "brain",
-          "startSeconds": 16.768,
-          "endSeconds": 17.215
+          "startSeconds": 16.88,
+          "endSeconds": 17.276
         },
         {
           "word": "energy.",
-          "startSeconds": 17.215,
+          "startSeconds": 17.276,
           "endSeconds": 17.75
         }
       ]
     },
     {
       "id": "cap-fast-04-day4-5-timeline",
-      "startSeconds": 17.7,
+      "startSeconds": 17.633,
       "endSeconds": 24.75,
-      "text": "By days four and five, deep ketosis spares muscle and raises cellular cleanup, while electrolytes stay critical.",
+      "text": "Across days four and five, deep ketosis spares muscle protein, but dehydration and electrolyte loss escalate.",
       "timingSource": "estimated",
       "words": [
         {
-          "word": "By",
-          "startSeconds": 17.7,
-          "endSeconds": 17.852
+          "word": "Across",
+          "startSeconds": 17.633,
+          "endSeconds": 18.102
         },
         {
           "word": "days",
-          "startSeconds": 17.852,
-          "endSeconds": 18.155
+          "startSeconds": 18.102,
+          "endSeconds": 18.415
         },
         {
           "word": "four",
-          "startSeconds": 18.155,
-          "endSeconds": 18.458
+          "startSeconds": 18.415,
+          "endSeconds": 18.728
         },
         {
           "word": "and",
-          "startSeconds": 18.458,
-          "endSeconds": 18.685
+          "startSeconds": 18.728,
+          "endSeconds": 18.963
         },
         {
           "word": "five,",
-          "startSeconds": 18.685,
-          "endSeconds": 18.989
+          "startSeconds": 18.963,
+          "endSeconds": 19.275
         },
         {
           "word": "deep",
-          "startSeconds": 18.989,
-          "endSeconds": 19.292
+          "startSeconds": 19.275,
+          "endSeconds": 19.588
         },
         {
           "word": "ketosis",
-          "startSeconds": 19.292,
-          "endSeconds": 19.823
+          "startSeconds": 19.588,
+          "endSeconds": 20.136
         },
         {
           "word": "spares",
-          "startSeconds": 19.823,
-          "endSeconds": 20.277
+          "startSeconds": 20.136,
+          "endSeconds": 20.605
         },
         {
           "word": "muscle",
-          "startSeconds": 20.277,
-          "endSeconds": 20.732
+          "startSeconds": 20.605,
+          "endSeconds": 21.074
+        },
+        {
+          "word": "protein,",
+          "startSeconds": 21.074,
+          "endSeconds": 21.622
+        },
+        {
+          "word": "but",
+          "startSeconds": 21.622,
+          "endSeconds": 21.856
+        },
+        {
+          "word": "dehydration",
+          "startSeconds": 21.856,
+          "endSeconds": 22.717
         },
         {
           "word": "and",
-          "startSeconds": 20.732,
-          "endSeconds": 20.96
+          "startSeconds": 22.717,
+          "endSeconds": 22.951
         },
         {
-          "word": "raises",
-          "startSeconds": 20.96,
-          "endSeconds": 21.415
+          "word": "electrolyte",
+          "startSeconds": 22.951,
+          "endSeconds": 23.811
         },
         {
-          "word": "cellular",
-          "startSeconds": 21.415,
-          "endSeconds": 22.021
+          "word": "loss",
+          "startSeconds": 23.811,
+          "endSeconds": 24.124
         },
         {
-          "word": "cleanup,",
-          "startSeconds": 22.021,
-          "endSeconds": 22.552
-        },
-        {
-          "word": "while",
-          "startSeconds": 22.552,
-          "endSeconds": 22.931
-        },
-        {
-          "word": "electrolytes",
-          "startSeconds": 22.931,
-          "endSeconds": 23.84
-        },
-        {
-          "word": "stay",
-          "startSeconds": 23.84,
-          "endSeconds": 24.144
-        },
-        {
-          "word": "critical.",
-          "startSeconds": 24.144,
+          "word": "escalate.",
+          "startSeconds": 24.124,
           "endSeconds": 24.75
         }
       ]
@@ -885,42 +886,67 @@
       "id": "cap-fast-05-closing",
       "startSeconds": 24.633,
       "endSeconds": 29.75,
-      "text": "Five days without food reshapes human metabolism.",
+      "text": "Prolonged fasting risks hypoglycemia, arrhythmia, and refeeding syndrome, and requires medical supervision.",
       "timingSource": "estimated",
       "words": [
         {
-          "word": "Five",
+          "word": "Prolonged",
           "startSeconds": 24.633,
-          "endSeconds": 25.12
+          "endSeconds": 25.134
         },
         {
-          "word": "days",
-          "startSeconds": 25.12,
-          "endSeconds": 25.608
+          "word": "fasting",
+          "startSeconds": 25.134,
+          "endSeconds": 25.523
         },
         {
-          "word": "without",
-          "startSeconds": 25.608,
-          "endSeconds": 26.46
+          "word": "risks",
+          "startSeconds": 25.523,
+          "endSeconds": 25.801
         },
         {
-          "word": "food",
-          "startSeconds": 26.46,
-          "endSeconds": 26.948
+          "word": "hypoglycemia,",
+          "startSeconds": 25.801,
+          "endSeconds": 26.468
         },
         {
-          "word": "reshapes",
-          "startSeconds": 26.948,
-          "endSeconds": 27.922
+          "word": "arrhythmia,",
+          "startSeconds": 26.468,
+          "endSeconds": 27.025
         },
         {
-          "word": "human",
-          "startSeconds": 27.922,
-          "endSeconds": 28.532
+          "word": "and",
+          "startSeconds": 27.025,
+          "endSeconds": 27.191
         },
         {
-          "word": "metabolism.",
-          "startSeconds": 28.532,
+          "word": "refeeding",
+          "startSeconds": 27.191,
+          "endSeconds": 27.692
+        },
+        {
+          "word": "syndrome,",
+          "startSeconds": 27.692,
+          "endSeconds": 28.137
+        },
+        {
+          "word": "and",
+          "startSeconds": 28.137,
+          "endSeconds": 28.304
+        },
+        {
+          "word": "requires",
+          "startSeconds": 28.304,
+          "endSeconds": 28.749
+        },
+        {
+          "word": "medical",
+          "startSeconds": 28.749,
+          "endSeconds": 29.138
+        },
+        {
+          "word": "supervision.",
+          "startSeconds": 29.138,
           "endSeconds": 29.75
         }
       ]

@@ -68,8 +68,10 @@ export function computeSceneContentHash(
       cartoon: scene.cartoon,
       archival: scene.archival,
       graphics: scene.graphics,
+      cinematic: scene.cinematic,
       camera: scene.camera,
       overlays: scene.overlays,
+      canvasLayers: scene.canvasLayers,
       transitionOut: scene.transitionOut,
     })
   );
@@ -134,6 +136,23 @@ export function compileProject(params: {
     if (scene.sceneType === 'graphics-scene' && !scene.graphics) {
       unsupportedFields.push(`Scene "${scene.id}" has sceneType "graphics-scene" without a graphics spec.`);
     }
+    if (scene.sceneType === 'cinematic-scene' && !scene.cinematic) {
+      unsupportedFields.push(`Scene "${scene.id}" has sceneType "cinematic-scene" without a cinematic spec.`);
+    }
+    if (
+      scene.sceneType === 'cinematic-scene' &&
+      scene.cinematic?.visual.heroAssetPath &&
+      assetExists &&
+      !assetExists(scene.cinematic.visual.heroAssetPath)
+    ) {
+      missingAssets.push({
+        assetId: scene.cinematic.visual.heroAssetPath,
+        requestedBySceneId: scene.id,
+        reason: `Cinematic hero artwork "${scene.cinematic.visual.heroAssetPath}" not found`,
+        suggestedPath: scene.cinematic.visual.heroAssetPath,
+        status: 'missing',
+      });
+    }
     if (scene.sceneType === 'cinematic-map-v2' && !scene.geo) {
       unsupportedFields.push(`Scene "${scene.id}" has sceneType "cinematic-map-v2" without a geo spec.`);
     }
@@ -173,12 +192,14 @@ export function compileProject(params: {
       cartoon: scene.cartoon,
       archival: scene.archival,
       graphics: scene.graphics,
+      cinematic: scene.cinematic,
       camera: scene.camera,
       character: scene.character,
       dataBriefing: scene.dataBriefing,
       animation: { parallaxFactor: 0.16, subtitleStartFrame: 8 },
       assets: scene.requiredAssets.length > 0 ? scene.requiredAssets : ['geostudio-theme-tokens'],
       overlays: scene.overlays,
+      canvasLayers: scene.canvasLayers,
       audio: scene.audioClipPath
         ? {
             narrationPath: scene.audioClipPath,

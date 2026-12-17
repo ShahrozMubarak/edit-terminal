@@ -1,0 +1,363 @@
+{
+  "manifest": {
+    "episodeId": "edit-terminal-benchmark",
+    "title": "Edit Terminal Benchmark: 21 Miles That Move Markets",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "dark-documentary",
+    "scenes": [
+      {
+        "id": "bench-01-hook",
+        "startSeconds": 0,
+        "durationSeconds": 5,
+        "durationInFrames": 150,
+        "narration": "One narrow bend of water between Iran and Oman shapes the price of energy worldwide.",
+        "sceneType": "earth-globe",
+        "earth": {
+          "theme": "strategic-dark",
+          "quality": "low",
+          "renderMode": "webgl",
+          "startLatLon": [
+            24,
+            48
+          ],
+          "destinationLatLon": [
+            26.5,
+            56.3
+          ],
+          "startDistance": 4.2,
+          "destinationDistance": 2.8,
+          "highlights": [
+            {
+              "isoId": "364",
+              "color": "#C85C5C",
+              "startFrame": 10
+            },
+            {
+              "isoId": "512",
+              "color": "#E5B75B",
+              "startFrame": 16
+            }
+          ],
+          "routes": [
+            {
+              "id": "hormuz-global-lane",
+              "kind": "maritime",
+              "coordinates": [
+                [
+                  50.2,
+                  28.8
+                ],
+                [
+                  56.3,
+                  26.5
+                ],
+                [
+                  61.5,
+                  22.8
+                ],
+                [
+                  72.8,
+                  18.9
+                ]
+              ],
+              "color": "#E5B75B",
+              "startFrame": 12,
+              "drawFrames": 75
+            }
+          ],
+          "markers": [
+            {
+              "id": "hormuz-mk",
+              "label": "Strait of Hormuz",
+              "lat": 26.56,
+              "lon": 56.25,
+              "color": "#E5B75B",
+              "startFrame": 18
+            }
+          ],
+          "labels": [],
+          "showClouds": false
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "kicker": "GLOBAL ENERGY CHOKEPOINT",
+          "title": "21 Miles That Move Markets",
+          "accent": "gold",
+          "citation": "U.S. EIA World Oil Transit Chokepoints (2024)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-benchmark/bench-01-hook.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "matchZoom",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "bench-02-corridor",
+        "startSeconds": 4.5,
+        "durationSeconds": 5.5,
+        "durationInFrames": 165,
+        "narration": "At its tightest point, the Strait of Hormuz narrows to just twenty-one miles wide.",
+        "sceneType": "cinematic-map-v2",
+        "geo": {
+          "projection": "regional-equirectangular",
+          "mapStyle": "strategic-dark",
+          "region": "hormuz",
+          "highlights": [
+            {
+              "isoId": "364",
+              "color": "#C85C5C",
+              "startFrame": 10,
+              "fillOpacity": 0.42
+            },
+            {
+              "isoId": "512",
+              "color": "#E5B75B",
+              "startFrame": 16,
+              "fillOpacity": 0.36
+            },
+            {
+              "isoId": "784",
+              "color": "#34495E",
+              "startFrame": 20,
+              "fillOpacity": 0.3
+            }
+          ],
+          "routes": [
+            {
+              "id": "tanker-lane",
+              "coordinates": [
+                [
+                  51.5,
+                  27.6
+                ],
+                [
+                  54.6,
+                  26.7
+                ],
+                [
+                  56.28,
+                  26.55
+                ],
+                [
+                  58.9,
+                  25
+                ]
+              ],
+              "color": "#E5B75B",
+              "startFrame": 15,
+              "drawFrames": 80
+            }
+          ],
+          "vessels": [],
+          "infrastructure": [],
+          "locations": [],
+          "waterLabels": [],
+          "showNarrowestCallout": true,
+          "terrainIntensity": 0.65,
+          "atmosphereIntensity": 0.55,
+          "labelZoomRef": 1.3
+        },
+        "camera": {
+          "start": {
+            "lonLat": [
+              55.8,
+              26.2
+            ],
+            "zoom": 1.05
+          },
+          "destination": {
+            "lonLat": [
+              56.3,
+              26.55
+            ],
+            "zoom": 1.38
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "kicker": "MARITIME GEOGRAPHY",
+          "title": "The 21-Mile Bottleneck",
+          "accent": "conflict",
+          "citation": "U.S. EIA (2024)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-benchmark/bench-02-corridor.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "bench-03-scale-ivory",
+        "startSeconds": 9.5,
+        "durationSeconds": 5.5,
+        "durationInFrames": 165,
+        "narration": "Roughly twenty million barrels of oil pass through this single corridor every day.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "split-reveal",
+          "tone": "warm-ivory",
+          "kicker": "DAILY PETROLEUM TRANSIT",
+          "headline": "One-Fifth of Global Supply",
+          "subtitle": "Tanker convoys carry roughly 20 million barrels per day through two-mile-wide shipping lanes.",
+          "highlightWords": [
+            "20",
+            "million",
+            "two-mile-wide"
+          ],
+          "callout": {
+            "value": "20M",
+            "label": "barrels per day",
+            "detail": "U.S. EIA (2024)"
+          },
+          "visual": {
+            "kind": "external-artwork",
+            "heroAssetPath": "packs/editorial-narrator-v1/prop-tanker.svg",
+            "heroScale": 1.15,
+            "accentTone": "gold"
+          },
+          "camera": {
+            "startZoom": 1,
+            "endZoom": 1.06,
+            "panX": -18,
+            "panY": 0,
+            "tiltDeg": 0
+          },
+          "lighting": {
+            "spotlightX": 68,
+            "spotlightY": 48,
+            "intensity": 0.7,
+            "vignette": 0.25,
+            "grainOpacity": 0.03
+          },
+          "sourceLabel": "U.S. EIA World Oil Transit Chokepoints (2024)"
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "One-Fifth of Global Supply",
+          "accent": "gold",
+          "citation": "U.S. EIA (2024)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-benchmark/bench-03-scale-ivory.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "bench-04-closing",
+        "startSeconds": 14.5,
+        "durationSeconds": 5.5,
+        "durationInFrames": 165,
+        "narration": "One-fifth of global petroleum supply—governed by geography.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "hero-focus",
+          "tone": "dark-slate",
+          "kicker": "EDIT TERMINAL BENCHMARK",
+          "headline": "Geography Is Leverage",
+          "subtitle": "Where narrow coastlines meet global demand, a single strait sets the stakes.",
+          "highlightWords": [
+            "narrow",
+            "global",
+            "single"
+          ],
+          "callout": {
+            "value": "20%",
+            "label": "GLOBAL PETROLEUM CONSUMPTION",
+            "detail": "Transits the Strait of Hormuz"
+          },
+          "visual": {
+            "kind": "external-artwork",
+            "heroAssetPath": "packs/editorial-narrator-v1/prop-port-building.svg",
+            "heroScale": 1.15,
+            "accentTone": "gold"
+          },
+          "camera": {
+            "startZoom": 1,
+            "endZoom": 1.06,
+            "panX": -14,
+            "panY": -6,
+            "tiltDeg": 0
+          },
+          "lighting": {
+            "spotlightX": 70,
+            "spotlightY": 46,
+            "intensity": 0.85,
+            "vignette": 0.65,
+            "grainOpacity": 0.04
+          },
+          "sourceLabel": "U.S. EIA (2024) · Edit Terminal"
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Geography Is Leverage",
+          "accent": "gold",
+          "citation": "U.S. EIA (2024)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-benchmark/bench-04-closing.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,9 +1,11 @@
 import { z } from 'zod';
 import { ArchivalSceneSpecSchema } from '../archival/archivalSchema';
+import { CinematicSceneSpecSchema } from '../cinematic/cinematicSchema';
 import { CaptionCueSchema } from '../graphics/captions';
 import { GraphicsSceneSpecSchema } from '../graphics/graphicsSchema';
 import {
   CameraSpecSchema,
+  CanvasLayerSchema,
   CartoonSceneSpecSchema,
   CharacterConfigSchema,
   DataBriefingSpecSchema,
@@ -84,10 +86,12 @@ export const StoryboardSceneSchema = z.object({
   cartoon: CartoonSceneSpecSchema.optional(),
   archival: ArchivalSceneSpecSchema.optional(),
   graphics: GraphicsSceneSpecSchema.optional(),
+  cinematic: CinematicSceneSpecSchema.optional(),
   camera: CameraSpecSchema.optional(),
   character: CharacterConfigSchema.optional(),
   dataBriefing: DataBriefingSpecSchema.optional(),
   overlays: OverlaySpecSchema,
+  canvasLayers: z.array(CanvasLayerSchema).optional(),
   requiredAssets: z.array(z.string()).default([]),
   sourceIds: z.array(z.string()).default([]),
   transitionOut: TransitionSpecSchema.optional(),

@@ -13,7 +13,9 @@ import type { TransitionPresentation } from '@remotion/transitions';
 import { TransitionSeries } from '@remotion/transitions';
 import { z } from 'zod';
 import { ArchivalScene } from '../components/archival/ArchivalScene';
+import { CanvasLayersOverlay } from '../components/canvas/CanvasLayersOverlay';
 import { CartoonScene } from '../components/cartoon/CartoonScene';
+import { CinematicScene } from '../components/cinematic/CinematicScene';
 import { GraphicsScene } from '../components/graphics/GraphicsScene';
 import { DocumentaryCharacter } from '../components/characters/DocumentaryCharacter';
 import { AnimatedBarChart } from '../components/charts/AnimatedBarChart';
@@ -327,6 +329,8 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
     scene.sceneType === 'archival-scene' && Boolean(scene.archival);
   const isGraphicsScene =
     scene.sceneType === 'graphics-scene' && Boolean(scene.graphics);
+  const isCinematicScene =
+    scene.sceneType === 'cinematic-scene' && Boolean(scene.cinematic);
 
   const titleFadeOut =
     scene.sceneType === 'world-zoom'
@@ -397,6 +401,23 @@ const SceneRenderer: React.FC<{ scene: EpisodeScene }> = ({ scene }) => {
               : undefined
           }
         />
+        {showSubs ? (
+          <SubtitleCaption
+            text={scene.narration}
+            startFrame={scene.animation.subtitleStartFrame}
+          />
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
+
+  if (isCinematicScene && scene.cinematic) {
+    const showSubs =
+      scene.narration.trim().length > 0 && scene.overlays.showSubtitles !== false;
+
+    return (
+      <AbsoluteFill style={{ backgroundColor: BRAND.colors.background }}>
+        <CinematicScene spec={scene.cinematic} citation={scene.overlays.citation} />
         {showSubs ? (
           <SubtitleCaption
             text={scene.narration}
@@ -734,7 +755,10 @@ export const DocumentaryEpisode: React.FC<DocumentaryEpisodeProps> = ({
           return (
             <React.Fragment key={scene.id}>
               <TransitionSeries.Sequence durationInFrames={scene.durationInFrames}>
-                <SceneRenderer scene={scene} />
+                <AbsoluteFill>
+                  <SceneRenderer scene={scene} />
+                  <CanvasLayersOverlay layers={scene.canvasLayers} />
+                </AbsoluteFill>
               </TransitionSeries.Sequence>
               {!isLast &&
               scene.transitionOut &&

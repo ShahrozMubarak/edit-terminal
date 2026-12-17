@@ -200,6 +200,7 @@ export function createGeoStudioServer(options = {}) {
     'cartoon-scene',
     'archival-scene',
     'graphics-scene',
+    'cinematic-scene',
   ]);
 
   const VALID_THEMES = new Set([

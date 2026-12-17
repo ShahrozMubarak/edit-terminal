@@ -1,6 +1,15 @@
-# GeoStudio — Agent Operating Instructions (`AGENTS.md`)
+# Edit Terminal — Agent Operating Instructions (`AGENTS.md`)
 
-This repository is the authoritative instruction and code workspace for **GeoStudio**, a code-based YouTube geopolitical and historical documentary production engine built with Remotion, React, TypeScript, D3-Geo, TopoJSON, and original SVG cutout animation.
+This repository is the authoritative instruction and code workspace for **Edit Terminal** (formerly GeoStudio), a code-based documentary, motion graphics, and visual storytelling production engine built with Remotion, React, TypeScript, D3-Geo, TopoJSON, Three.js, and original SVG/FK cutout animation.
+
+## Mandatory Creative Pre-Flight (Read Before Every Video)
+
+Before creating, storyboarding, or rendering any new video, you **MUST** read:
+1. `docs/PROFESSIONAL_EDITING_RULES.md`
+2. `docs/CINEMATIC_DIRECTION.md`
+3. `docs/VISUAL_QUALITY_CHECKLIST.md`
+
+Technical MP4 export success is **not** creative approval. Every video must pass the 12-step creative review and 1–10 visual quality audit with inspected frames.
 
 All compatible agents (**Antigravity**, **OpenAI Codex**, Claude Code, Cursor, Copilot) share `.agents/skills/` and this `AGENTS.md` without duplicating skill trees.
 
@@ -40,9 +49,8 @@ Load only the 1–3 skills relevant to your current task:
 ## Non-Negotiable Production Rules
 
 1. **Zero Fabrication**: Never invent geographic coordinates, country borders, historical dates, treaties, quotes, statistics, or citations.
-2. **Centralized Brand Palette** (`src/theme/brand.ts`):
-   - Background: `#081423` | Secondary: `#101F33` | Land: `#34495E`
-   - Primary Text: `#F1F5F9` | Gold Accent: `#E5B75B` | Conflict Accent: `#C85C5C`
+2. **No Cheap Editing**: Never produce PowerPoint-style slides, SaaS dashboard cards, tiny characters in empty voids, typing text, or bounce/elastic text.
+3. **Centralized Brand Palette** (`src/theme/brand.ts`) & **Tonal Variety**: Use dark navy (`#081423`), secondary slate (`#101F33`), primary ivory (`#F1F5F9`), restrained gold (`#E5B75B`), and conflict crimson (`#C85C5C`) as anchors, while using historical paper, light editorial, or natural environments when the story requires them.
 3. **Deterministic Rendering**: Drive all animations from `useCurrentFrame()` and `useVideoConfig()`. No CSS transitions/keyframes, no `Math.random()`, no bounce/elastic easing, no typewriter text, no neon glow.
 4. **16 GB RAM & Offline First**: Default `--concurrency=2`, keep textures `<=2048px`, bundle `world-atlas` locally, and use Remotion's bundled FFmpeg (`npx remotion ffmpeg` / `npx remotion ffprobe`).
 

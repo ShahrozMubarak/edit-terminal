@@ -1,19 +1,19 @@
 1
 00:00:00,133 --> 00:00:04,750
-What happens inside your body if you stop eating for five days?
+What happens inside human metabolism during five days without food, and where do the medical risks begin?
 
 2
-00:00:04,700 --> 00:00:10,750
-In the first day and a half, insulin falls and your liver empties its stored glycogen.
+00:00:04,633 --> 00:00:10,750
+In the first 24 to 36 hours, insulin falls and your liver empties its stored glycogen reserves.
 
 3
-00:00:10,700 --> 00:00:17,750
-By days two and three, fat converts into ketones, supplying up to seventy percent of brain energy.
+00:00:10,633 --> 00:00:17,750
+By days two and three, fat breakdown produces ketone bodies that supply up to seventy percent of brain energy.
 
 4
-00:00:17,700 --> 00:00:24,750
-By days four and five, deep ketosis spares muscle and raises cellular cleanup, while electrolytes stay critical.
+00:00:17,633 --> 00:00:24,750
+Across days four and five, deep ketosis spares muscle protein, but dehydration and electrolyte loss escalate.
 
 5
 00:00:24,633 --> 00:00:29,750
-Five days without food reshapes human metabolism.
+Prolonged fasting risks hypoglycemia, arrhythmia, and refeeding syndrome, and requires medical supervision.

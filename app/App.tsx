@@ -257,7 +257,7 @@ export const App: React.FC = () => {
   const formatNetworkError = useCallback((err: unknown, fallback: string) => {
     const raw = err instanceof Error ? err.message : fallback;
     if (/failed to fetch|networkerror|load failed/i.test(raw)) {
-      return 'Local GeoStudio API server is unreachable. Confirm "npm run app" is running, then click Retry.';
+      return 'Local Edit Terminal API server is unreachable. Confirm "npm run app" is running, then click Retry.';
     }
     return raw;
   }, []);
@@ -770,7 +770,7 @@ export const App: React.FC = () => {
         <div className="gs-topbar-left" ref={projectMenuRef}>
           <div className="gs-brand">
             <span className="gs-brand-mark">G</span>
-            <span>GeoStudio</span>
+            <span>Edit Terminal</span>
           </div>
 
           <span className="gs-divider-v" />
