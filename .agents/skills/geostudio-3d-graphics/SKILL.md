@@ -24,6 +24,15 @@ Before authoring 3D scenes, verify whether `three`, `@types/three`, `@react-thre
    - Render 3D scenes with `--concurrency=1` or `--concurrency=2` and `--gl=angle` / `--gl=swiftshader` tested per platform.
 3. **Visual Consistency**: Match the GeoStudio palette (`#081423` void/ocean, `#34495E` slate land, `#E5B75B` emissive/accent routes, `#F1F5F9` key light).
 
+## Tactical 3D & X-Ray Cutaway Patterns (`Tactical3DScene.tsx`)
+
+Learned from the AiTELLY 3D military/maritime explainer study:
+
+1. **Spline Camera Rigs (`THREE.CatmullRomCurve3`)**: Drive `PerspectiveCamera` smoothly along spline curves with `evaluateWeightedInertia(..., 'heavy')` and damped `lookAt` targets inside `useLayoutEffect`.
+2. **Horizon Atmosphere (`THREE.FogExp2`)**: Match exponential fog color to the deep-ocean or dusk skybox backdrop for instant Z-depth separation.
+3. **Dual-Pass X-Ray Cutaway Shaders (`tactical-xray-3d`)**: Render the outer hull with translucent `MeshPhysicalMaterial` (`transparent: true`, `depthWrite: false`, `opacity: ~0.26`) so internal structural ribs and emissive sonar/reactor cores read cleanly through the shell.
+4. **3D Maritime Corridor & Bobbing (`tactical-strait-3d`)**: Combine curved `TubeGeometry` shipping lanes, `evaluateMaritimeBob()` wave-heave vessels, and floating tactical beacons—all wrapped in `ThreeErrorBoundary` with a 2D SVG fallback and full `.dispose()` cleanup on unmount.
+
 ## References
 
 - Remotion 3D docs: https://www.remotion.dev/docs/three

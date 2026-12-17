@@ -8,6 +8,7 @@ import {
   LiverGlycogenDepletionSvg,
 } from './illustrations/FastingSvgIllustrations';
 import { KetoneBrain2DFallback, KetoneBrain3D } from './illustrations/KetoneBrain3D';
+import { Tactical3DScene } from './illustrations/Tactical3DScene';
 
 export interface CinematicVisualSlotProps {
   visual: CinematicVisualSpec;
@@ -52,6 +53,20 @@ export const CinematicVisualSlot: React.FC<CinematicVisualSlotProps> = ({
       return (
         <div style={{ width: '100%', height: '100%', transform: `scale(${visual.heroScale})` }}>
           <KetoneBrain3D width={width} height={height} />
+        </div>
+      );
+    }
+    if (
+      visual.threeSceneId === 'tactical-xray-3d' ||
+      visual.threeSceneId === 'tactical-strait-3d'
+    ) {
+      return (
+        <div style={{ width: '100%', height: '100%', transform: `scale(${visual.heroScale})` }}>
+          <Tactical3DScene
+            mode={visual.threeSceneId}
+            width={width}
+            height={height}
+          />
         </div>
       );
     }
