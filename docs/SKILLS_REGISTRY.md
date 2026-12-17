@@ -1,13 +1,21 @@
-# GeoStudio Skills Registry
+# Edit Terminal — Skills Registry (19 Skills)
 
 All workspace skills live under `.agents/skills/` for cross-agent compatibility (Antigravity, OpenAI Codex, Claude Code, Cursor, GitHub Copilot).
 
 ## Inventory Summary
 
-- **Total Skills Installed**: 17
+- **Total Skills Installed**: 19
+- **Edit Terminal Creative Direction Skills**: 2 (`edit-terminal-director`, `edit-terminal-broll-and-clips`)
+- **Custom Consolidated GeoStudio Engine Skills**: 14
 - **Official Third-Party Skills (Downloaded & Audited)**: 3
-- **Custom Consolidated GeoStudio Skills**: 14
 - **Audit Command**: `npm run validate:skills` (`scripts/validate-skills.mjs`)
+
+## Priority 0 — Edit Terminal Creative Direction (Mandatory Pre-Flight)
+
+| Skill Folder | Origin | Source / License | Covers Creative & Editing Capabilities | Audit Status |
+| --- | --- | --- | --- | --- |
+| `edit-terminal-director` (`v1.6`) | Custom | Project Original (MIT) | Visual routing matrix across 36 style-board refs (`ref-01..36`), 2D hand-inked caricature rules, On-Demand Comedy Mode, solid-color (no cheap neon) discipline, fast `2–3s` pacing, zoom-to-overlay choreography, `5–7s` trust clips, hybrid code/photo/AI assets | PASS |
+| `edit-terminal-broll-and-clips` | Custom | Project Original (MIT) | `2–4s` emotion/objection movie & TV cutaways, color-graded macro B-roll, `5–7s` leader/news-anchor trust clips, tactile mixed-media punctuation, black-screen breathers, spoken transition bridges, `<OffthreadVideo>` provenance | PASS |
 
 ## Priority 1 — Essential
 
@@ -16,8 +24,8 @@ All workspace skills live under `.agents/skills/` for cross-agent compatibility 
 | `remotion-best-practices` | Downloaded | `remotion-dev/skills` (`main`, Remotion License) | Remotion compositions, markup, maps, captions, Studio, rendering | PASS (129 files, 0 exec) |
 | `react-best-practices` | Downloaded | `vercel-labs/agent-skills` (MIT) | `react-best-practices`, rendering & bundle discipline | WARN* (upstream `REFERENCE.md` link/name mismatch, 0 exec) |
 | `web-design-guidelines` | Downloaded | `vercel-labs/agent-skills` (MIT) | UI accessibility, typography & layout review | PASS (2 files, 0 exec) |
-| `geostudio-motion-cinema` | Custom | Project Original (MIT) | `remotion-video-production`, `animation-principles`, `motion-graphics`, `cinematic-camera`, `animation-easing`, `scene-transitions`, `video-compositing`, `visual-storytelling`, `timeline-management`, `video-rendering` | PASS |
-| `geostudio-cartography-gis` | Custom | Project Original (MIT) | `gis-geographic-data`, `d3-geo-maps`, `geojson-topojson`, `cartographic-design`, `cinematic-map-animation`, `country-highlighting`, `animated-trade-routes`, `geographic-labels` | PASS |
+| `geostudio-motion-cinema` | Custom | Project Original (MIT) | `remotion-video-production`, `motionPhysics.ts` (weighted inertia by mass, maritime bob, stamp settle, 2D character acting), `EditorialCharacterStage`, `cinematic-camera`, `scene-transitions`, `Problem -> Cutaway -> Payoff` rhythm | PASS |
+| `geostudio-cartography-gis` | Custom | Project Original (MIT) | `d3-geo` + `world-atlas` ISO borders, 3-tier pop-out & state-flip choreography, standalone 2.5D country cutouts, `15°–22°` tilted map planes, numbered tactical arrows (`1`, `2`, `3`), circular portrait/icon badges, sight-cone reveals | PASS |
 | `geostudio-svg-characters` | Custom | Project Original (MIT) | `svg-character-design`, `2d-cutout-animation`, `character-rigging`, `character-expressions`, `sprite-animation`, `procedural-character-motion`, `historical-scene-composition`, `vector-illustration` | PASS |
 | `geostudio-documentary-design` | Custom | Project Original (MIT) | `documentary-art-direction`, `editorial-typography`, `color-theory`, `composition-and-layout`, `iconography`, `visual-hierarchy`, `brand-consistency`, `image-compositing` | PASS |
 | `geostudio-story-research` | Custom | Project Original (MIT) | `geopolitical-research`, `historical-research`, `fact-checking`, `source-verification`, `script-to-storyboard`, `narration-to-scenes`, `documentary-pacing`, `visual-metaphors`, `scene-planning`, `shot-list-generation` | PASS |
@@ -30,7 +38,7 @@ All workspace skills live under `.agents/skills/` for cross-agent compatibility 
 | --- | --- | --- | --- | --- |
 | `geostudio-advanced-maps` | Custom | Project Original (MIT) | `satellite-map-visualization`, `terrain-elevation`, `historical-borders`, `globe-animation` | PASS |
 | `geostudio-data-charts` | Custom | Project Original (MIT) | `data-visualization`, `animated-charts`, `infographic-design` | PASS |
-| `geostudio-3d-graphics` | Custom | Project Original (MIT) | `threejs-development`, `react-three-fiber`, `webgl-rendering`, `procedural-geometry`, `shader-effects`, `3d-camera-animation`, `lighting-and-materials`, `particle-effects` | PASS |
+| `geostudio-3d-graphics` | Custom | Project Original (MIT) | `threejs-development`, `react-three-fiber`, `Tactical3DScene` (`tactical-xray-3d`, `tactical-strait-3d`), `CatmullRomCurve3` camera rigs, `FogExp2` atmosphere, dual-pass X-ray cutaway shaders, 16 GB RAM `.dispose()` | PASS |
 | `geostudio-typescript-architecture` | Custom | Project Original (MIT) | `typescript-best-practices`, `software-architecture`, `debugging`, `git-workflow`, `dependency-management`, `cross-platform-development` | PASS |
 
 ## Priority 3 — Production Scaling

@@ -2,7 +2,7 @@
 
 - **Purpose**: Code-based geopolitical & historical documentary engine (Remotion + React + TypeScript + D3-Geo + Three.js + FK SVG/PNG Cartoon Rig).
 - **Root Docs**: `AGENTS.md`, `PROJECT_STATUS.md`, `docs/ROADMAP_PROGRESS.md`, `docs/ARCHITECTURE.md`, `docs/MAP_ENGINE_V2.md`, `docs/EARTH_ENGINE.md`, `docs/CARTOON_ENGINE.md`, `docs/ARCHIVAL_ENGINE.md`.
-- **Skills**: 17 verified skills in `.agents/skills/` and `~/.agents/skills/`.
+- **Skills**: 19 verified skills in `.agents/skills/` (indexed in `docs/SKILLS_REGISTRY.md` & `docs/references/README.md`).
 - **Commands**: `npm run typecheck`, `npm test`, `npm run validate:skills`, `npm run studio`, `npm run prepare:archival`, `npm run render:archival`, `npm run render:cartoon`, `npm run render:earth`, `npm run probe -- <mp4>`.
 - **FFmpeg Compatibility**: On macOS <15 (`Darwin 22.6.0`), `scripts/render-video.mjs` passes `--muted --sequence` and muxes external WAV via `ffmpeg-static`.
 
@@ -31,3 +31,4 @@
 - **`edit-terminal-broll-and-clips` Skill (2026-12-17)**: Created `.agents/skills/edit-terminal-broll-and-clips/SKILL.md` from Ashutosh Pratihast (`hbx4kog76Ak`) study (emotion/objection `2–4s` movie cutaways, color-graded macro B-roll, `5–7s` trust clips, tactile mixed-media, black-screen resets, spoken bridges); registered in `AGENTS.md` & `edit-terminal-director` (`v1.4`).
 - **Enhanced `geostudio-cartography-gis` (`v1.5` in `edit-terminal-director`, 2026-12-17)**: Added Dhruv Rathee WW2 (`6:00–11:00`) map choreography—3-tier pop-out/state-flip territory states, standalone 2.5D cutouts, `15°–22°` tilted planes + pre-overlay framing, numbered tactical arrows, circular portrait/icon badges, and sight-cone reveals.
 - **Motion Physics, Three.js Tactical 3D & 2D Character Stage (`v1.6`, 2026-12-17)**: Built `src/cinematic/motionPhysics.ts`, `Tactical3DScene.tsx` (`tactical-xray-3d` / `tactical-strait-3d` with `CatmullRomCurve3`, `FogExp2`, `.dispose()`), and `EditorialCharacterStage.tsx` (2D pose acting + comedy gags); updated `geostudio-motion-cinema` & `geostudio-3d-graphics` from AiTELLY study (`hVd0XM0INRM`).
+- **Workspace Structure & Registry Sync (2026-12-17)**: Updated `docs/SKILLS_REGISTRY.md` (`19` skills), created `docs/references/README.md` (`36` style-board frames + `7` character sheets + `8` video studies), added barrel exports in `src/cinematic/index.ts` & `src/components/cinematic/index.ts`, and tidied `AGENTS.md`.
