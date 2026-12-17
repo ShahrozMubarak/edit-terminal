@@ -16,7 +16,7 @@ All compatible agents (**Antigravity**, **OpenAI Codex**, Claude Code, Cursor, C
 
 ## Workspace Layout
 
-- `.agents/skills/` — 18 cross-agent skills (3 official third-party + 14 consolidated GeoStudio skills + `edit-terminal-director`)
+- `.agents/skills/` — 19 cross-agent skills (3 official third-party + 14 consolidated GeoStudio skills + `edit-terminal-director` + `edit-terminal-broll-and-clips`)
 - `src/theme/brand.ts` — Centralized visual identity tokens
 - `src/geo/` — Offline D3-Geo / TopoJSON / World Atlas helpers
 - `src/components/` — Reusable maps, SVG characters, charts, and documentary UI
@@ -32,6 +32,7 @@ Load only the 1–3 skills relevant to your current task:
 | Task | Activate Skills in `.agents/skills/` |
 | --- | --- |
 | Overall creative direction, visual routing, fast pacing & style board | `edit-terminal-director` |
+| Engaging B-roll, 2–4s movie/TV cutaways, 5–7s trust clips & breathers | `edit-terminal-broll-and-clips` |
 | Remotion setup, compositions, Studio, rendering | `remotion-best-practices`, `geostudio-motion-cinema` |
 | Camera moves, transitions, easing, timeline pacing | `geostudio-motion-cinema` |
 | 2D maps, ISO country highlights, geodesic routes, labels | `geostudio-cartography-gis` |
