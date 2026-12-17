@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { LockIcon, RefreshIcon } from './Icons';
+import { EmptyState, ProgressBar } from './ui/Primitives';
 
 interface RenderJob {
   jobId: string;
@@ -355,14 +356,7 @@ export const RenderQueuePanel: React.FC<{
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       {isDirty ? (
-        <div
-          className="gs-banner-error"
-          style={{
-            background: '#fffbeb',
-            borderColor: '#fde68a',
-            color: '#92400e',
-          }}
-        >
+        <div className="gs-banner-warn">
           <span>
             Unsaved storyboard edits are visible in preview only. Save &amp; recompile before exporting so the final video matches your timeline.
           </span>
@@ -434,22 +428,14 @@ export const RenderQueuePanel: React.FC<{
         </span>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 280, overflowY: 'auto' }}>
           {jobs.length === 0 ? (
-            <div
-              style={{
-                padding: 18,
-                textAlign: 'center',
-                color: 'var(--muted)',
-                background: 'var(--surface)',
-                borderRadius: 10,
-                border: '1px dashed var(--border)',
-              }}
-            >
-              No exports queued yet. Choose a format above to render locally.
-            </div>
+            <EmptyState
+              title="No exports queued yet"
+              hint="Choose a resolution or still preset above to render locally."
+            />
           ) : (
             jobs.map((j) => {
               const statusPillClass =
-                j.status === 'completed'
+                j.status === 'complete'
                   ? 'gs-pill-ok'
                   : j.status === 'failed' || j.status === 'cancelled' || j.status === 'interrupted'
                     ? 'gs-pill-danger'
@@ -460,7 +446,7 @@ export const RenderQueuePanel: React.FC<{
                   style={{
                     padding: '10px 12px',
                     borderRadius: 10,
-                    background: 'var(--surface)',
+                    background: 'var(--surface-elevated)',
                     border: '1px solid var(--border)',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -473,10 +459,11 @@ export const RenderQueuePanel: React.FC<{
                       <span style={{ fontWeight: 600, fontSize: 13 }}>{j.projectId}</span>
                       <span className={`gs-pill ${statusPillClass}`}>{j.status}</span>
                     </div>
-                    <div className="gs-mono" style={{ color: 'var(--muted)' }}>
+                    <div className="gs-mono" style={{ color: 'var(--muted)', marginBottom: 6 }}>
                       {j.profile} · rev {j.revision} · {j.progress}% · ETA {j.eta}
                       {j.error ? ` · ${j.error}` : ''}
                     </div>
+                    <ProgressBar value={j.progress} label={`${j.projectId} ${j.profile} progress`} />
                   </div>
                   <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
                     {j.status === 'queued' || j.status === 'rendering' || j.status === 'preparing' ? (

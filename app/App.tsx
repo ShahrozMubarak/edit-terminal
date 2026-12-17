@@ -18,6 +18,7 @@ import {
   ExportIcon,
   LockIcon,
   MergeIcon,
+  MoonIcon,
   PlusIcon,
   RedoIcon,
   RefreshIcon,
@@ -26,14 +27,25 @@ import {
   ScriptIcon,
   SidebarToggleIcon,
   SplitIcon,
+  SunIcon,
   TrashIcon,
   UndoIcon,
   UnlockIcon,
   ZoomInIcon,
   ZoomOutIcon,
 } from './components/Icons';
+import {
+  EmptyState,
+  ErrorState,
+  LoadingState,
+  NumericScrubber,
+  PropertyGroup,
+  SegmentedTabs,
+  ToastBanner,
+} from './components/ui/Primitives';
 import { RenderQueuePanel, TimelinePanel } from './components/TimelineAndQueuePanel';
 import { ContextualSceneEditor } from './components/VisualEditors';
+import type { StudioUiTheme } from './design/tokens';
 import {
   AgentHandoffPanel,
   AudioAndCaptionsPanel,
@@ -136,6 +148,19 @@ export const App: React.FC = () => {
   const [showSafeMargins, setShowSafeMargins] = useState(false);
   const [pxPerSec, setPxPerSec] = useState(28);
   const [isDirty, setIsDirty] = useState(false);
+  const [uiTheme, setUiTheme] = useState<StudioUiTheme>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    return window.localStorage.getItem('geostudio.ui.theme') === 'light' ? 'light' : 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = uiTheme;
+    try {
+      window.localStorage.setItem('geostudio.ui.theme', uiTheme);
+    } catch {
+      // ignore storage failure in private windows
+    }
+  }, [uiTheme]);
 
   const [undoStack, setUndoStack] = useState<StoryboardScene[][]>([]);
   const [redoStack, setRedoStack] = useState<StoryboardScene[][]>([]);
@@ -737,6 +762,15 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 className="gs-btn gs-btn-ghost gs-btn-icon"
+                onClick={() => setUiTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+                title={uiTheme === 'dark' ? 'Switch to light studio theme' : 'Switch to pro dark theme'}
+                aria-label={uiTheme === 'dark' ? 'Switch to light studio theme' : 'Switch to pro dark theme'}
+              >
+                {uiTheme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+              </button>
+              <button
+                type="button"
+                className="gs-btn gs-btn-ghost gs-btn-icon"
                 onClick={() => openProject(project.meta.projectId)}
                 title="Reload from disk"
               >
@@ -927,42 +961,26 @@ export const App: React.FC = () => {
         {/* 2C. Center Cinema Player Stage */}
         <main className="gs-stage">
           {errorMsg || liveCompilation?.error ? (
-            <div className="gs-banner-error">
-              <span>{errorMsg ?? liveCompilation?.error}</span>
-              <div style={{ display: 'flex', gap: 6 }}>
-                <button
-                  type="button"
-                  className="gs-btn"
-                  onClick={retryConnection}
-                >
-                  {activeId ? 'Reload' : 'Retry'}
-                </button>
-                <button
-                  type="button"
-                  className="gs-btn gs-btn-ghost gs-btn-icon"
-                  onClick={() => setErrorMsg(null)}
-                >
-                  <CloseIcon size={14} />
-                </button>
-              </div>
-            </div>
+            <ErrorState
+              message={errorMsg ?? liveCompilation?.error ?? 'Unknown workspace error'}
+              onRetry={retryConnection}
+              retryLabel={activeId ? 'Reload' : 'Retry'}
+              onDismiss={() => setErrorMsg(null)}
+            />
           ) : null}
 
           {statusMsg ? (
-            <div className="gs-banner-ok" style={{ width: 'min(100%, 720px)' }}>
-              <span>{statusMsg}</span>
-              <button
-                type="button"
-                className="gs-btn gs-btn-ghost gs-btn-icon"
-                onClick={() => setStatusMsg(null)}
-              >
-                <CloseIcon size={14} />
-              </button>
+            <div style={{ width: 'min(100%, 720px)' }}>
+              <ToastBanner
+                tone="ok"
+                message={statusMsg}
+                onClose={() => setStatusMsg(null)}
+              />
             </div>
           ) : null}
 
           {loading ? (
-            <div className="gs-card">Loading workspace…</div>
+            <LoadingState message="Loading studio workspace…" />
           ) : project && liveCompiled ? (
             <>
               <div className="gs-player-wrap">
@@ -1028,29 +1046,24 @@ export const App: React.FC = () => {
               </div>
             </>
           ) : (
-            <div className="gs-card">Select or create a project to start editing.</div>
+            <EmptyState
+              title="No project loaded"
+              hint="Select an existing documentary or create a new project from the topbar."
+            />
           )}
         </main>
 
         {/* 2D. Right Inspector */}
         <aside className="gs-inspector" aria-label="Inspector">
           <div className="gs-inspector-head">
-            <div className="gs-segmented">
-              <button
-                type="button"
-                className={`gs-segmented-btn ${inspectorTab === 'scene' ? 'active' : ''}`}
-                onClick={() => setInspectorTab('scene')}
-              >
-                Scene
-              </button>
-              <button
-                type="button"
-                className={`gs-segmented-btn ${inspectorTab === 'project' ? 'active' : ''}`}
-                onClick={() => setInspectorTab('project')}
-              >
-                Project
-              </button>
-            </div>
+            <SegmentedTabs
+              value={inspectorTab}
+              options={[
+                { value: 'scene', label: 'Scene' },
+                { value: 'project', label: 'Project' },
+              ]}
+              onChange={setInspectorTab}
+            />
           </div>
 
           <div className="gs-inspector-body">
@@ -1058,14 +1071,14 @@ export const App: React.FC = () => {
               inspectorTab === 'scene' ? (
                 selectedScene ? (
                   <>
-                    <div className="gs-section">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span className="gs-section-title">Scene properties</span>
+                    <PropertyGroup
+                      title="Scene properties"
+                      badge={
                         <span className="gs-pill">
                           {SCENE_TYPE_LABEL[selectedScene.sceneType] ?? selectedScene.sceneType}
                         </span>
-                      </div>
-
+                      }
+                    >
                       <div>
                         <label className="gs-label">Scene label</label>
                         <input
@@ -1091,24 +1104,23 @@ export const App: React.FC = () => {
                         />
                       </div>
 
-                      <div>
-                        <label className="gs-label">Duration (seconds)</label>
-                        <input
-                          className="gs-input"
-                          type="number"
-                          min={1}
-                          max={120}
-                          step={0.5}
-                          value={selectedScene.durationSeconds}
-                          onChange={(e) =>
-                            updateSelectedScene((s) => ({
-                              ...s,
-                              durationSeconds: Math.max(1, Number(e.target.value) || 1),
-                            }))
-                          }
-                        />
-                      </div>
+                      <NumericScrubber
+                        label="Duration"
+                        value={selectedScene.durationSeconds}
+                        min={1}
+                        max={120}
+                        step={0.5}
+                        suffix="s"
+                        onChange={(nextVal) =>
+                          updateSelectedScene((s) => ({
+                            ...s,
+                            durationSeconds: nextVal,
+                          }))
+                        }
+                      />
+                    </PropertyGroup>
 
+                    <PropertyGroup title="Narration & notes" defaultOpen={true}>
                       <div>
                         <label className="gs-label">Narration</label>
                         <textarea
@@ -1138,27 +1150,29 @@ export const App: React.FC = () => {
                           }
                         />
                       </div>
-                    </div>
+                    </PropertyGroup>
 
-                    <ContextualSceneEditor
-                      scene={selectedScene as any}
-                      onChange={updateSelectedScene}
-                      onSaveTemplate={async () => {
-                        const res = await fetch('/api/templates', {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json' },
-                          body: JSON.stringify({
-                            name: `${selectedScene.label} Template`,
-                            scene: selectedScene,
-                          }),
-                        });
-                        if (res.ok) {
-                          setStatusMsg(`Saved template for "${selectedScene.label}".`);
-                        } else {
-                          setErrorMsg('Failed to save template.');
-                        }
-                      }}
-                    />
+                    <PropertyGroup title="Visual & transition controls" defaultOpen={true}>
+                      <ContextualSceneEditor
+                        scene={selectedScene as any}
+                        onChange={updateSelectedScene}
+                        onSaveTemplate={async () => {
+                          const res = await fetch('/api/templates', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              name: `${selectedScene.label} Template`,
+                              scene: selectedScene,
+                            }),
+                          });
+                          if (res.ok) {
+                            setStatusMsg(`Saved template for "${selectedScene.label}".`);
+                          } else {
+                            setErrorMsg('Failed to save template.');
+                          }
+                        }}
+                      />
+                    </PropertyGroup>
                   </>
                 ) : (
                   <div style={{ color: 'var(--muted)' }}>Select a scene to edit its settings.</div>

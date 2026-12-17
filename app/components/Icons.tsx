@@ -210,3 +210,115 @@ export const ZoomOutIcon: React.FC<IconProps> = ({ size, className }) => (
     <line x1={8} y1={11} x2={14} y2={11} />
   </svg>
 );
+
+export const SunIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <circle cx={12} cy={12} r={4} />
+    <line x1={12} y1={2} x2={12} y2={4} />
+    <line x1={12} y1={20} x2={12} y2={22} />
+    <line x1={4.93} y1={4.93} x2={6.34} y2={6.34} />
+    <line x1={17.66} y1={17.66} x2={19.07} y2={19.07} />
+    <line x1={2} y1={12} x2={4} y2={12} />
+    <line x1={20} y1={12} x2={22} y2={12} />
+    <line x1={4.93} y1={19.07} x2={6.34} y2={17.66} />
+    <line x1={17.66} y1={6.34} x2={19.07} y2={4.93} />
+  </svg>
+);
+
+export const MoonIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+);
+
+export const SlidersIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <line x1={4} y1={21} x2={4} y2={14} />
+    <line x1={4} y1={10} x2={4} y2={3} />
+    <line x1={12} y1={21} x2={12} y2={12} />
+    <line x1={12} y1={8} x2={12} y2={3} />
+    <line x1={20} y1={21} x2={20} y2={16} />
+    <line x1={20} y1={12} x2={20} y2={3} />
+    <line x1={2} y1={14} x2={6} y2={14} />
+    <line x1={10} y1={8} x2={14} y2={8} />
+    <line x1={18} y1={16} x2={22} y2={16} />
+  </svg>
+);
+
+export const LayersIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+    <polyline points="2 12 12 17 22 12" />
+    <polyline points="2 17 12 22 22 17" />
+  </svg>
+);
+
+export const PlayIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <polygon points="6 4 20 12 6 20 6 4" />
+  </svg>
+);
+
+export const PauseIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <rect x={6} y={4} width={4} height={16} rx={1} />
+    <rect x={14} y={4} width={4} height={16} rx={1} />
+  </svg>
+);
+
+export const StepBackIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <line x1={5} y1={5} x2={5} y2={19} />
+    <polygon points="19 5 9 12 19 19 19 5" />
+  </svg>
+);
+
+export const StepForwardIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <polygon points="5 5 15 12 5 19 5 5" />
+    <line x1={19} y1={5} x2={19} y2={19} />
+  </svg>
+);
+
+export const ChevronRightIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <polyline points="9 18 15 12 9 6" />
+  </svg>
+);
+
+export const CheckCircleIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <circle cx={12} cy={12} r={9} />
+    <polyline points="9 12 11.5 14.5 16 9.5" />
+  </svg>
+);
+
+export const AlertTriangleIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1={12} y1={9} x2={12} y2={13} />
+    <line x1={12} y1={17} x2={12.01} y2={17} />
+  </svg>
+);
+
+export const FolderIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+  </svg>
+);
+
+export const SearchIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <circle cx={11} cy={11} r={7} />
+    <line x1={21} y1={21} x2={16.65} y2={16.65} />
+  </svg>
+);
+
+export const MaximizeIcon: React.FC<IconProps> = ({ size, className }) => (
+  <svg {...base(size)} className={className}>
+    <polyline points="15 3 21 3 21 9" />
+    <polyline points="9 21 3 21 3 15" />
+    <line x1={21} y1={3} x2={14} y2={10} />
+    <line x1={3} y1={21} x2={10} y2={14} />
+  </svg>
+);

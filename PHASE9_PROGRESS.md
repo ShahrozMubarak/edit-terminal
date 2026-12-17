@@ -7,9 +7,9 @@ Status labels: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `IMPLEMENTED` | `VERI
 
 | Stage | Title | Status | Checkpoint | Notes |
 | --- | --- | --- | --- | --- |
-| 9A | Technical audit and critical bug fixes | VERIFIED | pending-commit | Live storyboard/timeline/player sync, server stale-compile refresh, `/api/health` + localhost CORS, queue `--audio` preservation, retry UX |
-| 9B | Professional application design system | IN_PROGRESS | — | Charcoal/deep navy studio tokens, typography, Lucide icon set, reusable UI primitives |
-| 9C | Professional editing workspace | NOT_STARTED | — | Multi-workspace modes, resizable 4-panel layout, central canvas zoom/pan/safe-margins, inspector tabs |
+| 9A | Technical audit and critical bug fixes | VERIFIED | 8e8a472 | Live storyboard/timeline/player sync, server stale-compile refresh, `/api/health` + localhost CORS, queue `--audio` preservation, retry UX |
+| 9B | Professional application design system | VERIFIED | pending-commit | Charcoal/deep navy studio tokens (`#101216`/`#191C22`/`#6578E8`), dual light/dark toggle, expanded SVG icon set, reusable UI primitives, WCAG AA tests |
+| 9C | Professional editing workspace | IN_PROGRESS | — | Multi-workspace modes, resizable 4-panel layout, central canvas zoom/pan/safe-margins, inspector tabs |
 | 9D | Advanced multi-track timeline | NOT_STARTED | — | Video/overlay/character/text/subtitles/VO/music/SFX tracks, trim/split/ripple/snap/markers, waveforms, grouped undo |
 | 9E | Direct visual canvas editing | NOT_STARTED | — | Selection box, drag/resize/rotate handles, coordinate mapping, geographic marker preservation |
 | 9F | Professional keyframes and graph editor | NOT_STARTED | — | Frame-deterministic keyframe tracks, Bézier easing, value/speed graph, motion presets |
@@ -51,4 +51,35 @@ Status labels: `NOT_STARTED` | `IN_PROGRESS` | `BLOCKED` | `IMPLEMENTED` | `VERI
   - `npm run app:build`: `dist-app/` built cleanly (`vite build`)
   - `npm run validate:skills`: `17 / 17` skills passed
   - Live Browser QA (`http://127.0.0.1:4173/`, `eastern-europe-corridors-draft`): `+ Add scene` immediately synced `Scenes (3)` -> `Scenes (4)`, `0:30` -> `0:36` across topbar, Player overlay, stage bar, and 4 timeline `V1` clips; clicking Scene 4 sought Player to `0:30 / 0:36`; Export dialog showed unsaved-changes banner + `Save & recompile`; Undo restored `0:30` and `Scenes (3)`; `0` console errors, `0` failed network requests.
-- **Exact Next Action**: Implement Stage 9B (`app/design/tokens.ts`, dark charcoal/deep-navy `app/styles.css` + `:root[data-theme="light"]`, expanded `app/components/Icons.tsx`, reusable `app/components/ui/Primitives.tsx`, `docs/UI_DESIGN_SYSTEM.md`, `tests/phase9b-design-system.test.ts`).
+- **Git Checkpoint**: `8e8a472`
+- **Exact Next Action**: Proceed to Stage 9B.
+
+---
+
+## Stage 9B — Professional Application Design System
+
+- **Status**: `VERIFIED`
+- **Completed Features**:
+  - Created `app/design/tokens.ts` with `STUDIO_THEMES` (`pro-dark` charcoal/deep-navy default `#101216` / `#191C22` / `#22262E` / `#303540` / `#6578E8`, plus preserved `studio-light` `#FFFFFF` mode), `TYPOGRAPHY_SCALE`, `SPACING_SCALE` (8px grid), `RADII`, and WCAG 2.1 `contrastRatio()`.
+  - Updated `app/styles.css` to default `:root` to the Pro Charcoal & Navy workspace while preserving `:root[data-theme="light"]`, adding clear keyboard `:focus-visible` rings, dark multi-track timeline surfaces, semantic status tokens (`--warn-*`, `--ok-*`, `--danger-*`), and classes for collapsible property groups, numeric scrubbers, progress bars, and empty states.
+  - Expanded `app/components/Icons.tsx` with 14 matching `strokeWidth={1.75}` SVG icons (`SunIcon`, `MoonIcon`, `SlidersIcon`, `LayersIcon`, `PlayIcon`, `PauseIcon`, `StepBackIcon`, `StepForwardIcon`, `ChevronRightIcon`, `CheckCircleIcon`, `AlertTriangleIcon`, `FolderIcon`, `SearchIcon`, `MaximizeIcon`).
+  - Created `app/components/ui/Primitives.tsx` (`Button`, `NumericScrubber` with `clampScrubberValue`, `SliderControl`, `ColorPickerControl`, `PropertyGroup`, `SegmentedTabs`, `ProgressBar`, `ToastBanner`, `EmptyState`, `LoadingState`, `ErrorState`).
+  - Wired Pro Dark/Light theme switcher (`localStorage` persisted), `PropertyGroup`, `NumericScrubber`, `SegmentedTabs`, `ToastBanner`, `ErrorState`, `LoadingState`, `EmptyState`, and `ProgressBar` into `app/App.tsx` and `app/components/TimelineAndQueuePanel.tsx`.
+  - Authored `docs/UI_DESIGN_SYSTEM.md` and `tests/phase9b-design-system.test.ts`.
+- **Modified Files**:
+  - `app/design/tokens.ts`
+  - `app/styles.css`
+  - `app/components/Icons.tsx`
+  - `app/components/ui/Primitives.tsx`
+  - `app/components/TimelineAndQueuePanel.tsx`
+  - `app/App.tsx`
+  - `docs/UI_DESIGN_SYSTEM.md`
+  - `tests/phase9b-design-system.test.ts`
+  - `PHASE9_PROGRESS.md`
+- **Verification**:
+  - `npm run typecheck`: clean exit 0
+  - `npm test`: `68 / 68` passing across `18` test files (3 new WCAG AA contrast & scrubber tests)
+  - `npm run app:build`: `dist-app/` built cleanly
+  - `npm run validate:skills`: `17 / 17` skills validated
+  - Live Browser QA (`http://127.0.0.1:4173/`): verified Pro Dark default (`#101216` / `#191C22`), collapsible `PropertyGroup` (`aria-expanded` toggle), `NumericScrubber` duration live sync + undo, dark/light theme toggle, clean layout on both `1440×900` and `1280×800` with `0` horizontal overflow, `0` clipped controls, `0` console errors, `0` failed requests.
+- **Exact Next Action**: Plan & execute Stage 9C (Professional editing workspace: 7 workspace modes, resizable panels persisted to `localStorage`, central canvas zoom/pan/fit-to-view/alignment-guides/resolution/frame-stepping/loop playback, expanded inspector tabs).

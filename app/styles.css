@@ -1,46 +1,59 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* ── Pure-White Minimalist Studio Palette ─────────────────────────────────── */
-  --bg: #ffffff;
-  --surface: #f7f8fa;
-  --surface-elevated: #ffffff;
-  --surface-hover: #f0f2f5;
+  /* ── GeoStudio Pro Charcoal & Deep-Navy Workspace (Phase 9B Default) ──────── */
+  --bg: #101216;
+  --surface: #191c22;
+  --surface-elevated: #22262e;
+  --surface-hover: #2a2f3a;
 
-  --ink: #111318;
+  --ink: #f0f2f6;
   --text: var(--ink);
-  --muted: #646a73;
+  --muted: #9ca5b5;
 
-  --border: #e6e8ec;
-  --border-strong: #cbd1da;
+  --border: #303540;
+  --border-strong: #434a59;
 
-  /* Single restrained studio accent */
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: #eff6ff;
-  --accent-text: #1d4ed8;
+  /* Restrained studio indigo-blue interactive accent */
+  --accent: #6578e8;
+  --accent-hover: #7a8cf0;
+  --accent-soft: #222942;
+  --accent-text: #b8c4ff;
+  --accent-ring: rgba(101, 120, 232, 0.28);
 
-  /* Soft pastel tracks for multi-track timeline */
-  --track-video-bg: #eef2ff;
-  --track-video-border: #c7d2fe;
-  --track-video-active: #dbeafe;
-  --track-audio-bg: #e6f7f2;
-  --track-audio-border: #99e2ce;
-  --track-audio-ink: #0f766e;
-  --track-caption-bg: #fef7e6;
-  --track-caption-border: #f5d68a;
-  --track-caption-ink: #92400e;
+  /* Primary solid ink action inversion */
+  --btn-ink-bg: #f0f2f6;
+  --btn-ink-text: #101216;
+  --btn-ink-hover: #dde3ee;
+
+  /* Multi-track timeline dark-mode surfaces */
+  --track-video-bg: #1d243b;
+  --track-video-border: #384673;
+  --track-video-active: #273257;
+  --track-audio-bg: #132a25;
+  --track-audio-border: #23574b;
+  --track-audio-ink: #6ee7b7;
+  --track-caption-bg: #2b2313;
+  --track-caption-border: #5a461e;
+  --track-caption-ink: #fcd34d;
 
   /* Semantic status tints */
-  --ok-bg: #e8f7ee;
-  --ok-text: #166534;
-  --ok-border: #bbf7d0;
-  --danger-bg: #fef2f2;
-  --danger-text: #b91c1c;
-  --danger-border: #fecaca;
+  --ok-bg: #12291e;
+  --ok-text: #6ee7b7;
+  --ok-border: #1f4d38;
+  --warn-bg: #2b2212;
+  --warn-text: #fcd34d;
+  --warn-border: #574118;
+  --danger-bg: #2d161a;
+  --danger-text: #fca5a5;
+  --danger-border: #5c262e;
 
-  /* High-contrast cinema monitor frame strictly around 16:9 Remotion Player */
+  /* High-contrast cinema monitor frame & overlays */
   --cinema-bg: #090b0e;
+  --backdrop: rgba(8, 10, 14, 0.68);
+  --shadow-elevated: 0 18px 42px rgba(0, 0, 0, 0.48);
+  --scroll-thumb: #39404f;
+  --scroll-thumb-hover: #525b70;
 
   /* Legacy variable aliases for inner panels */
   --gold: var(--accent);
@@ -53,10 +66,61 @@
   /* Motion & Radii */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 150ms;
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 14px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
   --r-pill: 999px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f0f2f5;
+
+  --ink: #111318;
+  --text: var(--ink);
+  --muted: #5c626c;
+
+  --border: #e6e8ec;
+  --border-strong: #cbd1da;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --accent-text: #1d4ed8;
+  --accent-ring: rgba(37, 99, 235, 0.16);
+
+  --btn-ink-bg: #111318;
+  --btn-ink-text: #ffffff;
+  --btn-ink-hover: #232730;
+
+  --track-video-bg: #eef2ff;
+  --track-video-border: #c7d2fe;
+  --track-video-active: #dbeafe;
+  --track-audio-bg: #e6f7f2;
+  --track-audio-border: #99e2ce;
+  --track-audio-ink: #0f766e;
+  --track-caption-bg: #fef7e6;
+  --track-caption-border: #f5d68a;
+  --track-caption-ink: #92400e;
+
+  --ok-bg: #e8f7ee;
+  --ok-text: #166534;
+  --ok-border: #bbf7d0;
+  --warn-bg: #fffbeb;
+  --warn-text: #92400e;
+  --warn-border: #fde68a;
+  --danger-bg: #fef2f2;
+  --danger-text: #b91c1c;
+  --danger-border: #fecaca;
+
+  --backdrop: rgba(17, 19, 24, 0.34);
+  --shadow-elevated: 0 18px 42px rgba(17, 19, 24, 0.14);
+  --scroll-thumb: #d0d5dd;
+  --scroll-thumb-hover: #98a2b3;
 }
 
 * {
@@ -132,7 +196,7 @@ textarea {
   width: 24px;
   height: 24px;
   border-radius: 7px;
-  background: var(--ink);
+  background: var(--accent);
   color: #ffffff;
   display: grid;
   place-items: center;
@@ -465,14 +529,20 @@ textarea {
 }
 
 .gs-btn-ink {
-  background: var(--ink);
-  color: #ffffff;
-  border-color: var(--ink);
+  background: var(--btn-ink-bg);
+  color: var(--btn-ink-text);
+  border-color: var(--btn-ink-bg);
 }
 
 .gs-btn-ink:hover:not(:disabled) {
-  background: #232730;
-  border-color: #232730;
+  background: var(--btn-ink-hover);
+  border-color: var(--btn-ink-hover);
+}
+
+.gs-btn-sm {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 11.5px;
 }
 
 .gs-btn-accent,
@@ -535,7 +605,7 @@ textarea {
 .gs-textarea,
 .gs-select {
   width: 100%;
-  background: var(--bg);
+  background: var(--surface-elevated);
   color: var(--ink);
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
@@ -556,7 +626,7 @@ textarea {
 .gs-select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  box-shadow: 0 0 0 3px var(--accent-ring);
 }
 
 .gs-textarea {
@@ -690,6 +760,117 @@ textarea {
   gap: 10px;
 }
 
+.gs-banner-warn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Phase 9B PropertyGroup, NumericScrubber, Progress & Empty/Error States */
+.gs-prop-group {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.gs-prop-head {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  font-weight: 650;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--dur) var(--ease);
+}
+
+.gs-prop-head:hover {
+  background: var(--surface-hover);
+}
+
+.gs-prop-body {
+  padding: 4px 11px 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gs-scrubber {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  cursor: ew-resize;
+  user-select: none;
+}
+
+.gs-scrubber:hover {
+  border-color: var(--border-strong);
+}
+
+.gs-scrubber-input {
+  width: 72px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 600;
+  outline: none;
+}
+
+.gs-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--surface-hover);
+  overflow: hidden;
+}
+
+.gs-progress-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  transition: width 220ms var(--ease);
+}
+
+.gs-empty {
+  padding: 20px 14px;
+  border: 1px dashed var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
 /* Project Switcher Popover */
 .gs-popover {
   position: absolute;
@@ -698,10 +879,10 @@ textarea {
   width: min(360px, calc(100vw - 24px));
   max-height: calc(100dvh - 80px);
   overflow-y: auto;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  box-shadow: 0 18px 42px rgba(17, 19, 24, 0.14);
+  box-shadow: var(--shadow-elevated);
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -713,7 +894,7 @@ textarea {
 .gs-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(17, 19, 24, 0.34);
+  background: var(--backdrop);
   backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
@@ -726,10 +907,10 @@ textarea {
   width: min(640px, 100%);
   max-height: calc(100dvh - 48px);
   overflow-y: auto;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(17, 19, 24, 0.18);
+  box-shadow: var(--shadow-elevated);
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
@@ -782,12 +963,12 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d0d5dd;
+  background: var(--scroll-thumb);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #98a2b3;
+  background: var(--scroll-thumb-hover);
 }
 
 /* ── Tablet & Mobile Responsive Fallback (<= 1120px & <= 768px) ───────────── */
