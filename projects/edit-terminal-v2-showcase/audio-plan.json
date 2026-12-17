@@ -1,0 +1,84 @@
+{
+  "totalDurationSeconds": 30,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0,
+      "endSeconds": 6.5
+    },
+    {
+      "startSeconds": 5.983,
+      "endSeconds": 13
+    },
+    {
+      "startSeconds": 12.482999999999999,
+      "endSeconds": 18.499999999999996
+    },
+    {
+      "startSeconds": 17.983,
+      "endSeconds": 23.999999999999996
+    },
+    {
+      "startSeconds": 23.483,
+      "endSeconds": 29.999999999999996
+    }
+  ],
+  "items": [
+    {
+      "id": "vo-v2-01-sepia-iran",
+      "kind": "narration",
+      "path": "audio/projects/edit-terminal-v2-showcase/v2-01-sepia-iran.m4a",
+      "startSeconds": 0.133,
+      "durationSeconds": 6.217,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-v2-02-two-empires",
+      "kind": "narration",
+      "path": "audio/projects/edit-terminal-v2-showcase/v2-02-two-empires.m4a",
+      "startSeconds": 6.133,
+      "durationSeconds": 6.717,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-v2-03-article-highlight",
+      "kind": "narration",
+      "path": "audio/projects/edit-terminal-v2-showcase/v2-03-article-highlight.m4a",
+      "startSeconds": 12.633,
+      "durationSeconds": 5.717,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-v2-04-political-glow",
+      "kind": "narration",
+      "path": "audio/projects/edit-terminal-v2-showcase/v2-04-political-glow.m4a",
+      "startSeconds": 18.133,
+      "durationSeconds": 5.717,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-v2-05-three-plates",
+      "kind": "narration",
+      "path": "audio/projects/edit-terminal-v2-showcase/v2-05-three-plates.m4a",
+      "startSeconds": 23.633,
+      "durationSeconds": 6.217,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    }
+  ]
+}

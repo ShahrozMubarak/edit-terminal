@@ -1,0 +1,270 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenes": [
+    {
+      "id": "v2-01-sepia-iran",
+      "label": "Sepia Relief: Iran",
+      "durationSeconds": 6.5,
+      "narrationExcerpt": "At the crossroads of Eurasia sits a plateau whose borders have drawn empires for centuries.",
+      "visualInstructions": "Ref 01 sepia parchment relief map with glowing Iran border and embedded serif title.",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioDelayFrames": 4,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "sepia-territory-map",
+        "headline": "Iran",
+        "visual": { "kind": "svg-illustration", "accentTone": "gold" },
+        "mapConfig": {
+          "center": [53.5, 32.5],
+          "scale": 820,
+          "endScale": 980,
+          "territories": [
+            {
+              "isoId": "364",
+              "label": "IRAN",
+              "fill": "#B99B78",
+              "glowColor": "#FDE68A",
+              "showTitleInside": true
+            }
+          ]
+        }
+      },
+      "overlays": {
+        "title": "Iran",
+        "accent": "gold",
+        "citation": "Natural Earth 50m",
+        "showSubtitles": true
+      },
+      "requiredAssets": ["geostudio-theme-tokens"],
+      "sourceIds": ["src-anglo-russian-1907"],
+      "transitionOut": { "type": "fade", "durationInFrames": 15 },
+      "audioClipPath": "audio/projects/edit-terminal-v2-showcase/v2-01-sepia-iran.m4a"
+    },
+    {
+      "id": "v2-02-two-empires",
+      "label": "Empires Halftone: 1800",
+      "durationSeconds": 7.0,
+      "narrationExcerpt": "In the nineteenth century, Qajar Iran was caught between an expanding Russian Empire to the north and British India to the east.",
+      "visualInstructions": "Refs 02-03 halftone empire map with top-center pill, tilted water labels, and octagonal flags.",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioDelayFrames": 4,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "empires-halftone-map",
+        "headline": "Between Two Empires",
+        "topPill": {
+          "date": "1800",
+          "text": "BETWEEN TWO EMPIRES"
+        },
+        "visual": { "kind": "svg-illustration", "accentTone": "conflict" },
+        "mapConfig": {
+          "center": [54.0, 35.0],
+          "scale": 560,
+          "endScale": 670,
+          "endCenter": [53.0, 33.5],
+          "territories": [
+            {
+              "isoId": "643",
+              "label": "RUSSIAN EMPIRE",
+              "fill": "#991B1B",
+              "glowColor": "#DC2626",
+              "halftone": true,
+              "flagType": "russia",
+              "badgeLonLat": [45.0, 50.0]
+            },
+            {
+              "isoId": "364",
+              "label": "QAJAR IRAN",
+              "fill": "#D97706",
+              "glowColor": "#F59E0B",
+              "halftone": true,
+              "flagType": "qajar-iran",
+              "badgeLonLat": [53.5, 32.5]
+            },
+            {
+              "isoId": "356",
+              "label": "BRITISH EMPIRE",
+              "fill": "#1E40AF",
+              "glowColor": "#3B82F6",
+              "halftone": true,
+              "flagType": "uk",
+              "badgeLonLat": [76.5, 24.5]
+            },
+            {
+              "isoId": "586",
+              "fill": "#1E40AF",
+              "glowColor": "#3B82F6",
+              "halftone": true
+            },
+            {
+              "isoId": "792",
+              "label": "OTTOMAN EMPIRE",
+              "fill": "#7F1D1D",
+              "glowColor": "#991B1B",
+              "halftone": true,
+              "flagType": "ottoman",
+              "badgeLonLat": [34.5, 39.0]
+            }
+          ],
+          "waterLabels": [
+            { "text": "Black Sea", "lonLat": [34.0, 43.3], "rotateDeg": -4 },
+            { "text": "Caspian Sea", "lonLat": [50.7, 42.1], "rotateDeg": 78 }
+          ]
+        }
+      },
+      "overlays": {
+        "title": "Between Two Empires",
+        "accent": "conflict",
+        "citation": "Historical Treaty Archive (1907)",
+        "showSubtitles": true
+      },
+      "requiredAssets": ["geostudio-theme-tokens"],
+      "sourceIds": ["src-anglo-russian-1907"],
+      "transitionOut": { "type": "fade", "durationInFrames": 15 },
+      "audioClipPath": "audio/projects/edit-terminal-v2-showcase/v2-02-two-empires.m4a"
+    },
+    {
+      "id": "v2-03-article-highlight",
+      "label": "Article Macro: 1907 Convention",
+      "durationSeconds": 6.0,
+      "narrationExcerpt": "In 1907, Britain and Russia signed a convention dividing Persia into rival spheres of influence.",
+      "visualInstructions": "Refs 12-13 shallow-DOF macro printed article with animated yellow highlight and red ink circle around 1907.",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioDelayFrames": 4,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "article-dof-highlight",
+        "headline": "1907 Convention",
+        "visual": { "kind": "svg-illustration", "accentTone": "conflict" },
+        "articleConfig": {
+          "leadParagraph": "Signed in St. Petersburg in August 1907, the Anglo-Russian Convention partitioned Persia into distinct northern and southeastern spheres of influence.",
+          "highlightedPhrases": [
+            "August 1907",
+            "partitioned Persia into distinct northern and southeastern spheres"
+          ],
+          "circledWord": "1907",
+          "bodyParagraph": "Negotiated without Persian participation, the treaty underscored how strategic corridors across the Persian Gulf shaped great-power rivalry long before modern energy markets."
+        }
+      },
+      "overlays": {
+        "title": "1907 Convention",
+        "accent": "gold",
+        "citation": "Anglo-Russian Convention (1907)",
+        "showSubtitles": true
+      },
+      "requiredAssets": ["geostudio-theme-tokens"],
+      "sourceIds": ["src-anglo-russian-1907"],
+      "transitionOut": { "type": "fade", "durationInFrames": 15 },
+      "audioClipPath": "audio/projects/edit-terminal-v2-showcase/v2-03-article-highlight.m4a"
+    },
+    {
+      "id": "v2-04-political-glow",
+      "label": "Political Glow: Strait of Hormuz",
+      "durationSeconds": 6.0,
+      "narrationExcerpt": "A century later, that same geography anchors the world's most critical oil chokepoint: the Strait of Hormuz.",
+      "visualInstructions": "Refs 07-11 high-contrast matte political glow map with bold geometric pill labels.",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioDelayFrames": 4,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "political-glow-map",
+        "headline": "Strait of Hormuz",
+        "topPill": {
+          "text": "2024 · HORMUZ"
+        },
+        "visual": { "kind": "svg-illustration", "accentTone": "conflict" },
+        "mapConfig": {
+          "center": [54.8, 27.5],
+          "scale": 1350,
+          "endScale": 1580,
+          "endCenter": [56.0, 26.8],
+          "territories": [
+            {
+              "isoId": "364",
+              "label": "IRAN",
+              "fill": "#EF4444",
+              "glowColor": "#FCA5A5",
+              "pillColor": "#111318",
+              "pillTextColor": "#FFFFFF",
+              "badgeLonLat": [53.8, 30.8]
+            },
+            {
+              "isoId": "512",
+              "label": "OMAN",
+              "fill": "#3B82F6",
+              "glowColor": "#93C5FD",
+              "pillColor": "#111318",
+              "pillTextColor": "#FFFFFF",
+              "badgeLonLat": [57.2, 21.2]
+            },
+            {
+              "isoId": "784",
+              "label": "U.A.E.",
+              "fill": "#FACC15",
+              "glowColor": "#FEF08A",
+              "pillColor": "#FACC15",
+              "pillTextColor": "#111318",
+              "badgeLonLat": [53.2, 24.2]
+            },
+            {
+              "isoId": "682",
+              "label": "SAUDI ARABIA",
+              "fill": "#4B5563",
+              "glowColor": "#9CA3AF",
+              "pillColor": "#111318",
+              "pillTextColor": "#FFFFFF",
+              "badgeLonLat": [44.2, 24.5]
+            }
+          ]
+        }
+      },
+      "overlays": {
+        "title": "Strait of Hormuz",
+        "accent": "conflict",
+        "citation": "U.S. EIA (2024)",
+        "showSubtitles": true
+      },
+      "requiredAssets": ["geostudio-theme-tokens"],
+      "sourceIds": ["src-eia-hormuz-2024"],
+      "transitionOut": { "type": "fade", "durationInFrames": 15 },
+      "audioClipPath": "audio/projects/edit-terminal-v2-showcase/v2-04-political-glow.m4a"
+    },
+    {
+      "id": "v2-05-three-plates",
+      "label": "Investigative 3-Plate Summary",
+      "durationSeconds": 6.5,
+      "narrationExcerpt": "One narrow corridor, one-fifth of global petroleum supply, and global market leverage.",
+      "visualInstructions": "Ref 05 dark micro-grid canvas with 3 numbered frosted translucent plates.",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioDelayFrames": 4,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "investigative-three-plates",
+        "headline": "Three Drivers",
+        "visual": { "kind": "svg-illustration", "accentTone": "gold" },
+        "platesConfig": {
+          "items": [
+            { "num": "1.", "label": "21-Mile Corridor", "diagram": "corridor" },
+            { "num": "2.", "label": "20% Global Oil", "diagram": "split" },
+            { "num": "3.", "label": "Price Shockwave", "diagram": "pulse" }
+          ]
+        }
+      },
+      "overlays": {
+        "title": "Three Drivers",
+        "accent": "gold",
+        "citation": "U.S. EIA (2024)",
+        "showSubtitles": true
+      },
+      "requiredAssets": ["geostudio-theme-tokens"],
+      "sourceIds": ["src-eia-hormuz-2024"],
+      "transitionOut": { "type": "fade", "durationInFrames": 0 },
+      "audioClipPath": "audio/projects/edit-terminal-v2-showcase/v2-05-three-plates.m4a"
+    }
+  ]
+}

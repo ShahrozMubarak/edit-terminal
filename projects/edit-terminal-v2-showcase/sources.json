@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "src-anglo-russian-1907",
+      "claim": "The Anglo-Russian Convention of August 31, 1907 divided Persia into northern Russian, southern British, and central neutral spheres of influence.",
+      "source": "Anglo-Russian Convention (St. Petersburg, August 31, 1907) · Historical Treaty Archive",
+      "date": "1907",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "src-eia-hormuz-2024",
+      "claim": "Roughly 20 million barrels per day of petroleum liquids (~20% of global consumption) transit the Strait of Hormuz, whose narrowest point is roughly 21 miles.",
+      "source": "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints",
+      "date": "2024",
+      "verified": true,
+      "isDemoData": false
+    }
+  ]
+}

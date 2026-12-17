@@ -1,0 +1,979 @@
+{
+  "projectId": "edit-terminal-v2-showcase",
+  "revision": 1,
+  "compiledAt": "2026-12-17T13:45:21.130Z",
+  "manifest": {
+    "episodeId": "edit-terminal-v2-showcase",
+    "title": "Edit Terminal V2: Between Empires & Chokepoints",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "dark-documentary",
+    "scenes": [
+      {
+        "id": "v2-01-sepia-iran",
+        "startSeconds": 0,
+        "durationSeconds": 6.5,
+        "durationInFrames": 195,
+        "narration": "At the crossroads of Eurasia sits a plateau whose borders have drawn empires for centuries.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "sepia-territory-map",
+          "headline": "Iran",
+          "visual": {
+            "kind": "svg-illustration",
+            "accentTone": "gold"
+          },
+          "mapConfig": {
+            "center": [
+              53.5,
+              32.5
+            ],
+            "scale": 820,
+            "endScale": 980,
+            "territories": [
+              {
+                "isoId": "364",
+                "label": "IRAN",
+                "fill": "#B99B78",
+                "glowColor": "#FDE68A",
+                "showTitleInside": true
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Iran",
+          "accent": "gold",
+          "citation": "Natural Earth 50m",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-v2-showcase/v2-01-sepia-iran.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Anglo-Russian Convention (St. Petersburg, August 31, 1907) · Historical Treaty Archive (1907)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "v2-02-two-empires",
+        "startSeconds": 6,
+        "durationSeconds": 7,
+        "durationInFrames": 210,
+        "narration": "In the nineteenth century, Qajar Iran was caught between an expanding Russian Empire to the north and British India to the east.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "empires-halftone-map",
+          "headline": "Between Two Empires",
+          "topPill": {
+            "date": "1800",
+            "text": "BETWEEN TWO EMPIRES"
+          },
+          "visual": {
+            "kind": "svg-illustration",
+            "accentTone": "conflict"
+          },
+          "mapConfig": {
+            "center": [
+              54,
+              35
+            ],
+            "scale": 560,
+            "endScale": 670,
+            "endCenter": [
+              53,
+              33.5
+            ],
+            "territories": [
+              {
+                "isoId": "643",
+                "label": "RUSSIAN EMPIRE",
+                "fill": "#991B1B",
+                "glowColor": "#DC2626",
+                "halftone": true,
+                "flagType": "russia",
+                "badgeLonLat": [
+                  45,
+                  50
+                ]
+              },
+              {
+                "isoId": "364",
+                "label": "QAJAR IRAN",
+                "fill": "#D97706",
+                "glowColor": "#F59E0B",
+                "halftone": true,
+                "flagType": "qajar-iran",
+                "badgeLonLat": [
+                  53.5,
+                  32.5
+                ]
+              },
+              {
+                "isoId": "356",
+                "label": "BRITISH EMPIRE",
+                "fill": "#1E40AF",
+                "glowColor": "#3B82F6",
+                "halftone": true,
+                "flagType": "uk",
+                "badgeLonLat": [
+                  76.5,
+                  24.5
+                ]
+              },
+              {
+                "isoId": "586",
+                "fill": "#1E40AF",
+                "glowColor": "#3B82F6",
+                "halftone": true
+              },
+              {
+                "isoId": "792",
+                "label": "OTTOMAN EMPIRE",
+                "fill": "#7F1D1D",
+                "glowColor": "#991B1B",
+                "halftone": true,
+                "flagType": "ottoman",
+                "badgeLonLat": [
+                  34.5,
+                  39
+                ]
+              }
+            ],
+            "waterLabels": [
+              {
+                "text": "Black Sea",
+                "lonLat": [
+                  34,
+                  43.3
+                ],
+                "rotateDeg": -4
+              },
+              {
+                "text": "Caspian Sea",
+                "lonLat": [
+                  50.7,
+                  42.1
+                ],
+                "rotateDeg": 78
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Between Two Empires",
+          "accent": "conflict",
+          "citation": "Historical Treaty Archive (1907)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-v2-showcase/v2-02-two-empires.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Anglo-Russian Convention (St. Petersburg, August 31, 1907) · Historical Treaty Archive (1907)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "v2-03-article-highlight",
+        "startSeconds": 12.5,
+        "durationSeconds": 6,
+        "durationInFrames": 180,
+        "narration": "In 1907, Britain and Russia signed a convention dividing Persia into rival spheres of influence.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "article-dof-highlight",
+          "headline": "1907 Convention",
+          "visual": {
+            "kind": "svg-illustration",
+            "accentTone": "conflict"
+          },
+          "articleConfig": {
+            "leadParagraph": "Signed in St. Petersburg in August 1907, the Anglo-Russian Convention partitioned Persia into distinct northern and southeastern spheres of influence.",
+            "highlightedPhrases": [
+              "August 1907",
+              "partitioned Persia into distinct northern and southeastern spheres"
+            ],
+            "circledWord": "1907",
+            "bodyParagraph": "Negotiated without Persian participation, the treaty underscored how strategic corridors across the Persian Gulf shaped great-power rivalry long before modern energy markets."
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "1907 Convention",
+          "accent": "gold",
+          "citation": "Anglo-Russian Convention (1907)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-v2-showcase/v2-03-article-highlight.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Anglo-Russian Convention (St. Petersburg, August 31, 1907) · Historical Treaty Archive (1907)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "v2-04-political-glow",
+        "startSeconds": 18,
+        "durationSeconds": 6,
+        "durationInFrames": 180,
+        "narration": "A century later, that same geography anchors the world's most critical oil chokepoint: the Strait of Hormuz.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "political-glow-map",
+          "headline": "Strait of Hormuz",
+          "topPill": {
+            "text": "2024 · HORMUZ"
+          },
+          "visual": {
+            "kind": "svg-illustration",
+            "accentTone": "conflict"
+          },
+          "mapConfig": {
+            "center": [
+              54.8,
+              27.5
+            ],
+            "scale": 1350,
+            "endScale": 1580,
+            "endCenter": [
+              56,
+              26.8
+            ],
+            "territories": [
+              {
+                "isoId": "364",
+                "label": "IRAN",
+                "fill": "#EF4444",
+                "glowColor": "#FCA5A5",
+                "pillColor": "#111318",
+                "pillTextColor": "#FFFFFF",
+                "badgeLonLat": [
+                  53.8,
+                  30.8
+                ]
+              },
+              {
+                "isoId": "512",
+                "label": "OMAN",
+                "fill": "#3B82F6",
+                "glowColor": "#93C5FD",
+                "pillColor": "#111318",
+                "pillTextColor": "#FFFFFF",
+                "badgeLonLat": [
+                  57.2,
+                  21.2
+                ]
+              },
+              {
+                "isoId": "784",
+                "label": "U.A.E.",
+                "fill": "#FACC15",
+                "glowColor": "#FEF08A",
+                "pillColor": "#FACC15",
+                "pillTextColor": "#111318",
+                "badgeLonLat": [
+                  53.2,
+                  24.2
+                ]
+              },
+              {
+                "isoId": "682",
+                "label": "SAUDI ARABIA",
+                "fill": "#4B5563",
+                "glowColor": "#9CA3AF",
+                "pillColor": "#111318",
+                "pillTextColor": "#FFFFFF",
+                "badgeLonLat": [
+                  44.2,
+                  24.5
+                ]
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Strait of Hormuz",
+          "accent": "conflict",
+          "citation": "U.S. EIA (2024)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-v2-showcase/v2-04-political-glow.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "v2-05-three-plates",
+        "startSeconds": 23.5,
+        "durationSeconds": 6.5,
+        "durationInFrames": 195,
+        "narration": "One narrow corridor, one-fifth of global petroleum supply, and global market leverage.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "investigative-three-plates",
+          "headline": "Three Drivers",
+          "visual": {
+            "kind": "svg-illustration",
+            "accentTone": "gold"
+          },
+          "platesConfig": {
+            "items": [
+              {
+                "num": "1.",
+                "label": "21-Mile Corridor",
+                "diagram": "corridor"
+              },
+              {
+                "num": "2.",
+                "label": "20% Global Oil",
+                "diagram": "split"
+              },
+              {
+                "num": "3.",
+                "label": "Price Shockwave",
+                "diagram": "pulse"
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Three Drivers",
+          "accent": "gold",
+          "citation": "U.S. EIA (2024)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-v2-showcase/v2-05-three-plates.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 0
+        }
+      }
+    ]
+  },
+  "totalFrames": 900,
+  "totalDurationSeconds": 30,
+  "sceneStarts": [
+    0,
+    180,
+    375,
+    540,
+    705
+  ],
+  "sceneHashes": {
+    "v2-01-sepia-iran": "e2d3bb7b",
+    "v2-02-two-empires": "594af90f",
+    "v2-03-article-highlight": "c8ef935b",
+    "v2-04-political-glow": "924d9fe0",
+    "v2-05-three-plates": "8c71698d"
+  },
+  "audioPlan": {
+    "totalDurationSeconds": 30,
+    "sampleRate": 48000,
+    "channels": 2,
+    "duckingWindows": [
+      {
+        "startSeconds": 0,
+        "endSeconds": 6.5
+      },
+      {
+        "startSeconds": 5.983,
+        "endSeconds": 13
+      },
+      {
+        "startSeconds": 12.482999999999999,
+        "endSeconds": 18.499999999999996
+      },
+      {
+        "startSeconds": 17.983,
+        "endSeconds": 23.999999999999996
+      },
+      {
+        "startSeconds": 23.483,
+        "endSeconds": 29.999999999999996
+      }
+    ],
+    "items": [
+      {
+        "id": "vo-v2-01-sepia-iran",
+        "kind": "narration",
+        "path": "audio/projects/edit-terminal-v2-showcase/v2-01-sepia-iran.m4a",
+        "startSeconds": 0.133,
+        "durationSeconds": 6.217,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-v2-02-two-empires",
+        "kind": "narration",
+        "path": "audio/projects/edit-terminal-v2-showcase/v2-02-two-empires.m4a",
+        "startSeconds": 6.133,
+        "durationSeconds": 6.717,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-v2-03-article-highlight",
+        "kind": "narration",
+        "path": "audio/projects/edit-terminal-v2-showcase/v2-03-article-highlight.m4a",
+        "startSeconds": 12.633,
+        "durationSeconds": 5.717,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-v2-04-political-glow",
+        "kind": "narration",
+        "path": "audio/projects/edit-terminal-v2-showcase/v2-04-political-glow.m4a",
+        "startSeconds": 18.133,
+        "durationSeconds": 5.717,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      },
+      {
+        "id": "vo-v2-05-three-plates",
+        "kind": "narration",
+        "path": "audio/projects/edit-terminal-v2-showcase/v2-05-three-plates.m4a",
+        "startSeconds": 23.633,
+        "durationSeconds": 6.217,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      }
+    ]
+  },
+  "captions": [
+    {
+      "id": "cap-v2-01-sepia-iran",
+      "startSeconds": 0.133,
+      "endSeconds": 6.25,
+      "text": "At the crossroads of Eurasia sits a plateau whose borders have drawn empires for centuries.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "At",
+          "startSeconds": 0.133,
+          "endSeconds": 0.292
+        },
+        {
+          "word": "the",
+          "startSeconds": 0.292,
+          "endSeconds": 0.53
+        },
+        {
+          "word": "crossroads",
+          "startSeconds": 0.53,
+          "endSeconds": 1.325
+        },
+        {
+          "word": "of",
+          "startSeconds": 1.325,
+          "endSeconds": 1.484
+        },
+        {
+          "word": "Eurasia",
+          "startSeconds": 1.484,
+          "endSeconds": 2.04
+        },
+        {
+          "word": "sits",
+          "startSeconds": 2.04,
+          "endSeconds": 2.357
+        },
+        {
+          "word": "a",
+          "startSeconds": 2.357,
+          "endSeconds": 2.516
+        },
+        {
+          "word": "plateau",
+          "startSeconds": 2.516,
+          "endSeconds": 3.072
+        },
+        {
+          "word": "whose",
+          "startSeconds": 3.072,
+          "endSeconds": 3.47
+        },
+        {
+          "word": "borders",
+          "startSeconds": 3.47,
+          "endSeconds": 4.026
+        },
+        {
+          "word": "have",
+          "startSeconds": 4.026,
+          "endSeconds": 4.343
+        },
+        {
+          "word": "drawn",
+          "startSeconds": 4.343,
+          "endSeconds": 4.741
+        },
+        {
+          "word": "empires",
+          "startSeconds": 4.741,
+          "endSeconds": 5.297
+        },
+        {
+          "word": "for",
+          "startSeconds": 5.297,
+          "endSeconds": 5.535
+        },
+        {
+          "word": "centuries.",
+          "startSeconds": 5.535,
+          "endSeconds": 6.25
+        }
+      ]
+    },
+    {
+      "id": "cap-v2-02-two-empires",
+      "startSeconds": 6.133,
+      "endSeconds": 12.75,
+      "text": "In the nineteenth century, Qajar Iran was caught between an expanding Russian Empire to the north and British India to the east.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "In",
+          "startSeconds": 6.133,
+          "endSeconds": 6.259
+        },
+        {
+          "word": "the",
+          "startSeconds": 6.259,
+          "endSeconds": 6.448
+        },
+        {
+          "word": "nineteenth",
+          "startSeconds": 6.448,
+          "endSeconds": 7.078
+        },
+        {
+          "word": "century,",
+          "startSeconds": 7.078,
+          "endSeconds": 7.519
+        },
+        {
+          "word": "Qajar",
+          "startSeconds": 7.519,
+          "endSeconds": 7.835
+        },
+        {
+          "word": "Iran",
+          "startSeconds": 7.835,
+          "endSeconds": 8.087
+        },
+        {
+          "word": "was",
+          "startSeconds": 8.087,
+          "endSeconds": 8.276
+        },
+        {
+          "word": "caught",
+          "startSeconds": 8.276,
+          "endSeconds": 8.654
+        },
+        {
+          "word": "between",
+          "startSeconds": 8.654,
+          "endSeconds": 9.095
+        },
+        {
+          "word": "an",
+          "startSeconds": 9.095,
+          "endSeconds": 9.221
+        },
+        {
+          "word": "expanding",
+          "startSeconds": 9.221,
+          "endSeconds": 9.788
+        },
+        {
+          "word": "Russian",
+          "startSeconds": 9.788,
+          "endSeconds": 10.229
+        },
+        {
+          "word": "Empire",
+          "startSeconds": 10.229,
+          "endSeconds": 10.607
+        },
+        {
+          "word": "to",
+          "startSeconds": 10.607,
+          "endSeconds": 10.733
+        },
+        {
+          "word": "the",
+          "startSeconds": 10.733,
+          "endSeconds": 10.922
+        },
+        {
+          "word": "north",
+          "startSeconds": 10.922,
+          "endSeconds": 11.238
+        },
+        {
+          "word": "and",
+          "startSeconds": 11.238,
+          "endSeconds": 11.427
+        },
+        {
+          "word": "British",
+          "startSeconds": 11.427,
+          "endSeconds": 11.868
+        },
+        {
+          "word": "India",
+          "startSeconds": 11.868,
+          "endSeconds": 12.183
+        },
+        {
+          "word": "to",
+          "startSeconds": 12.183,
+          "endSeconds": 12.309
+        },
+        {
+          "word": "the",
+          "startSeconds": 12.309,
+          "endSeconds": 12.498
+        },
+        {
+          "word": "east.",
+          "startSeconds": 12.498,
+          "endSeconds": 12.75
+        }
+      ]
+    },
+    {
+      "id": "cap-v2-03-article-highlight",
+      "startSeconds": 12.633,
+      "endSeconds": 18.25,
+      "text": "In 1907, Britain and Russia signed a convention dividing Persia into rival spheres of influence.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "In",
+          "startSeconds": 12.633,
+          "endSeconds": 12.772
+        },
+        {
+          "word": "1907,",
+          "startSeconds": 12.772,
+          "endSeconds": 13.049
+        },
+        {
+          "word": "Britain",
+          "startSeconds": 13.049,
+          "endSeconds": 13.534
+        },
+        {
+          "word": "and",
+          "startSeconds": 13.534,
+          "endSeconds": 13.743
+        },
+        {
+          "word": "Russia",
+          "startSeconds": 13.743,
+          "endSeconds": 14.159
+        },
+        {
+          "word": "signed",
+          "startSeconds": 14.159,
+          "endSeconds": 14.575
+        },
+        {
+          "word": "a",
+          "startSeconds": 14.575,
+          "endSeconds": 14.713
+        },
+        {
+          "word": "convention",
+          "startSeconds": 14.713,
+          "endSeconds": 15.407
+        },
+        {
+          "word": "dividing",
+          "startSeconds": 15.407,
+          "endSeconds": 15.962
+        },
+        {
+          "word": "Persia",
+          "startSeconds": 15.962,
+          "endSeconds": 16.378
+        },
+        {
+          "word": "into",
+          "startSeconds": 16.378,
+          "endSeconds": 16.655
+        },
+        {
+          "word": "rival",
+          "startSeconds": 16.655,
+          "endSeconds": 17.002
+        },
+        {
+          "word": "spheres",
+          "startSeconds": 17.002,
+          "endSeconds": 17.487
+        },
+        {
+          "word": "of",
+          "startSeconds": 17.487,
+          "endSeconds": 17.626
+        },
+        {
+          "word": "influence.",
+          "startSeconds": 17.626,
+          "endSeconds": 18.25
+        }
+      ]
+    },
+    {
+      "id": "cap-v2-04-political-glow",
+      "startSeconds": 18.133,
+      "endSeconds": 23.75,
+      "text": "A century later, that same geography anchors the world's most critical oil chokepoint: the Strait of Hormuz.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "A",
+          "startSeconds": 18.133,
+          "endSeconds": 18.259
+        },
+        {
+          "word": "century",
+          "startSeconds": 18.259,
+          "endSeconds": 18.701
+        },
+        {
+          "word": "later,",
+          "startSeconds": 18.701,
+          "endSeconds": 19.017
+        },
+        {
+          "word": "that",
+          "startSeconds": 19.017,
+          "endSeconds": 19.269
+        },
+        {
+          "word": "same",
+          "startSeconds": 19.269,
+          "endSeconds": 19.521
+        },
+        {
+          "word": "geography",
+          "startSeconds": 19.521,
+          "endSeconds": 20.089
+        },
+        {
+          "word": "anchors",
+          "startSeconds": 20.089,
+          "endSeconds": 20.531
+        },
+        {
+          "word": "the",
+          "startSeconds": 20.531,
+          "endSeconds": 20.721
+        },
+        {
+          "word": "world's",
+          "startSeconds": 20.721,
+          "endSeconds": 21.099
+        },
+        {
+          "word": "most",
+          "startSeconds": 21.099,
+          "endSeconds": 21.352
+        },
+        {
+          "word": "critical",
+          "startSeconds": 21.352,
+          "endSeconds": 21.857
+        },
+        {
+          "word": "oil",
+          "startSeconds": 21.857,
+          "endSeconds": 22.046
+        },
+        {
+          "word": "chokepoint:",
+          "startSeconds": 22.046,
+          "endSeconds": 22.677
+        },
+        {
+          "word": "the",
+          "startSeconds": 22.677,
+          "endSeconds": 22.866
+        },
+        {
+          "word": "Strait",
+          "startSeconds": 22.866,
+          "endSeconds": 23.245
+        },
+        {
+          "word": "of",
+          "startSeconds": 23.245,
+          "endSeconds": 23.371
+        },
+        {
+          "word": "Hormuz.",
+          "startSeconds": 23.371,
+          "endSeconds": 23.75
+        }
+      ]
+    },
+    {
+      "id": "cap-v2-05-three-plates",
+      "startSeconds": 23.633,
+      "endSeconds": 29.75,
+      "text": "One narrow corridor, one-fifth of global petroleum supply, and global market leverage.",
+      "timingSource": "estimated",
+      "words": [
+        {
+          "word": "One",
+          "startSeconds": 23.633,
+          "endSeconds": 23.891
+        },
+        {
+          "word": "narrow",
+          "startSeconds": 23.891,
+          "endSeconds": 24.408
+        },
+        {
+          "word": "corridor,",
+          "startSeconds": 24.408,
+          "endSeconds": 25.098
+        },
+        {
+          "word": "one-fifth",
+          "startSeconds": 25.098,
+          "endSeconds": 25.787
+        },
+        {
+          "word": "of",
+          "startSeconds": 25.787,
+          "endSeconds": 25.959
+        },
+        {
+          "word": "global",
+          "startSeconds": 25.959,
+          "endSeconds": 26.476
+        },
+        {
+          "word": "petroleum",
+          "startSeconds": 26.476,
+          "endSeconds": 27.252
+        },
+        {
+          "word": "supply,",
+          "startSeconds": 27.252,
+          "endSeconds": 27.768
+        },
+        {
+          "word": "and",
+          "startSeconds": 27.768,
+          "endSeconds": 28.027
+        },
+        {
+          "word": "global",
+          "startSeconds": 28.027,
+          "endSeconds": 28.544
+        },
+        {
+          "word": "market",
+          "startSeconds": 28.544,
+          "endSeconds": 29.061
+        },
+        {
+          "word": "leverage.",
+          "startSeconds": 29.061,
+          "endSeconds": 29.75
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "valid": true,
+    "missingAssets": [],
+    "unsupportedFields": [],
+    "unresolvedFacts": [],
+    "incompleteAlignments": []
+  }
+}

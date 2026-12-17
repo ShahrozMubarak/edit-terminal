@@ -1,0 +1,417 @@
+{
+  "manifest": {
+    "episodeId": "edit-terminal-v2-showcase",
+    "title": "Edit Terminal V2: Between Empires & Chokepoints",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "dark-documentary",
+    "scenes": [
+      {
+        "id": "v2-01-sepia-iran",
+        "startSeconds": 0,
+        "durationSeconds": 6.5,
+        "durationInFrames": 195,
+        "narration": "At the crossroads of Eurasia sits a plateau whose borders have drawn empires for centuries.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "sepia-territory-map",
+          "headline": "Iran",
+          "visual": {
+            "kind": "svg-illustration",
+            "accentTone": "gold"
+          },
+          "mapConfig": {
+            "center": [
+              53.5,
+              32.5
+            ],
+            "scale": 820,
+            "endScale": 980,
+            "territories": [
+              {
+                "isoId": "364",
+                "label": "IRAN",
+                "fill": "#B99B78",
+                "glowColor": "#FDE68A",
+                "showTitleInside": true
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Iran",
+          "accent": "gold",
+          "citation": "Natural Earth 50m",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-v2-showcase/v2-01-sepia-iran.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Anglo-Russian Convention (St. Petersburg, August 31, 1907) · Historical Treaty Archive (1907)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "v2-02-two-empires",
+        "startSeconds": 6,
+        "durationSeconds": 7,
+        "durationInFrames": 210,
+        "narration": "In the nineteenth century, Qajar Iran was caught between an expanding Russian Empire to the north and British India to the east.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "empires-halftone-map",
+          "headline": "Between Two Empires",
+          "topPill": {
+            "date": "1800",
+            "text": "BETWEEN TWO EMPIRES"
+          },
+          "visual": {
+            "kind": "svg-illustration",
+            "accentTone": "conflict"
+          },
+          "mapConfig": {
+            "center": [
+              54,
+              35
+            ],
+            "scale": 560,
+            "endScale": 670,
+            "endCenter": [
+              53,
+              33.5
+            ],
+            "territories": [
+              {
+                "isoId": "643",
+                "label": "RUSSIAN EMPIRE",
+                "fill": "#991B1B",
+                "glowColor": "#DC2626",
+                "halftone": true,
+                "flagType": "russia",
+                "badgeLonLat": [
+                  45,
+                  50
+                ]
+              },
+              {
+                "isoId": "364",
+                "label": "QAJAR IRAN",
+                "fill": "#D97706",
+                "glowColor": "#F59E0B",
+                "halftone": true,
+                "flagType": "qajar-iran",
+                "badgeLonLat": [
+                  53.5,
+                  32.5
+                ]
+              },
+              {
+                "isoId": "356",
+                "label": "BRITISH EMPIRE",
+                "fill": "#1E40AF",
+                "glowColor": "#3B82F6",
+                "halftone": true,
+                "flagType": "uk",
+                "badgeLonLat": [
+                  76.5,
+                  24.5
+                ]
+              },
+              {
+                "isoId": "586",
+                "fill": "#1E40AF",
+                "glowColor": "#3B82F6",
+                "halftone": true
+              },
+              {
+                "isoId": "792",
+                "label": "OTTOMAN EMPIRE",
+                "fill": "#7F1D1D",
+                "glowColor": "#991B1B",
+                "halftone": true,
+                "flagType": "ottoman",
+                "badgeLonLat": [
+                  34.5,
+                  39
+                ]
+              }
+            ],
+            "waterLabels": [
+              {
+                "text": "Black Sea",
+                "lonLat": [
+                  34,
+                  43.3
+                ],
+                "rotateDeg": -4
+              },
+              {
+                "text": "Caspian Sea",
+                "lonLat": [
+                  50.7,
+                  42.1
+                ],
+                "rotateDeg": 78
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Between Two Empires",
+          "accent": "conflict",
+          "citation": "Historical Treaty Archive (1907)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-v2-showcase/v2-02-two-empires.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Anglo-Russian Convention (St. Petersburg, August 31, 1907) · Historical Treaty Archive (1907)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "v2-03-article-highlight",
+        "startSeconds": 12.5,
+        "durationSeconds": 6,
+        "durationInFrames": 180,
+        "narration": "In 1907, Britain and Russia signed a convention dividing Persia into rival spheres of influence.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "article-dof-highlight",
+          "headline": "1907 Convention",
+          "visual": {
+            "kind": "svg-illustration",
+            "accentTone": "conflict"
+          },
+          "articleConfig": {
+            "leadParagraph": "Signed in St. Petersburg in August 1907, the Anglo-Russian Convention partitioned Persia into distinct northern and southeastern spheres of influence.",
+            "highlightedPhrases": [
+              "August 1907",
+              "partitioned Persia into distinct northern and southeastern spheres"
+            ],
+            "circledWord": "1907",
+            "bodyParagraph": "Negotiated without Persian participation, the treaty underscored how strategic corridors across the Persian Gulf shaped great-power rivalry long before modern energy markets."
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "1907 Convention",
+          "accent": "gold",
+          "citation": "Anglo-Russian Convention (1907)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-v2-showcase/v2-03-article-highlight.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "Anglo-Russian Convention (St. Petersburg, August 31, 1907) · Historical Treaty Archive (1907)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "v2-04-political-glow",
+        "startSeconds": 18,
+        "durationSeconds": 6,
+        "durationInFrames": 180,
+        "narration": "A century later, that same geography anchors the world's most critical oil chokepoint: the Strait of Hormuz.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "political-glow-map",
+          "headline": "Strait of Hormuz",
+          "topPill": {
+            "text": "2024 · HORMUZ"
+          },
+          "visual": {
+            "kind": "svg-illustration",
+            "accentTone": "conflict"
+          },
+          "mapConfig": {
+            "center": [
+              54.8,
+              27.5
+            ],
+            "scale": 1350,
+            "endScale": 1580,
+            "endCenter": [
+              56,
+              26.8
+            ],
+            "territories": [
+              {
+                "isoId": "364",
+                "label": "IRAN",
+                "fill": "#EF4444",
+                "glowColor": "#FCA5A5",
+                "pillColor": "#111318",
+                "pillTextColor": "#FFFFFF",
+                "badgeLonLat": [
+                  53.8,
+                  30.8
+                ]
+              },
+              {
+                "isoId": "512",
+                "label": "OMAN",
+                "fill": "#3B82F6",
+                "glowColor": "#93C5FD",
+                "pillColor": "#111318",
+                "pillTextColor": "#FFFFFF",
+                "badgeLonLat": [
+                  57.2,
+                  21.2
+                ]
+              },
+              {
+                "isoId": "784",
+                "label": "U.A.E.",
+                "fill": "#FACC15",
+                "glowColor": "#FEF08A",
+                "pillColor": "#FACC15",
+                "pillTextColor": "#111318",
+                "badgeLonLat": [
+                  53.2,
+                  24.2
+                ]
+              },
+              {
+                "isoId": "682",
+                "label": "SAUDI ARABIA",
+                "fill": "#4B5563",
+                "glowColor": "#9CA3AF",
+                "pillColor": "#111318",
+                "pillTextColor": "#FFFFFF",
+                "badgeLonLat": [
+                  44.2,
+                  24.5
+                ]
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Strait of Hormuz",
+          "accent": "conflict",
+          "citation": "U.S. EIA (2024)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-v2-showcase/v2-04-political-glow.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 15
+        }
+      },
+      {
+        "id": "v2-05-three-plates",
+        "startSeconds": 23.5,
+        "durationSeconds": 6.5,
+        "durationInFrames": 195,
+        "narration": "One narrow corridor, one-fifth of global petroleum supply, and global market leverage.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "investigative-three-plates",
+          "headline": "Three Drivers",
+          "visual": {
+            "kind": "svg-illustration",
+            "accentTone": "gold"
+          },
+          "platesConfig": {
+            "items": [
+              {
+                "num": "1.",
+                "label": "21-Mile Corridor",
+                "diagram": "corridor"
+              },
+              {
+                "num": "2.",
+                "label": "20% Global Oil",
+                "diagram": "split"
+              },
+              {
+                "num": "3.",
+                "label": "Price Shockwave",
+                "diagram": "pulse"
+              }
+            ]
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Three Drivers",
+          "accent": "gold",
+          "citation": "U.S. EIA (2024)",
+          "showSubtitles": true
+        },
+        "audio": {
+          "narrationPath": "audio/projects/edit-terminal-v2-showcase/v2-05-three-plates.m4a",
+          "narrationDelayFrames": 4,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Energy Information Administration (EIA), World Oil Transit Chokepoints (2024)"
+        ],
+        "transitionOut": {
+          "type": "fade",
+          "durationInFrames": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "edit-terminal-v2-showcase",
+  "title": "Edit Terminal V2: Between Empires & Chokepoints",
+  "description": "30-second reference-matched documentary showcase demonstrating sepia territory maps, halftone empire maps, shallow-DOF article highlights, political glow maps, and 3-plate investigative diagrams.",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "themeId": "dark-documentary",
+  "defaultRegion": "hormuz",
+  "revision": 1,
+  "archived": false,
+  "createdAt": "2026-12-17T13:30:00.000Z",
+  "updatedAt": "2026-12-17T13:30:00.000Z"
+}

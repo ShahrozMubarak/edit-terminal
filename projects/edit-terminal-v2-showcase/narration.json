@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "1.0.0",
+  "voiceType": "local-provisional",
+  "voiceNotes": "Local macOS Daniel voiceover for Edit Terminal V2 30s reference showcase.",
+  "musicGain": 0.14,
+  "musicDuckGain": 0.07,
+  "timingSource": "estimated",
+  "cues": []
+}

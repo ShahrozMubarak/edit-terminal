@@ -6,6 +6,11 @@ export const CinematicTemplateIdSchema = z.enum([
   'process-sequence',
   'warning-spotlight',
   'editorial-closing',
+  'sepia-territory-map',
+  'empires-halftone-map',
+  'political-glow-map',
+  'article-dof-highlight',
+  'investigative-three-plates',
 ]);
 
 export type CinematicTemplateId = z.infer<typeof CinematicTemplateIdSchema>;
@@ -53,6 +58,59 @@ export const CinematicLightingSpecSchema = z.object({
   grainOpacity: z.number().min(0).max(0.2).default(0.045),
 });
 
+export const ReferenceTerritorySpecSchema = z.object({
+  isoId: z.string().min(1),
+  label: z.string().optional(),
+  fill: z.string().min(1),
+  glowColor: z.string().optional(),
+  halftone: z.boolean().optional(),
+  showTitleInside: z.boolean().optional(),
+  pillColor: z.string().optional(),
+  pillTextColor: z.string().optional(),
+  flagType: z.enum(['russia', 'qajar-iran', 'uk', 'ottoman']).optional(),
+  badgeLonLat: z.tuple([z.number(), z.number()]).optional(),
+});
+
+export const ReferenceMapConfigSchema = z.object({
+  center: z.tuple([numberSchema(), numberSchema()]),
+  scale: z.number().positive(),
+  endScale: z.number().positive().optional(),
+  endCenter: z.tuple([numberSchema(), numberSchema()]).optional(),
+  territories: z.array(ReferenceTerritorySpecSchema).default([]),
+  waterLabels: z
+    .array(
+      z.object({
+        text: z.string().min(1),
+        lonLat: z.tuple([numberSchema(), numberSchema()]),
+        rotateDeg: z.number().optional(),
+      })
+    )
+    .optional(),
+});
+
+function numberSchema() {
+  return z.number();
+}
+
+export const ReferenceArticleConfigSchema = z.object({
+  leadParagraph: z.string().min(1),
+  highlightedPhrases: z.array(z.string()).default([]),
+  circledWord: z.string().min(1),
+  bodyParagraph: z.string().min(1),
+});
+
+export const ReferencePlatesConfigSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        num: z.string().min(1),
+        label: z.string().min(1),
+        diagram: z.enum(['corridor', 'split', 'pulse']),
+      })
+    )
+    .min(1),
+});
+
 export const CinematicSceneSpecSchema = z.object({
   template: CinematicTemplateIdSchema,
   tone: z.enum(['dark-slate', 'warm-ivory']).default('dark-slate'),
@@ -73,6 +131,15 @@ export const CinematicSceneSpecSchema = z.object({
   lighting: CinematicLightingSpecSchema.optional(),
   medicalDisclaimer: z.string().optional(),
   sourceLabel: z.string().optional(),
+  topPill: z
+    .object({
+      date: z.string().optional(),
+      text: z.string().min(1),
+    })
+    .optional(),
+  mapConfig: ReferenceMapConfigSchema.optional(),
+  articleConfig: ReferenceArticleConfigSchema.optional(),
+  platesConfig: ReferencePlatesConfigSchema.optional(),
 });
 
 export type CinematicSceneSpec = z.infer<typeof CinematicSceneSpecSchema>;

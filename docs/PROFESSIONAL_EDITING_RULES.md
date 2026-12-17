@@ -82,3 +82,15 @@ All motion is frame-driven (`useCurrentFrame()` / `useVideoConfig()`)—never br
 - **Color Identity**: Dark navy (`#081423`), warm ivory (`#F1F5F9`), restrained gold (`#E5B75B`), and conflict crimson (`#C85C5C`) are anchors—**do not make every scene dark navy**. Use historical paper, light editorial canvases, natural environments, and archival photography when the story calls for them.
 - **Audio Craft**: Clear narration (`-16` to `-14 LUFS`), ducked music, purposeful SFX (never a whoosh on every move), intentional silence, and zero clipping.
 - **Intelligent Toolkit Use**: Use `CinematicScene`, `CinematicMapV2`, `EarthGlobe`, `CartoonScene`, `ArchivalScene`, or custom React/SVG/Three.js components when the beat demands it. Never force non-geopolitical topics into geopolitical templates. Preserve `heroAssetPath` / `assetOverrides` compatibility for external ChatGPT Work PNG/SVG artwork.
+
+---
+
+## 7. Approved Reference Style Board (`docs/references/style-board/`)
+
+Blog-style side-text slides (headline + multi-line paragraph + stat card + flat vector clipart) are **explicitly banned**. Visual scenes must use the 5 reference-matched languages archived in `docs/references/style-board/` (`ref-01.jpg`–`ref-13.jpg`):
+
+1. **Sepia / Parchment Relief Map (`sepia-territory-map`)** — Warm sepia relief land, deep charcoal ocean, heavy edge vignette, soft outer border glow on the focal territory, and a single embedded glowing serif territory name (no side boxes).
+2. **Historical Empires Halftone Map (`empires-halftone-map`)** — Top-center dark pill (`1800 · BETWEEN TWO EMPIRES`), halftone-shaded empire overlays, tilted translucent serif water labels, and octagonal flag emblems with condensed uppercase labels.
+3. **High-Contrast Matte Political Glow Map (`political-glow-map`)** — Matte dark-charcoal landmasses over cool gray seas, vivid glowing coral/yellow/blue territory fills, and bold `#111`/`#FACC15` geometric sans pill badges (zero paragraphs).
+4. **Shallow-DOF Printed Article Highlight (`article-dof-highlight`)** — Textured paper macro shot with top/bottom shallow depth-of-field tilt blur, animated hand-drawn yellow highlighter strokes, and an animated hand-drawn red ink circle.
+5. **Investigative 3-Plate Diagram (`investigative-three-plates`)** — Dark micro-grid canvas with subtle `+` crosshairs, overhead soft spotlight, 3 frosted translucent vertical plates numbered `1.`, `2.`, `3.`, and minimal glowing diagrams with crisp light sans labels.

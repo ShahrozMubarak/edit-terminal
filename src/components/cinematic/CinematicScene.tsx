@@ -9,6 +9,13 @@ import {
 import type { CinematicSceneSpec } from '../../cinematic/cinematicSchema';
 import { useGeoStudioTheme } from '../../theme/ThemeProvider';
 import { CinematicVisualSlot } from './CinematicVisualRegistry';
+import {
+  ArticleDofHighlightScene,
+  EmpiresHalftoneMapScene,
+  InvestigativeThreePlatesScene,
+  PoliticalGlowMapScene,
+  SepiaTerritoryMapScene,
+} from './ReferenceStyleScenes';
 
 const EDITORIAL_EASE = Easing.bezier(0.22, 1, 0.36, 1);
 
@@ -56,6 +63,29 @@ export interface CinematicSceneProps {
  * clip-path mask reveals, directional radial lighting, and editorial typography.
  */
 export const CinematicScene: React.FC<CinematicSceneProps> = ({
+  spec,
+  citation,
+}) => {
+  if (spec.template === 'sepia-territory-map') {
+    return <SepiaTerritoryMapScene spec={spec} />;
+  }
+  if (spec.template === 'empires-halftone-map') {
+    return <EmpiresHalftoneMapScene spec={spec} />;
+  }
+  if (spec.template === 'political-glow-map') {
+    return <PoliticalGlowMapScene spec={spec} />;
+  }
+  if (spec.template === 'article-dof-highlight') {
+    return <ArticleDofHighlightScene spec={spec} />;
+  }
+  if (spec.template === 'investigative-three-plates') {
+    return <InvestigativeThreePlatesScene spec={spec} />;
+  }
+
+  return <StandardCinematicScene spec={spec} citation={citation} />;
+};
+
+const StandardCinematicScene: React.FC<CinematicSceneProps> = ({
   spec,
   citation,
 }) => {
