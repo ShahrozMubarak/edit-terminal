@@ -11,13 +11,15 @@ Before creating, storyboarding, or rendering any new video, you **MUST** read:
 4. `docs/CINEMATIC_DIRECTION.md`
 5. `docs/VISUAL_QUALITY_CHECKLIST.md`
 
+For motion ads, product launches and commercial reels, also read `.agents/skills/edit-terminal-motion-ads/SKILL.md`. In a graphics-only brief, use a product interaction as the cutaway. Include footage or maps only when the story calls for them.
+
 Technical MP4 export success is **not** creative approval. Every video must pass the 12-step creative review and 1–10 visual quality audit with inspected frames.
 
 All compatible agents (**Antigravity**, **OpenAI Codex**, Claude Code, Cursor, Copilot) share `.agents/skills/` and this `AGENTS.md` without duplicating skill trees.
 
 ## Workspace Layout
 
-- `.agents/skills/` — 19 cross-agent skills (3 official third-party + 14 consolidated GeoStudio skills + `edit-terminal-director` + `edit-terminal-broll-and-clips`)
+- `.agents/skills/` — 20 cross-agent skills (3 official third-party + 14 consolidated GeoStudio skills + `edit-terminal-director` + `edit-terminal-broll-and-clips` + `edit-terminal-motion-ads`)
 - `src/theme/brand.ts` — Centralized visual identity tokens
 - `src/geo/` — Offline D3-Geo / TopoJSON / World Atlas helpers
 - `src/components/` — Reusable maps, SVG characters, charts, and documentary UI
@@ -34,6 +36,7 @@ Load only the 1–3 skills relevant to your current task:
 | --- | --- |
 | Overall creative direction, visual routing, fast pacing & style board | `edit-terminal-director` |
 | Engaging B-roll, 2–4s movie/TV cutaways, 5–7s trust clips & breathers | `edit-terminal-broll-and-clips` |
+| Motion ads, kinetic type, software demonstrations, brand reveals and sound | `edit-terminal-motion-ads` |
 | Remotion setup, compositions, Studio, rendering | `remotion-best-practices`, `geostudio-motion-cinema` |
 | Camera moves, transitions, easing, timeline pacing | `geostudio-motion-cinema` |
 | 2D maps, ISO country highlights, geodesic routes, labels | `geostudio-cartography-gis` |

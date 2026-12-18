@@ -1,11 +1,11 @@
-# Edit Terminal — Skills Registry (19 Skills)
+# Edit Terminal — Skills Registry (20 Skills)
 
 All workspace skills live under `.agents/skills/` for cross-agent compatibility (Antigravity, OpenAI Codex, Claude Code, Cursor, GitHub Copilot).
 
 ## Inventory Summary
 
-- **Total Skills Installed**: 19
-- **Edit Terminal Creative Direction Skills**: 2 (`edit-terminal-director`, `edit-terminal-broll-and-clips`)
+- **Total Skills Installed**: 20
+- **Edit Terminal Creative Direction Skills**: 3 (`edit-terminal-director`, `edit-terminal-broll-and-clips`, `edit-terminal-motion-ads`)
 - **Custom Consolidated GeoStudio Engine Skills**: 14
 - **Official Third-Party Skills (Downloaded & Audited)**: 3
 - **Audit Command**: `npm run validate:skills` (`scripts/validate-skills.mjs`)
@@ -16,6 +16,7 @@ All workspace skills live under `.agents/skills/` for cross-agent compatibility 
 | --- | --- | --- | --- | --- |
 | `edit-terminal-director` (`v1.6`) | Custom | Project Original (MIT) | Visual routing matrix across 36 style-board refs (`ref-01..36`), 2D hand-inked caricature rules, On-Demand Comedy Mode, solid-color (no cheap neon) discipline, fast `2–3s` pacing, zoom-to-overlay choreography, `5–7s` trust clips, hybrid code/photo/AI assets | PASS |
 | `edit-terminal-broll-and-clips` | Custom | Project Original (MIT) | `2–4s` emotion/objection movie & TV cutaways, color-graded macro B-roll, `5–7s` leader/news-anchor trust clips, tactile mixed-media punctuation, black-screen breathers, spoken transition bridges, `<OffthreadVideo>` provenance | PASS |
+| `edit-terminal-motion-ads` | Custom | Project Original (MIT) | Motion ads and commercial reels, voice timing, product interaction, kinetic type, cutout staging, transition studies, logo and audio review | PASS |
 
 ## Priority 1 — Essential
 
