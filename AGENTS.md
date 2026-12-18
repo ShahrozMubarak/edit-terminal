@@ -31,3 +31,11 @@ The [registry](docs/SKILLS_REGISTRY.md) maps earlier names to current locations.
 Run `npm run validate:skills` for routing, references and skill safety. Run `npm run typecheck` and `npm test` for code changes. Demo smoke tests are `npm run render:preview` and `npm run render:demo`. For project renders follow the production guide.
 
 Keep required footage under public/ with its project references. Generated renders belong in ignored out/ directories. Check storyboards and dynamic asset paths before removing media.
+
+## Continue work safely
+
+Read [the handoff](SESSION_HANDOFF.md) and [context](CONTEXT.md) when resuming. Check the branch, staged changes and working tree before editing. Keep unrelated work intact and stage only reviewed paths. Never publish private recordings, credentials or client archives.
+
+For editor changes, trace a change from schema through compilation to preview and export. Keep simulated UI clearly labeled. Preserve locked scenes, revision checks and undo behavior. Follow [proposal handling](docs/AI_AGENT_INTEGRATION.md) for external edits.
+
+At a checkpoint, update the handoff with the branch, last verified commit, open issues, test results and one concrete next action. Record durable decisions in docs and link them from the relevant guide. Distinguish checks run now from earlier results.

@@ -1,0 +1,21 @@
+# Session handoff · 2026-12-19
+
+Resume on `feature/studio-director` in `ShahrozMubarak/edit-terminal`. The cleanup and deliveries are complete. Main was untouched. This checkpoint only updates documentation.
+
+## Checkpoints
+
+| Commit | What to find |
+| --- | --- |
+| `3c3e57a` | Editor with Studio Director and Flow preview |
+| `1ac9643` | Motion ad workflow, 13 reference studies and frame recipes |
+| `1ded5d3` | Consolidated task guides and routing validation |
+
+Read [context](CONTEXT.md) and [current status](PROJECT_STATUS.md) before historical phase reports. Use the [migration table](docs/SKILLS_REGISTRY.md) for old prompts. The separate motion ads skill now lives under motion graphics.
+
+At cleanup, typecheck and all 88 tests passed. The two clip-based projects validated with all 19 required videos present. No pending source edits were identified in the verified branch snapshot. The [ad archive](docs/MOTION_AD_PRODUCTION.md) stays separate. Flow cursors simulate activity and its look adjustments affect preview only.
+
+## Next action if continuing editor development
+
+Run `git status --short --branch`, then `git grep -nE 'CanvasEditorOverlay|CanvasLayersOverlay|canvasLayers|canvasMath' -- app src tests`. Trace app/components/CanvasStage.tsx through CanvasEditorOverlay.tsx and compare saved layers with src/compositions/DocumentaryEpisode.tsx in an exported frame. Compare the existing wiring with the last section of [Phase 9](PHASE9_PROGRESS.md). Check selection, drag, resize, rotation, coordinate conversion and persistence through save/reload. Record the first missing behavior and a reproduction before implementing it. The older report calls 9E the next step, but canvas code already exists. Full coverage remains unverified.
+
+For a new creative brief, skip that audit and route directly through [AGENTS.md](AGENTS.md). No merge or new production was requested.
