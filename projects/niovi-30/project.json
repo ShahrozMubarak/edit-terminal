@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "niovi-30",
+  "title": "Niovi • A forced turn",
+  "description": "Strait of Hormuz, 3 May 2023",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "themeId": "dark-documentary",
+  "defaultRegion": "hormuz",
+  "revision": 1,
+  "createdAt": "2026-12-17T18:10:00Z",
+  "updatedAt": "2026-12-17T18:10:00Z",
+  "archived": false
+}

@@ -1,0 +1,262 @@
+{
+  "manifest": {
+    "episodeId": "hormuz-60",
+    "title": "Hormuz • The narrow gate",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "dark-documentary",
+    "musicTrackPath": "audio/hormuz/music-bed.m4a",
+    "scenes": [
+      {
+        "id": "gate-tanker",
+        "startSeconds": 0,
+        "durationSeconds": 10,
+        "durationInFrames": 300,
+        "narration": "Every day, nearly twenty million barrels of oil, roughly twenty percent of global petroleum consumption, squeeze through a single maritime bottleneck.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "hormuz-atlas",
+          "headline": "20 million",
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "tanker"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "20 million",
+          "citation": "U.S. EIA",
+          "showSubtitles": false,
+          "accent": "gold"
+        },
+        "audio": {
+          "narrationPath": "audio/hormuz/vo-01.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. EIA, June 2025"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      },
+      {
+        "id": "gate-lanes",
+        "startSeconds": 10,
+        "durationSeconds": 10.5,
+        "durationInFrames": 315,
+        "narration": "This is the Strait of Hormuz. At its narrowest point, it measures 21 nautical miles wide, with shipping lanes only 2 nautical miles across in each direction.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "hormuz-atlas",
+          "headline": "Strait of Hormuz",
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "lanes"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Strait of Hormuz",
+          "citation": "IEA",
+          "showSubtitles": false,
+          "accent": "gold"
+        },
+        "audio": {
+          "narrationPath": "audio/hormuz/vo-02.m4a",
+          "narrationDelayFrames": 10,
+          "sfxPath": "audio/hormuz/sfx-swell.m4a",
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "IEA"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      },
+      {
+        "id": "gate-gas",
+        "startSeconds": 20.5,
+        "durationSeconds": 11,
+        "durationInFrames": 330,
+        "narration": "Connecting the Persian Gulf to open ocean, tankers also carry roughly one fifth of the world’s liquefied natural gas past Iranian and Omani shores.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "hormuz-atlas",
+          "headline": "One fifth",
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "gas"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "One fifth",
+          "citation": "U.S. EIA",
+          "showSubtitles": false,
+          "accent": "gold"
+        },
+        "audio": {
+          "narrationPath": "audio/hormuz/vo-03.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. EIA, 2025"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      },
+      {
+        "id": "gate-asia",
+        "startSeconds": 31.5,
+        "durationSeconds": 10.5,
+        "durationInFrames": 315,
+        "narration": "Roughly eighty four percent of crude passing here flows to Asian economies, led by China, India, Japan, and South Korea.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "hormuz-atlas",
+          "headline": "84%",
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "asia"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "84%",
+          "citation": "U.S. EIA",
+          "showSubtitles": false,
+          "accent": "gold"
+        },
+        "audio": {
+          "narrationPath": "audio/hormuz/vo-04.m4a",
+          "narrationDelayFrames": 10,
+          "sfxPath": "audio/hormuz/sfx-ping.m4a",
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. EIA, June 2025"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      },
+      {
+        "id": "gate-pipes",
+        "startSeconds": 42,
+        "durationSeconds": 9.5,
+        "durationInFrames": 285,
+        "narration": "Because disruption threatens global supply, Saudi Arabia’s East West pipeline and the Emirates’ Fujairah terminal bypass the strait, yet capacity remains limited.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "hormuz-atlas",
+          "headline": "The bypass",
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "pipes"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "The bypass",
+          "citation": "U.S. EIA",
+          "showSubtitles": false,
+          "accent": "gold"
+        },
+        "audio": {
+          "narrationPath": "audio/hormuz/vo-05.m4a",
+          "narrationDelayFrames": 10,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. EIA, June 2025"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      },
+      {
+        "id": "gate-dusk",
+        "startSeconds": 51.5,
+        "durationSeconds": 8.5,
+        "durationInFrames": 255,
+        "narration": "Until alternatives match its scale, the Strait of Hormuz remains energy’s most critical maritime chokepoint.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "hormuz-atlas",
+          "headline": "Hormuz",
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "dusk"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "geostudio-theme-tokens"
+        ],
+        "overlays": {
+          "title": "Hormuz",
+          "citation": "U.S. EIA",
+          "showSubtitles": false,
+          "accent": "gold"
+        },
+        "audio": {
+          "narrationPath": "audio/hormuz/vo-06.m4a",
+          "narrationDelayFrames": 10,
+          "sfxPath": "audio/hormuz/sfx-swell.m4a",
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. EIA, June 2025"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      }
+    ]
+  }
+}

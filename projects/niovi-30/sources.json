@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "navy",
+      "claim": "Dubai to Fujairah voyage and reported forced reversal",
+      "source": "U.S. Naval Forces Central Command, 3 May 2023",
+      "url": "https://www.cusnc.navy.mil/Media/News/Display/Article/3382465/second-merchant-vessel-seized-within-a-week-by-iran/",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "width",
+      "claim": "Width at narrowest point",
+      "source": "IEA",
+      "url": "https://www.iea.org/about/oil-security-and-emission/strait-of-hormuz",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "film",
+      "claim": "Niovi footage",
+      "source": "U.S. Navy / DVIDS",
+      "url": "https://www.dvidshub.net/video/881959/second-merchant-vessel-seized-within-week-iran",
+      "verified": true,
+      "isDemoData": false
+    }
+  ]
+}

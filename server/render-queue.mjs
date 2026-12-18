@@ -48,11 +48,13 @@ export function buildRenderArgs({ rootDir, renderScript, npxCmd, job, snap }) {
       args.push(`--frames=${start}-${end}`);
     }
   }
-  if (job.profile === '720p' || job.profile === '1080p') {
-    const masterAudioPath = path.join(rootDir, 'projects', job.projectId, 'out', 'master-audio.wav');
-    if (fs.existsSync(masterAudioPath)) {
-      args.push(`--audio=${masterAudioPath}`);
-    }
+  // Use this job's saved edit decisions. A previous CLI master may be stale.
+  if (snap.audioPlan?.items?.length && job.snapshotPath) {
+    args.push(`--snapshot=${job.snapshotPath}`);
+  } else if (!snap.audioPlan && ['720p','1080p'].includes(job.profile)) {
+    // Legacy queue snapshots predate the audio plan.
+    const master = path.join(rootDir, 'projects', job.projectId, 'out', 'master-audio.wav');
+    if (fs.existsSync(master)) args.push(`--audio=${master}`);
   }
   return { cmd: process.execPath, args };
 }
@@ -245,7 +247,7 @@ export function createRenderQueue({ rootDir, autoStart = true }) {
 
       const onOutput = (chunk) => {
         const text = chunk.toString('utf8');
-        const m = text.match(/Rendering frames\s+(\d+)\/(\d+)/);
+        const m = text.match(/(?:Rendering frames|Rendered)\s+(\d+)\/(\d+)/);
         if (m) {
           const cur = Number(m[1]);
           const tot = Math.max(1, Number(m[2]));
@@ -253,7 +255,7 @@ export function createRenderQueue({ rootDir, autoStart = true }) {
           job.updatedAt = new Date().toISOString();
           persist();
         }
-        if (text.includes('Encoding ')) {
+        if (text.includes('Encoding ') || text.includes('Encoded ')) {
           job.status = 'encoding';
           job.progress = 94;
           job.updatedAt = new Date().toISOString();

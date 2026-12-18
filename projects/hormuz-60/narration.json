@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0.0",
+  "voiceType": "local-provisional",
+  "voiceNotes": "Daniel, local synthetic pilot voice",
+  "musicTrackPath": "audio/hormuz/music-bed.m4a",
+  "musicGain": 0.15,
+  "musicDuckGain": 0.08,
+  "timingSource": "manual",
+  "cues": [
+    {
+      "id": "cue-1",
+      "text": "Every day, nearly 20 million barrels of oil,",
+      "startSeconds": 0.333,
+      "endSeconds": 3.357,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-2",
+      "text": "roughly 20% of global petroleum consumption,",
+      "startSeconds": 3.357,
+      "endSeconds": 6.381,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-3",
+      "text": "squeeze through a single maritime bottleneck.",
+      "startSeconds": 6.381,
+      "endSeconds": 9.473,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-4",
+      "text": "This is the Strait of Hormuz.",
+      "startSeconds": 10.333,
+      "endSeconds": 12.094,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-5",
+      "text": "At its narrowest point, it measures",
+      "startSeconds": 12.094,
+      "endSeconds": 14.219,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-6",
+      "text": "21 nautical miles wide,",
+      "startSeconds": 14.219,
+      "endSeconds": 15.616,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-7",
+      "text": "with shipping lanes only 2 nautical miles",
+      "startSeconds": 15.616,
+      "endSeconds": 18.105,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-8",
+      "text": "across in each direction.",
+      "startSeconds": 18.105,
+      "endSeconds": 19.623,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-9",
+      "text": "Connecting the Persian Gulf to open ocean,",
+      "startSeconds": 20.833,
+      "endSeconds": 23.482,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-10",
+      "text": "tankers also carry roughly one fifth",
+      "startSeconds": 23.482,
+      "endSeconds": 25.752,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-11",
+      "text": "of the world’s liquefied natural gas",
+      "startSeconds": 25.752,
+      "endSeconds": 28.022,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-12",
+      "text": "past Iranian and Omani shores.",
+      "startSeconds": 28.022,
+      "endSeconds": 29.913,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-13",
+      "text": "Roughly 84% of crude passing here",
+      "startSeconds": 31.833,
+      "endSeconds": 34.47,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-14",
+      "text": "flows to Asian economies,",
+      "startSeconds": 34.47,
+      "endSeconds": 36.468,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-15",
+      "text": "led by China, India, Japan and South Korea.",
+      "startSeconds": 36.468,
+      "endSeconds": 39.903,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-16",
+      "text": "Because disruption threatens global supply,",
+      "startSeconds": 42.333,
+      "endSeconds": 44.505,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-17",
+      "text": "Saudi Arabia’s East–West pipeline and",
+      "startSeconds": 44.505,
+      "endSeconds": 46.374,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-18",
+      "text": "the Emirates’ Fujairah terminal bypass the strait,",
+      "startSeconds": 46.374,
+      "endSeconds": 48.899,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-19",
+      "text": "yet capacity remains limited.",
+      "startSeconds": 48.899,
+      "endSeconds": 50.363,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-20",
+      "text": "Until alternatives match its scale,",
+      "startSeconds": 51.833,
+      "endSeconds": 54.267,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-21",
+      "text": "the Strait of Hormuz remains",
+      "startSeconds": 54.267,
+      "endSeconds": 56.214,
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue-22",
+      "text": "energy’s most critical maritime chokepoint.",
+      "startSeconds": 56.214,
+      "endSeconds": 59.203,
+      "timingSource": "estimated"
+    }
+  ]
+}

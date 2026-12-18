@@ -1,0 +1,75 @@
+{
+  "failures": [],
+  "projectId": "hormuz-60",
+  "checkedAt": "2026-12-17T17:53:48.947Z",
+  "diagnostics": {
+    "valid": true,
+    "missingAssets": [],
+    "unsupportedFields": [],
+    "unresolvedFacts": [],
+    "incompleteAlignments": []
+  },
+  "totalFrames": 1800,
+  "totalDurationSeconds": 60,
+  "audioCheck": {
+    "meanVolumeDb": -18.5,
+    "maxVolumeDb": -2.5,
+    "clippingDetected": false
+  },
+  "mediaChecks": [
+    {
+      "file": "hormuz-60-1080p.mp4",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "r_frame_rate": "30/1"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "60.000000",
+          "size": "22816507"
+        }
+      }
+    },
+    {
+      "file": "scene-gate-lanes.mp4",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 960,
+            "height": 540,
+            "pix_fmt": "yuvj420p",
+            "r_frame_rate": "30/1"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "10.500000",
+          "size": "699550"
+        }
+      }
+    }
+  ]
+}

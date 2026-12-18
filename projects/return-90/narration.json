@@ -1,0 +1,155 @@
+{
+  "schemaVersion": "1.0.0",
+  "voiceType": "local-provisional",
+  "voiceNotes": "Kokoro Michael. Original score.",
+  "timingSource": "manual",
+  "cues": [
+    {
+      "id": "c0",
+      "startSeconds": 0.36,
+      "endSeconds": 3.673,
+      "text": "In 1902, a movie showed us how to get to the moon.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c1",
+      "startSeconds": 4.32,
+      "endSeconds": 7.507,
+      "text": "Load six men into a shell. Aim a giant cannon.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c2",
+      "startSeconds": 8.12,
+      "endSeconds": 8.936,
+      "text": "And fire.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c3",
+      "startSeconds": 10.83,
+      "endSeconds": 12.157,
+      "text": "But how do you get home?",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c4",
+      "startSeconds": 13.5,
+      "endSeconds": 16.467,
+      "text": "In the film, you just tip the capsule over the edge.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c5",
+      "startSeconds": 18.1,
+      "endSeconds": 22.022,
+      "text": "Sixty-seven years later, three Americans had a different plan.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c6",
+      "startSeconds": 22.8,
+      "endSeconds": 25.438,
+      "text": "They'd leave their ride home, circling the moon.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c7",
+      "startSeconds": 26.77,
+      "endSeconds": 32.34,
+      "text": "On July 16, 1969, Apollo 11 lifted off from Florida.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c8",
+      "startSeconds": 34.25,
+      "endSeconds": 36.278,
+      "text": "Four days later, the crew split up.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c9",
+      "startSeconds": 37.2,
+      "endSeconds": 40.269,
+      "text": "Michael Collins stayed in orbit, aboard Columbia.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c10",
+      "startSeconds": 41.08,
+      "endSeconds": 46.821,
+      "text": "Neil Armstrong and Buzz Aldrin took a second spacecraft, Eagle, down to the surface.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c11",
+      "startSeconds": 48.36,
+      "endSeconds": 50.455,
+      "text": "Now look at the legs under that lander.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c12",
+      "startSeconds": 51.45,
+      "endSeconds": 54.934,
+      "text": "When it was time to leave, those legs weren't going anywhere.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c13",
+      "startSeconds": 55.94,
+      "endSeconds": 58.649,
+      "text": "The bottom half of Eagle became a launch pad.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c14",
+      "startSeconds": 59.85,
+      "endSeconds": 61.836,
+      "text": "Only the top half blasted off.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c15",
+      "startSeconds": 63.99,
+      "endSeconds": 66.908,
+      "text": "And somewhere above them, Collins was still moving.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c16",
+      "startSeconds": 67.84,
+      "endSeconds": 70.796,
+      "text": "They had to catch him, match his orbit, and dock.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c17",
+      "startSeconds": 72.58,
+      "endSeconds": 76.641,
+      "text": "Once all three men were back inside Columbia, they let Eagle go.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c18",
+      "startSeconds": 77.61,
+      "endSeconds": 81.56,
+      "text": "On July 24, the capsule splashed down in the Pacific.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c19",
+      "startSeconds": 82.72,
+      "endSeconds": 84.483,
+      "text": "The movie got one thing right.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c20",
+      "startSeconds": 85.83,
+      "endSeconds": 87.488,
+      "text": "The last stop was the ocean.",
+      "timingSource": "estimated"
+    }
+  ]
+}

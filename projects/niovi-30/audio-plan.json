@@ -1,0 +1,24 @@
+{
+  "totalDurationSeconds": 30,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0,
+      "endSeconds": 30
+    }
+  ],
+  "items": [
+    {
+      "id": "vo-niovi",
+      "kind": "narration",
+      "path": "niovi/score.m4a",
+      "startSeconds": 0,
+      "durationSeconds": 29.85,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    }
+  ]
+}

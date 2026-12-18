@@ -18,6 +18,8 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import {filmstrip} from './filmstrip.mjs';
+import {mixAudioPlan} from './audio-mix.mjs';
 import ffmpegPath from 'ffmpeg-static';
 import ffprobeStatic from 'ffprobe-static';
 
@@ -236,6 +238,7 @@ function compileProjectOnDisk(id) {
         archival: scene.archival,
         graphics: scene.graphics,
         cinematic: scene.cinematic,
+        canvasLayers: scene.canvasLayers,
         camera: scene.camera,
         overlays: scene.overlays,
         transitionOut: scene.transitionOut,
@@ -319,6 +322,7 @@ function compileProjectOnDisk(id) {
       archival: scene.archival,
       graphics: scene.graphics,
       cinematic: scene.cinematic,
+      canvasLayers: scene.canvasLayers,
       camera: scene.camera,
       character: scene.character,
       dataBriefing: scene.dataBriefing,
@@ -490,68 +494,8 @@ function compileProjectOnDisk(id) {
   return bundle;
 }
 
-function resolveMediaPath(relPath) {
-  const pub = path.join(ROOT, 'public', relPath);
-  if (fs.existsSync(pub)) return pub;
-  const direct = path.join(ROOT, relPath);
-  if (fs.existsSync(direct)) return direct;
-  return null;
-}
-
-/**
- * Builds one FFmpeg master WAV mix from audio-plan.json (for the legacy macOS render path)
- * and measures integrated loudness & true peak using ffmpeg volumedetect/ebur128.
- */
-function buildMasterAudioMix(id, audioPlan) {
-  const dir = projectDir(id);
-  const validItems = audioPlan.items
-    .map((item) => ({ ...item, absPath: resolveMediaPath(item.path) }))
-    .filter((item) => item.absPath);
-
-  if (validItems.length === 0) return null;
-
-  const outWav = path.join(dir, 'out', 'master-audio.wav');
-  fs.mkdirSync(path.dirname(outWav), { recursive: true });
-
-  const args = ['-y'];
-  const filterParts = [];
-  const mixInputs = [];
-
-  validItems.forEach((item, idx) => {
-    args.push('-i', item.absPath);
-    const delayMs = Math.round(item.startSeconds * 1000);
-    const label = `a${idx}`;
-    const filters = [
-      `atrim=start=${item.sourceOffsetSeconds}:duration=${item.durationSeconds}`,
-      'asetpts=PTS-STARTPTS',
-      `volume=${item.gain}`,
-      'aformat=sample_rates=48000:channel_layouts=stereo',
-      `adelay=${delayMs}|${delayMs}`,
-    ];
-    filterParts.push(`[${idx}:a]${filters.join(',')}[${label}]`);
-    mixInputs.push(`[${label}]`);
-  });
-
-  filterParts.push(
-    `${mixInputs.join('')}amix=inputs=${mixInputs.length}:duration=longest:normalize=0,alimiter=limit=0.95,apad=whole_dur=${audioPlan.totalDurationSeconds}[outa]`
-  );
-
-  args.push(
-    '-filter_complex',
-    filterParts.join(';'),
-    '-map',
-    '[outa]',
-    '-t',
-    String(audioPlan.totalDurationSeconds),
-    '-ar',
-    '48000',
-    '-ac',
-    '2',
-    outWav
-  );
-
-  execFileSync(ffmpegPath, args, { stdio: 'pipe' });
-  return outWav;
+function buildMasterAudioMix(id,audioPlan) {
+  return mixAudioPlan(audioPlan,path.join(projectDir(id),'out','master-audio.wav'));
 }
 
 function measureAudioStats(wavPath) {
@@ -862,6 +806,8 @@ function cmdRenderScene(id, sceneId, flags) {
   if (idx === -1) {
     throw new Error(`Scene "${sceneId}" not found in project "${id}".`);
   }
+  if (!bundle.diagnostics.valid) throw new Error('Fix project diagnostics before exporting');
+  const master = buildMasterAudioMix(id,bundle.audioPlan);
   const start = bundle.sceneStarts[idx];
   const end = start + bundle.manifest.scenes[idx].durationInFrames - 1;
   const propsPath = path.join(dir, 'compiled-episode-props.json');
@@ -876,6 +822,8 @@ function cmdRenderScene(id, sceneId, flags) {
       outMp4,
       `--props=${propsPath}`,
       `--frames=${start}-${end}`,
+      '--fps='+bundle.manifest.fps,
+      ...(master ? ['--audio='+master] : []),
       `--scale=${scale}`,
       '--crf=24',
       '--concurrency=2',
@@ -943,7 +891,25 @@ function cmdQa(id) {
   const masterWav = path.join(outDir, 'master-audio.wav');
   const audioCheck = fs.existsSync(masterWav) ? measureAudioStats(masterWav) : null;
 
+  const failures = [];
+  const exports = mediaChecks.filter(({file})=>[id+'-1080p.mp4',id+'-720p.mp4'].includes(file));
+  for (const {file,probe} of exports) {
+    const video = probe.streams.find(s=>s.codec_type==='video');
+    const audio = probe.streams.find(s=>s.codec_type==='audio');
+    const {width,height,fps}=bundle.manifest;
+    const scale=file.endsWith('-720p.mp4') ? 2/3 : 1;
+    const [num,den]=(video?.r_frame_rate??'0/1').split('/').map(Number);
+    if(!video || num/den!==fps || video.width!==Math.round(width*scale) || video.height!==Math.round(height*scale))
+      failures.push(file+' has unexpected dimensions or frame rate');
+    if(!Number.isFinite(Number(probe.format.duration)) || Math.abs(Number(probe.format.duration)-bundle.totalDurationSeconds)>2/fps)
+      failures.push(file+' has unexpected duration');
+    if(bundle.audioPlan.items.length && !audio) failures.push(file+' lacks audio');
+  }
+  if (!exports.length) failures.push('No full episode export found');
+  if (!bundle.diagnostics.valid) failures.push('Invalid project');
+  if (failures.length) process.exitCode=1;
   const qaReport = {
+    failures,
     projectId: id,
     checkedAt: new Date().toISOString(),
     diagnostics: bundle.diagnostics,
@@ -990,12 +956,22 @@ function main() {
       case 'render':
         cmdRender(positional[0], flags);
         break;
+      case 'filmstrip': {
+        const id = positional[0];
+        const dir = projectDir(id);
+        const bundle = readJson(path.join(dir, 'compiled-episode.json'));
+        const profile = flags.profile === '720p' ? '720p' : '1080p';
+        const movie = path.join(dir, 'out', id + '-' + profile + '.mp4');
+        writeJsonAtomic(path.join(dir, 'filmstrip.json'), filmstrip(movie, bundle));
+        console.log('Saved ' + bundle.manifest.scenes.length + ' scene previews.');
+        break;
+      }
       case 'qa':
         cmdQa(positional[0]);
         break;
       default:
         console.log(
-          'Usage: npm run geostudio -- <create|import|align|handoff|prepare-assets|validate|compile|preview|render-scene|render|qa> <project-id> [options]'
+          'Usage: npm run geostudio -- <create|import|align|handoff|prepare-assets|validate|compile|preview|render-scene|render|filmstrip|qa> <project-id> [options]'
         );
         process.exit(cmd ? 1 : 0);
     }

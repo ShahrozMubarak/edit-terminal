@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "mission",
+      "claim": "Crew roles and return",
+      "source": "NASA",
+      "url": "https://www.nasa.gov/mission/apollo-11/",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "film",
+      "claim": "Movie plot",
+      "source": "Cannes",
+      "url": "https://www.festival-cannes.com/en/f/le-voyage-dans-la-lune/",
+      "verified": true,
+      "isDemoData": false
+    }
+  ]
+}

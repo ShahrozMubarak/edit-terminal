@@ -1,0 +1,24 @@
+{
+  "totalDurationSeconds": 90,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0,
+      "endSeconds": 90
+    }
+  ],
+  "items": [
+    {
+      "id": "vo-return",
+      "kind": "narration",
+      "path": "return/mix.m4a",
+      "startSeconds": 0,
+      "durationSeconds": 89.85,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    }
+  ]
+}

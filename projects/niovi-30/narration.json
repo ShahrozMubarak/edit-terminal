@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "1.0.0",
+  "voiceType": "local-provisional",
+  "voiceNotes": "Synthetic narration, Kokoro 82M Michael. Original score. Estimated subtitle timing.",
+  "timingSource": "manual",
+  "cues": [
+    {
+      "id": "c0",
+      "startSeconds": 0.24,
+      "endSeconds": 1.664,
+      "text": "Watch the small boats.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c1",
+      "startSeconds": 1.99,
+      "endSeconds": 4.063,
+      "text": "They’re closing in on an oil tanker.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c2",
+      "startSeconds": 4.95,
+      "endSeconds": 7.648,
+      "text": "The Niovi was sailing from Dubai to Fujairah.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c3",
+      "startSeconds": 8.23,
+      "endSeconds": 10.156,
+      "text": "Both ports are in the same country.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c4",
+      "startSeconds": 10.78,
+      "endSeconds": 12.349,
+      "text": "But look at what’s between them.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c5",
+      "startSeconds": 13.04,
+      "endSeconds": 15.354,
+      "text": "To get around Oman, the tanker",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c6",
+      "startSeconds": 15.354,
+      "endSeconds": 17.486,
+      "text": "had to pass through the Strait of Hormuz.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c7",
+      "startSeconds": 18.13,
+      "endSeconds": 19.471,
+      "text": "At its narrowest,",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c8",
+      "startSeconds": 19.471,
+      "endSeconds": 21.561,
+      "text": "just 21 nautical miles wide.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c9",
+      "startSeconds": 22.32,
+      "endSeconds": 24.361,
+      "text": "The U.S. Navy says this is where",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c10",
+      "startSeconds": 24.63,
+      "endSeconds": 26.678,
+      "text": "Iranian forces surrounded the tanker",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c11",
+      "startSeconds": 26.678,
+      "endSeconds": 28.575,
+      "text": "and made it turn back.",
+      "timingSource": "estimated"
+    }
+  ]
+}

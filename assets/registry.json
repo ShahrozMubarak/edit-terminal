@@ -594,6 +594,258 @@
       "commercialUse": true,
       "attribution": "Original GeoStudio Visual Asset (MIT)",
       "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "niovi-open",
+      "type": "video",
+      "localPath": "public/niovi/open.mp4",
+      "sourceUrl": "https://www.dvidshub.net/video/881959/second-merchant-vessel-seized-within-week-iran",
+      "license": "Public domain as identified on DVIDS. No endorsement implied.",
+      "attribution": "U.S. Navy / NAVCENT Public Affairs, 3 May 2023, 00:12–00:18.",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "niovi-close",
+      "type": "video",
+      "localPath": "public/niovi/close.mp4",
+      "sourceUrl": "https://www.dvidshub.net/video/881959/second-merchant-vessel-seized-within-week-iran",
+      "license": "Public domain as identified on DVIDS. No endorsement implied.",
+      "attribution": "U.S. Navy / NAVCENT Public Affairs, 3 May 2023, 00:45–00:54.",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "niovi-relief",
+      "type": "terrain-relief",
+      "localPath": "public/niovi/relief.png",
+      "sourceUrl": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Mapzen Terrain Tiles, see https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "attribution": "Terrain Tiles, Mapzen via AWS Open Data, derived hillshade from Terrarium z8 x164–171 y106–111.",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "niovi-score",
+      "type": "audio",
+      "localPath": "public/niovi/score.m4a",
+      "sourceUrl": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Original synthesized music and sound design. Kokoro weights Apache 2.0.",
+      "attribution": "Synthetic narration using Kokoro 82M v1.0, am_michael. No original clip audio.",
+      "verifiedDate": "2026-12-17"
+    },
+    {
+      "id": "return-S69-31741",
+      "type": "photograph",
+      "localPath": "public/return/S69-31741.jpg",
+      "sourceUrl": "https://images.nasa.gov/details/S69-31741",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA S69-31741",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-S69-31742",
+      "type": "photograph",
+      "localPath": "public/return/S69-31742.jpg",
+      "sourceUrl": "https://images.nasa.gov/details/S69-31742",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA S69-31742",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-S69-31743",
+      "type": "photograph",
+      "localPath": "public/return/S69-31743.jpg",
+      "sourceUrl": "https://images.nasa.gov/details/S69-31743",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA S69-31743",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-aim",
+      "type": "video",
+      "localPath": "public/return/aim.mp4",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+      "license": "Public domain via Wikimedia Commons",
+      "attribution": "Georges Méliès, A Trip to the Moon (1902) • 320 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-as11-40-5927",
+      "type": "photograph",
+      "localPath": "public/return/as11-40-5927.jpg",
+      "sourceUrl": "https://images.nasa.gov/details/as11-40-5927",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA as11-40-5927",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-as11-44-6642",
+      "type": "photograph",
+      "localPath": "public/return/as11-44-6642.jpg",
+      "sourceUrl": "https://images.nasa.gov/details/as11-44-6642",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA as11-44-6642",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-bang",
+      "type": "video",
+      "localPath": "public/return/bang.mp4",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+      "license": "Public domain via Wikimedia Commons",
+      "attribution": "Georges Méliès, A Trip to the Moon (1902) • 353.85 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-crew",
+      "type": "video",
+      "localPath": "public/return/crew.mp4",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-Apollo_11_Historical_Footage_and_Broll-DVC_1560",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA, Apollo 11 • 174 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-dream",
+      "type": "video",
+      "localPath": "public/return/dream.mp4",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+      "license": "Public domain via Wikimedia Commons",
+      "attribution": "Georges Méliès, A Trip to the Moon (1902) • 360 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-drop",
+      "type": "video",
+      "localPath": "public/return/drop.mp4",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+      "license": "Public domain via Wikimedia Commons",
+      "attribution": "Georges Méliès, A Trip to the Moon (1902) • 666 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-edge",
+      "type": "video",
+      "localPath": "public/return/edge.mp4",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+      "license": "Public domain via Wikimedia Commons",
+      "attribution": "Georges Méliès, A Trip to the Moon (1902) • 652.3 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-end",
+      "type": "video",
+      "localPath": "public/return/end.mp4",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-Apollo_11_Historical_Footage_and_Broll-DVC_1560",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA, Apollo 11 • 2000 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-engine",
+      "type": "video",
+      "localPath": "public/return/engine.mp4",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-Apollo_11_Historical_Footage_and_Broll-DVC_1560",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA, Apollo 11 • 845 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-eye",
+      "type": "video",
+      "localPath": "public/return/eye.mp4",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+      "license": "Public domain via Wikimedia Commons",
+      "attribution": "Georges Méliès, A Trip to the Moon (1902) • 368.5 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-inside",
+      "type": "video",
+      "localPath": "public/return/inside.mp4",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-Apollo_11_Historical_Footage_and_Broll-DVC_1560",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA, Apollo 11 • 1815 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-launch",
+      "type": "video",
+      "localPath": "public/return/launch.mp4",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-Apollo_11_Historical_Footage_and_Broll-DVC_1560",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA, Apollo 11 • 898 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-load",
+      "type": "video",
+      "localPath": "public/return/load.mp4",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+      "license": "Public domain via Wikimedia Commons",
+      "attribution": "Georges Méliès, A Trip to the Moon (1902) • 289 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-meet",
+      "type": "video",
+      "localPath": "public/return/meet.mp4",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-Apollo_11_Historical_Footage_and_Broll-DVC_1560",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA, Apollo 11 • 1785 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-mix",
+      "type": "audio",
+      "localPath": "public/return/mix.m4a",
+      "sourceUrl": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Original score and effects. Kokoro weights Apache 2.0.",
+      "attribution": "Kokoro 82M, am_michael",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-moon",
+      "type": "video",
+      "localPath": "public/return/moon.mp4",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-Apollo_11_Historical_Footage_and_Broll-DVC_1560",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA, Apollo 11 • 1186 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-sea",
+      "type": "video",
+      "localPath": "public/return/sea.mp4",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-Apollo_11_Historical_Footage_and_Broll-DVC_1560",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA, Apollo 11 • 1942 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-splash",
+      "type": "video",
+      "localPath": "public/return/splash.mp4",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Voyage_dans_la_Lune_(1902).webm",
+      "license": "Public domain via Wikimedia Commons",
+      "attribution": "Georges Méliès, A Trip to the Moon (1902) • 669 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-terrain",
+      "type": "photograph",
+      "localPath": "public/return/terrain.jpg",
+      "sourceUrl": "https://images.nasa.gov/details/KSC-19690716-MH-NAS01-0001-Apollo_11_Historical_Footage_and_Broll-DVC_1560",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA lunar surface still, 1187 s",
+      "verifiedDate": "2026-12-18"
+    },
+    {
+      "id": "return-walk",
+      "type": "video",
+      "localPath": "public/return/walk.mp4",
+      "sourceUrl": "https://images.nasa.gov/details/Apollo_11_moonwalk_montage_720p",
+      "license": "NASA imagery, see NASA media guidelines",
+      "attribution": "NASA, Apollo 11 • 96 s",
+      "verifiedDate": "2026-12-18"
     }
   ]
 }

@@ -1,3 +1,6 @@
+import {LunarReturn} from './LunarReturn';
+import {NioviTransit} from './NioviTransit';
+import {HormuzAtlas} from './HormuzAtlas';
 import React from 'react';
 import {
   AbsoluteFill,
@@ -66,6 +69,9 @@ export const CinematicScene: React.FC<CinematicSceneProps> = ({
   spec,
   citation,
 }) => {
+  if (spec.template === 'lunar-return') return <LunarReturn />;
+  if (spec.template === 'niovi-transit') return <NioviTransit />;
+  if (spec.template === 'hormuz-atlas') return <HormuzAtlas shot={spec.visual.illustrationId} headline={spec.headline} />;
   if (spec.template === 'sepia-territory-map') {
     return <SepiaTerritoryMapScene spec={spec} />;
   }

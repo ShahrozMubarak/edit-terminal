@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenes": [
+    {
+      "id": "niovi",
+      "label": "A forced turn",
+      "durationSeconds": 30,
+      "narrationExcerpt": "Watch the small boats. They’re closing in on an oil tanker. The Niovi was sailing from Dubai to Fujairah. Both ports are in the same country. But look at what’s between them. To get around Oman, the tanker had to pass through the Strait of Hormuz. At its narrowest, just 21 nautical miles wide. The U.S. Navy says this is where Iranian forces surrounded the tanker and made it turn back.",
+      "visualInstructions": "Cut from naval footage into one continuous tilted relief map. Show the planned voyage schematically. Return to the aerial footage.",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioClipPath": "niovi/score.m4a",
+      "audioDelayFrames": 0,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "niovi-transit",
+        "headline": "A forced turn",
+        "visual": {
+          "kind": "svg-illustration",
+          "illustrationId": "niovi"
+        }
+      },
+      "overlays": {
+        "title": "A forced turn",
+        "citation": "US Navy / IEA",
+        "showSubtitles": false,
+        "accent": "gold"
+      },
+      "sourceIds": [
+        "navy",
+        "width",
+        "film"
+      ],
+      "requiredAssets": [
+        "niovi/open.mp4",
+        "niovi/close.mp4",
+        "niovi/relief.png"
+      ],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      }
+    }
+  ]
+}

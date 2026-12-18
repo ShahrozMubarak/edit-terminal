@@ -1,0 +1,185 @@
+{
+  "projectId": "niovi-30",
+  "revision": 1,
+  "compiledAt": "2026-12-17T18:14:53.508Z",
+  "manifest": {
+    "episodeId": "niovi-30",
+    "title": "Niovi • A forced turn",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "themeId": "dark-documentary",
+    "scenes": [
+      {
+        "id": "niovi",
+        "startSeconds": 0,
+        "durationSeconds": 30,
+        "durationInFrames": 900,
+        "narration": "Watch the small boats. They’re closing in on an oil tanker. The Niovi was sailing from Dubai to Fujairah. Both ports are in the same country. But look at what’s between them. To get around Oman, the tanker had to pass through the Strait of Hormuz. At its narrowest, just 21 nautical miles wide. The U.S. Navy says this is where Iranian forces surrounded the tanker and made it turn back.",
+        "sceneType": "cinematic-scene",
+        "cinematic": {
+          "template": "niovi-transit",
+          "headline": "A forced turn",
+          "visual": {
+            "kind": "svg-illustration",
+            "illustrationId": "niovi"
+          }
+        },
+        "animation": {
+          "parallaxFactor": 0.16,
+          "subtitleStartFrame": 8
+        },
+        "assets": [
+          "niovi/open.mp4",
+          "niovi/close.mp4",
+          "niovi/relief.png"
+        ],
+        "overlays": {
+          "title": "A forced turn",
+          "citation": "US Navy / IEA",
+          "showSubtitles": false,
+          "accent": "gold"
+        },
+        "audio": {
+          "narrationPath": "niovi/score.m4a",
+          "narrationDelayFrames": 0,
+          "sfxDelayFrames": 0
+        },
+        "sources": [
+          "U.S. Naval Forces Central Command, 3 May 2023",
+          "IEA",
+          "U.S. Navy / DVIDS"
+        ],
+        "transitionOut": {
+          "type": "cut",
+          "durationInFrames": 0
+        }
+      }
+    ]
+  },
+  "totalFrames": 900,
+  "totalDurationSeconds": 30,
+  "sceneStarts": [
+    0
+  ],
+  "sceneHashes": {
+    "niovi": "6f55f779"
+  },
+  "audioPlan": {
+    "totalDurationSeconds": 30,
+    "sampleRate": 48000,
+    "channels": 2,
+    "duckingWindows": [
+      {
+        "startSeconds": 0,
+        "endSeconds": 30
+      }
+    ],
+    "items": [
+      {
+        "id": "vo-niovi",
+        "kind": "narration",
+        "path": "niovi/score.m4a",
+        "startSeconds": 0,
+        "durationSeconds": 29.85,
+        "sourceOffsetSeconds": 0,
+        "gain": 1,
+        "fadeInSeconds": 0.02,
+        "fadeOutSeconds": 0.04
+      }
+    ]
+  },
+  "captions": [
+    {
+      "id": "c0",
+      "startSeconds": 0.24,
+      "endSeconds": 1.664,
+      "text": "Watch the small boats.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c1",
+      "startSeconds": 1.99,
+      "endSeconds": 4.063,
+      "text": "They’re closing in on an oil tanker.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c2",
+      "startSeconds": 4.95,
+      "endSeconds": 7.648,
+      "text": "The Niovi was sailing from Dubai to Fujairah.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c3",
+      "startSeconds": 8.23,
+      "endSeconds": 10.156,
+      "text": "Both ports are in the same country.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c4",
+      "startSeconds": 10.78,
+      "endSeconds": 12.349,
+      "text": "But look at what’s between them.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c5",
+      "startSeconds": 13.04,
+      "endSeconds": 15.354,
+      "text": "To get around Oman, the tanker",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c6",
+      "startSeconds": 15.354,
+      "endSeconds": 17.486,
+      "text": "had to pass through the Strait of Hormuz.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c7",
+      "startSeconds": 18.13,
+      "endSeconds": 19.471,
+      "text": "At its narrowest,",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c8",
+      "startSeconds": 19.471,
+      "endSeconds": 21.561,
+      "text": "just 21 nautical miles wide.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c9",
+      "startSeconds": 22.32,
+      "endSeconds": 24.361,
+      "text": "The U.S. Navy says this is where",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c10",
+      "startSeconds": 24.63,
+      "endSeconds": 26.678,
+      "text": "Iranian forces surrounded the tanker",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "c11",
+      "startSeconds": 26.678,
+      "endSeconds": 28.575,
+      "text": "and made it turn back.",
+      "timingSource": "estimated"
+    }
+  ],
+  "diagnostics": {
+    "valid": true,
+    "missingAssets": [],
+    "unsupportedFields": [],
+    "unresolvedFacts": [],
+    "incompleteAlignments": []
+  }
+}
