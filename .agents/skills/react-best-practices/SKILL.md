@@ -8,7 +8,7 @@ metadata:
     github-repo: https://github.com/vercel-labs/agent-skills
     github-tree-sha: a77b7afc12ff3069c9742c7e821e03657c1ebd39
     version: 1.0.0
-name: vercel-react-best-practices
+name: react-best-practices
 ---
 # Vercel React Best Practices
 

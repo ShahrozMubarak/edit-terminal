@@ -2,11 +2,14 @@
 
 - **Purpose**: Code-based geopolitical & historical documentary engine (Remotion + React + TypeScript + D3-Geo + Three.js + FK SVG/PNG Cartoon Rig).
 - **Root Docs**: `AGENTS.md`, `PROJECT_STATUS.md`, `docs/ROADMAP_PROGRESS.md`, `docs/ARCHITECTURE.md`, `docs/MAP_ENGINE_V2.md`, `docs/EARTH_ENGINE.md`, `docs/CARTOON_ENGINE.md`, `docs/ARCHIVAL_ENGINE.md`.
-- **Skills**: 19 verified skills in `.agents/skills/` (indexed in `docs/SKILLS_REGISTRY.md` & `docs/references/README.md`).
+- **Skills**: Use [AGENTS.md](AGENTS.md) for tasks and [the migration table](docs/SKILLS_REGISTRY.md) for historical skill names.
 - **Commands**: `npm run typecheck`, `npm test`, `npm run validate:skills`, `npm run studio`, `npm run prepare:archival`, `npm run render:archival`, `npm run render:cartoon`, `npm run render:earth`, `npm run probe -- <mp4>`.
 - **FFmpeg Compatibility**: On macOS <15 (`Darwin 22.6.0`), `scripts/render-video.mjs` passes `--muted --sequence` and muxes external WAV via `ffmpeg-static`.
 
 ## Recent Entries
+- **Shared guides (2026-12-19)** — Consolidated 17 project skills into seven task guides with linked references. Kept three framework guides.
+  Motion graphics includes ads and 3D. Maps includes terrain and globes.
+  The 19 source clips support return-90 and niovi-30. Keep them with the projects.
 - **Phase 1–3 (`b16e0cb`, `2aee20a`, `c9bbb94`)**: Configured 17 skills, `GeoStudioDemo` (15s), `MapShowcase` (30s), `EpisodeManifestSchema` + `StraitOfHormuzPilot` (60s VO/SFX, 1080p `31.3 MB`).
 - **Phase 4A & 4A.1 (`535f3ea`, `96789c5`)**: Built `CinematicMapV2`, generalized `regions.ts`/`regionalAtlas.ts`, rendered `WorldRegionsMapShowcase`.
 - **Phase 4B & 4C (`7000bb5`, `c3ed474`)**: Built 3D Earth (`EarthGlobe`, `EarthToMapTransition`) and 21-slot FK Cartoon Engine (`RiggedCharacter`, `CartoonScene`, 30s showcase).

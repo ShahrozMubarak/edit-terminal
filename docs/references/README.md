@@ -1,6 +1,6 @@
 # Edit Terminal — Visual Reference & Study Index
 
-Authoritative visual reference library powering `.agents/skills/edit-terminal-director/SKILL.md` (`v1.6`), `.agents/skills/edit-terminal-broll-and-clips/SKILL.md`, and the enhanced GeoStudio engine skills.
+Authoritative visual reference library powering `.agents/skills/edit-terminal-director/SKILL.md` and its v1.6 studies, `.agents/skills/edit-terminal-broll-and-clips/SKILL.md`, and the enhanced GeoStudio engine skills.
 
 ---
 

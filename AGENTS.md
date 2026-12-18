@@ -1,72 +1,33 @@
-# Edit Terminal — Agent Operating Instructions (`AGENTS.md`)
+# Edit Terminal
 
-This repository is the authoritative instruction and code workspace for **Edit Terminal** (formerly GeoStudio), a code-based documentary, motion graphics, and visual storytelling production engine built with Remotion, React, TypeScript, D3-Geo, TopoJSON, Three.js, and original SVG/FK cutout animation.
+This repository contains the Edit Terminal editor and the GeoStudio rendering engine. Codex, Antigravity and other agents share one set of project instructions. Start here, then open the guide matching the current task. Paths are relative to the repository root.
 
-## Mandatory Creative Pre-Flight (Read Before Every Video)
+## Choose the task
 
-Before creating, storyboarding, or rendering any new video, you **MUST** read:
-1. `.agents/skills/edit-terminal-director/SKILL.md` (visual routing, 2D caricature characters, fast 2–3 second pacing, zoom-to-overlay rules, style board `docs/references/style-board/`)
-2. `.agents/skills/edit-terminal-broll-and-clips/SKILL.md` (2–4s emotion-matched movie/TV cutaways, 5–7s trust clips, color-graded B-roll, anti-AI-slop breathers)
-3. `docs/PROFESSIONAL_EDITING_RULES.md`
-4. `docs/CINEMATIC_DIRECTION.md`
-5. `docs/VISUAL_QUALITY_CHECKLIST.md`
-
-For motion ads, product launches and commercial reels, also read `.agents/skills/edit-terminal-motion-ads/SKILL.md`. In a graphics-only brief, use a product interaction as the cutaway. Include footage or maps only when the story calls for them.
-
-Technical MP4 export success is **not** creative approval. Every video must pass the 12-step creative review and 1–10 visual quality audit with inspected frames.
-
-All compatible agents (**Antigravity**, **OpenAI Codex**, Claude Code, Cursor, Copilot) share `.agents/skills/` and this `AGENTS.md` without duplicating skill trees.
-
-## Workspace Layout
-
-- `.agents/skills/` — 20 cross-agent skills (3 official third-party + 14 consolidated GeoStudio skills + `edit-terminal-director` + `edit-terminal-broll-and-clips` + `edit-terminal-motion-ads`)
-- `src/theme/brand.ts` — Centralized visual identity tokens
-- `src/geo/` — Offline D3-Geo / TopoJSON / World Atlas helpers
-- `src/components/` — Reusable maps, SVG characters, charts, and documentary UI
-- `src/compositions/` — Remotion timeline compositions (`GeoStudioDemo`)
-- `assets/registry.json` — Verified asset provenance, license, and attribution log
-- `docs/` — Architecture, visual style, workflow, skills registry, dependencies, setup report
-- `scripts/validate-skills.mjs` — Automated skill structure and security auditor
-
-## Skill Activation Matrix (Progressive Disclosure)
-
-Load only the 1–3 skills relevant to your current task:
-
-| Task | Activate Skills in `.agents/skills/` |
+| What you need | Guide |
 | --- | --- |
-| Overall creative direction, visual routing, fast pacing & style board | `edit-terminal-director` |
-| Engaging B-roll, 2–4s movie/TV cutaways, 5–7s trust clips & breathers | `edit-terminal-broll-and-clips` |
-| Motion ads, kinetic type, software demonstrations, brand reveals and sound | `edit-terminal-motion-ads` |
-| Remotion setup, compositions, Studio, rendering | `remotion-best-practices`, `geostudio-motion-cinema` |
-| Camera moves, transitions, easing, timeline pacing | `geostudio-motion-cinema` |
-| 2D maps, ISO country highlights, geodesic routes, labels | `geostudio-cartography-gis` |
-| Satellite imagery, terrain elevation, historical borders, globes | `geostudio-advanced-maps` |
-| Original 2D SVG cutout characters, expressions, poses | `geostudio-svg-characters` |
-| Selective 3D terrain/globes (`Three.js` / `R3F`) | `geostudio-3d-graphics` |
-| Documentary art direction, typography, brand palette, layout | `geostudio-documentary-design`, `web-design-guidelines` |
-| Animated Vox-style charts & infographics | `geostudio-data-charts` |
-| Script research, fact-checking, storyboard JSON | `geostudio-story-research` |
-| Sourcing icons/maps/images & updating `assets/registry.json` | `geostudio-assets-licensing` |
-| Voiceover loudness, FFmpeg/FFprobe, subtitles, YouTube MP4 | `geostudio-audio-ffmpeg` |
-| React performance, strict TS, cross-platform hygiene | `react-best-practices`, `geostudio-typescript-architecture` |
-| Multi-scene manifests, batch rendering, 16 GB RAM tuning | `geostudio-batch-pipeline` |
-| Unit tests, keyframe stills, visual & ffprobe QA | `geostudio-qa-visual-testing` |
-| Context updates & multi-agent handoffs | `geostudio-agent-collaboration` |
+| Plan a whole video, verify a script or create a storyboard | [edit-terminal-director](.agents/skills/edit-terminal-director/SKILL.md) |
+| Animate maps, borders, routes, terrain or a globe | [edit-terminal-maps](.agents/skills/edit-terminal-maps/SKILL.md) |
+| Make motion graphics, ads, animated text, product UI, charts or 3D cutaways | [edit-terminal-motion-graphics](.agents/skills/edit-terminal-motion-graphics/SKILL.md) |
+| Add B-roll, video clips, interviews, photos or licensed assets | [edit-terminal-broll-and-clips](.agents/skills/edit-terminal-broll-and-clips/SKILL.md) |
+| Create characters, expressions, rigs, crowds, props or cartoon scenes | [edit-terminal-characters](.agents/skills/edit-terminal-characters/SKILL.md) |
+| Mix audio, add subtitles, render, batch or review a video | [edit-terminal-production](.agents/skills/edit-terminal-production/SKILL.md) |
+| Change the editor, pipeline code, repository skills or agent handoff | [edit-terminal-engineering](.agents/skills/edit-terminal-engineering/SKILL.md) |
 
-## Non-Negotiable Production Rules
+For a single shot, go straight to its guide. For a full documentary, plan first, then open each guide as its shot comes up. For a self-contained ad, start with motion graphics. Read only the references needed for the current step. Use production for final review.
 
-1. **Zero Fabrication**: Never invent geographic coordinates, country borders, historical dates, treaties, quotes, statistics, or citations.
-2. **No Cheap Editing**: Never produce PowerPoint-style slides, SaaS dashboard cards, tiny characters in empty voids, typing text, or bounce/elastic text.
-3. **Centralized Brand Palette** (`src/theme/brand.ts`) & **Tonal Variety**: Use dark navy (`#081423`), secondary slate (`#101F33`), primary ivory (`#F1F5F9`), restrained gold (`#E5B75B`), and conflict crimson (`#C85C5C`) as anchors, while using historical paper, light editorial, or natural environments when the story requires them.
-4. **Deterministic Rendering**: Drive all animations from `useCurrentFrame()` and `useVideoConfig()`. No CSS transitions/keyframes, no `Math.random()`, no bounce/elastic easing, no typewriter text, no neon glow.
-5. **16 GB RAM & Offline First**: Default `--concurrency=2`, keep textures `<=2048px`, bundle `world-atlas` locally, and use Remotion's bundled FFmpeg (`npx remotion ffmpeg` / `npx remotion ffprobe`).
+The [registry](docs/SKILLS_REGISTRY.md) maps earlier names to current locations. For framework details use [remotion-best-practices](.agents/skills/remotion-best-practices/SKILL.md), [react-best-practices](.agents/skills/react-best-practices/SKILL.md), [web-design-guidelines](.agents/skills/web-design-guidelines/SKILL.md). For ongoing work see [context](CONTEXT.md) and [project status](PROJECT_STATUS.md).
 
-## Standard Verification Commands
+## Shared production rules
 
-```bash
-npm run typecheck
-npm test
-npm run validate:skills
-npm run render:preview
-npm run render:demo
-```
+- Follow the brief. Use original compositions. Pick visuals that explain the line. Include maps and footage when the story needs them. Avoid generic slide decks, tiny subjects and decorative dashboards.
+- Verify sources, dates, quotations, statistics, boundaries and coordinates. Keep unverified facts out of final visuals. Record provenance in [the asset registry](assets/registry.json).
+- Use [brand tokens](src/theme/brand.ts) for documentaries and supplied brand assets for client work. Keep contrast clear and highlights restrained. Avoid neon bloom, elastic headlines and decorative typing. Show literal text entry in working interfaces.
+- Drive motion with useCurrentFrame() and useVideoConfig(). Avoid wall-clock animation, CSS transitions, keyframes and unseeded randomness. Bundle data locally. On 16 GB machines start with two render workers and textures up to 2048 px.
+- For a new video follow the director's planning checks. Before delivery complete the production guide's visual and technical review. Successful encoding alone cannot establish creative quality.
+
+## Verify changes
+
+Run `npm run validate:skills` for routing, references and skill safety. Run `npm run typecheck` and `npm test` for code changes. Demo smoke tests are `npm run render:preview` and `npm run render:demo`. For project renders follow the production guide.
+
+Keep required footage under public/ with its project references. Generated renders belong in ignored out/ directories. Check storyboards and dynamic asset paths before removing media.
