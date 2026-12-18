@@ -1,3 +1,4 @@
+import { FlowPanels, neutral } from './components/Flow';
 import {ReviewDesk} from './components/ReviewDesk';
 import {readNotes} from './lib/review';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -721,6 +722,7 @@ export const App: React.FC = () => {
 
   const handleSelectWorkspaceMode = (modeId: WorkspaceMode) => {
     const def = WORKSPACE_MODES.find((m) => m.id === modeId);
+    setFlowMode(false);
     setWorkspaceMode(modeId);
     if (!def) return;
     setActiveTool(def.defaultTool);
@@ -757,6 +759,10 @@ export const App: React.FC = () => {
   };
 
   const visibleProjects = projects.filter((p) => (showArchived ? true : !p.archived));
+  const [flowMode,setFlowMode]=useState(false);
+  const [look,setLook]=useState(neutral);
+  const [cursors,setCursors]=useState(true);
+  const flow=flowMode && !focused && workspaceMode!=='delivery' && !!liveCompiled && !!project;
   const selectedScene = project?.storyboard.scenes[safeSelectedIdx] ?? null;
 
   const toolItems: Array<{ id: ToolTab; label: string; icon: React.ReactNode }> = [
@@ -777,9 +783,10 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className={focused?"gs-shell director-focus":"gs-shell"}
+      className={focused?"gs-shell director-focus":flow?"gs-shell flow":"gs-shell"}
       style={
         {
+          '--flow-look': flow ? `brightness(${look[0]}%) contrast(${look[1]}%) saturate(${look[2]}%)` : 'none',
           '--drawer-w': `${layoutPrefs.drawerWidth}px`,
           '--inspector-w': `${layoutPrefs.inspectorWidth}px`,
           '--timeline-h': `${layoutPrefs.timelineHeight}px`,
@@ -1077,6 +1084,16 @@ export const App: React.FC = () => {
           inspectorOpen ? '' : 'inspector-collapsed'
         }`}
       >
+        {flow && project && liveCompiled && <FlowPanels cues={liveCompiled.captions??[]} seek={f=>{
+            playerRef.current?.seekTo(f);
+            setCurrentFrame(f);
+            const idx=liveCompiled.sceneStarts.reduce((i,s,j)=>s<=f?j:i,0);
+            setSelectedSceneIdx(idx);
+            setSelectedIndices([idx]);
+          }} scenes={project.storyboard.scenes}
+          thumbnails={isDirty?undefined:project.thumbnails} starts={liveCompiled.sceneStarts}
+          frame={currentFrame} fps={liveCompiled.manifest.fps} jump={jumpToScene}
+          values={look} setValues={setLook} cursors={cursors} toggle={()=>setCursors(v=>!v)} />}
         {/* 2A. Vertical Icon Rail */}
         <nav className="gs-rail" aria-label="Studio tools">
           {toolItems.map((item) => (
@@ -1824,6 +1841,12 @@ export const App: React.FC = () => {
       {/* 3. Persistent Bottom CapCut Multi-Track Timeline */}
       <section className="gs-timeline-dock" aria-label="Timeline">
         <div className="gs-timeline-toolbar">
+          <button type="button" className="flow-trigger" aria-pressed={flow} disabled={!project||!liveCompiled}
+            title="Toggle Flow preview with simulated timeline cursors"
+            onClick={()=>{if(workspaceMode==='delivery')handleSelectWorkspaceMode('editing');setFlowMode(!flow);}}>
+            <svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path stroke="currentColor" strokeWidth="2" fill="none" d="M1 12L6 4H10L5 12ZM9 12L14 4H17L12 12Z"/></svg>
+            {flow?'Exit Flow':'Flow'}
+          </button>
           <div className="gs-toolbar-group">
             <button
               type="button"
@@ -2036,6 +2059,7 @@ export const App: React.FC = () => {
 
         {project && liveCompiled ? (
           <TimelinePanel
+            flow={flow && cursors}
             projectId={project.meta.projectId}
             fps={liveCompiled.manifest.fps}
             totalDurationSeconds={liveCompiled.totalDurationSeconds}

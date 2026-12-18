@@ -1,3 +1,4 @@
+import {FlowCursors} from './Flow';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   framesToSeconds,
@@ -52,6 +53,7 @@ const waveformCache = new Map<string, number[]>();
 const waveformPending = new Map<string, Promise<number[] | null>>();
 
 export const TimelinePanel: React.FC<{
+  flow?: boolean;
   projectId?: string;
   fps: number;
   totalDurationSeconds: number;
@@ -83,6 +85,7 @@ export const TimelinePanel: React.FC<{
   onReorderScenes?: (fromIdx: number, toIdx: number) => void;
   onTrimScene?: (sceneIdx: number, nextFrames: number) => void;
 }> = ({
+  flow,
   projectId,
   fps,
   totalDurationSeconds,
@@ -198,6 +201,14 @@ export const TimelinePanel: React.FC<{
     typeof currentFrame === 'number' ? currentFrame : (sceneStarts[selectedSceneIdx] ?? 0);
   const playheadX = (activeFrame / safeFps) * pxPerSec;
 
+  const viewport=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const el=viewport.current;
+    if(!flow||!el||!el.clientWidth)return;
+    if(playheadX<el.scrollLeft||playheadX>el.scrollLeft+el.clientWidth-105)
+      el.scrollLeft=Math.max(0,playheadX-el.clientWidth*.3);
+  },[flow,playheadX]);
+
   const handleRulerClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!onSeekFrame) return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -284,7 +295,7 @@ export const TimelinePanel: React.FC<{
       </div>
 
       {/* Right Scrollable Multi-Track Canvas */}
-      <div className="gs-timeline-scroll">
+      <div ref={viewport} className="gs-timeline-scroll">
         {captionOverlaps.length > 0 ? (
           <div className="gs-banner-error" style={{ margin: '6px 0' }}>
             Caption overlap: {captionOverlaps.join(', ')}
@@ -292,6 +303,7 @@ export const TimelinePanel: React.FC<{
         ) : null}
 
         <div style={{ width: totalWidth, position: 'relative', minHeight: 196 }}>
+          {flow && <FlowCursors x={playheadX} seconds={activeFrame/safeFps} scale={pxPerSec} end={totalDurationSeconds*pxPerSec}/>}
           {/* In / Out Selection Band */}
           {rangeLeft !== null && rangeWidth !== null ? (
             <div
