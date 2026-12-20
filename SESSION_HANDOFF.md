@@ -1,6 +1,6 @@
-# Session handoff · 2026-12-19
+# Session handoff · 2026-12-20
 
-Resume on `feature/studio-director` in `ShahrozMubarak/edit-terminal`. The cleanup and deliveries are complete. Main was untouched. This checkpoint only updates documentation.
+Resume on `feature/studio-director` in `ShahrozMubarak/edit-terminal`. The cleanup and deliveries are complete. Main was untouched. The B-roll update builds on `fa86c35`. See [long-form selection](.agents/skills/edit-terminal-broll-and-clips/references/long-form.md). Run `node --test scripts/clip-select.test.mjs` with FFmpeg and FFprobe available. For a new recording, begin with a timed narration cue and confirm the candidate against the full exchange. Source acquisition and editorial review remain separate from the local helper.
 
 ## Checkpoints
 

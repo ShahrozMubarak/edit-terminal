@@ -9,7 +9,7 @@ This repository contains the Edit Terminal editor and the GeoStudio rendering en
 | Plan a whole video, verify a script or create a storyboard | [edit-terminal-director](.agents/skills/edit-terminal-director/SKILL.md) |
 | Animate maps, borders, routes, terrain or a globe | [edit-terminal-maps](.agents/skills/edit-terminal-maps/SKILL.md) |
 | Make motion graphics, ads, animated text, product UI, charts or 3D cutaways | [edit-terminal-motion-graphics](.agents/skills/edit-terminal-motion-graphics/SKILL.md) |
-| Add B-roll, video clips, interviews, photos or licensed assets | [edit-terminal-broll-and-clips](.agents/skills/edit-terminal-broll-and-clips/SKILL.md) |
+| Find and trim interviews, podcasts, speeches and news to narration, add B-roll or license assets | [edit-terminal-broll-and-clips](.agents/skills/edit-terminal-broll-and-clips/SKILL.md) |
 | Create characters, expressions, rigs, crowds, props or cartoon scenes | [edit-terminal-characters](.agents/skills/edit-terminal-characters/SKILL.md) |
 | Mix audio, add subtitles, render, batch or review a video | [edit-terminal-production](.agents/skills/edit-terminal-production/SKILL.md) |
 | Change the editor, pipeline code, repository skills or agent handoff | [edit-terminal-engineering](.agents/skills/edit-terminal-engineering/SKILL.md) |

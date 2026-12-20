@@ -19,7 +19,7 @@ Use this guide whenever adding external imagery, GIS files, icons, fonts, or aud
 3. **16 GB RAM Optimization**:
    - Keep raster textures <= `2048px` wide (`WebP`/`PNG`/`JPEG`) unless zooming tightly into a regional satellite tile.
    - Strip editor metadata/comments from SVGs; prefer `world-atlas/countries-110m.json` (~110 KB) for global views and `50m` only for regional closeups.
-4. **Register Every Asset**: Add an entry to `assets/registry.json` with `id`, `localPath`, `sourceUrl`, `license`, `commercialUse: true`, `attribution`, and `verifiedDate`.
+4. **Register Every Asset**: Add an entry to `assets/registry.json` with `id`, `localPath`, `sourceUrl`, `license`, `commercialUse` based on verified permissions, `attribution`, and `verifiedDate`.
 
 ## Validation
 

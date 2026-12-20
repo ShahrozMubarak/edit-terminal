@@ -10,7 +10,9 @@ Edit Terminal is a local documentary and motion graphics editor for Intel Mac an
 - Scene families include maps, Earth, rigged cartoons, archival footage, charts and cinematic sequences. See [architecture](docs/ARCHITECTURE.md) and [implementation history](docs/IMPLEMENTATION_HISTORY.md).
 - On older Intel macOS, check the FFmpeg fallback in `scripts/render-video.mjs` before changing dependencies.
 
-## Current decisions · 2026-12-19
+## Current decisions · 2026-12-20
+
+- [Long-form clip selection](.agents/skills/edit-terminal-broll-and-clips/references/long-form.md) covers primary sources, transcript search and narration timing. Use `scripts/clip-select.mjs` with local files.
 
 - Seven custom guides and three framework guides share one [registry](docs/SKILLS_REGISTRY.md). Open only the relevant references.
 - Keep the editor minimal. Flow is an optional preview with simulated cursors and temporary look controls.
