@@ -5,6 +5,10 @@ description: Animate typography, camera moves, transitions, charts, 3D cutaways 
 
 # Animate a visual idea
 
+Compose directly on the canvas. Let a headline, cutout or product action fill the frame. Keep a card only when it shows real UI or makes a comparison easier to read. Give it generous spacing, clear type and one focal point. Avoid grids of feature tiles and successive boxed reveals.
+
+Keep the rhythm quick with a little cinematic weight. Carry one subject through fast changes, then ease into a slower push on the key reveal. Let the result settle long enough to read. Review at phone size with sound off. If removing a panel preserves the meaning, remove it.
+
 Choose the smallest relevant reference for the shot.
 
 | Task | Start here |
