@@ -21,6 +21,7 @@ The [registry](docs/SKILLS_REGISTRY.md) maps earlier names to current locations.
 ## Shared production rules
 
 - Follow the brief. Use original compositions. Pick visuals that explain the line. Include maps and footage when the story needs them. Avoid generic slide decks, tiny subjects and decorative dashboards.
+- For each video or animation, plan real imagery and transparent PNGs around the prompt. Prefer supplied assets, then relevant verified photos or cutouts from cleared online sources. Use them where they clarify the subject. Respect graphics-only requests. Study references for ideas and create original compositions, timing and artwork. See [image selection and map overlays](.agents/skills/edit-terminal-maps/references/map-overlays.md).
 - Verify sources, dates, quotations, statistics, boundaries and coordinates. Keep unverified facts out of final visuals. Record provenance in [the asset registry](assets/registry.json).
 - Use [brand tokens](src/theme/brand.ts) for documentaries and supplied brand assets for client work. Keep contrast clear and highlights restrained. Avoid neon bloom, elastic headlines and decorative typing. Show literal text entry in working interfaces.
 - Drive motion with useCurrentFrame() and useVideoConfig(). Avoid wall-clock animation, CSS transitions, keyframes and unseeded randomness. Bundle data locally. On 16 GB machines start with two render workers and textures up to 2048 px.

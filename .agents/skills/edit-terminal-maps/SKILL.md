@@ -1,9 +1,11 @@
 ---
 name: edit-terminal-maps
-description: Animate maps, borders, geographic routes, labels, satellite terrain, historical territory changes and Earth or globe sequences using Edit Terminal.
+description: Direct map animation, geographic zooms, camera keyframes, narration pacing, transparent PNG overlays, real photos, territory masks, routes, borders, satellite terrain, historical changes and globes.
 ---
 
 # Animate geography
+
+For every animated map, use [shot timing and camera keyframes](references/map-direction.md). Plan a relevant photographic or transparent cutout layer when it helps the brief. Use [the overlay recipes](references/map-overlays.md) for masks, anchors and portrait framing. Consult [the reference studies](references/map-studies.md) for inspiration. Always create original compositions.
 
 1. State the geographic question, date, region, projection and source. Check coordinates in longitude, latitude order. Verify IDs against the local atlas using [ISO and projection notes](references/iso-and-projections.md).
 2. Start with the [map engine](../../../docs/MAP_ENGINE_V2.md) and [CinematicMapV2](../../../src/components/map/v2/CinematicMapV2.tsx). Follow [cartography and camera choreography](references/cartography.md) for highlights, disputed lines, geodesics, tilt, labels and timed arrows.

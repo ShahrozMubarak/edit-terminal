@@ -27,11 +27,11 @@ Use this guide for accurate, offline, deterministic 2D/projected maps in Remotio
 
 ## Cinematic Map Animation & Overlay Choreography
 
-When animating geopolitical maps (learned from high-retention documentary pacing):
+Treat the techniques below as alternatives. Use [shot direction](map-direction.md) to choose the camera and overlay order. Reserve a brief bright edge for the named feature and keep color matte by default.
 
 1. **3-Tier Territory State Choreography**:
    - Keep inactive base landmasses neutral/desaturated (`#4A4A4A`–`#5A5A5A`) over muted slate seas (`#8E9296`–`#A0A4A8`) so active territories read instantly.
-   - **Pop-Out Lift**: Briefly flash a newly named country bright white (`#FFFFFF`) with an elevated drop shadow so it lifts off the map plane before settling into its solid faction color.
+   - **Pop-Out Lift**: Trace a short ivory edge and introduce a subtle contact shadow so it lifts off the map plane before settling into its solid faction color.
    - **State-Flip Transitions**: Smoothly interpolate a territory's fill/border color when control or alliances shift rather than hard-cutting the map.
 2. **Standalone Country Cutouts**:
    - Lift verified `world-atlas` polygons onto dark radial/grid backdrops as floating 2.5D stickers with a heavy drop shadow, thick white border, or flag/pattern mask for isolated national focus.

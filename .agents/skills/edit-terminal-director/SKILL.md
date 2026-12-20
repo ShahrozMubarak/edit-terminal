@@ -9,6 +9,7 @@ description: Plan a complete film, documentary or explainer. Use for research, s
 2. Use [research and sources](references/research.md) for factual work. Record the evidence, line, time range and visual change in each beat. The [storyboard example](references/storyboard-schema.md) is for planning. Author actual project data against [the current schema](../../../src/pipeline/projectSchema.ts).
 3. Pick the clearest way to show each change using the [visual routing matrix](references/visual-direction.md). A location calls for a map, a reaction for acting or footage, and a process for motion graphics. Use the [style board](../../../docs/references/README.md) for inspiration. Create original scenes.
 4. Let one idea span several actions. A 4–12 second explanation can contain a 2–3 second reveal, reaction and hold. Let a longer map evolve in place. Preserve breathing room for speech.
-5. Hand off a timed shot list with sources, asset IDs, camera intent, transition overlap, sound and the next action. Use [the router](../../../AGENTS.md) only for the shot being made.
+5. For each beat choose supplied art, an authentic sourced photograph, a transparent PNG or live graphics according to the brief. Record the asset and when it enters and leaves. For geography use [map direction](../edit-terminal-maps/references/map-direction.md).
+6. Hand off a timed shot list with sources, asset IDs, camera intent, transition overlap, sound and the next action. Use [the router](../../../AGENTS.md) only for the shot being made.
 
 Before a new video, consult the [editing rules](../../../docs/PROFESSIONAL_EDITING_RULES.md) and [cinematic guidance](../../../docs/CINEMATIC_DIRECTION.md). Follow the production review before delivery.

@@ -2,6 +2,10 @@
 
 Resume on `feature/studio-director` in `ShahrozMubarak/edit-terminal`. The cleanup and deliveries are complete. Main was untouched. The B-roll update builds on `fa86c35`. See [long-form selection](.agents/skills/edit-terminal-broll-and-clips/references/long-form.md). Run `node --test scripts/clip-select.test.mjs` with FFmpeg and FFprobe available. For a new recording, begin with a timed narration cue and confirm the candidate against the full exchange. Source acquisition and editorial review remain separate from the local helper.
 
+## Map direction update · 2026-12-20
+
+Start an animated map with [the map guide](.agents/skills/edit-terminal-maps/SKILL.md). Mark the spoken cues, choose verified assets and test the closest zoom. The new recipes are guidance and sample code. V2 still needs scene-specific integration for PNG overlays.
+
 ## Checkpoints
 
 | Commit | What to find |
@@ -9,6 +13,7 @@ Resume on `feature/studio-director` in `ShahrozMubarak/edit-terminal`. The clean
 | `3c3e57a` | Editor with Studio Director and Flow preview |
 | `1ac9643` | Motion ad workflow, 13 reference studies and frame recipes |
 | `1ded5d3` | Consolidated task guides and routing validation |
+| `5fd8062` | Long-form B-roll search and trimming |
 
 Read [context](CONTEXT.md) and [current status](PROJECT_STATUS.md) before historical phase reports. Use the [migration table](docs/SKILLS_REGISTRY.md) for old prompts. The separate motion ads skill now lives under motion graphics.
 
