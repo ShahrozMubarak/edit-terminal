@@ -13,6 +13,7 @@ Start with [the task router](../AGENTS.md). Nine project guides and three framew
 | `edit-terminal-character-maps` (new) | [edit-terminal-character-maps](../.agents/skills/edit-terminal-character-maps/SKILL.md) | Hybrid map/character staging, anchored actors, pose choreography and transitions |
 | `geostudio-advanced-maps` | [edit-terminal-maps](../.agents/skills/edit-terminal-maps/SKILL.md) | [terrain-and-globes](../.agents/skills/edit-terminal-maps/references/terrain-and-globes.md) |
 | `geostudio-motion-cinema` | [edit-terminal-motion-graphics](../.agents/skills/edit-terminal-motion-graphics/SKILL.md) | [camera](../.agents/skills/edit-terminal-motion-graphics/references/camera.md) |
+| Additional project guide | [edit-terminal-motion-recipes](../.agents/skills/edit-terminal-motion-recipes/SKILL.md) | Runnable Remotion examples and two frame studies |
 | `edit-terminal-motion-ads` | [edit-terminal-motion-graphics](../.agents/skills/edit-terminal-motion-graphics/SKILL.md) | [ads](../.agents/skills/edit-terminal-motion-graphics/references/ads.md) |
 | `geostudio-documentary-design` | [edit-terminal-motion-graphics](../.agents/skills/edit-terminal-motion-graphics/SKILL.md) | [design](../.agents/skills/edit-terminal-motion-graphics/references/design.md) |
 | `geostudio-data-charts` | [edit-terminal-motion-graphics](../.agents/skills/edit-terminal-motion-graphics/SKILL.md) | [charts](../.agents/skills/edit-terminal-motion-graphics/references/charts.md) |
