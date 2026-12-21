@@ -8,12 +8,9 @@ Authoritative visual reference library powering `.agents/skills/edit-terminal-di
 
 | Range | Visual Language / Category | Key Elements |
 | --- | --- | --- |
-| `ref-01.jpg` | Sepia Territory Map | Parchment relief, glowing focal border, embedded serif country name (`IRAN`), heavy vignette |
-| `ref-02.jpg`–`ref-03.jpg` | Historical Empires Halftone Map | Top-center dark date pill (`1800 • ...`), halftone empire overlays, tilted water labels, octagonal flags |
 | `ref-04.jpg` | Digital / Message UI Evidence | Dark textured canvas, 3D-tilted UI window, animated cursor click |
 | `ref-05.jpg` | Investigative 3-Plate Diagram | Dark micro-grid, overhead spotlight, 3 frosted vertical numbered plates (`1.`, `2.`, `3.`) |
 | `ref-06.jpg` | Poster Archival Cutout Collage | High-contrast B&W cutout, crimson/geometric backdrop, double-exposure ghost, B&W crowd foreground |
-| `ref-07.jpg`–`ref-11.jpg` | Matte Political Glow Map | Dark-charcoal land, cool gray sea, vivid glowing territories, bold `#111`/`#FACC15` pill badges, B&W cutouts |
 | `ref-12.jpg`–`ref-13.jpg` | Shallow-DOF Printed Article | Textured paper macro, top/bottom tilt blur, animated yellow marker strokes, hand-drawn red ink circle |
 | `ref-14.jpg`–`ref-16.jpg` | 2D Editorial Caricature (Trump) | Front idle, open-palm explaining, laughing pose sheets |
 | `ref-17.jpg`–`ref-20.jpg` | Space, Physics & Extruded Stats | Planets/hardware layered with SVG field lines, trajectory arrows, massive extruded stats (`100X`, `107,826 KPH`, `1 MILLION DEGREES`) |
@@ -39,19 +36,17 @@ Authoritative visual reference library powering `.agents/skills/edit-terminal-di
 
 ## 3. External Video Studies Integrated
 
-1. **Pinterest Motion UI (`Search Bar -> Map`, `pin.it/4m34J4u3X`)**: `5s` UI-to-map morph, central location ring, `6–10` frame pin pops.
-2. **OverSimplified (`WW1`, `dHSQAEam2yc`)**: Handmade PNG reaction gags, satirical newspapers, stick-limb countries, deadpan visual literalism.
-3. **MagnatesMedia (`Rockefeller`, `fNh_GyRbJDA`)**: 3-plane 2.5D parallax depth, `~2s` opening hooks, tilted 3D map planes.
-4. **Cleo Abram (`Ozone Hole`, `yWgHx0HE8m8`, `0:00–2:00`)**: Counterfactual split-timelines (`ALT` vs. `OUR`), 3D branching timelines, live dataset globe + vertical slider, delayed cold-open title sting, corner disclaimers.
-5. **Think School (`Banking Crisis`, `wTsNjvuTi4U`, `4:00–6:00`)**: Matte off-white canvas (`#E3E5E4`), `10×10` dot-matrix visual math, kinetic physical metaphors, wide-canvas horizontal pans, `5–7s` trust clips.
-6. **Ashutosh Pratihast (`The Real Money Game`, `hbx4kog76Ak`)**: `2–4s` emotion/objection movie cutaways, warm color-graded macro B-roll, tactile mixed-media collages, black-screen resets, spoken bridges.
-7. **Dhruv Rathee (`Why Hitler Lost?`, `-jFYdg31Jd0`, `6:00–11:00`)**: 3-tier territory pop-out/state-flip choreography, standalone 2.5D cutouts, `15°–22°` tilted map planes, numbered tactical arrows (`1`, `2`, `3`), sight-cone matte reveals.
-8. **AiTELLY (`Hormuz Blockade`, `hVd0XM0INRM`)**: Mass-differentiated motion inertia, maritime wave bobbing, Three.js `CatmullRomCurve3` camera rigs, `FogExp2`, dual-pass X-ray hull cutaways, `Problem -> Cutaway -> Payoff` rhythm.
+1. **OverSimplified (`WW1`, `dHSQAEam2yc`)**: Handmade PNG reaction gags, satirical newspapers, stick-limb countries, deadpan visual literalism.
+2. **MagnatesMedia (`Rockefeller`, `fNh_GyRbJDA`)**: 3-plane 2.5D parallax depth, `~2s` opening hooks, tilted 3D map planes.
+3. **Cleo Abram (`Ozone Hole`, `yWgHx0HE8m8`, `0:00–2:00`)**: Counterfactual split-timelines (`ALT` vs. `OUR`), 3D branching timelines, live dataset globe + vertical slider, delayed cold-open title sting, corner disclaimers.
+4. **Think School (`Banking Crisis`, `wTsNjvuTi4U`, `4:00–6:00`)**: Matte off-white canvas (`#E3E5E4`), `10×10` dot-matrix visual math, kinetic physical metaphors, wide-canvas horizontal pans, `5–7s` trust clips.
+5. **Ashutosh Pratihast (`The Real Money Game`, `hbx4kog76Ak`)**: `2–4s` emotion/objection movie cutaways, warm color-graded macro B-roll, tactile mixed-media collages, black-screen resets, spoken bridges.
+6. **AiTELLY (`Hormuz Blockade`, `hVd0XM0INRM`)**: Mass-differentiated motion inertia, maritime wave bobbing, Three.js `CatmullRomCurve3` camera rigs, `FogExp2`, dual-pass X-ray hull cutaways, `Problem -> Cutaway -> Payoff` rhythm.
 
 
-## 4. Map animation and character-map reference boards
+## 4. Map animation direction
 
-Use the [shared map animation visual library](map-animation/README.md) for targeted map and hybrid-character recipes, user-selected Shorts, source-status tracking, existing style-board links and three original editable storyboard images (nine schematic frames). The new Shorts' visual playback stalled; no new captured video frames are archived. Original schematic boards are clearly labeled and must not be treated as geographic evidence.
+Old conflicting map-animation boards were removed on `2026-12-21`. Use [edit-terminal-maps](../../.agents/skills/edit-terminal-maps/SKILL.md), the **approved original production standard** [map-overlays-standard](map-overlays-standard/README.md) (4 original `1080×1920` plates, MIT), the **15-frame storytelling study** [map-study-storytelling-15](map-study-storytelling-15/README.md) (Shorts vs. Long-Form overlay grammar, study-only), and [map-study-oTTBp0g4eXw](map-study-oTTBp0g4eXw/README.md) (study-only) as the authoritative map visual system.
 
 ## 5. Cross-skill reference routing
 

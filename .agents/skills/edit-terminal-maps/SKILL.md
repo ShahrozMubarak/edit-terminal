@@ -1,24 +1,46 @@
 ---
 name: edit-terminal-maps
-description: Direct map animation, geographic zooms, camera keyframes, narration pacing, transparent PNG overlays, real photos, territory masks, routes, borders, satellite terrain, historical changes and globes.
+description: Direct luminous, continuous map animation as a Creative Director using one unified world projection, bright satellite/bathymetry and 2.5D parchment relief modes, smooth full-to-country zooms, multiply-blended territory highlights, thick tactile SVG layers, and Apple-clean typography.
 ---
 
-# Animate geography
+# Direct living map animation
 
-For every animated map, use [shot timing and camera keyframes](references/map-direction.md). Plan a relevant photographic or transparent cutout layer when it helps the brief. Use [the overlay recipes](references/map-overlays.md) for masks, anchors and portrait framing. Consult [the reference studies](references/map-studies.md) for inspiration. Always create original compositions. For vertical narratives involving object journeys, political transfers or an island economy, study the relevant [visual board](../../../docs/references/map-animation/README.md) before choosing a shot pattern. These original diagrams illustrate staging, not factual geography or observed reference footage.
+Think like a documentary Creative Director before writing a single line of React or SVG. Consult the **approved original Edit Terminal plates** at [map-overlays-standard](../../../docs/references/map-overlays-standard/README.md) (MIT, reusable primitives), the **15-frame storytelling study** covering Shorts & Long-Form overlays at [map-study-storytelling-15](../../../docs/references/map-study-storytelling-15/README.md), and the luminous dual-world analysis at [map-study-oTTBp0g4eXw](../../../docs/references/map-study-oTTBp0g4eXw/README.md) whenever designing a geographic film.
 
-1. State the geographic question, date, region, projection and source. Check coordinates in longitude, latitude order. Verify IDs against the local atlas using [ISO and projection notes](references/iso-and-projections.md).
-2. Start with the [map engine](../../../docs/MAP_ENGINE_V2.md) and [CinematicMapV2](../../../src/components/map/v2/CinematicMapV2.tsx). Follow [cartography and camera choreography](references/cartography.md) for highlights, disputed lines, geodesics, tilt, labels and timed arrows.
-3. Establish orientation, move toward the named location, then reveal one change. Keep the target visible through the pan. Draw the route through verified waypoints and hold the destination long enough to read. Use color with a label or pattern and reserve brightness for the active edge.
-4. For a dated border, relief layer or orbital shot, consult [terrain and globes](references/terrain-and-globes.md) and the [Earth engine](../../../docs/EARTH_ENGINE.md). Match vector and raster projections. Use [3D setup](../edit-terminal-motion-graphics/references/3d.md) only for WebGL work.
-5. Apply the production rules in [editorial overlay patterns](references/map-overlays.md#editorial-overlay-patterns). Make the map the dominant visual: one focal point, minimal large labels, restrained textured terrain, relevant transparent cutouts or real footage rather than generic icons. Introduce overlays on their narration cue and remove them before a competing focus arrives. Never confuse routes, area fills and population-density evidence.
-6. For an object-led journey, retain origin and destination through the route, use one symbolic prop with a point anchor, and reveal the arrival before cutting. For territorial transfers, use same-projection dated before/after boundaries and a held camera. For a small-island or resource story, establish location globally, preserve the island silhouette, then reveal independently verified resource, economy and environmental layers in successive beats.
-7. Inspect start, midpoint and destination. Test route length, coastline crossings, date and source, occluded globe paths and label collisions at the closest zoom. Watch at normal speed and at phone size; reject small text, unnecessary headings, visual clutter, misplaced imagery and jitter. Verify data-backed overlays separately from illustrative artwork.
+## Core Creative Director Principles
 
-## Cross-skill visual reference workflow
+1. **Bright, Luminous Palettes (Never Dark or Murky)**
+   - **Luminous Satellite World** (hooks, modern geography): vibrant rich teal ocean (`#083C52 → #105F78 → #1D839A`) with visible bathymetric ridges + full-brightness sunlit natural satellite land (`luma ~1.08`, crisp snow-white ice caps, lush olive Europe, warm golden deserts). **Ban heavy black gradient scrims** smothering the map.
+   - **Luminous 2.5D Tactile Relief World** (history, unions, territory changes): airy bright slate-cerulean ocean (`#4A869D → #5E9DB2`) with faint lat/lon graticule grid, warm sunlit parchment terrain (`#D6CCA9 → #E2D9BA`) with sculpted NW hillshade and a **3D coastal drop shadow (`dx=+4, dy=+6, blur=5`) lifting all land off the sea**.
 
-For geographic sequences, consult the [cross-skill reference routing](../../../docs/references/reference-routing.md) to select an observed study or clearly labeled original board. Coordinate terrain, cutouts, actor overlays, one focal label and cutaway return pose with the relevant skill; verify source data and camera registration rather than copying a sample.
+2. **One Continuous Unified Map World & Full-to-Country Zoom**
+   - Build **one high-resolution full-region projection** (`z5`, e.g., `2304×2560`) covering every country in the story so wide establishing shots (`1.0×`), tight country zooms (`2.4×–4.0×`), and loop-back pulls (`1.0×`) all inhabit the exact same living world—never jumping between disconnected map styles or mismatched rasters.
+   - Use directional motion-blur whip transitions when shifting between Satellite and Relief modes or snapping across distant theaters.
 
-## Shot continuity
+3. **Thick, Tactile Layered SVGs & Multiply Relief Fills**
+   - **Multiply-blended territory fills**: fill active countries (`#164AA8` royal cobalt, `#D62828` crimson, `#DFB6A8` subordinate peach, `#DC4646` modern coral) using `mix-blend-mode: multiply` (or translucent tinted layer over relief) so real mountain shading remains visible beneath bold color.
+   - **Screen-constant crisp borders**: divide every SVG `strokeWidth` by `zoom` (`2.8 / zoom`) inside the camera group—pure white (`#FFFFFF`) on Satellite, crisp dark ink (`#111820`) on Relief—so strokes stay sharp at every zoom level.
+   - **Thick routes & beacons**: multi-pass glowing coral/gold corridors with traveling pulse dots and concentric pulsing hub beacons anchored to exact `[lon, lat]`.
 
-Save the camera and a landmark before cutting to a mechanism. Reuse both for the return. Distinguish a plan from verified coverage with separate masks and disclose illustrative geometry.
+4. **Consistent Grounded Shadows & Clean Typography**
+   - Every coastline lifts slightly off the ocean with a unified drop shadow; every anchored prop, signpost, or cutout casts a soft diagonal shadow down-right across terrain.
+   - Pair classic serif (`BRAND.fonts.displaySerif`) for in-map dates/country names (`985 AD`, `1261`, `Greenland`) with unboxed Apple-clean `BRAND.fonts.displaySans` (`Inter Tight Variable`) for crisp focal headings and concise 2–4 word captions. Reject neon text glows, sticker clutter, and tiny unreadable text.
+
+5. **Narrative Overlay Mechanics (Original Adaptations Only)**
+   - **Macro-to-micro satellite dives**: push straight from continental context into real high-res harbor/canal/city imagery for dramatic climaxes with zero extra clutter.
+   - **Traveling vehicles with attached icon pins**: pair moving ships/trains with 1–2 crisp cargo or purpose icons so viewers read the beat on mute.
+   - **Physical metaphor props**: anchor period price tags, coins, wax seals, gift objects, or angled ink stamps directly to `[lon, lat]` with grounded down-right shadows.
+   - **Ownership tint hierarchy**: multiply-blend a saturated parent fill with a lighter tint of the same hue for autonomous/subordinate territories.
+   - **Detached silhouettes & map-to-scene cutaways**: isolate a country silhouette over open sea for comedic/deal beats (clean strike-throughs, no neon glow), or cut cleanly from map actors into a grounded shallow-DOF field scene.
+
+6. **Format Rules: Shorts (`9:16`) vs. Long-Form (`16:9`)**
+   - **Shorts (`1080×1920`)**: keep hero map, props, and labels inside `y = 260..1460` (`x = 72..1008`). Skip permanent bulky top banners on fast stories; place single-line kinetic captions with 1 highlighted gold word at `y = 1480..1640`. Change visual beat every `1.5–2.5s`.
+   - **Long-Form (`1920×1080`)**: use wider panoramic multi-theater framing (`160 px` horizontal / `96 px` vertical safe margins), subtle chapter eyebrows, and calm `3–6s` holds with progressive layered reveals.
+
+## Reference Guides
+- [15-frame storytelling study (Shorts & Long-Form)](../../../docs/references/map-study-storytelling-15/README.md) — frame-by-frame overlay mechanics, text hierarchy, adopt/reject guardrails, and format matrix.
+- [Approved map-overlay plates](../../../docs/references/map-overlays-standard/README.md) — 4 original `1080×1920` MIT reference stills & reusable SVG primitive sources.
+- [Cartography & tactile map craft](references/cartography.md) — GIS accuracy, ISO numeric IDs, luminous hex palettes, multiply fills, screen-constant strokes.
+- [Shot timing & camera keyframes](references/map-direction.md) — full-to-country zoom choreography and whip-blur handoffs.
+- [Overlays, anchoring & shadows](references/map-overlays.md) — single-coordinate binding, directional shadows, and editorial standards.
+- [Terrain & globes](references/terrain-and-globes.md), [ISO & projections](references/iso-and-projections.md), and the [map engine](../../../docs/MAP_ENGINE_V2.md).

@@ -5,9 +5,7 @@ description: Combine animated editorial characters, historical leaders, original
 
 # Stage characters on animated geography
 
-Use this guide when a human or personified character and a map must share a shot or act together in a sequence. It is a distinct composite directing task, not a replacement for either the maps or characters skill. Start with the story's geographic question and one human action that makes the answer easier to understand. Use original character art and compositions. The user-supplied reference is [GeoGlobeTales' France vs England Short](https://youtube.com/shorts/-VWk5IDn3CA); playback could not be inspected during creation of this guide, so the following are original production recipes based on the user's requested combination, not a frame-by-frame study.
-
-Before staging, consult the matching [original reference board and video index](../../../docs/references/map-animation/README.md). Study only the board needed for the current shot. The new user-selected Shorts are indexed as pending visual review; their titles do not establish their animation technique.
+Use this guide when a human or personified character and a map must share a shot or act together in a sequence. It is a distinct composite directing task, not a replacement for either the maps or characters skill. Start with the story's geographic question and one human action that makes the answer easier to understand. Use original character art and compositions, anchored inside one continuous living map world following [edit-terminal-maps](../edit-terminal-maps/SKILL.md).
 
 ## Choose a scene pattern
 

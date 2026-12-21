@@ -1,59 +1,37 @@
-# Cartography & GIS Visualization
+# Cartography & Luminous Map Craft
 
-Use this guide for accurate, offline, deterministic 2D/projected maps in Remotion using `d3-geo`, `topojson-client`, and `world-atlas`.
+Use this guide for accurate, offline, deterministic projected maps in Remotion using `d3-geo`, `topojson-client`, and `world-atlas`.
 
 ## Non-Negotiable Data Integrity Rules
 
-1. **Never Fabricate Geographic Data**: Always load boundaries from verified datasets (`world-atlas/countries-110m.json` or `50m`, Natural Earth, OpenStreetMap). Never hand-draw country polygons or invent coordinates.
-2. **Verify ISO Numeric IDs**: `world-atlas` keys features by ISO 3166-1 numeric string IDs (e.g., `"818"` Egypt, `"887"` Yemen, `"356"` India). Assert every highlighted ID exists in unit tests.
-3. **Offline First**: Do not rely on live tile APIs (Mapbox/Google Maps) during render so renders stay deterministic and work without API keys or rate limits.
+1. **Never Fabricate Geographic Data**: Always load boundaries from verified datasets (`world-atlas/countries-50m.json` or `110m`, Natural Earth, OpenStreetMap). Never hand-draw country polygons or invent coordinates.
+2. **Verify ISO Numeric IDs**: `world-atlas` keys features by ISO 3166-1 numeric string IDs (e.g., `"304"` Greenland, `"352"` Iceland, `"578"` Norway, `"752"` Sweden, `"246"` Finland, `"208"` Denmark, `"818"` Egypt, `"591"` Panama). Assert every highlighted ID exists in unit tests.
+3. **Offline First**: Cache every satellite/terrain raster locally before rendering so frames remain 100% deterministic with zero runtime network dependencies.
 
-## Standard Pipeline (`d3-geo` + `topojson-client`)
+## Approved Luminous Dual-World Palettes
 
-1. Convert TopoJSON to GeoJSON once (module scope or `useMemo`):
-   ```ts
-   import { feature } from 'topojson-client';
-   import { geoNaturalEarth1, geoPath, geoGraticule10, geoInterpolate, geoLength } from 'd3-geo';
-   import countries110m from 'world-atlas/countries-110m.json';
-   ```
-2. Project to the `1920x1080` canvas using `projection.fitExtent([[padX, padY], [1920 - padX, 1080 - padY]], geojson)`.
-3. **Country Highlighting**: Color base land `#34495E` (`brand.colors.land`), focus hubs `#E5B75B` (`brand.colors.gold`), and conflict/chokepoint littorals `#C85C5C` (`brand.colors.conflict`) with subtle fill opacity + crisp stroke.
-4. **Geodesic Trade Routes**:
-   - Sample waypoints with `geoInterpolate(a, b)(t)` so routes curve along great circles (or follow verified maritime waypoints around peninsulas/canals).
-   - Animate route drawing deterministically using `useCurrentFrame()`, `strokeDasharray={totalLength}`, and `strokeDashoffset={totalLength * (1 - progress)}`.
-   - Compute real geodesic distance via `geoLength(lineFeature) * 6371` km.
-5. **Disputed Territories**: Render de jure / de facto or contested boundaries with dashed strokes (`strokeDasharray="6 4"`) and neutral annotation rather than taking an unstated editorial stance.
-6. **Geographic Labels**: Render dark translucent pills (`#081423` at ~88% opacity, `#E5B75B` or `#F1F5F9` border/text) with clean leader offsets so labels never collide with pins or coasts.
+| Mode | Ocean Gradient | Land Base | Active Territory Fills | Borders |
+| --- | --- | --- | --- | --- |
+| **Luminous Satellite** | `#083C52` deep → `#105F78` mid → `#1D839A` bright shelf | Sunlit Sentinel-2 RGB (`luma 1.08`, `sat 1.12`) | Coral-red `#DC4646` (translucent/blended over relief) | Crisp `#FFFFFF` (`2.6–3.2 / zoom`) |
+| **Luminous 2.5D Relief** | `#4A869D → #5E9DB2` + subtle lat/lon graticule | Sunlit parchment `#D6CCA9 → #E2D9BA` + NW hillshade + 3D coastal drop shadow | Multiply-blended cobalt `#164AA8`, crimson `#D62828`, subordinate peach `#DFB6A8` | Crisp `#111820` (`2.0–2.6 / zoom`) |
 
-## Cinematic Map Animation & Overlay Choreography
+**Banned:** Gloomy black/near-black ocean mud, heavy dark vignette scrims smothering the map, pill-box label clutter, and tiny unreadable text.
 
-Treat the techniques below as alternatives. Use [shot direction](map-direction.md) to choose the camera and overlay order. Reserve a brief bright edge for the named feature and keep color matte by default.
+## Unified World Zoom & Screen-Constant Strokes
 
-1. **3-Tier Territory State Choreography**:
-   - Keep inactive base landmasses neutral/desaturated (`#4A4A4A`–`#5A5A5A`) over muted slate seas (`#8E9296`–`#A0A4A8`) so active territories read instantly.
-   - **Pop-Out Lift**: Trace a short ivory edge and introduce a subtle contact shadow so it lifts off the map plane before settling into its solid faction color.
-   - **State-Flip Transitions**: Smoothly interpolate a territory's fill/border color when control or alliances shift rather than hard-cutting the map.
-2. **Standalone Country Cutouts**:
-   - Lift verified `world-atlas` polygons onto dark radial/grid backdrops as floating 2.5D stickers with a heavy drop shadow, thick white border, or flag/pattern mask for isolated national focus.
-3. **2.5D Tilted Map Plane & Pre-Overlay Framing**:
-   - Apply an optional `15°–22°` backward 3D perspective tilt with subtle top/bottom edge DOF blur to add depth without distorting regional recognition.
-   - Always zoom/pan to frame the target theater *before* or *as* overlays land; use continuous camera travel across adjacent theaters and cutaway resets (presenter or archival clip) before jumping to distant continents.
-4. **Layered Overlays & Tactical Sequencing**:
-   - **Callout Pins**: Solid `#111` rectangular pills with white bold uppercase sans text and a small directional pointer stem anchored directly to the territory or city.
-   - **Portrait & Icon Badges**: Circular B&W leader bust cutouts with soft drop shadows seated atop their capital/territory, plus compact circular unit/sector icon badges along seas or borders.
-   - **Sequential Tactical Prongs**: Numbered square origin badges (`1`, `2`, `3`) driving stroke-outlined draw-on curved/straight arrows sequentially toward labeled targets, plus animated dotted frontier traces (`EASTERN BORDER`).
-5. **Motivated Map Transitions & Rhythm**:
-   - Bridge into maps via spotlight/sight-cone matte reveals or clean cuts; hold continuous map stages for `15–40s` while layering a new visual beat every `3–6s`, punctuated by archival newsreel breathers (`COURTESY:` credit).
-6. **Solid-Color Discipline**:
-   - Prefer clean solid faction fills over cheap neon bloom; reserve subtle outer glow strictly for rare focal borders.
+1. Convert TopoJSON to GeoJSON once at module scope.
+2. Use **one continuous projection world** per film (`z5`, e.g., `2304×2560` matching cached EOX Sentinel-2 + Mapzen Terrarium tiles sub-pixel) so full-map establishing frames (`1.0×`) and tight country zooms (`2.4×–4.0×`) share identical coastlines and lighting.
+3. **Multiply-blended territory fills** preserve mountain ridges and fjords beneath bold faction colors instead of pasting flat opaque stickers.
+4. **Screen-constant SVG strokes**: inside the scaled camera group, always divide stroke widths by `zoom` (e.g., `strokeWidth={2.8 / zoom}`) so borders stay crisp and never bloat on close zooms.
+5. **Thick layered routes**: render corridors with a wide translucent glow ribbon + bold core stroke + crisp highlight center + animated traveling pulse dots along verified waypoints.
+6. **Disputed territories**: render dashed strokes with neutral annotation.
 
 ## References
-
-- See [ISO Codes & Projections Reference](./iso-and-projections.md) for projection choices and verified corridor waypoints.
+- Reverse-engineering study: [map-study-oTTBp0g4eXw](../../../../docs/references/map-study-oTTBp0g4eXw/README.md)
+- [ISO Codes & Projections Reference](./iso-and-projections.md)
 - D3 Geo docs: https://d3js.org/d3-geo
 - World Atlas: https://github.com/topojson/world-atlas
 
 ## Validation
-
-- Write Vitest assertions verifying all referenced ISO numeric IDs exist in `world-atlas` and computed route distances fall within real-world bounds.
-- Render keyframe stills to inspect label legibility and border alignment at 1080p.
+- Assert referenced ISO numeric IDs exist in `world-atlas` and computed route distances are plausible.
+- Inspect **both wide full-map and tight country-zoom stills** to verify brightness, crisp borders, relief visibility through fills, and zero visual jumps.

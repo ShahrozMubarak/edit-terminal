@@ -85,12 +85,9 @@ All motion is frame-driven (`useCurrentFrame()` / `useVideoConfig()`)—never br
 
 ---
 
-## 7. Approved Reference Style Board (`docs/references/style-board/`)
+## 7. Active Style Rules (`docs/references/style-board/` & `edit-terminal-maps`)
 
-Blog-style side-text slides (headline + multi-line paragraph + stat card + flat vector clipart) are **explicitly banned**. Visual scenes must use the 5 reference-matched languages archived in `docs/references/style-board/` (`ref-01.jpg`–`ref-13.jpg`):
+Blog-style side-text slides (headline + multi-line paragraph + stat card + flat vector clipart) are **explicitly banned**. For all map animations, use the unified single-world living map standard in `.agents/skills/edit-terminal-maps/SKILL.md` (old map style-board frames `ref-01..03` and `ref-07..11` were removed on `2026-12-21`). Non-map reference frames kept under `docs/references/style-board/`:
 
-1. **Sepia / Parchment Relief Map (`sepia-territory-map`)** — Warm sepia relief land, deep charcoal ocean, heavy edge vignette, soft outer border glow on the focal territory, and a single embedded glowing serif territory name (no side boxes).
-2. **Historical Empires Halftone Map (`empires-halftone-map`)** — Top-center dark pill (`1800 · BETWEEN TWO EMPIRES`), halftone-shaded empire overlays, tilted translucent serif water labels, and octagonal flag emblems with condensed uppercase labels.
-3. **High-Contrast Matte Political Glow Map (`political-glow-map`)** — Matte dark-charcoal landmasses over cool gray seas, vivid glowing coral/yellow/blue territory fills, and bold `#111`/`#FACC15` geometric sans pill badges (zero paragraphs).
-4. **Shallow-DOF Printed Article Highlight (`article-dof-highlight`)** — Textured paper macro shot with top/bottom shallow depth-of-field tilt blur, animated hand-drawn yellow highlighter strokes, and an animated hand-drawn red ink circle.
-5. **Investigative 3-Plate Diagram (`investigative-three-plates`)** — Dark micro-grid canvas with subtle `+` crosshairs, overhead soft spotlight, 3 frosted translucent vertical plates numbered `1.`, `2.`, `3.`, and minimal glowing diagrams with crisp light sans labels.
+1. **Shallow-DOF Printed Article Highlight (`article-dof-highlight`, `ref-12.jpg`–`ref-13.jpg`)** — Textured paper macro shot with top/bottom shallow depth-of-field tilt blur, animated hand-drawn yellow highlighter strokes, and an animated hand-drawn red ink circle.
+2. **Investigative 3-Plate Diagram (`investigative-three-plates`, `ref-05.jpg`)** — Dark micro-grid canvas with subtle `+` crosshairs, overhead soft spotlight, 3 frosted translucent vertical plates numbered `1.`, `2.`, `3.`, and minimal diagrams with crisp light sans labels.

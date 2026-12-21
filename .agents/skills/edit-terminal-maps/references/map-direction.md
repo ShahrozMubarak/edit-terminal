@@ -4,9 +4,9 @@ Start with the sentence a viewer should understand on mute. Pick a stable landma
 
 ## Visual language
 
-Default to ink navy water, muted relief, fine ivory type and one matte accent. Use powder blue to trace movement and a small warm mark for the turn in the story. Keep relief visible beneath a translucent tint. Try a short bright segment of coastline or two registration corners for emphasis. Avoid continuous glowing edges, high saturation and repeated flashes. Preserve existing documentary themes and adapt contrast to the brief.
+Keep **one unified, bright, luminous map world** across every camera scale—moving seamlessly between full-region framing (`1.0×`), tight country zooms (`2.4×–4.0×`), and loop-back pulls (`1.0×`) without cutting to mismatched projections or dark gloomy grades. Use **Luminous Satellite** (rich bright teal bathymetry + sunlit land) for hooks and modern context, and **Luminous 2.5D Relief** (airy cerulean ocean + sunlit parchment hillshade + 3D coastal drop shadow + multiply-blended royal-blue/crimson fills) for historical storytelling.
 
-For an original transition, let a verified silhouette lift slightly off the terrain. Leave a thin footprint on the map. Reveal a relevant photo through the lifted silhouette, then return it to the same coastline before the next pan. Use this once when it explains a relationship. A photo inside a shape is an illustration, never a geographic dataset.
+Bridge between Satellite and Relief modes or distant locations with a crisp **directional motion-blur whip** rather than a flat crossfade. When temporarily cutting away to a photograph or cutaway, save the exact camera pose and return directly to the same world state.
 
 ## Decide when each layer earns its place
 
@@ -20,6 +20,17 @@ For an original transition, let a verified silhouette lift slightly off the terr
 | The story returns from footage | Match the previous camera focus, scale and accent for 8–12 frames, then reveal the change. | End the clip cleanly and remove its source tag with it. |
 
 These are alternatives. Pick the fewest layers needed. Keep one dominant movement at a time. A fast short can change emphasis every 1–2 seconds. A documentary can hold one region for 15–40 seconds with new information every 3–6 seconds. Let narration and reading time override these starting ranges.
+
+## Shorts (`9:16`) vs. Long-Form (`16:9`) Pacing & Safe Zones
+
+See the full 15-frame directing matrix in [map-study-storytelling-15](../../../../docs/references/map-study-storytelling-15/README.md).
+
+| Setting | Shorts / Reels (`1080×1920`) | Long-Form (`1920×1080`) |
+| --- | --- | --- |
+| **Focal Safe Zone** | `y = 260..1460`, `x = 72..1008` (clear top `240 px` player icons & bottom `260 px` UI chrome). | `160 px` horizontal / `96 px` vertical safe margins; lower thirds in bottom-left. |
+| **Headers & Captions** | Avoid permanent top banners on fast Shorts; use a single-line kinetic caption at `y = 1480..1640` with **1 highlighted gold word**. | Subtle chapter headers (`2–4` words) on opening beats; keep data callouts in open ocean/margin wings. |
+| **Beat Cadence** | Visual change every `1.5–2.5s` (route, prop, zoom, stamp, cutaway). | Calm `3–6s` holds with progressive layered reveals (`15–40s` per region). |
+| **Climax Move** | **Macro-to-micro satellite dive** straight into a real harbor, canal, or urban landmark with zero extra labels — or a matched map-to-character cutaway. | Measured panoramic glide linking two theaters side-by-side before pushing into the decisive chokepoint. |
 
 ## Worked example · 9 seconds at 30 fps
 
