@@ -1,0 +1,46 @@
+# Visual direction and study history
+
+The visual standards draw on the reference library (`docs/references/style-board/ref-01.jpg`–`ref-36.png`, `docs/references/characters/`).
+
+---
+
+## Visual Routing Matrix (Decide Which Style to Use Where)
+
+Choose the visual grammar that best matches the beat—never force unrelated topics into a single template or dump blog-style paragraphs beside clipart.
+
+| Story Domain / Beat | Approved Visual Style | Style Board Refs | Edit Terminal Engine / Pattern |
+| --- | --- | --- | --- |
+| **Territory Spotlight** | Sepia parchment relief land, deep ocean, glowing border, single embedded serif name | `ref-01.jpg` | `CinematicScene` (`sepia-territory-map`) |
+| **Historical Rivalries / Empires** | Top-center dark date pill (`1800 • ...`), halftone territory shading, tilted water labels, octagonal flag badges | `ref-02.jpg`, `ref-03.jpg` | `CinematicScene` (`empires-halftone-map`) |
+| **Modern Geopolitics / Chokepoints** | Matte dark-charcoal land, cool gray sea, vivid glowing territories, bold `#111`/`#FACC15` pill badges, optional B&W archival cutouts | `ref-07.jpg`–`ref-11.jpg` | `CinematicScene` (`political-glow-map`) / `CinematicMapV2` |
+| **Archival Leader / Crowd Collages** | High-contrast B&W cutout + bold crimson/geometric backdrop + double-exposure ghost + crowd foreground | `ref-06.jpg` | `ArchivalScene` (`CutoutLayerStack`) |
+| **Document / Treaty Evidence** | Macro printed paper with top/bottom shallow depth-of-field tilt blur, animated yellow marker strokes, animated red ink circle | `ref-12.jpg`, `ref-13.jpg` | `CinematicScene` (`article-dof-highlight`) |
+| **Press / News Proof** | Authentic article masthead, dateline, clean two-column body + embedded photo | `ref-23.jpg` | `ArchivalScene` / custom article plate |
+| **Digital / Message Evidence** | Dark textured canvas, 3D-tilted UI window with animated cursor click | `ref-04.jpg` | Custom React/Remotion UI beat |
+| **System Breakdown (3 Steps)** | Dark micro-grid canvas, overhead spotlight, 3 vertical frosted numbered plates (`1. 2. 3.`) with minimal glowing vectors | `ref-05.jpg` | `CinematicScene` (`investigative-three-plates`) |
+| **Space, Physics & Scale** | 3D/photographic planets or hardware layered with animated SVG field lines, curved trajectory arrows, and massive extruded impact numbers (`100X`, `107,826 KPH`, `1 MILLION DEGREES`) | `ref-17.jpg`–`ref-20.jpg` | Three.js + SVG vector overlay |
+| **Live Data & Zoom Insets** | Synchronized curve draw-on + glowing tracking dot + circular zoom inset + bold `~11 YR` callout pills | `ref-21.jpg` | Custom animated SVG chart + inset |
+| **Hardware Cutaways & Grids** | 3D cutaway model with side callout panel (`3000 BUNCHES`) or color-coded grid cards with mystery `?` hook | `ref-22.jpg`, `ref-24.jpg` | Three.js / R3F + clean side overlay |
+| **Satire, Diplomacy & Dialogue** | 2D hand-inked editorial caricature characters moving & posing in 2D space | `ref-14.jpg`–`ref-16.jpg`, `ref-25.jpg`–`ref-28.jpg` | `CartoonScene` + custom pose sheets |
+| **UI-to-Map Morph** | Minimalist search/prompt pill morphing directly into a flat vector map with location ring and popping pin badges | Pinterest `Search Bar -> Map` | Custom React/Remotion UI + Map morph |
+| **Systems & Automation Flows** | Modular nodes linked by curved bezier splines with fast moving signal pulses (restyled in solid colors, no neon) | `ref-30.jpg` | Custom SVG spline & node flow |
+| **Causal Stacks & Branching** | Vertical flow: bold statement/stage (`RISK`) → minimalist UI/progress or live line chart (`RESULT`) → branching icons or `?` hook | `ref-31.jpg`, `ref-32.jpg` | Custom vertical flow component |
+| **3D Realism & Screen Depth** | Detailed 3D focal subject with internal light (`ref-29`) or focal chart screen with foreground silhouettes (`ref-33`) | `ref-29.jpg`, `ref-33.jpg` | Three.js / R3F + foreground depth layer |
+| **Comedic History / Satire (On-Demand Comedy Mode)** | Handmade PNG reaction gags (googly eyes, blush, sweat drops) on B&W archival photos, satirical newspaper front pages, and personified country shapes with hand-drawn stick arms & legs | `ref-34.png`–`ref-36.png`, OverSimplified study | `ArchivalScene` / `CartoonScene` + handmade PNG gag overlays |
+| **2.5D Parallax Documentary Collage** | 3-plane Z-depth compositing (outward-drifting dark foreground silhouettes + midground focal portrait/3D map bars + atmospheric background) and tilted 3D map planes with edge DOF blur | MagnatesMedia study | Multi-plane parallax stage + 3D map bars |
+| **Simple Off-White Explainer & Kinetic Metaphors** | Matte off-white canvas (`#E3E5E4`), semantic solid colors (emerald/coral/yellow/sky-blue/charcoal), thin `1px` orthogonal connectors, `10x10` dot-matrix visual math, physical metaphors (hinging lids, coins sliding on paths), and wide-canvas horizontal pans | Think School (`4:00–6:00`) study | Custom off-white explainer + dot-matrix / panning canvas |
+| **Counterfactual Split-Timeline** | Multi-globe comparison (`1990s` / `TODAY` / `2040`) above parallel `ALT TIMELINE` vs. `OUR TIMELINE` tracks | Cleo Abram study | Multi-globe counterfactual stage |
+| **3D Perspective Branching Timeline** | Perspective grid with Z-axis camera push and shallow DOF rack focus across milestone forks (`1959 -> 1970 -> 1987`) | Cleo Abram study | Three.js / CSS-3D perspective timeline |
+| **Live Dataset Globe + Vertical Slider & Trust Clips** | Polar/regional data globe paired with vertical time scrubber/playhead + corner disclaimers (`*DATA SOURCE: ...`), plus `5–7s` real leader/news-anchor clips to build viewer trust | Cleo Abram & Think School studies | Data globe + vertical slider + `<OffthreadVideo>` trust clip |
+
+---
+
+## Study history
+
+- **v1.0 (2026-12-17)**: Initialized from 28 owner reference frames (`docs/references/style-board/ref-01.jpg`–`ref-28.jpg`) and 7 leader pose sheets (`docs/references/characters/`), codifying the 5 geopolitical/investigative styles, science/3D/data motion graphics patterns, 2D editorial caricature rules, 3-second pacing rule, and zoom-to-overlay choreography.
+- **v1.1 (2026-12-17)**: Added 5 reference frames (`ref-29.jpg`–`ref-33.jpg`) and Pinterest `Search Bar -> Map` motion-UI study; added UI-to-map morph, node-and-spline flow, vertical causal stack, and 3D/screen-depth patterns; codified **solid colors over cheap neon**, high-speed `6–10` frame micro-motion, and selective style arrangement.
+- **v1.2 (2026-12-17)**: Added 3 OverSimplified comedy screenshots (`ref-34.png`–`ref-36.png`) plus YouTube studies of OverSimplified (`WW1`) and MagnatesMedia (`Rockefeller`); added **On-Demand Comedy Mode** (handmade PNG eyes/legs/blush/sweat-drop gags and satirical newspapers while keeping core animations intact) and **2.5D 3-plane parallax collage & 2-second opening pacing**.
+- **v1.3 (2026-12-17)**: Added Cleo Abram (`Something's Happening to the Ozone Hole`, `0:00–2:00`) and Think School (`America's Biggest Banking Crisis`, `4:00–6:00`) studies; added **Simple Off-White Explainer & Kinetic Metaphors** (`10x10` dot-matrix math, wide-canvas pans), **Counterfactual Split-Timeline**, **3D Perspective Branching Timeline**, **Live Dataset Globe + Vertical Slider**, **Delayed Cold-Open Title Sting**, and **`5–7s` Real Leader / News Anchor Trust Clips** with `*ARTISTIC RENDERING` vs. `*DATA SOURCE` micro-disclaimers.
+- **v1.4 (2026-12-17)**: Cross-referenced companion skill `edit-terminal-broll-and-clips` (Ashutosh Pratihast study: `2–4s` emotion/objection movie cutaways, color-graded macro B-roll, tactile mixed-media collages, black-screen resets, and spoken bridges).
+- **v1.5 (2026-12-17)**: Enhanced `geostudio-cartography-gis` from the Dhruv Rathee WW2 (`6:00–11:00`) map-animation study: 3-tier territory pop-out/state-flip choreography, standalone 2.5D country cutouts, `15°–22°` tilted map planes with pre-overlay framing, numbered tactical arrows (`1`, `2`, `3`) & circular portrait/icon badges, and sight-cone matte map reveals.
+- **v1.6 (2026-12-17)**: Added deterministic motion physics (`src/cinematic/motionPhysics.ts`: weighted inertia by mass, maritime bob, stamp settle, 2D character acting), Three.js `Tactical3DScene.tsx` (`tactical-xray-3d` & `tactical-strait-3d` with `CatmullRomCurve3` & `FogExp2`), and `EditorialCharacterStage.tsx` from the AiTELLY Hormuz 3D study; updated `geostudio-motion-cinema` & `geostudio-3d-graphics`.

@@ -1,0 +1,26 @@
+---
+name: edit-terminal-motion-graphics
+description: Animate typography, camera moves, transitions, charts, 3D cutaways and logos. Direct motion ads, software demos, typed search fields and product reels.
+---
+
+# Animate a visual idea
+
+Compose directly on the canvas. Let a headline, cutout or product action fill the frame. Keep a card only when it shows real UI or makes a comparison easier to read. Give it generous spacing, clear type and one focal point. Avoid grids of feature tiles and successive boxed reveals.
+
+Keep the rhythm quick with a little cinematic weight. Carry one subject through fast changes, then ease into a slower push on the key reveal. Let the result settle long enough to read. Review at phone size with sound off. If removing a panel preserves the meaning, remove it.
+
+Choose the smallest relevant reference for the shot.
+
+| Task | Start here |
+| --- | --- |
+| Product ad, brand reveal, software or commercial | [Ad workflow and beat sheet](references/ads.md) |
+| Typed search or moving one object between layouts | [Frame recipes](references/frames.md) |
+| Learn from examples without copying | [Thirteen reference studies](references/studies.md) |
+| Headlines, layout and visual rhythm | [Design](references/design.md) and [pacing](references/pacing.md) |
+| Camera, transitions, parallax and weighted movement | [Camera and physics](references/camera.md) and [timing curves](references/easing-and-timing.md) |
+| Data comparison | [Chart rules](references/charts.md) |
+| A physical mechanism or depth cutaway | [3D techniques](references/3d.md) |
+
+Start with the viewer's focal point. Match the movement to the spoken verb, preserve position across the cut and leave time for the result. Test the transition one frame before, during and after the handoff. Use the [graphics engine](../../../docs/MOTION_GRAPHICS_ENGINE.md) where possible.
+
+For a literal search, animate the query, caret, submit and result. Reveal headlines as words or phrases. In ads, favor one or two clean cutouts, restrained accents and a real product action. Include only the shots the brief needs. Finish with a legible brand and action.

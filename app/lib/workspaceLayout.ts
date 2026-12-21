@@ -19,7 +19,7 @@ export type InspectorTabId =
 
 export type PreviewQuality = 'full' | 'half' | 'quarter';
 
-export type SceneFilterCategory = 'all' | 'map' | 'earth' | 'cartoon' | 'graphics' | 'archival';
+export type SceneFilterCategory = 'all' | 'map' | 'earth' | 'cartoon' | 'graphics' | 'archival' | 'cinema';
 
 export interface WorkspaceModeDef {
   id: WorkspaceMode;
@@ -179,6 +179,7 @@ export function formatTimecode(frame: number, fps: number): string {
 
 export function getSceneCategory(sceneType: string): Exclude<SceneFilterCategory, 'all'> {
   if (sceneType === 'cinematic-map-v2' || sceneType === 'world-zoom') return 'map';
+  if (sceneType === 'cinematic-scene') return 'cinema';
   if (sceneType === 'earth-globe') return 'earth';
   if (sceneType === 'cartoon-scene') return 'cartoon';
   if (sceneType === 'archival-scene') return 'archival';

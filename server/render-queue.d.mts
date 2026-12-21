@@ -13,6 +13,7 @@ export function buildRenderArgs(params: {
     sceneId: string | null;
     outputPath: string;
     propsSnapshotPath: string;
+    snapshotPath?: string;
   };
   snap: {
     manifest: {
@@ -20,5 +21,6 @@ export function buildRenderArgs(params: {
       scenes: Array<{ id: string; durationInFrames: number }>;
     };
     sceneStarts: number[];
+    audioPlan?: {items: unknown[]};
   };
 }): RenderCommandSpec;

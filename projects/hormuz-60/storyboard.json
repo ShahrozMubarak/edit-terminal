@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenes": [
+    {
+      "id": "gate-tanker",
+      "label": "Oil at sea",
+      "durationSeconds": 10,
+      "narrationExcerpt": "Every day, nearly twenty million barrels of oil, roughly twenty percent of global petroleum consumption, squeeze through a single maritime bottleneck.",
+      "visualInstructions": "tanker",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioClipPath": "audio/hormuz/vo-01.m4a",
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "hormuz-atlas",
+        "headline": "20 million",
+        "visual": {
+          "kind": "svg-illustration",
+          "illustrationId": "tanker"
+        }
+      },
+      "overlays": {
+        "title": "20 million",
+        "citation": "U.S. EIA",
+        "showSubtitles": false,
+        "accent": "gold"
+      },
+      "sourceIds": [
+        "oil"
+      ],
+      "requiredAssets": [],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      }
+    },
+    {
+      "id": "gate-lanes",
+      "label": "Two narrow lanes",
+      "durationSeconds": 10.5,
+      "narrationExcerpt": "This is the Strait of Hormuz. At its narrowest point, it measures 21 nautical miles wide, with shipping lanes only 2 nautical miles across in each direction.",
+      "visualInstructions": "lanes",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioClipPath": "audio/hormuz/vo-02.m4a",
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "hormuz-atlas",
+        "headline": "Strait of Hormuz",
+        "visual": {
+          "kind": "svg-illustration",
+          "illustrationId": "lanes"
+        }
+      },
+      "overlays": {
+        "title": "Strait of Hormuz",
+        "citation": "IEA",
+        "showSubtitles": false,
+        "accent": "gold"
+      },
+      "sourceIds": [
+        "width"
+      ],
+      "requiredAssets": [],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      },
+      "sfxPath": "audio/hormuz/sfx-swell.m4a",
+      "sfxDelayFrames": 0
+    },
+    {
+      "id": "gate-gas",
+      "label": "Gas carriers",
+      "durationSeconds": 11,
+      "narrationExcerpt": "Connecting the Persian Gulf to open ocean, tankers also carry roughly one fifth of the world’s liquefied natural gas past Iranian and Omani shores.",
+      "visualInstructions": "gas",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioClipPath": "audio/hormuz/vo-03.m4a",
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "hormuz-atlas",
+        "headline": "One fifth",
+        "visual": {
+          "kind": "svg-illustration",
+          "illustrationId": "gas"
+        }
+      },
+      "overlays": {
+        "title": "One fifth",
+        "citation": "U.S. EIA",
+        "showSubtitles": false,
+        "accent": "gold"
+      },
+      "sourceIds": [
+        "gas"
+      ],
+      "requiredAssets": [],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      }
+    },
+    {
+      "id": "gate-asia",
+      "label": "Bound for Asia",
+      "durationSeconds": 10.5,
+      "narrationExcerpt": "Roughly eighty four percent of crude passing here flows to Asian economies, led by China, India, Japan, and South Korea.",
+      "visualInstructions": "asia",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioClipPath": "audio/hormuz/vo-04.m4a",
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "hormuz-atlas",
+        "headline": "84%",
+        "visual": {
+          "kind": "svg-illustration",
+          "illustrationId": "asia"
+        }
+      },
+      "overlays": {
+        "title": "84%",
+        "citation": "U.S. EIA",
+        "showSubtitles": false,
+        "accent": "gold"
+      },
+      "sourceIds": [
+        "oil"
+      ],
+      "requiredAssets": [],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      },
+      "sfxPath": "audio/hormuz/sfx-ping.m4a",
+      "sfxDelayFrames": 0
+    },
+    {
+      "id": "gate-pipes",
+      "label": "Pipeline limits",
+      "durationSeconds": 9.5,
+      "narrationExcerpt": "Because disruption threatens global supply, Saudi Arabia’s East West pipeline and the Emirates’ Fujairah terminal bypass the strait, yet capacity remains limited.",
+      "visualInstructions": "pipes",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioClipPath": "audio/hormuz/vo-05.m4a",
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "hormuz-atlas",
+        "headline": "The bypass",
+        "visual": {
+          "kind": "svg-illustration",
+          "illustrationId": "pipes"
+        }
+      },
+      "overlays": {
+        "title": "The bypass",
+        "citation": "U.S. EIA",
+        "showSubtitles": false,
+        "accent": "gold"
+      },
+      "sourceIds": [
+        "oil"
+      ],
+      "requiredAssets": [],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      }
+    },
+    {
+      "id": "gate-dusk",
+      "label": "The narrow gate",
+      "durationSeconds": 8.5,
+      "narrationExcerpt": "Until alternatives match its scale, the Strait of Hormuz remains energy’s most critical maritime chokepoint.",
+      "visualInstructions": "dusk",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioClipPath": "audio/hormuz/vo-06.m4a",
+      "audioDelayFrames": 10,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "hormuz-atlas",
+        "headline": "Hormuz",
+        "visual": {
+          "kind": "svg-illustration",
+          "illustrationId": "dusk"
+        }
+      },
+      "overlays": {
+        "title": "Hormuz",
+        "citation": "U.S. EIA",
+        "showSubtitles": false,
+        "accent": "gold"
+      },
+      "sourceIds": [
+        "oil"
+      ],
+      "requiredAssets": [],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      },
+      "sfxPath": "audio/hormuz/sfx-swell.m4a",
+      "sfxDelayFrames": 0
+    }
+  ]
+}

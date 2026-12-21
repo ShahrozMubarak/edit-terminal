@@ -112,7 +112,22 @@ function main() {
     process.exit(1);
   }
 
-  let hasFailure = false;
+  // Check discovery from both entry points, including links after a merge.
+  const routingErrors = [];
+  for (const file of ['AGENTS.md', 'docs/SKILLS_REGISTRY.md']) {
+    const entry = path.resolve(file);
+    checkRelativeLinks(entry, process.cwd(), routingErrors);
+    const contents = fs.readFileSync(entry, 'utf8');
+    const routes = new Set(
+      [...contents.matchAll(/\]\((?:\.\.\/)?\.agents\/skills\/([a-z0-9-]+)\/SKILL\.md\)/g)]
+        .map((match) => match[1])
+    );
+    for (const dir of dirs) {
+      if (!routes.has(dir)) routingErrors.push(`${file} has no route to ${dir}`);
+    }
+  }
+  for (const message of routingErrors) console.error('[FAIL]', message);
+  let hasFailure = routingErrors.length > 0;
   const rows = [];
 
   for (const dirName of dirs) {
@@ -156,6 +171,9 @@ function main() {
     let executableCount = 0;
 
     for (const file of files) {
+      if (path.basename(file) === 'SKILL.md' && file !== skillMdPath) {
+        failures.push(`Nested skill entry: ${path.relative(skillDir, file)}`);
+      }
       const stat = fs.statSync(file);
       if ((stat.mode & 0o111) !== 0) {
         executableCount++;

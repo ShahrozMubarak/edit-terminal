@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "oil",
+      "source": "U.S. EIA, June 2025",
+      "claim": "2024 daily oil transit, crude and condensate to Asia, top destinations and estimated spare bypass capacity",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=65504",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "gas",
+      "source": "U.S. EIA, 2025",
+      "claim": "2024 share of LNG trade",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=65584",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "width",
+      "source": "IEA",
+      "claim": "Width and traffic separation scheme in nautical miles",
+      "url": "https://www.iea.org/about/oil-security-and-emission/strait-of-hormuz",
+      "verified": true,
+      "isDemoData": false
+    }
+  ]
+}

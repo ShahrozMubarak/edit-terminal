@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { mixAudioPlan } from './audio-mix.mjs';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -22,12 +23,18 @@ function parseArgs(argv) {
   for (const arg of argv) {
     if (arg.startsWith('--scale=')) opts.scale = arg.slice('--scale='.length);
     else if (arg.startsWith('--crf=')) opts.crf = arg.slice('--crf='.length);
-    else if (arg.startsWith('--concurrency=')) opts.concurrency = arg.slice('--concurrency='.length);
+    else if (arg.startsWith('--concurrency='))
+      opts.concurrency = arg.slice('--concurrency='.length);
     else if (arg.startsWith('--fps=')) opts.fps = arg.slice('--fps='.length);
-    else if (arg.startsWith('--audio=')) opts.audio = arg.slice('--audio='.length);
+    else if (arg.startsWith('--snapshot='))
+      opts.snapshot = arg.slice('--snapshot='.length);
+    else if (arg.startsWith('--audio='))
+      opts.audio = arg.slice('--audio='.length);
     else if (arg.startsWith('--gl=')) opts.gl = arg.slice('--gl='.length);
-    else if (arg.startsWith('--props=')) opts.props = arg.slice('--props='.length);
-    else if (arg.startsWith('--frames=')) opts.frames = arg.slice('--frames='.length);
+    else if (arg.startsWith('--props='))
+      opts.props = arg.slice('--props='.length);
+    else if (arg.startsWith('--frames='))
+      opts.frames = arg.slice('--frames='.length);
     else positional.push(arg);
   }
   return {
@@ -41,15 +48,18 @@ function runOrExit(cmd, args) {
   const res = spawnSync(cmd, args, { stdio: 'inherit', shell: false });
   if (res.error) {
     console.error(`Failed to execute ${cmd}:`, res.error.message);
-    process.exit(1);
+    throw res.error;
   }
   if (res.status !== 0) {
-    process.exit(res.status ?? 1);
+    throw new Error('Render process failed with status ' + res.status);
   }
 }
 
 function detectSequencePattern(dir) {
-  const files = fs.readdirSync(dir).filter((f) => /\.(jpe?g|png)$/i.test(f)).sort();
+  const files = fs
+    .readdirSync(dir)
+    .filter((f) => /\.(jpe?g|png)$/i.test(f))
+    .sort();
   if (files.length === 0) {
     throw new Error(`No rendered frame images found in ${dir}`);
   }
@@ -69,7 +79,7 @@ function main() {
   const { compositionId, outputPath, opts } = parseArgs(process.argv.slice(2));
   if (!compositionId || !outputPath) {
     console.error(
-      'Usage: node scripts/render-video.mjs <compositionId> <outputMp4> [--scale=...] [--crf=18] [--concurrency=2] [--fps=30] [--audio=<wavOrM4a>]'
+      'Usage: node scripts/render-video.mjs <compositionId> <outputMp4> [--scale=...] [--crf=18] [--concurrency=2] [--fps=30] [--audio=<wavOrM4a>]',
     );
     process.exit(1);
   }
@@ -77,39 +87,94 @@ function main() {
   const outDir = path.dirname(path.resolve(outputPath));
   fs.mkdirSync(outDir, { recursive: true });
 
+  const tmpMix = opts.snapshot
+    ? fs.mkdtempSync(path.join(outDir, 'audio-'))
+    : null;
+  try {
+    if (tmpMix) {
+      const snapshot = JSON.parse(fs.readFileSync(opts.snapshot, 'utf8'));
+      opts.audio = mixAudioPlan(
+        snapshot.audioPlan,
+        path.join(tmpMix, 'master.wav'),
+      );
+    }
+    render(compositionId, outputPath, outDir, opts);
+  } finally {
+    if (tmpMix) fs.rmSync(tmpMix, { recursive: true, force: true });
+  }
+}
+function render(compositionId, outputPath, outDir, opts) {
   const darwinMajor =
     process.platform === 'darwin' ? Number(os.release().split('.')[0]) : 99;
   const isLegacyMac = process.platform === 'darwin' && darwinMajor < 24;
 
-  const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+  const cli = path.join(
+    path.dirname(require.resolve('@remotion/cli/package.json')),
+    'remotion-cli.js',
+  );
+  const ffmpegBin = require('ffmpeg-static');
+  const hasAudio = Boolean(opts.audio);
+  if (hasAudio && !fs.existsSync(opts.audio))
+    throw new Error('Missing master: ' + opts.audio);
+  const start = Number(opts.frames?.split('-')[0] ?? 0);
+  const audioInput = hasAudio
+    ? ['-ss', String(start / Number(opts.fps)), '-i', path.resolve(opts.audio)]
+    : [];
+  const audioOutput = [
+    '-map',
+    '0:v:0',
+    '-map',
+    '1:a:0',
+    '-af',
+    'apad',
+    '-c:a',
+    'aac',
+    '-b:a',
+    '192k',
+    '-ar',
+    '48000',
+    '-shortest',
+  ];
+  const flags = ['scale', 'gl', 'props', 'frames', 'concurrency'].flatMap(
+    (k) => (opts[k] ? ['--' + k + '=' + opts[k]] : []),
+  );
+  if (process.env.REMOTION_BROWSER_EXECUTABLE)
+    flags.push(
+      '--browser-executable=' + process.env.REMOTION_BROWSER_EXECUTABLE,
+    );
 
   if (!isLegacyMac) {
-    const args = [
-      'remotion',
-      'render',
-      compositionId,
-      outputPath,
-      `--concurrency=${opts.concurrency}`,
-      `--crf=${opts.crf}`,
-    ];
-    if (opts.scale) args.push(`--scale=${opts.scale}`);
-    if (opts.gl) args.push(`--gl=${opts.gl}`);
-    if (opts.props) args.push(`--props=${path.resolve(opts.props)}`);
-    if (opts.frames) args.push(`--frames=${opts.frames}`);
-    runOrExit(npxCmd, args);
+    const tmp = hasAudio ? fs.mkdtempSync(path.join(outDir, 'mix-')) : null;
+    const target = tmp ? path.join(tmp, 'silent.mp4') : outputPath;
+    try {
+      runOrExit(process.execPath, [
+        cli,
+        'render',
+        compositionId,
+        target,
+        ...flags,
+        '--crf=' + opts.crf,
+        ...(tmp ? ['--muted'] : []),
+      ]);
+      if (tmp)
+        runOrExit(ffmpegBin, [
+          '-loglevel',
+          'error',
+          '-y',
+          '-i',
+          target,
+          ...audioInput,
+          '-c:v',
+          'copy',
+          ...audioOutput,
+          '-movflags',
+          '+faststart',
+          outputPath,
+        ]);
+    } finally {
+      if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
+    }
     return;
-  }
-
-  const ffmpegBin = require('ffmpeg-static');
-  if (!ffmpegBin) {
-    console.error('ffmpeg-static binary unavailable on this platform.');
-    process.exit(1);
-  }
-
-  const hasAudio = Boolean(opts.audio && fs.existsSync(path.resolve(opts.audio)));
-  if (opts.audio && !hasAudio) {
-    console.error(`Audio track not found: ${opts.audio}`);
-    process.exit(1);
   }
 
   const tmpFramesDir = path.join(outDir, `frames-${Date.now()}`);
@@ -117,27 +182,22 @@ function main() {
 
   try {
     console.log(
-      `[GeoStudio] macOS Darwin ${os.release()} detected (<15): rendering frame sequence via Remotion and encoding H.264 MP4 via ffmpeg-static...`
+      `[GeoStudio] macOS Darwin ${os.release()} detected (<15): rendering frame sequence via Remotion and encoding H.264 MP4 via ffmpeg-static...`,
     );
-    const seqArgs = [
-      'remotion',
+    runOrExit(process.execPath, [
+      cli,
       'render',
       compositionId,
       tmpFramesDir,
       '--sequence',
       '--muted',
       '--image-format=jpeg',
-      `--concurrency=${opts.concurrency}`,
-    ];
-    if (opts.scale) seqArgs.push(`--scale=${opts.scale}`);
-    if (opts.gl) seqArgs.push(`--gl=${opts.gl}`);
-    if (opts.props) seqArgs.push(`--props=${path.resolve(opts.props)}`);
-    if (opts.frames) seqArgs.push(`--frames=${opts.frames}`);
-    runOrExit(npxCmd, seqArgs);
+      ...flags,
+    ]);
 
     const { pattern, startNumber, count } = detectSequencePattern(tmpFramesDir);
     console.log(
-      `[GeoStudio] Encoding ${count} frames${hasAudio ? ' + synced audio' : ''} -> ${outputPath}`
+      `[GeoStudio] Encoding ${count} frames${hasAudio ? ' + synced audio' : ''} -> ${outputPath}`,
     );
 
     const ffArgs = [
@@ -150,7 +210,7 @@ function main() {
       pattern,
     ];
     if (hasAudio) {
-      ffArgs.push('-i', path.resolve(opts.audio));
+      ffArgs.push(...audioInput);
     }
     ffArgs.push(
       '-vf',
@@ -160,10 +220,10 @@ function main() {
       '-pix_fmt',
       'yuv420p',
       '-crf',
-      opts.crf
+      opts.crf,
     );
     if (hasAudio) {
-      ffArgs.push('-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest');
+      ffArgs.push(...audioOutput);
     }
     ffArgs.push('-movflags', '+faststart', outputPath);
 

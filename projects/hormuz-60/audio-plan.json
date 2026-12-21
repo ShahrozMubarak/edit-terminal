@@ -1,0 +1,143 @@
+{
+  "totalDurationSeconds": 60,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0.18300000000000002,
+      "endSeconds": 10
+    },
+    {
+      "startSeconds": 10.183,
+      "endSeconds": 20.5
+    },
+    {
+      "startSeconds": 20.683,
+      "endSeconds": 31.499999999999996
+    },
+    {
+      "startSeconds": 31.683,
+      "endSeconds": 41.99999999999999
+    },
+    {
+      "startSeconds": 42.183,
+      "endSeconds": 51.49999999999999
+    },
+    {
+      "startSeconds": 51.683,
+      "endSeconds": 59.99999999999999
+    }
+  ],
+  "items": [
+    {
+      "id": "music-bed",
+      "kind": "music",
+      "path": "audio/hormuz/music-bed.m4a",
+      "startSeconds": 0,
+      "durationSeconds": 60,
+      "sourceOffsetSeconds": 0,
+      "gain": 0.15,
+      "fadeInSeconds": 0.6,
+      "fadeOutSeconds": 1.2
+    },
+    {
+      "id": "vo-gate-tanker",
+      "kind": "narration",
+      "path": "audio/hormuz/vo-01.m4a",
+      "startSeconds": 0.333,
+      "durationSeconds": 9.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-gate-lanes",
+      "kind": "narration",
+      "path": "audio/hormuz/vo-02.m4a",
+      "startSeconds": 10.333,
+      "durationSeconds": 10.017,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "sfx-gate-lanes",
+      "kind": "sfx",
+      "path": "audio/hormuz/sfx-swell.m4a",
+      "startSeconds": 10,
+      "durationSeconds": 3,
+      "sourceOffsetSeconds": 0,
+      "gain": 0.42,
+      "fadeInSeconds": 0,
+      "fadeOutSeconds": 0.1
+    },
+    {
+      "id": "vo-gate-gas",
+      "kind": "narration",
+      "path": "audio/hormuz/vo-03.m4a",
+      "startSeconds": 20.833,
+      "durationSeconds": 10.517,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-gate-asia",
+      "kind": "narration",
+      "path": "audio/hormuz/vo-04.m4a",
+      "startSeconds": 31.833,
+      "durationSeconds": 10.017,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "sfx-gate-asia",
+      "kind": "sfx",
+      "path": "audio/hormuz/sfx-ping.m4a",
+      "startSeconds": 31.5,
+      "durationSeconds": 3,
+      "sourceOffsetSeconds": 0,
+      "gain": 0.42,
+      "fadeInSeconds": 0,
+      "fadeOutSeconds": 0.1
+    },
+    {
+      "id": "vo-gate-pipes",
+      "kind": "narration",
+      "path": "audio/hormuz/vo-05.m4a",
+      "startSeconds": 42.333,
+      "durationSeconds": 9.017,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "vo-gate-dusk",
+      "kind": "narration",
+      "path": "audio/hormuz/vo-06.m4a",
+      "startSeconds": 51.833,
+      "durationSeconds": 8.017,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    },
+    {
+      "id": "sfx-gate-dusk",
+      "kind": "sfx",
+      "path": "audio/hormuz/sfx-swell.m4a",
+      "startSeconds": 51.5,
+      "durationSeconds": 3,
+      "sourceOffsetSeconds": 0,
+      "gain": 0.42,
+      "fadeInSeconds": 0,
+      "fadeOutSeconds": 0.1
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenes": [
+    {
+      "id": "return",
+      "label": "The way home",
+      "durationSeconds": 90,
+      "narrationExcerpt": "In 1902, a movie showed us how to get to the moon. Load six men into a shell. Aim a giant cannon. And fire. But how do you get home? In the film, you just tip the capsule over the edge. Sixty-seven years later, three Americans had a different plan. They'd leave their ride home, circling the moon. On July 16, 1969, Apollo 11 lifted off from Florida. Four days later, the crew split up. Michael Collins stayed in orbit, aboard Columbia. Neil Armstrong and Buzz Aldrin took a second spacecraft, Eagle, down to the surface. Now look at the legs under that lander. When it was time to leave, those legs weren't going anywhere. The bottom half of Eagle became a launch pad. Only the top half blasted off. And somewhere above them, Collins was still moving. They had to catch him, match his orbit, and dock. Once all three men were back inside Columbia, they let Eagle go. On July 24, the capsule splashed down in the Pacific. The movie got one thing right. The last stop was the ocean.",
+      "visualInstructions": "Match cut from silent cinema to archival footage and animate the stages of Eagle.",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioClipPath": "return/mix.m4a",
+      "audioDelayFrames": 0,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "lunar-return",
+        "headline": "The way home",
+        "visual": {
+          "kind": "svg-illustration",
+          "illustrationId": "return"
+        }
+      },
+      "overlays": {
+        "title": "The way home",
+        "citation": "NASA / Georges Méliès",
+        "showSubtitles": false,
+        "accent": "gold"
+      },
+      "sourceIds": [
+        "mission",
+        "film"
+      ],
+      "requiredAssets": [
+        "return/S69-31741.jpg",
+        "return/S69-31742.jpg",
+        "return/S69-31743.jpg",
+        "return/aim.mp4",
+        "return/as11-40-5927.jpg",
+        "return/as11-44-6642.jpg",
+        "return/bang.mp4",
+        "return/crew.mp4",
+        "return/dream.mp4",
+        "return/drop.mp4",
+        "return/edge.mp4",
+        "return/end.mp4",
+        "return/engine.mp4",
+        "return/eye.mp4",
+        "return/inside.mp4",
+        "return/launch.mp4",
+        "return/load.mp4",
+        "return/meet.mp4",
+        "return/moon.mp4",
+        "return/sea.mp4",
+        "return/splash.mp4",
+        "return/terrain.jpg",
+        "return/walk.mp4"
+      ],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      }
+    }
+  ]
+}

@@ -2,6 +2,9 @@ import { z } from 'zod';
 
 export const CinematicTemplateIdSchema = z.enum([
   'hero-focus',
+  'hormuz-atlas',
+  'lunar-return',
+  'niovi-transit',
   'split-reveal',
   'process-sequence',
   'warning-spotlight',

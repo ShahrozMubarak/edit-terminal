@@ -177,7 +177,17 @@ export function createGeoStudioServer(options = {}) {
           .sort((a, b) => b - a)
       : [];
 
-    return { meta, script, storyboard, narration, sources, compiled, revisions };
+    const stripPath = path.join(dir, 'filmstrip.json');
+    let thumbnails;
+    if (fs.existsSync(stripPath)) {
+      try {
+        const strip = readJson(stripPath);
+        if (strip.revision === meta.revision) thumbnails = strip.images;
+      } catch {
+        // A broken preview cache must never prevent opening the project.
+      }
+    }
+    return { meta, script, storyboard, narration, sources, compiled, revisions, thumbnails };
   }
 
   function snapshotRevision(dir, snapshot) {

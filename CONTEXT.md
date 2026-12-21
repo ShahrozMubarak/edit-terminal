@@ -1,34 +1,22 @@
-# Edit Terminal Project Context (formerly GeoStudio)
+# Edit Terminal in brief
 
-- **Purpose**: Code-based geopolitical & historical documentary engine (Remotion + React + TypeScript + D3-Geo + Three.js + FK SVG/PNG Cartoon Rig).
-- **Root Docs**: `AGENTS.md`, `PROJECT_STATUS.md`, `docs/ROADMAP_PROGRESS.md`, `docs/ARCHITECTURE.md`, `docs/MAP_ENGINE_V2.md`, `docs/EARTH_ENGINE.md`, `docs/CARTOON_ENGINE.md`, `docs/ARCHIVAL_ENGINE.md`.
-- **Skills**: 19 verified skills in `.agents/skills/` (indexed in `docs/SKILLS_REGISTRY.md` & `docs/references/README.md`).
-- **Commands**: `npm run typecheck`, `npm test`, `npm run validate:skills`, `npm run studio`, `npm run prepare:archival`, `npm run render:archival`, `npm run render:cartoon`, `npm run render:earth`, `npm run probe -- <mp4>`.
-- **FFmpeg Compatibility**: On macOS <15 (`Darwin 22.6.0`), `scripts/render-video.mjs` passes `--muted --sequence` and muxes external WAV via `ffmpeg-static`.
+Edit Terminal is a local documentary and motion graphics editor for Intel Mac and Windows laptops with 16 GB RAM. GeoStudio remains the engine and CLI name. Use [AGENTS.md](AGENTS.md) to choose a guide and [SESSION_HANDOFF.md](SESSION_HANDOFF.md) to resume.
 
-## Recent Entries
-- **Phase 1–3 (`b16e0cb`, `2aee20a`, `c9bbb94`)**: Configured 17 skills, `GeoStudioDemo` (15s), `MapShowcase` (30s), `EpisodeManifestSchema` + `StraitOfHormuzPilot` (60s VO/SFX, 1080p `31.3 MB`).
-- **Phase 4A & 4A.1 (`535f3ea`, `96789c5`)**: Built `CinematicMapV2`, generalized `regions.ts`/`regionalAtlas.ts`, rendered `WorldRegionsMapShowcase`.
-- **Phase 4B & 4C (`7000bb5`, `c3ed474`)**: Built 3D Earth (`EarthGlobe`, `EarthToMapTransition`) and 21-slot FK Cartoon Engine (`RiggedCharacter`, `CartoonScene`, 30s showcase).
-- **Phase 4D Archival Engine (`f47210a`)**: Built `src/archival/` & `src/components/archival/` (cutouts, parallax coverage validator, Ken Burns, document highlight, split compare, `MapPhotoCollage`, `assetOverrides`), 25s `ArchivalEngineShowcase` (`1080p` `25.6 MB`/`2m08s`).
-- **Phase 4E Typography, Graphics & Unified Themes (`5b1c342`)**: Built `src/theme/themes.ts`, `ThemeProvider`, `src/graphics/`, 6 text presets, area-accurate charts, `cut`/`matchZoom`/`paperReveal`, 35s `GraphicsEngineShowcase` + 20s `MixedEngineShowcase`.
-- **Phase 5 Reusable Production Pipeline (`12820f1`)**: Built `src/pipeline/`, dynamic `DocumentaryEpisode` metadata, `scripts/geostudio-cli.mjs` (11 commands), `maritime-chokepoints-demo` (96s) & `mediterranean-brief-demo` (25s, 720p H.264+AAC).
-- **Phase 6A Local App Foundation (`bd71402`)**: Built localhost server (`server/geostudio-server.mjs`) + Vite React UI (`app/`) with Remotion `<Player>`, `npm run app`.
-- **Phase 6B Workspace & Agent Handoff (`fe24464`)**: Added Storyboard CRUD/Lock/Split/Merge/Undo/Redo, Script/Sources, FFmpeg 96-bin waveforms + SRT/VTT import, Agent Handoff & Proposal diff/apply.
-- **Phase 6C Visual Editors & Asset Packs (`6ce2498`)**: Added contextual editors, Safe-Margin overlay, Asset Registry, validated Pack Import, Replace/Rollback, reusable templates.
-- **Phase 6D Timeline & Render Queue (`6e96f3c`)**: Built multi-track Timeline + persistent sequential Render Queue (`server/render-queue.mjs`, immutable snapshots, `interrupted` recovery, cancel/retry).
-- **Phase 6E Production Validation (`2f77b53`, `v0.6.0-beta.1`)**: Delivered `PRODUCTION_READINESS_AUDIT.md`, `GPT_ASSET_GENERATION_BRIEF.md`, 720p+1080p H.264+AAC renders (`29.3 MB`).
-- **Phases 7A–8B Visual Identity, Editorial Packs & Documentary Batch (2026-12-17)**: Built `VISUAL_IDENTITY.md`, `handoffs/phase7/`, 8 genuine editorial vector SVGs (`public/packs/`), 5m53s `strait-of-hormuz-documentary` + `delivery/`, 4 batch projects across 4 regions & 3 themes, `PRODUCTION_PLAYBOOK.md`, `40dfcbf`.
-- **Overall Polish (`f93f0fa`)**: Fixed FK `pivot` scaling + Phase 7B/7C Hormuz narrator/backdrop/tanker alignment, `GraphicsScene` caption clearance & boilerplate removal, split `vite.config.ts` chunks, 61/61 tests.
-- **CapCut Pure-White App UI (`01e0236`)**: Installed `@fontsource-variable/inter`, built `app/components/Icons.tsx`, restyled `app/` into CapCut 4-zone workspace on `#FFFFFF`/`#F7F8FA`/`#111318`/`#2563EB` (Project Switcher, collapsible tool rail/drawer, `Scene|Project` inspector, persistent `V1`/`A1`/`T1` timeline, Export modal), browser-verified desktop (`1440×900`) & mobile (`390×844`, `0` overflow).
-- **30s 5-Day Fast Explainer (2026-12-17)**: Built & exported `projects/five-day-fast-explainer/` (`5` scenes, `900` frames / `30s`, `public/packs/fasting-physiology-v1/bg-metabolic-lab.svg`, Cahill 2006 & de Cabo/Mattson NEJM 2019 sources, VO+captions, `1080p` `3.0 MB` H.264+AAC verified via `geostudio qa`).
-- **Phase 9 Cinematic Scene Engine (2026-12-17)**: Added `cinematic-scene` (`src/cinematic/`, `src/components/cinematic/` with 5 templates, 3-layer parallax, clip-path masks, SVG & Three.js `KetoneBrain3D` illustrations, `heroAssetPath` override for ChatGPT Work art). Recreated `projects/five-day-fast-explainer/` (`1080p` `15.1 MB` `29.99s` H.264+AAC) with clinical risk framing; original preserved in `out/original-v1/`. `78/78` tests, `typecheck` & `qa` clean.
-- **Edit Terminal Reference Style Board & 30s V2 Showcase (2026-12-17)**: Archived 13 style board frames (`docs/references/style-board/`), codified 5 reference templates (`sepia-territory-map`, `empires-halftone-map`, `political-glow-map`, `article-dof-highlight`, `investigative-three-plates`) in `ReferenceStyleScenes.tsx`, and rendered `projects/edit-terminal-v2-showcase/` (`1080p`, `29.93s`, `17.4 MB` H.264+AAC, zero clipping) verified via `geostudio qa` & inspected stills.
-- **`edit-terminal-director` Living Skill (`v1.0`, 2026-12-17)**: Archived 15 more reference frames (`ref-14..28`) + 7 leader pose sheets (`docs/references/characters/`) and created `.agents/skills/edit-terminal-director/SKILL.md` (visual routing, 2D hand-inked characters, 3s pacing, zoom-to-overlay, hybrid code/photo/AI assets); registered in `AGENTS.md`.
-- **`edit-terminal-director` `v1.1` (2026-12-17)**: Archived `ref-29..33` + Pinterest `Search Bar -> Map` study; added UI-to-map morph, node-spline flow, causal stack & 3D/screen-depth routing, solid-color (no cheap neon) discipline, `6–10`f micro-motion, and selective style restraint.
-- **`edit-terminal-director` `v1.2` (2026-12-17)**: Archived `ref-34..36` + OverSimplified (`WW1`) & MagnatesMedia (`Rockefeller`) YouTube studies; added On-Demand Comedy Mode (handmade PNG eyes/legs/blush/sweat-drop gags while keeping core animations) and 2.5D 3-plane parallax pacing.
-- **`edit-terminal-director` `v1.3` (2026-12-17)**: Added Cleo Abram (`0:00–2:00`) & Think School (`4:00–6:00`) studies: off-white `10x10` dot-matrix/panning explainers, counterfactual split-timelines, 3D branching timelines, live dataset globe+slider, delayed title stings, and `5–7s` leader/news-anchor trust clips.
-- **`edit-terminal-broll-and-clips` Skill (2026-12-17)**: Created `.agents/skills/edit-terminal-broll-and-clips/SKILL.md` from Ashutosh Pratihast (`hbx4kog76Ak`) study (emotion/objection `2–4s` movie cutaways, color-graded macro B-roll, `5–7s` trust clips, tactile mixed-media, black-screen resets, spoken bridges); registered in `AGENTS.md` & `edit-terminal-director` (`v1.4`).
-- **Enhanced `geostudio-cartography-gis` (`v1.5` in `edit-terminal-director`, 2026-12-17)**: Added Dhruv Rathee WW2 (`6:00–11:00`) map choreography—3-tier pop-out/state-flip territory states, standalone 2.5D cutouts, `15°–22°` tilted planes + pre-overlay framing, numbered tactical arrows, circular portrait/icon badges, and sight-cone reveals.
-- **Motion Physics, Three.js Tactical 3D & 2D Character Stage (`v1.6`, 2026-12-17)**: Built `src/cinematic/motionPhysics.ts`, `Tactical3DScene.tsx` (`tactical-xray-3d` / `tactical-strait-3d` with `CatmullRomCurve3`, `FogExp2`, `.dispose()`), and `EditorialCharacterStage.tsx` (2D pose acting + comedy gags); updated `geostudio-motion-cinema` & `geostudio-3d-graphics` from AiTELLY study (`hVd0XM0INRM`).
-- **Workspace Structure & Registry Sync (2026-12-17)**: Updated `docs/SKILLS_REGISTRY.md` (`19` skills), created `docs/references/README.md` (`36` style-board frames + `7` character sheets + `8` video studies), added barrel exports in `src/cinematic/index.ts` & `src/components/cinematic/index.ts`, and tidied `AGENTS.md`.
+## Working model
+
+- Node 22.12+ and npm. Run `npm ci` once, then `npm run app`. See [Studio Director](docs/STUDIO_DIRECTOR.md) for review controls and [CLI commands](docs/CLI_REFERENCE.md) for renders.
+- Project inputs live under `projects/<id>/`. Follow `src/pipeline/projectSchema.ts` → `src/pipeline/compiler.ts` → `app/lib/liveCompiler.ts` and the Remotion composition in `src/Root.tsx`. Edit inputs and regenerate derived manifests.
+- `server/geostudio-server.mjs` handles local saves and revisions. Browser review notes use absolute frames. Recheck them after ripple edits.
+- Scene families include maps, Earth, rigged cartoons, archival footage, charts and cinematic sequences. See [architecture](docs/ARCHITECTURE.md) and [implementation history](docs/IMPLEMENTATION_HISTORY.md).
+- On older Intel macOS, check the FFmpeg fallback in `scripts/render-video.mjs` before changing dependencies.
+
+## Current decisions · 2026-12-20
+
+- [Map direction](.agents/skills/edit-terminal-maps/references/map-direction.md) now covers voice cues, measured camera moves, image overlays and original reference studies. Match real imagery or PNGs to the prompt.
+
+- [Long-form clip selection](.agents/skills/edit-terminal-broll-and-clips/references/long-form.md) covers primary sources, transcript search and narration timing. Use `scripts/clip-select.mjs` with local files.
+
+- Seven custom guides and three framework guides share one [registry](docs/SKILLS_REGISTRY.md). Open only the relevant references.
+- Keep the editor minimal. Flow is an optional preview with simulated cursors and temporary look controls.
+- [First Click](docs/MOTION_AD_PRODUCTION.md) is the approved ad quality reference. Its editable project is private.
+- Preserve the 17 source clips in `public/return/` and two in `public/niovi/`. Both example projects require them.

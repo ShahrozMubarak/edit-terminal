@@ -6,7 +6,7 @@ GeoStudio is a deterministic, code-first video production engine designed to run
 
 ```text
 begining/
-├── .agents/skills/                 # Cross-agent skills (17 bundles)
+├── .agents/skills/                 # Shared task guides and framework references (see AGENTS.md)
 ├── assets/
 │   └── registry.json               # Verified asset metadata, license & attribution
 ├── docs/                           # Architecture, style, workflow, skills & setup docs

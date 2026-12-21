@@ -1,3 +1,6 @@
+import { FlowPanels, neutral } from './components/Flow';
+import {ReviewDesk} from './components/ReviewDesk';
+import {readNotes} from './lib/review';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PlayerRef } from '@remotion/player';
 import type { EpisodeManifest } from '../src/schemas/episode';
@@ -73,7 +76,8 @@ import {
   type SourceItem,
 } from './components/WorkspacePanels';
 
-interface ProjectSummary {
+interface ProjectSummary extends Record<string, unknown> {
+  fps?: number;
   projectId: string;
   title: string;
   themeId: ThemeId;
@@ -93,6 +97,7 @@ interface StoryboardScene {
   narrationExcerpt: string;
   visualInstructions: string;
   sceneType: string;
+  cinematic?: { headline:string; template:string; [key:string]:unknown };
   locked: boolean;
   overlays: {
     kicker?: string;
@@ -106,6 +111,7 @@ interface StoryboardScene {
 }
 
 interface ProjectPayload {
+  thumbnails?: Record<string,string>;
   meta: ProjectSummary;
   script: string;
   storyboard: { schemaVersion: string; scenes: StoryboardScene[] };
@@ -115,26 +121,14 @@ interface ProjectPayload {
     [key: string]: unknown;
   };
   sources: { schemaVersion?: string; records: SourceItem[] };
-  compiled: {
-    manifest: EpisodeManifest;
-    totalFrames: number;
-    totalDurationSeconds: number;
-    sceneStarts: number[];
-    captions?: Array<{ id: string; startSeconds: number; endSeconds: number; text: string }>;
-    diagnostics: {
-      valid: boolean;
-      missingAssets: Array<{ assetId: string; reason: string }>;
-      unsupportedFields: string[];
-      unresolvedFacts: string[];
-      incompleteAlignments: string[];
-    };
-  };
+  compiled: NonNullable<import('./lib/liveCompiler').LiveCompileInput['compiled']>;
   revisions: number[];
 }
 
 type ToolTab = 'scenes' | 'script' | 'audio' | 'assets' | 'ai';
 
 const SCENE_TYPE_LABEL: Record<string, string> = {
+  'cinematic-scene': 'Cinema',
   'graphics-scene': 'Graphics',
   'earth-globe': '3D Earth',
   'cinematic-map-v2': 'Map',
@@ -173,7 +167,7 @@ export const App: React.FC = () => {
   const [isDirty, setIsDirty] = useState(false);
   const [uiTheme, setUiTheme] = useState<StudioUiTheme>(() => {
     if (typeof window === 'undefined') return 'dark';
-    return window.localStorage.getItem('geostudio.ui.theme') === 'light' ? 'light' : 'dark';
+    return window.localStorage.getItem('geostudio.ui.theme') === 'dark' ? 'dark' : 'light';
   });
 
   const updateLayoutPrefs = useCallback(
@@ -205,6 +199,7 @@ export const App: React.FC = () => {
   const [selectedIndices, setSelectedIndices] = useState<number[]>([0]);
   const [clipboardScenes, setClipboardScenes] = useState<StoryboardScene[]>([]);
   const [snapEnabled, setSnapEnabled] = useState(true);
+  const [focused,setFocused]=useState(false);
   const [markers, setMarkers] = useState<TimelineMarker[]>([]);
   const [range, setRange] = useState<TimelineRange>({ inFrame: null, outFrame: null });
   const [loading, setLoading] = useState(true);
@@ -241,7 +236,7 @@ export const App: React.FC = () => {
       setSelectedSceneIdx(0);
       setSelectedIndices([0]);
       setCurrentFrame(0);
-      setMarkers([]);
+      setMarkers(readNotes(id));
       setRange({ inFrame: null, outFrame: null });
       setUndoStack([]);
       setRedoStack([]);
@@ -336,6 +331,9 @@ export const App: React.FC = () => {
       if (!res.ok) throw new Error(data.error ?? 'Create failed.');
       await fetchProjects();
       setActiveId(data.meta.projectId);
+      setMarkers(readNotes(data.meta.projectId));
+      setCurrentFrame(0);
+      setSelectedIndices([0]);
       setProject(data);
       setSelectedSceneIdx(0);
       setShowCreateForm(false);
@@ -400,6 +398,10 @@ export const App: React.FC = () => {
     }
     await fetchProjects();
     setActiveId(data.meta.projectId);
+    setMarkers(readNotes(data.meta.projectId));
+    setCurrentFrame(0);
+    setSelectedSceneIdx(0);
+    setSelectedIndices([0]);
     setProject(data);
     setIsDirty(false);
     setStatusMsg(`Duplicated to "${data.meta.projectId}".`);
@@ -653,6 +655,26 @@ export const App: React.FC = () => {
 
   const liveCompiled = liveCompilation?.bundle ?? project?.compiled ?? null;
 
+  const preflight = project && liveCompiled && (
+    <section className="delivery-summary" aria-label="Export preflight">
+      <b>
+        {liveCompiled.totalFrames} frames · {liveCompiled.manifest.fps} fps ·{' '}
+        {formatDurationClock(liveCompiled.totalDurationSeconds)}
+      </b>
+      <span>
+        {project.storyboard.scenes.filter((s) => s.audioClipPath).length} of{' '}
+        {project.storyboard.scenes.length} scenes with voice clips
+      </span>
+      {liveCompilation?.error && <p role="alert">{liveCompilation.error}</p>}
+      {[
+        ...liveCompiled.diagnostics.missingAssets.map((asset) => asset.reason),
+        ...liveCompiled.diagnostics.unsupportedFields,
+        ...liveCompiled.diagnostics.unresolvedFacts,
+        ...liveCompiled.diagnostics.incompleteAlignments,
+      ].map((issue, i) => <div key={i} role="alert">{issue}</div>)}
+    </section>
+  );
+
   const updateSelectedScene = (updater: (scene: StoryboardScene) => StoryboardScene) => {
     if (!project) return;
     const nextScenes = project.storyboard.scenes.map((s, idx) =>
@@ -700,6 +722,7 @@ export const App: React.FC = () => {
 
   const handleSelectWorkspaceMode = (modeId: WorkspaceMode) => {
     const def = WORKSPACE_MODES.find((m) => m.id === modeId);
+    setFlowMode(false);
     setWorkspaceMode(modeId);
     if (!def) return;
     setActiveTool(def.defaultTool);
@@ -736,6 +759,10 @@ export const App: React.FC = () => {
   };
 
   const visibleProjects = projects.filter((p) => (showArchived ? true : !p.archived));
+  const [flowMode,setFlowMode]=useState(false);
+  const [look,setLook]=useState(neutral);
+  const [cursors,setCursors]=useState(true);
+  const flow=flowMode && !focused && workspaceMode!=='delivery' && !!liveCompiled && !!project;
   const selectedScene = project?.storyboard.scenes[safeSelectedIdx] ?? null;
 
   const toolItems: Array<{ id: ToolTab; label: string; icon: React.ReactNode }> = [
@@ -756,9 +783,10 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className="gs-shell"
+      className={focused?"gs-shell director-focus":flow?"gs-shell flow":"gs-shell"}
       style={
         {
+          '--flow-look': flow ? `brightness(${look[0]}%) contrast(${look[1]}%) saturate(${look[2]}%)` : 'none',
           '--drawer-w': `${layoutPrefs.drawerWidth}px`,
           '--inspector-w': `${layoutPrefs.inspectorWidth}px`,
           '--timeline-h': `${layoutPrefs.timelineHeight}px`,
@@ -769,7 +797,7 @@ export const App: React.FC = () => {
       <header className="gs-topbar">
         <div className="gs-topbar-left" ref={projectMenuRef}>
           <div className="gs-brand">
-            <span className="gs-brand-mark">G</span>
+            <span className="gs-brand-mark" aria-hidden="true">◩</span>
             <span>Edit Terminal</span>
           </div>
 
@@ -970,6 +998,17 @@ export const App: React.FC = () => {
         </nav>
 
         <div className="gs-topbar-right">
+          {project && liveCompiled && <ReviewDesk key={project.meta.projectId} projectId={project.meta.projectId}
+            scenes={project.storyboard.scenes} starts={liveCompiled.sceneStarts} frame={currentFrame}
+            total={liveCompiled.totalFrames} fps={liveCompiled.manifest.fps} markers={markers} setMarkers={setMarkers}
+            pause={()=>playerRef.current?.pause()} focus={focused} toggleFocus={()=>setFocused(v=>!v)}
+            seek={f=>{
+              const index=liveCompiled.sceneStarts.reduce((a,start,i)=>start<=f?i:a,0);
+              setSelectedSceneIdx(index);
+              setSelectedIndices([index]);
+              setCurrentFrame(f);
+              playerRef.current?.seekTo(f);
+            }}/>}
           {project && liveCompiled ? (
             <>
               <span
@@ -1045,6 +1084,16 @@ export const App: React.FC = () => {
           inspectorOpen ? '' : 'inspector-collapsed'
         }`}
       >
+        {flow && project && liveCompiled && <FlowPanels cues={liveCompiled.captions??[]} seek={f=>{
+            playerRef.current?.seekTo(f);
+            setCurrentFrame(f);
+            const idx=liveCompiled.sceneStarts.reduce((i,s,j)=>s<=f?j:i,0);
+            setSelectedSceneIdx(idx);
+            setSelectedIndices([idx]);
+          }} scenes={project.storyboard.scenes}
+          thumbnails={isDirty?undefined:project.thumbnails} starts={liveCompiled.sceneStarts}
+          frame={currentFrame} fps={liveCompiled.manifest.fps} jump={jumpToScene}
+          values={look} setValues={setLook} cursors={cursors} toggle={()=>setCursors(v=>!v)} />}
         {/* 2A. Vertical Icon Rail */}
         <nav className="gs-rail" aria-label="Studio tools">
           {toolItems.map((item) => (
@@ -1108,6 +1157,7 @@ export const App: React.FC = () => {
                           ['cartoon', 'Cartoon'],
                           ['graphics', 'Graphics'],
                           ['archival', 'Archival'],
+                          ['cinema', 'Cinema'],
                         ] as const
                       ).map(([catId, label]) => (
                         <button
@@ -1134,9 +1184,12 @@ export const App: React.FC = () => {
                               className={`gs-scene-row ${idx === safeSelectedIdx ? 'active' : ''}`}
                               onClick={() => jumpToScene(idx)}
                             >
+                              {!isDirty && project.thumbnails?.[scene.id]?.startsWith('data:image/jpeg;base64,') ? (
+                                <img className="shot-thumb" src={project.thumbnails[scene.id]} loading="lazy" alt="" />
+                              ) : <span className="scene-order">{String(idx+1).padStart(2,'0')}</span>}
                               <div style={{ minWidth: 0 }}>
                                 <div style={{ fontWeight: 600, fontSize: 12.5 }}>
-                                  {idx + 1}. {scene.label}
+                                  {scene.label}
                                 </div>
                                 <div
                                   className="gs-mono"
@@ -1313,6 +1366,7 @@ export const App: React.FC = () => {
                     Return to Editing
                   </button>
                 </div>
+                {preflight}
                 <RenderQueuePanel
                   projectId={project.meta.projectId}
                   selectedSceneId={selectedScene?.id}
@@ -1470,6 +1524,7 @@ export const App: React.FC = () => {
                             updateSelectedScene((s) => ({
                               ...s,
                               overlays: { ...s.overlays, title: e.target.value },
+                              ...(s.cinematic ? {cinematic:{...s.cinematic,headline:e.target.value}} : {}),
                             }))
                           }
                         />
@@ -1786,6 +1841,12 @@ export const App: React.FC = () => {
       {/* 3. Persistent Bottom CapCut Multi-Track Timeline */}
       <section className="gs-timeline-dock" aria-label="Timeline">
         <div className="gs-timeline-toolbar">
+          <button type="button" className="flow-trigger" aria-pressed={flow} disabled={!project||!liveCompiled}
+            title="Toggle Flow preview with simulated timeline cursors"
+            onClick={()=>{if(workspaceMode==='delivery')handleSelectWorkspaceMode('editing');setFlowMode(!flow);}}>
+            <svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path stroke="currentColor" strokeWidth="2" fill="none" d="M1 12L6 4H10L5 12ZM9 12L14 4H17L12 12Z"/></svg>
+            {flow?'Exit Flow':'Flow'}
+          </button>
           <div className="gs-toolbar-group">
             <button
               type="button"
@@ -1998,6 +2059,7 @@ export const App: React.FC = () => {
 
         {project && liveCompiled ? (
           <TimelinePanel
+            flow={flow && cursors}
             projectId={project.meta.projectId}
             fps={liveCompiled.manifest.fps}
             totalDurationSeconds={liveCompiled.totalDurationSeconds}
@@ -2061,6 +2123,7 @@ export const App: React.FC = () => {
               </button>
             </div>
 
+            {preflight}
             <RenderQueuePanel
               projectId={project.meta.projectId}
               selectedSceneId={selectedScene?.id}

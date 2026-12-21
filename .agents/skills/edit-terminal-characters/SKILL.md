@@ -1,0 +1,11 @@
+---
+name: edit-terminal-characters
+description: Create original SVG or PNG characters, rig cutouts, direct expressions, poses and lip sync, animate crowds, props, vehicles and cartoon environments.
+---
+
+# Build and direct a character
+
+1. Specify silhouette, proportions, outfit, facing, emotional change and one readable action. Use [acting and pose direction](references/acting.md) for editorial poses, reactions and optional comedy.
+2. Use the existing [cartoon engine](../../../docs/CARTOON_ENGINE.md) for a reusable actor. Check [rig anatomy](references/rig-anatomy.md) and [SVG rigging](references/rigging.md) for pivots, layer order and cycles. Keep a stable ground anchor when swapping poses.
+3. Stage the action in [CartoonScene](../../../src/components/cartoon/CartoonScene.tsx) or use [EditorialCharacterStage](../../../src/components/cinematic/EditorialCharacterStage.tsx) for a pose sheet. Lead with gaze, then change weight, gesture and settle. Tie the mouth to dialogue and let it close in silence.
+4. Inspect mirrored poses, elbow and shoulder joins, foot contact, overlapping props, legibility at phone scale and the transition back to idle. Space out repeated crowd actions deterministically.

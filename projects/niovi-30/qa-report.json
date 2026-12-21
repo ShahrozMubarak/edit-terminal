@@ -1,0 +1,48 @@
+{
+  "failures": [],
+  "projectId": "niovi-30",
+  "checkedAt": "2026-12-17T18:14:53.694Z",
+  "diagnostics": {
+    "valid": true,
+    "missingAssets": [],
+    "unsupportedFields": [],
+    "unresolvedFacts": [],
+    "incompleteAlignments": []
+  },
+  "totalFrames": 900,
+  "totalDurationSeconds": 30,
+  "audioCheck": {
+    "meanVolumeDb": -18.8,
+    "maxVolumeDb": -1.6,
+    "clippingDetected": false
+  },
+  "mediaChecks": [
+    {
+      "file": "niovi-30-1080p.mp4",
+      "probe": {
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuvj420p",
+            "r_frame_rate": "30/1"
+          },
+          {
+            "codec_name": "aac",
+            "codec_type": "audio",
+            "sample_rate": "48000",
+            "channels": 2,
+            "r_frame_rate": "0/0"
+          }
+        ],
+        "format": {
+          "duration": "30.000000",
+          "size": "38164167"
+        }
+      }
+    }
+  ]
+}

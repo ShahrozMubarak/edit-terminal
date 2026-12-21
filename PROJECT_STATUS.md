@@ -1,9 +1,23 @@
-# GeoStudio — Project Status
+# Edit Terminal — Project status
 
-**Last Updated**: 2026-12-17
+**Last Updated**: 2026-12-19
 **Target Environment**: Intel Mac (`Darwin 22.6.0`, 16 GB RAM) & Windows Laptops (Offline-First Rendering)
 
-## Milestone Summary
+The current [task router](AGENTS.md) covers seven production and engineering guides plus three framework guides. Earlier counts below describe past milestones.
+
+## Current branch · feature/studio-director
+
+- Completed Studio Director review and Flow preview, plus the Hormuz, Niovi and lunar return examples.
+- Consolidated 17 custom skills into seven. Kept the three framework packages, repaired React discovery links and added routing checks.
+- Verified at `1ded5d3` — TypeScript, 88 tests across 25 files, 10 skill checks and project validation for `return-90` and `niovi-30`.
+- Delivered both [First Click cuts](docs/MOTION_AD_PRODUCTION.md) separately. No publication of client assets is pending.
+
+## Open items
+
+- Reconcile the Phase 9E canvas checklist with existing code before planning further implementation. See [handoff](SESSION_HANDOFF.md).
+- Earlier optional owner items remain separate from the ad work. They include documentary voice replacement and leader artwork in `handoffs/phase7/`.
+
+## Historical milestones
 
 | Stage | Status | Notes |
 | --- | --- | --- |
@@ -28,7 +42,3 @@
 | Quality Polish & Browser UI Verification | Complete & Verified | Proportional FK `pivot` scaling, aligned Phase 7B/7C narrator/`fullBackdrop`/tanker, `GraphicsScene` caption clearance (`184px`) & boilerplate removal, split `vite.config.ts` chunks |
 | CapCut-Structured Pure-White App UI | Complete & Verified | Bundled `@fontsource-variable/inter`; pure `#FFFFFF`/`#F7F8FA` palette with cobalt `#2563EB` accent; 4-zone CapCut desktop layout (`52px` topbar + Project Switcher + Export modal, `58px` rail + collapsible drawer, 16:9 cinema preview, `Scene \| Project` inspector, persistent bottom `V1`/`A1`/`T1` timeline); browser-verified `1440×900` & `390×844` (`0` console errors, `0` overflow) |
 | Automated Tests & Visual QA | Complete | 61/61 Vitest tests (`16` files), `tsc --noEmit` clean, `app:build` clean, `validate:skills` clean |
-
-## Next Milestones
-
-1. **All software, visual polish, and browser UI verification gates are complete.** Pending optional owner items: human voiceover replacement and optional ChatGPT Work leader caricatures (`handoffs/phase7/`).

@@ -12,5 +12,5 @@
     "forceConsistentCasingInFileNames": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "remotion.config.ts", "vitest.config.ts"]
+  "include": ["app", "src", "tests", "remotion.config.ts", "vitest.config.ts"]
 }
