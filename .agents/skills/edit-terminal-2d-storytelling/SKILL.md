@@ -39,9 +39,13 @@ Write the final image first. Identify what the viewer believes at the opening an
 Use this fast, expressive 2D cutout workflow whenever a story calls for snappy illustrated/collage character acting **without 3D meshes** (see [2d-cutout-keyframe-study-13](../../../docs/references/2d-cutout-keyframe-study-13/README.md)):
 
 1. **Layered 2.5D Depth Stack**: Place a Gaussian-blurred painted or photographic backdrop behind midground context silhouettes, then keep hero foreground cutouts razor-sharp with unified grounded contact shadows. Optional blurred over-the-shoulder foreground shapes add instant depth.
+   - **Ignore live-action narrators / hosts**: Never composite a real-life human presenter or "hoodie guy" cutout into 2D animations. Keep the frame 100% pure 2D story world, actors, and props.
+   - **Forced perspective & natural framing**: Pair oversized foreground elements (nests, cave rocks, doorways, rear-facing guards) with smaller blurred midground silhouettes to build dramatic scale without 3D.
 2. **Rigid 2D Keyframe Choreography**: Drive every cutout strictly with deterministic `useCurrentFrame()` transforms (`translate(x, y)`, `rotate(deg)`, `scale(s)`, `opacity`). Use snappy `6–12` frame edge slides and bottom pop-ins (e.g., flying subject crossing upper sky while ground actors slide up below).
 3. **Parented Prop Attachment & Transport**: When one object picks up or carries another, animate the prop onto the host pivot, then nest both inside one parented `<g>` / container transform so they travel together cleanly.
 4. **Discrete Expression, Hand & Prop Swaps**: Hold the character body steady and swap flat 2D eyes, eyebrows, mouths, teardrops, raised hands (e.g., blocking palm), band-aids, or defeat poses (`'X'` eyes) directly on the spoken trigger word.
+   - **Duplicated crowds with varied faces**: Reuse one body/creature cutout across schools (`25+` fish) or squads (`4+` guards), differentiating humans with distinct swapped 2D cartoon face masks, beards, and expressions.
+   - **Action pose swaps & diegetic FX**: Swap cleanly between resting/snarling jaws, perched/gliding profiles, and pushing/falling rotated cutouts. Layer subtle ground dust puffs, chains, or weathered in-world painted wooden signs directly in the scene.
 5. **Viewpoint Hard Cuts (`1.5–3s` Shorts Cadence)**: Favor crisp hard cuts between wide front setup, side burrow/soil cross-section, over-the-shoulder dialogue, and underwater/interior cutaways over slow crossfades. Always use original Edit Terminal artwork and verify facts.
 
 ## Build and prove it

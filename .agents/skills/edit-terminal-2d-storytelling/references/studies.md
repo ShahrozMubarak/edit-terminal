@@ -48,7 +48,7 @@ Four ~15-second segments after a `0:00–0:03` hook: **Ravens & Wolves** (`0:03�
 - **Edge slides & simultaneous pop-ins**: raven glides across upper sky while three wolf cutouts slide up simultaneously from the bottom frame edge; aftermath swaps to `'X'`-eye defeat pose + snarling wolf + perched raven.
 - **Parented prop transport**: anemone begins isolated, crab slides in from bottom-right, anemone translates/rotates onto the crab shell, then both travel together onto the payoff prop.
 - **Angle & depth hard cuts**: front wide prairie setup hard-cuts to side-profile coyote peering into a dark burrow hole; shoreline tail-slap (`"SLAP"`) + cast-net scale-up (`"SIGNALING"`) hard-cuts underwater to the fish-packed net descending beside submerged legs.
-- **Expression swaps & DOF**: sharp textured cutouts with swappable flat 2D eyes/brows/cartoon face masks set against Gaussian-blurred backgrounds.
+- **Expression swaps & DOF (ignore host cutout)**: sharp textured cutouts with swappable flat 2D eyes/brows/cartoon face masks set against Gaussian-blurred backgrounds. Exclude the real-life hoodie narrator completely — treat only the animals, props, backgrounds, and 2D motion mechanics as study material.
 
 **Try** showing one participant's limitation first. Then let the other solve it. Use one shared target across an overhead view and a section view. Keep its direction consistent. Show both benefits. If removing either participant leaves the outcome unchanged, rewrite the exchange.
 

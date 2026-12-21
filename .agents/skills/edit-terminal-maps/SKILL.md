@@ -43,6 +43,7 @@ Think like a documentary Creative Director before writing a single line of React
    - **Magnifying-glass character zoom**: clip zoomed satellite ground + original 2D animated actors inside a circular lens held over the parent map.
    - **Multi-band choropleths & color-matched legend bars**: preserve relief beneath time-zone/region color bands; push legend bars out into open water with thin diagonal hair-leaders.
    - **Stylized top-down town/pawn diagrams**: flat-vector rivers, roads, miniature buildings/cars, and flag-topped pawns for tiny border quirks.
+   - **No live-action host**: When combining maps with 2D cutouts, keep 100% pure animated world/actors/props (ignore any real-life narrator cutouts from third-party study frames).
 
 ## Reference Guides
 - [14-frame hybrid map + 2D animation study](../../../docs/references/map-study-hybrid-2d-14/README.md) — blueprint cutaways, split-screens, magnifying-glass zooms, choropleth legends, sticker cutouts, and town/pawn diagrams.
