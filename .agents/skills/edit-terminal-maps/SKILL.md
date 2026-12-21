@@ -5,7 +5,7 @@ description: Direct luminous, continuous map animation as a Creative Director us
 
 # Direct living map animation
 
-Think like a documentary Creative Director before writing a single line of React or SVG. Consult the **approved original Edit Terminal plates** at [map-overlays-standard](../../../docs/references/map-overlays-standard/README.md) (MIT, reusable primitives), the **15-frame storytelling study** covering Shorts & Long-Form overlays at [map-study-storytelling-15](../../../docs/references/map-study-storytelling-15/README.md), and the luminous dual-world analysis at [map-study-oTTBp0g4eXw](../../../docs/references/map-study-oTTBp0g4eXw/README.md) whenever designing a geographic film.
+Think like a documentary Creative Director before writing a single line of React or SVG. Consult the **approved original Edit Terminal plates** at [map-overlays-standard](../../../docs/references/map-overlays-standard/README.md) (MIT, reusable primitives), the **15-frame storytelling study** at [map-study-storytelling-15](../../../docs/references/map-study-storytelling-15/README.md), the **14-frame hybrid map + 2D animation study** at [map-study-hybrid-2d-14](../../../docs/references/map-study-hybrid-2d-14/README.md), and the luminous dual-world analysis at [map-study-oTTBp0g4eXw](../../../docs/references/map-study-oTTBp0g4eXw/README.md). Always render final videos through Edit Terminal (`scripts/render-video.mjs` / Remotion).
 
 ## Core Creative Director Principles
 
@@ -37,7 +37,15 @@ Think like a documentary Creative Director before writing a single line of React
    - **Shorts (`1080×1920`)**: keep hero map, props, and labels inside `y = 260..1460` (`x = 72..1008`). Skip permanent bulky top banners on fast stories; place single-line kinetic captions with 1 highlighted gold word at `y = 1480..1640`. Change visual beat every `1.5–2.5s`.
    - **Long-Form (`1920×1080`)**: use wider panoramic multi-theater framing (`160 px` horizontal / `96 px` vertical safe margins), subtle chapter eyebrows, and calm `3–6s` holds with progressive layered reveals.
 
+7. **Hybrid 2D Cutaways & Comparisons (2D Animation + Maps)**
+   - **Cobalt blueprint infographic cutaways**: reuse map photo/vector cutouts on a `#0753A4` engineering-grid canvas with white bracket trees, animating pictogram counts, and continuous vertical camera pans for numbers/institutions.
+   - **Split-screen scale comparisons**: crisp white diagonal or vertical dividers pairing sub-region breakdowns or matching real-world distances side-by-side.
+   - **Magnifying-glass character zoom**: clip zoomed satellite ground + original 2D animated actors inside a circular lens held over the parent map.
+   - **Multi-band choropleths & color-matched legend bars**: preserve relief beneath time-zone/region color bands; push legend bars out into open water with thin diagonal hair-leaders.
+   - **Stylized top-down town/pawn diagrams**: flat-vector rivers, roads, miniature buildings/cars, and flag-topped pawns for tiny border quirks.
+
 ## Reference Guides
+- [14-frame hybrid map + 2D animation study](../../../docs/references/map-study-hybrid-2d-14/README.md) — blueprint cutaways, split-screens, magnifying-glass zooms, choropleth legends, sticker cutouts, and town/pawn diagrams.
 - [15-frame storytelling study (Shorts & Long-Form)](../../../docs/references/map-study-storytelling-15/README.md) — frame-by-frame overlay mechanics, text hierarchy, adopt/reject guardrails, and format matrix.
 - [Approved map-overlay plates](../../../docs/references/map-overlays-standard/README.md) — 4 original `1080×1920` MIT reference stills & reusable SVG primitive sources.
 - [Cartography & tactile map craft](references/cartography.md) — GIS accuracy, ISO numeric IDs, luminous hex palettes, multiply fills, screen-constant strokes.

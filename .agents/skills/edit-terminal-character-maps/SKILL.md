@@ -20,6 +20,9 @@ Use this guide when a human or personified character and a map must share a shot
 | Object-led journey | Use a locally anchored character to introduce a single symbolic prop, then hand focus to a route or destination; bring a receiver into the scene only if it adds meaning. |
 | Resource economy | Move from island or regional orientation to a representative actor, a verified economic or extraction overlay and a comparison of dated geographic evidence. Never animate the actor as evidence of an unsupported event. |
 | Scale or population | Use a small group of symbolic actors next to a verified number or density layer. Never imply the number of drawn figures equals real people without an explicit scale and legend. |
+| Magnifying-glass character zoom | Hold a circular lens over the parent map and clip zoomed ground texture + original 2D animated actors inside the lens so comedic or human detail reads without losing geographic orientation. See [map-study-hybrid-2d-14](../../../docs/references/map-study-hybrid-2d-14/README.md). |
+| Blueprint sticker-cutout comedy | Move white-rimmed photographic or vector cutouts onto a cobalt blueprint grid (`#0753A4` + subtle grid) and add lightweight 2D animated eyes/props for expressive comedic or comparative beats. |
+| Stylized board-game / town border diagram | For micro border quirks too small for ordinary satellite zoom, switch to a clean top-down flat-vector river, winding roads, miniature buildings/cars, flag-topped pawns, and lifted comparison silhouettes. |
 
 ## Visual style and assets
 

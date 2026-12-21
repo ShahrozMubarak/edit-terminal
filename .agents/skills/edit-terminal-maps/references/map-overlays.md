@@ -56,3 +56,15 @@ See [map-overlays-standard](../../../../docs/references/map-overlays-standard/RE
 - `buildTaperedArrow(route, wStart, wEnd, headLen, headHalfW, progress)` — growing tapered maritime arrow with crisp outline and leading arrowhead.
 
 **Performance & decode rules**: mount hidden Remotion `<Img>` preloaders for large raster PNGs referenced inside SVG `<image>` tags (prevents mid-decode cutoffs), exclude Antarctica (`id === '010'`) from Web Mercator `<clipPath>` geometry, and use bounding-box culled polygon sets like `COUNTRIES_Z5_VISIBLE` from `src/geo/livingMapProof.ts`.
+
+## Hybrid 2D Graphics, Split-Screens & Cutaway Recipes
+
+See [map-study-hybrid-2d-14](../../../../docs/references/map-study-hybrid-2d-14/README.md) for all 14 visual proofs:
+
+- **Urban institutional cutouts**: crisp white-rimmed photo/vector cutouts anchored over high-res city satellite imagery with a bold solid white arrow connecting focal landmarks.
+- **Cobalt blueprint pictogram cutaways**: transition seamlessly to `#0753A4` + subtle engineering grid reusing the same cutouts, white bracket trees, animating human pictogram counts, and diagonal/curved annotation arrows (pan vertically instead of hard-cutting).
+- **Diagonal / vertical split-screen comparisons**: crisp white divider lines comparing sub-region districts or real-world distance benchmarks side-by-side at matched ocean brightness.
+- **Multi-band choropleths & color-matched legend bars**: preserve relief under distinct color bands; use rounded dark micro-tags inside parallel bands (e.g., time zones) or color-matched legend bars floating in open water linked by thin diagonal hair-leaders.
+- **Magnifying-glass character lens**: clip zoomed terrain texture + original 2D animated characters inside a circular matte-black lens frame held over the parent map.
+- **White-sticker photo cutouts + expressive 2D layers**: crisp white sticker outline + soft drop shadow over satellite or blueprint grids, optionally paired with lightweight 2D animated eyes/expressions or grounded on textured terrain with down-right shadows.
+- **Stylized top-down pawn/town diagrams**: clean flat-vector river, roads, miniature buildings/cars, flag-topped board-game pawns, and lifted comparison silhouettes (`SAME SIZE`) for micro border quirks.
