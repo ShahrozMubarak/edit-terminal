@@ -78,3 +78,7 @@ Watch the entire preview on mute and at normal speed, then inspect at phone size
 ## Cross-skill visual reference workflow
 
 Use the [cross-skill reference routing](../../../docs/references/reference-routing.md) for actor, prop, map and reaction reference selection. Transfer anchor, gesture and reveal principles, not specific artwork. Pair a chosen board with a short pose/action cue list and verify the map remains understandable without the actors.
+
+## Shot continuity
+
+When a symbolic actor leaves a map, project its anchor into screen space at the cut. Preserve its facing and silhouette in the insert. Return to geographic coordinates with a changed pose. Check for drift on a moving camera.

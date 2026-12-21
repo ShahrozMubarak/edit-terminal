@@ -17,3 +17,7 @@ For each new actor set, use the [cross-skill reference routing](../../../docs/re
 ## Illustrated narrative scenes
 
 Use [cinematic 2D storytelling](../edit-terminal-2d-storytelling/SKILL.md) for sustained character acting, animal stories, layered environments and visual payoffs. Choose a story structure before animating individual poses.
+
+## Shot continuity
+
+Parent expressive marks to local head anchors. Keep the eyes readable when the body scales down. Animate the gaze before the torso and place foreground masks above the actor at contact edges.

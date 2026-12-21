@@ -41,3 +41,7 @@ Use existing scene and rig capabilities where they fit. For bespoke anatomy make
 **Original 12-second rehearsal, 30 fps.** A lighthouse keeper shields a tiny flame (frames 0–74). A draft lifts the coat and pushes the flame sideways (75–149). The keeper notices a distant answering light and lowers a hand (150–239). Return to the opening framing with two lights visible through the window (240–359). Keep the camera still across the hand reveal. Make the flame response lag the coat. Reuse the window silhouette throughout.
 
 Review the opening, anticipation, contact, release and final frame at phone size. Scrub both sides of cuts for pops, sliding feet, broken joints and caption collisions. Watch muted to verify causality, then listen without pictures to check clarity. Render a short preview through [production](../edit-terminal-production/SKILL.md). Report the chosen structure, evidence used, timing, preview path, actual checks and unresolved issues.
+
+## Shot continuity
+
+Use negative space to show a changed relationship. Establish a shared gesture, repeat the composition with an empty side and cut along the remaining character’s gaze. For threat, establish relative size before switching viewpoints. Test with captions hidden.

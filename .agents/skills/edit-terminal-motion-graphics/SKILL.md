@@ -28,3 +28,7 @@ For a literal search, animate the query, caret, submit and result. Reveal headli
 ## Cross-skill visual reference workflow
 
 Before designing the motion, select the relevant [cross-skill reference study](../../../docs/references/reference-routing.md). For geographical or economic Shorts, borrow the principles of focal-shape continuity, one animated relationship at a time, big readable typography, and a deliberate payoff. Do not use a map metaphor for an unrelated product ad; use existing motion reference studies instead.
+
+## Shot continuity
+
+Lock the diagram baseline across cause and effect. Emphasize one working part and clear its label before the next action crosses it. Compare the result at the original scale.

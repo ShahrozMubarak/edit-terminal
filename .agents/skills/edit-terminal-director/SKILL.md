@@ -21,3 +21,7 @@ Before finalizing a storyboard, use the [cross-skill video reference routing](..
 ## Illustrated narrative scenes
 
 Use [cinematic 2D storytelling](../edit-terminal-2d-storytelling/SKILL.md) for sustained character acting, animal stories, layered environments and visual payoffs. Choose a story structure before animating individual poses.
+
+## Shot continuity
+
+For each cut, record what stays fixed, what changes and what viewers should infer. Choose a recurring actor for journeys, a fixed comparison for mechanisms or a change in blocking for relationships.

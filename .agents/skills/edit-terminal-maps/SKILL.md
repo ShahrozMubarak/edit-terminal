@@ -18,3 +18,7 @@ For every animated map, use [shot timing and camera keyframes](references/map-di
 ## Cross-skill visual reference workflow
 
 For geographic sequences, consult the [cross-skill reference routing](../../../docs/references/reference-routing.md) to select an observed study or clearly labeled original board. Coordinate terrain, cutouts, actor overlays, one focal label and cutaway return pose with the relevant skill; verify source data and camera registration rather than copying a sample.
+
+## Shot continuity
+
+Save the camera and a landmark before cutting to a mechanism. Reuse both for the return. Distinguish a plan from verified coverage with separate masks and disclose illustrative geometry.

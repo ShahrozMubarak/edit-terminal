@@ -1,5 +1,7 @@
 # Session handoff · 2026-12-21
 
+Main after e009f66 · Seven guides add shot continuity checks. Documentation only. Guide headers unchanged. Full suite and renders pending. Next, preview a map insert and verify the return landmark.
+
 On main after a7ea9b2, the [cinematic 2D guide](.agents/skills/edit-terminal-2d-storytelling/SKILL.md) adds five source studies. Scope is skill documentation and routing. Check discovery and links. Full renders remain untested. Next, preview the original lighthouse rehearsal. YouTube playback was incomplete, so the four linked studies distinguish caption evidence from timeline previews.
 
 ## Earlier checkpoints

@@ -21,3 +21,7 @@ npm run geostudio -- qa PROJECT
 ## Cross-skill visual reference workflow
 
 Use the [cross-skill reference routing](../../../docs/references/reference-routing.md) when setting a visual review target. Inspect a few representative frames plus full-speed preview for focal clarity, map/actor registration, large type, meaningful pacing and clean transitions. Reference-inspired does not mean pixel matching; report which principle was checked and which source remained unviewed.
+
+## Shot continuity
+
+Compare the outgoing frame, incoming frame and settled pose at phone size. Test a direct seek against playback. Check whether the visual idea reads muted without captions, then restore captions and inspect faces and focal details.
