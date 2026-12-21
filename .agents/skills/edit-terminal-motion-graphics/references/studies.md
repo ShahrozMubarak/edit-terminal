@@ -57,3 +57,15 @@ Full breakdown and visual plates archived in [motion-design-standards](../../../
 | [`pin.it/6OEMvEb4A`](https://www.pinterest.com/pin/1133147956248441577/) (`0:23`, Z-space DOF montage) | Deep Z-axis drift past blurred floating icons/words, crisp ease-out scale pops, animated strikethrough, `1–2s` setups → `~1s` tactile montage → `3–4s` hero hold | Shift gears between conceptual drift, rapid tactile montage, and quiet payoff hold; use real Z-space DOF blur for hierarchy |
 | [`pin.it/7EiMuKREi`](https://www.pinterest.com/pin/942870872023157160/) (`0:08`, Clinical spatial canvas) | Zero hard cuts on dotted grid: silky cubic-bezier pans, type layered *behind* 3D subject, glowing marker-wipe reveals, circular dashed spotlight (`~2.5s` beats) | Replace needless cuts with continuous spatial camera choreography and depth-occluded typography on one unified canvas |
 | [`DgrNN8aPHGM`](https://www.instagram.com/reel/DgrNN8aPHGM/?avpt=M29iMjE1N3lpOWpw) (`~30–35s` observed, fast-cut news/tech) | Dense `0.3–0.7s` word-synced slams, `2–4` frame overshoot pops, tilted news cards, `2-up`/`3-up` comparisons, orbital text, halftone/bill wipes, full-frame knockout word mattes (`INSTEAD`) | Reserve high-velocity fast-cut bursts and knockout matte transitions for energetic hooks and rapid proof beats, never as a flat whole-video default |
+
+## 5-Reel Fast Kinetic Study — Selective Category Index (2026-12-22, 30 Frames)
+
+See [motion-graphics-kinetic-study/INDEX.md](../../../../docs/references/motion-graphics-kinetic-study/INDEX.md) (**open ONLY the 1–2 matching category subfolders, 2–4 frames max**):
+
+| Category Subfolder | Reel | Beat Speed | Signature Fast-Motion Takeaway |
+| --- | --- | --- | --- |
+| `01-saas-ui-momentum/` | `Daa43CqoE_o` (`@qasim.motion`) | `0.5–0.9s` | Steep exponential Z-impulses, rounded-pill outline Z-wipe, tilted pills, character light-up sweep |
+| `02-portal-luma-sfx-transitions/` | `DbadgEVOkjs` (`@mythiqmotion`) | `0.35–0.7s` | Rack-focus blur primer, crosshair tunnel Z-push portal, organic turbulent luma-matte dissolve |
+| `03-kinetic-type-anchor-morphs/` | `DhJQ7SluHDH` (`@bezier_lab`) | `0.4–0.8s` | Single anchor sphere driving wipes, polarity flips, stretched letter-contour echo smear, serif/sans voice tags |
+| `04-3d-dashboard-whip-blur/` | `DhGZ1-bKsMM` (`@luxalgo`) | `0.25–0.5s` micro / `1.2–2.0s` macro | 3D tilted UI planes, cursor-motivated zoom cuts, 3D slot-machine wheel, `3–5f` diagonal whip-blur wipe |
+| `05-glassmorphic-container-morph/` | `DhMqBShufXH` (`@anush_bangera`) | `0.45–0.9s` | Particle vortex→bar implosion, single-container shape morph (`input→CTA→loader→card`), Z-rebound card pop |

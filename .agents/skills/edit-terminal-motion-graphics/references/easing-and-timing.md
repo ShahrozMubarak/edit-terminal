@@ -5,6 +5,7 @@
 | Use Case | Curve | Notes |
 | --- | --- | --- |
 | Title & Lower-Third Entrance | `Easing.bezier(0.22, 1, 0.36, 1)` | Fast settle, zero bounce |
+| Snappy Kinetic UI / Slam / Whip | `Easing.bezier(0.16, 1, 0.3, 1)` / `Easing.out(Easing.exp)` | Explosive launch, long smooth brake (anti-slow motion) |
 | Map Camera Pan & Zoom | `Easing.inOut(Easing.cubic)` | Smooth start and brake |
 | Route / Border Stroke Draw | `Easing.inOut(Easing.quad)` | Steady visual tracing |
 | Exit / Fade Out | `Easing.in(Easing.cubic)` | Clean departure |
@@ -26,7 +27,9 @@ Never force one curve everywhere (see [`02-animation-timeline-curves.png`](../..
 
 ## 30 FPS Pacing Guidelines
 
+- **Micro UI / cursor / pill beat**: `6`–`15` frames (`0.2–0.5 s`) with `30–50%` overlap into the next move.
 - **Fast-cut kinetic burst**: `9`–`36` frames (`0.3–1.2 s`) per micro-beat for energetic motion-graphics hooks, dense frame-by-frame proof sequences, and match-cut montages (`2–4` frame overshoot pops where appropriate).
+- **Peak-velocity whip-blur wipe**: `3`–`5` frames hiding hard cuts between distinct screens or 3D tiles.
 - **Stagger interval**: `2`–`3` frames (`66–100 ms`) between related labels or list items.
 - **Title card hold**: minimum `60` frames (`2.0 s`) readable after settle.
 - **Transition duration**: `8`–`18` frames (`0.27–0.6 s`) — tighter for fast kinetic match cuts, longer for smooth documentary handoffs.
