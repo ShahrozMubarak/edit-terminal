@@ -40,12 +40,18 @@ Auto-captions only. The narrator puts the audience in each animal's position. Th
 
 ## E • Show what each partner contributes
 
-[Animals That Are Secretly Best Friends](https://www.youtube.com/shorts/Ubc27oraXSI) • Hoodie Guy • 61 s
+[Animals That Are Secretly Best Friends](https://www.youtube.com/shorts/Ubc27oraXSI) • Hoodie Guy • **1:00 (live browser-verified motion)** • See also [2d-cutout-keyframe-study-13](../../../../docs/references/2d-cutout-keyframe-study-13/README.md).
 
-Auto-captions describe scouting and following (1–12 s), mobility and defense (12–28 s), surface and underground pursuit (29–41 s), then herding and a signal to fishers (41–61 s). The second species name is mistranscribed. Verify it before scripting. A timeline preview near 48 s shows a tight school of pale fish against teal water. The preview alone cannot establish motion.
+Four ~15-second segments after a `0:00–0:03` hook: **Ravens & Wolves** (`0:03–0:15`), **Hermit Crabs & Sea Anemones** (`0:15–0:30`), **Coyotes & Badgers** (`0:30–0:45`), and **Humans & Wild Dolphins** (`0:45–1:00`).
+
+**Verified 2D keyframe mechanics**:
+- **Edge slides & simultaneous pop-ins**: raven glides across upper sky while three wolf cutouts slide up simultaneously from the bottom frame edge; aftermath swaps to `'X'`-eye defeat pose + snarling wolf + perched raven.
+- **Parented prop transport**: anemone begins isolated, crab slides in from bottom-right, anemone translates/rotates onto the crab shell, then both travel together onto the payoff prop.
+- **Angle & depth hard cuts**: front wide prairie setup hard-cuts to side-profile coyote peering into a dark burrow hole; shoreline tail-slap (`"SLAP"`) + cast-net scale-up (`"SIGNALING"`) hard-cuts underwater to the fish-packed net descending beside submerged legs.
+- **Expression swaps & DOF**: sharp textured cutouts with swappable flat 2D eyes/brows/cartoon face masks set against Gaussian-blurred backgrounds.
 
 **Try** showing one participant's limitation first. Then let the other solve it. Use one shared target across an overhead view and a section view. Keep its direction consistent. Show both benefits. If removing either participant leaves the outcome unchanged, rewrite the exchange.
 
 ## Evidence limits
 
-All four YouTube entries use English auto-captions. The two small timeline previews support composition observations only. Full playback stalled. With accessible media, sample the opening, reversal and payoff, then inspect adjacent frames around a gesture. Record camera, background, caption and acting changes separately before revising these notes. Do not infer software, exact easing, frame cadence or sound design from captions.
+`Ubc27oraXSI` now includes verified live browser playback sampling (7 spaced keyframes + intra-scene motion frames) alongside the 13 user-supplied study stills in [2d-cutout-keyframe-study-13](../../../../docs/references/2d-cutout-keyframe-study-13/README.md). The other three YouTube entries (`jEceHkA4ZgU`, `5Q9tiox6n1M`, `GMNw3SjJCg0`) remain English auto-caption + limited preview evidence. Do not infer software, exact easing curves, or sound design beyond what is directly observed.

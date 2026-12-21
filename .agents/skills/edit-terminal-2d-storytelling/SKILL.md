@@ -5,7 +5,7 @@ description: Direct original cinematic 2D illustrated shorts, animal stories, an
 
 # Cinematic 2D storytelling
 
-Use for a story carried by illustrated characters and a changing environment. For isolated rig work see [characters](../edit-terminal-characters/SKILL.md). For a full documentary coordinate with [director](../edit-terminal-director/SKILL.md). Consult the [shared reference router](../../../docs/references/reference-routing.md) and only the relevant section of the [five short studies](references/studies.md).
+Use for a story carried by illustrated characters and a changing environment. For isolated rig work see [characters](../edit-terminal-characters/SKILL.md). For a full documentary coordinate with [director](../edit-terminal-director/SKILL.md). Consult the [shared reference router](../../../docs/references/reference-routing.md), the **13-frame keyframed cutout study + live `Ubc27oraXSI` breakdown** at [2d-cutout-keyframe-study-13](../../../docs/references/2d-cutout-keyframe-study-13/README.md), and only the relevant section of the [five short studies](references/studies.md).
 
 ## Choose one story structure
 
@@ -33,6 +33,16 @@ Write the final image first. Identify what the viewer believes at the opening an
 - At 30 fps, try a 6-frame glance, 10-frame reach, 3-frame contact and 11-frame settle. Scale to project fps and acting intent. These are starting values. On repetition vary effort, delay or outcome. Remove idle movement during a decisive pause.
 - Establish space in a wide, move closer for a decision, insert a clue and return to a changed wide. Preserve screen direction and the prop anchor. Use a locked camera during delicate contact. Parallax follows camera translation with nearer layers moving farther. Cut on a cause and let the next image show its effect.
 - Time dialogue to recorded cues. Let a listener react before a reply. Use one environmental bed, sparse synchronized sounds and silence where a reaction deserves room. Place short, bold, high-contrast phrases in stable negative space. Emphasize a pivotal word sparingly. Supply complete accessible captions separately where needed.
+
+## 2D Keyframed Cutout & Puppet Motion (Non-3D)
+
+Use this fast, expressive 2D cutout workflow whenever a story calls for snappy illustrated/collage character acting **without 3D meshes** (see [2d-cutout-keyframe-study-13](../../../docs/references/2d-cutout-keyframe-study-13/README.md)):
+
+1. **Layered 2.5D Depth Stack**: Place a Gaussian-blurred painted or photographic backdrop behind midground context silhouettes, then keep hero foreground cutouts razor-sharp with unified grounded contact shadows. Optional blurred over-the-shoulder foreground shapes add instant depth.
+2. **Rigid 2D Keyframe Choreography**: Drive every cutout strictly with deterministic `useCurrentFrame()` transforms (`translate(x, y)`, `rotate(deg)`, `scale(s)`, `opacity`). Use snappy `6–12` frame edge slides and bottom pop-ins (e.g., flying subject crossing upper sky while ground actors slide up below).
+3. **Parented Prop Attachment & Transport**: When one object picks up or carries another, animate the prop onto the host pivot, then nest both inside one parented `<g>` / container transform so they travel together cleanly.
+4. **Discrete Expression, Hand & Prop Swaps**: Hold the character body steady and swap flat 2D eyes, eyebrows, mouths, teardrops, raised hands (e.g., blocking palm), band-aids, or defeat poses (`'X'` eyes) directly on the spoken trigger word.
+5. **Viewpoint Hard Cuts (`1.5–3s` Shorts Cadence)**: Favor crisp hard cuts between wide front setup, side burrow/soil cross-section, over-the-shoulder dialogue, and underwater/interior cutaways over slow crossfades. Always use original Edit Terminal artwork and verify facts.
 
 ## Build and prove it
 

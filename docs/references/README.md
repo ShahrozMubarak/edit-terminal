@@ -54,4 +54,4 @@ Old conflicting map-animation boards were removed on `2026-12-21`. Use [edit-ter
 
 ## Illustrated storytelling
 
-[Five timecoded studies](../../.agents/skills/edit-terminal-2d-storytelling/references/studies.md) cover a wolf parable and four Hoodie Guy Shorts. Read the evidence limits for each source.
+[Five timecoded studies](../../.agents/skills/edit-terminal-2d-storytelling/references/studies.md) cover a wolf parable and four Hoodie Guy Shorts (`Ubc27oraXSI` upgraded with live browser playback verification). See [2d-cutout-keyframe-study-13](2d-cutout-keyframe-study-13/README.md) for the 13 study-only keyframed cutout reference frames and pure 2D puppet motion breakdown.
