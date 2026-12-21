@@ -24,3 +24,7 @@ Choose the smallest relevant reference for the shot.
 Start with the viewer's focal point. Match the movement to the spoken verb, preserve position across the cut and leave time for the result. Test the transition one frame before, during and after the handoff. Use the [graphics engine](../../../docs/MOTION_GRAPHICS_ENGINE.md) where possible.
 
 For a literal search, animate the query, caret, submit and result. Reveal headlines as words or phrases. In ads, favor one or two clean cutouts, restrained accents and a real product action. Include only the shots the brief needs. Finish with a legible brand and action.
+
+## Cross-skill visual reference workflow
+
+Before designing the motion, select the relevant [cross-skill reference study](../../../docs/references/reference-routing.md). For geographical or economic Shorts, borrow the principles of focal-shape continuity, one animated relationship at a time, big readable typography, and a deliberate payoff. Do not use a map metaphor for an unrelated product ad; use existing motion reference studies instead.

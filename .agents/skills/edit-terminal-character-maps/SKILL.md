@@ -74,3 +74,7 @@ Illustrative fictional diplomacy, not a historical claim. Substitute verified lo
 ## Acceptance check
 
 Watch the entire preview on mute and at normal speed, then inspect at phone size. Test first frame, every pose change, maximum camera zoom, mid-pan, arrival and exit. Confirm stable foot anchors, consistent asset scale and facing, believable easing, no double camera transforms, no label/subtitle collision, valid geographic and historical facts, and licensed/owned original character assets. Verify a repeat render reproduces the same frames. If implementing reusable engine code, add projection and timing tests plus a short combined-scene showcase; otherwise keep the work scene-local. Follow [production review](../edit-terminal-production/SKILL.md) before export.
+
+## Cross-skill visual reference workflow
+
+Use the [cross-skill reference routing](../../../docs/references/reference-routing.md) for actor, prop, map and reaction reference selection. Transfer anchor, gesture and reveal principles, not specific artwork. Pair a chosen board with a short pose/action cue list and verify the map remains understandable without the actors.

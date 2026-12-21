@@ -13,3 +13,7 @@ description: Plan a complete film, documentary or explainer. Use for research, s
 6. Hand off a timed shot list with sources, asset IDs, camera intent, transition overlap, sound and the next action. Use [the router](../../../AGENTS.md) only for the shot being made.
 
 Before a new video, consult the [editing rules](../../../docs/PROFESSIONAL_EDITING_RULES.md) and [cinematic guidance](../../../docs/CINEMATIC_DIRECTION.md). Follow the production review before delivery.
+
+## Cross-skill visual reference workflow
+
+Before finalizing a storyboard, use the [cross-skill video reference routing](../../../docs/references/reference-routing.md). Record the chosen visual principle and one focal point per beat, not merely a creator name. Use map, character, typography and footage studies only when they serve the narration; mark unviewed Shorts as pending.

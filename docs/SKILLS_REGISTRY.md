@@ -27,6 +27,10 @@ Start with [the task router](../AGENTS.md). Eight project guides and three frame
 
 The director's earlier chapters on acting, pacing and media selection now live in [characters](../.agents/skills/edit-terminal-characters/references/acting.md), [motion graphics](../.agents/skills/edit-terminal-motion-graphics/references/pacing.md) and [B-roll](../.agents/skills/edit-terminal-broll-and-clips/references/media.md). The visual matrix and changelog remain with the director. The ad guide retains the [reference studies](../.agents/skills/edit-terminal-motion-graphics/references/studies.md) and [frame recipes](../.agents/skills/edit-terminal-motion-graphics/references/frames.md).
 
+## Shared visual reference routing
+
+All eight project guides link to the [cross-skill video reference routing matrix](references/reference-routing.md). It uses the existing style-board, pose sheets, prior observed studies and pending user-selected Shorts. Framework packages retain upstream content; use the project guide for visual choices.
+
 ## Framework guides
 
 | Scope | Guide |

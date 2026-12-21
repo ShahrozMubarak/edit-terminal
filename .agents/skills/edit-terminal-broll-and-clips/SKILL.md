@@ -13,3 +13,7 @@ For interviews, podcasts, news, speeches or any long recording, follow [the long
 4. Check the [archival engine](../../../docs/ARCHIVAL_ENGINE.md) for stills. Use local video, confirm the trim at the composition fps and watch both joins with sound. Verify credit placement and missing assets.
 
 Keep referenced source media available offline. Save rendered deliverables in the project's ignored output directory.
+
+## Cross-skill visual reference workflow
+
+Consult the [cross-skill reference routing](../../../docs/references/reference-routing.md) for photographed object cutaways, archival evidence, restored map poses and color continuity. Keep a reference screenshot out of final footage unless use rights are verified. For a pending video study, do not claim its cut timing or imagery; choose independently sourced footage.

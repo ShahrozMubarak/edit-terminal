@@ -9,3 +9,7 @@ description: Create original SVG or PNG characters, rig cutouts, direct expressi
 2. Use the existing [cartoon engine](../../../docs/CARTOON_ENGINE.md) for a reusable actor. Check [rig anatomy](references/rig-anatomy.md) and [SVG rigging](references/rigging.md) for pivots, layer order and cycles. Keep a stable ground anchor when swapping poses.
 3. Stage the action in [CartoonScene](../../../src/components/cartoon/CartoonScene.tsx) or use [EditorialCharacterStage](../../../src/components/cinematic/EditorialCharacterStage.tsx) for a pose sheet. Lead with gaze, then change weight, gesture and settle. Tie the mouth to dialogue and let it close in silence.
 4. Inspect mirrored poses, elbow and shoulder joins, foot contact, overlapping props, legibility at phone scale and the transition back to idle. Space out repeated crowd actions deterministically.
+
+## Cross-skill visual reference workflow
+
+For each new actor set, use the [cross-skill reference routing](../../../docs/references/reference-routing.md) to choose a pose or reaction reference, then draw original, consistent silhouettes and outfit details. For a map sequence, hand off the actor pivot, crop and cues to the character-map skill. Study only the named frames, not all archived artwork; verify continuity through pose changes.

@@ -52,3 +52,7 @@ Authoritative visual reference library powering `.agents/skills/edit-terminal-di
 ## 4. Map animation and character-map reference boards
 
 Use the [shared map animation visual library](map-animation/README.md) for targeted map and hybrid-character recipes, user-selected Shorts, source-status tracking, existing style-board links and three original editable storyboard images (nine schematic frames). The new Shorts' visual playback stalled; no new captured video frames are archived. Original schematic boards are clearly labeled and must not be treated as geographic evidence.
+
+## 5. Cross-skill reference routing
+
+[Open the reference routing matrix](reference-routing.md) before selecting visual studies. All eight custom project skills link here. It connects the existing video studies, archived images and user-selected pending Shorts to specific animation, acting, B-roll, directing, production and engineering decisions. The upstream framework guides remain unchanged.
