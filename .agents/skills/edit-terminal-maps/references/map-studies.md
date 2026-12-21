@@ -23,3 +23,7 @@ Sampled the three video files across their running times and more closely around
 - [Object and geography](https://pin.it/6omSGgo62), about 65 seconds. The opening moves between a wide map, an isolated object and a detail over softened terrain. A later moving foreground object hands attention back to geography. Adapt the change in depth with a civilian subject such as a cargo vessel. Keep the object sharp and preserve a coastline for orientation.
 
 Earlier [motion studies](../../edit-terminal-motion-graphics/references/studies.md) add continuity through a common shape, selective edge accents and physical detail shots. A search marker can become a pin when a search genuinely asks where something is. Skip that transition in a story about conversion or website speed.
+
+## User-selected map and character-map Shorts (pending visual review)
+
+See the [shared map-animation visual library](../../../../docs/references/map-animation/README.md) for the three new unique video links and original schematic studies of an object journey, a leader/territory change, and a resource-economy story. The videos' titles were confirmed, but playback stalled. These are topic-inspired original recipes, not findings about the actual videos' visual execution. The original boards accompany existing archived visual references; consult only the relevant reference for a shot.

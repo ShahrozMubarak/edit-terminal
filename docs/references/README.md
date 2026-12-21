@@ -47,3 +47,8 @@ Authoritative visual reference library powering `.agents/skills/edit-terminal-di
 6. **Ashutosh Pratihast (`The Real Money Game`, `hbx4kog76Ak`)**: `2–4s` emotion/objection movie cutaways, warm color-graded macro B-roll, tactile mixed-media collages, black-screen resets, spoken bridges.
 7. **Dhruv Rathee (`Why Hitler Lost?`, `-jFYdg31Jd0`, `6:00–11:00`)**: 3-tier territory pop-out/state-flip choreography, standalone 2.5D cutouts, `15°–22°` tilted map planes, numbered tactical arrows (`1`, `2`, `3`), sight-cone matte reveals.
 8. **AiTELLY (`Hormuz Blockade`, `hVd0XM0INRM`)**: Mass-differentiated motion inertia, maritime wave bobbing, Three.js `CatmullRomCurve3` camera rigs, `FogExp2`, dual-pass X-ray hull cutaways, `Problem -> Cutaway -> Payoff` rhythm.
+
+
+## 4. Map animation and character-map reference boards
+
+Use the [shared map animation visual library](map-animation/README.md) for targeted map and hybrid-character recipes, user-selected Shorts, source-status tracking, existing style-board links and three original editable storyboard images (nine schematic frames). The new Shorts' visual playback stalled; no new captured video frames are archived. Original schematic boards are clearly labeled and must not be treated as geographic evidence.

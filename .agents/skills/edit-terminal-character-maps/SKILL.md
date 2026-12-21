@@ -7,6 +7,8 @@ description: Combine animated editorial characters, historical leaders, original
 
 Use this guide when a human or personified character and a map must share a shot or act together in a sequence. It is a distinct composite directing task, not a replacement for either the maps or characters skill. Start with the story's geographic question and one human action that makes the answer easier to understand. Use original character art and compositions. The user-supplied reference is [GeoGlobeTales' France vs England Short](https://youtube.com/shorts/-VWk5IDn3CA); playback could not be inspected during creation of this guide, so the following are original production recipes based on the user's requested combination, not a frame-by-frame study.
 
+Before staging, consult the matching [original reference board and video index](../../../docs/references/map-animation/README.md). Study only the board needed for the current shot. The new user-selected Shorts are indexed as pending visual review; their titles do not establish their animation technique.
+
 ## Choose a scene pattern
 
 | Pattern | Direction |
@@ -17,6 +19,8 @@ Use this guide when a human or personified character and a map must share a shot
 | Territory changes | Keep a verified before/after boundary layer; show the character's reaction or a brief gesture as the map changes. Never use a character or flag to imply unsupported ownership. |
 | Map to close-up | Preserve the geographic anchor as the camera approaches, then cut or match into a larger actor pose. Return to the saved map pose for the next geographic explanation. |
 | Personified territory | In optional comedy, give an original geographic silhouette simple limbs or expressions. Preserve the underlying verified silhouette, and distinguish playful metaphor from actual historical events. |
+| Object-led journey | Use a locally anchored character to introduce a single symbolic prop, then hand focus to a route or destination; bring a receiver into the scene only if it adds meaning. |
+| Resource economy | Move from island or regional orientation to a representative actor, a verified economic or extraction overlay and a comparison of dated geographic evidence. Never animate the actor as evidence of an unsupported event. |
 | Scale or population | Use a small group of symbolic actors next to a verified number or density layer. Never imply the number of drawn figures equals real people without an explicit scale and legend. |
 
 ## Visual style and assets
@@ -59,6 +63,13 @@ Illustrative fictional diplomacy, not a historical claim. Substitute verified lo
 | 144–216 | Reveal the second region without losing the first | A settles; B enters, reacts and responds |
 | 216–288 | Reveal a verified agreement, connection or changed boundary | Both actors settle; reduce their prominence |
 | 288–360 | Hold the geographic result, then ease into the next shot | Clear the actors and leave the final map readable |
+
+## Reference-driven hybrid choreography
+
+- Object-transfer sequence: orient, introduce the carrier or giver, reveal the object, follow one route with a stable anchor, reveal the receiver or destination, then remove the prop before the next geographic point. The object can be held by a pose sheet or an independent anchored cutout; match the hand pivot through swaps. Do not imply a literal journey or meeting without evidence.
+- Political-transfer sequence: date and territory first, introduce one actor per side at a readable scale, alternate an action and response rather than simultaneous acting, then retire the characters and show accurate before/after masks in one registered view. Use symbolic actions instead of invented quotes or unsupported negotiations.
+- Island-economy sequence: establish global scale, zoom to the region, identify the resource through a verified map layer, introduce one representative person or original object to humanize the economic story, then compare dated evidence of the consequences. Do not replace data with character expressions or illustrative icons.
+- For vertical shorts, reserve the viewport edges and subtitle zone, keep faces and relevant map features visible during motion, and never shrink type to accommodate a crowded two-character composition. Prefer a cut to a separate close-up when both leaders will not fit.
 
 ## Acceptance check
 
