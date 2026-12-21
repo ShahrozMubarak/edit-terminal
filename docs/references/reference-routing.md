@@ -1,6 +1,6 @@
 # Video reference routing across Edit Terminal skills
 
-Use this as the shared reference entry point. The user wants a reference-aware editor, not a collection of isolated prompt recipes. All eight project skills should consult the relevant visual study for their task; they should not read every study or load every image. The three upstream framework guides supply technical constraints, not creative direction, and remain unmodified.
+Use this as the shared reference entry point. The user wants a reference-aware editor, not a collection of isolated prompt recipes. All nine project skills should consult the relevant visual study for their task; they should not read every study or load every image. The three upstream framework guides supply technical constraints, not creative direction, and remain unmodified.
 
 ## Evidence status and sources
 
@@ -15,6 +15,7 @@ The four latest user-selected links are the Halifax–Boston gift journey, Flori
 
 | Skill | Relevant material | Transferable decision and acceptance test |
 | --- | --- | --- |
+| [2D storytelling](../../.agents/skills/edit-terminal-2d-storytelling/SKILL.md) | [Five illustrated short studies](../../.agents/skills/edit-terminal-2d-storytelling/references/studies.md) | Pick one structure. Check that gesture, lighting and framing communicate the turn with audio muted. |
 | Creative director | [Map studies](../../.agents/skills/edit-terminal-maps/references/map-studies.md), [object/territory/island boards](map-animation/README.md), [motion studies](../../.agents/skills/edit-terminal-motion-graphics/references/studies.md) | Choose two or three compatible visual methods. Script an opening visual question, geography/subject establishment, evidence, consequence and hold. Identify the one focal point and why each shot changes. Do not force the same style into unrelated beats. |
 | Maps | [Relief frame](style-board/ref-01.jpg), [political focus](style-board/ref-07.jpg), [object journey](map-animation/01-object-journey.svg), [island economy](map-animation/03-island-economy.svg) | Retain coastline and projection through changes; add an overlay only on the cue; separate region, route, label, density and source. Verify actual boundaries, routes and data, closest zoom and portrait crop. |
 | Character maps | [Leader/territory board](map-animation/02-leader-territory.svg), [original character acting guide](../../.agents/skills/edit-terminal-characters/references/acting.md), [symbolic country frame](style-board/ref-36.png) | Establish place, introduce one anchored actor, stage gesture and response, then show the geographic result with the actor retired or repositioned. Verify foot/pivot anchoring, gaze, occlusion and historical accuracy. |

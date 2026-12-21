@@ -1,0 +1,43 @@
+---
+name: edit-terminal-2d-storytelling
+description: Direct original cinematic 2D illustrated shorts, animal stories, animated history, suspense, character dialogue, parables and emotional explainers with layered sets, pose acting and narration-led editing.
+---
+
+# Cinematic 2D storytelling
+
+Use for a story carried by illustrated characters and a changing environment. For isolated rig work see [characters](../edit-terminal-characters/SKILL.md). For a full documentary coordinate with [director](../edit-terminal-director/SKILL.md). Consult the [shared reference router](../../../docs/references/reference-routing.md) and only the relevant section of the [five short studies](references/studies.md).
+
+## Choose one story structure
+
+| Need | Structure | Payoff test |
+| --- | --- | --- |
+| A parable or psychological hook | A. Repeat an action, change its cost, echo it in another world | The opening means something new on replay |
+| Historical suspense | B. Restrict knowledge to one witness, escalate clues in the same set | The audience senses the danger before the witness |
+| Comedy or origin story | C. Dispute, concession, complication, bargain | The final pose shows a changed relationship |
+| Multiple lives or timelines | D. Give each chapter its own experience of time | Chapters feel different with titles hidden |
+| Cooperation | E. Set a limitation, pass a task between partners, show both rewards | Both contributions are visible |
+
+Write the final image first. Identify what the viewer believes at the opening and what changes that belief. Make the first frame readable before the first spoken sentence. Verify claims, label dramatizations and invent fresh characters, props, dialogue and settings.
+
+## Draw a world that can act
+
+1. Make a model sheet with a profile, three-quarter view, an action pose and a contrasting rest pose. Lock proportions, eye height, markings and scale against a recurring prop. Check the silhouette at phone size. Give an animal a plausible spine, shoulder, hip, paw contact and weight shift. Show emotion through ear angle, gaze and stance. For humans, use shoulders, hands and the line of the back.
+2. Draw broad matte shapes with slightly irregular contours. Group fur or fabric into directional wedges. Use a base, shadow and limited edge light. Reserve the sharpest detail for the face and the contact point. Favor original layered SVG or transparent painted parts. Reject geometric placeholder art in final shots.
+3. Separate distant light and sky, soft landmarks, midground silhouettes, the ground and contact shadows, actors, and optional foreground occlusion. Establish one light direction. Use a restrained accent for the causal object. Carry it into the payoff. Redraw shadow length and sky together when time changes.
+4. Compose for the requested aspect ratio. In portrait, stack gaze, action and consequence vertically with negative space for captions. In landscape, reblock the distance between actors. Keep the face and decisive gesture clear of player controls.
+
+## Animate a decision
+
+- Plan each shot with time range, spoken cue, viewer question, framing, pose in/out, planted points, set change, audio cue and cut reason. Block a silent animatic before polishing.
+- Let the eyes lead, the head follow and the weight settle. Pin the supporting foot or paw. Draw separate extremes for large turns and foreshortening. Animate joints and local shapes. Avoid sliding a single flat drawing around the frame.
+- At 30 fps, try a 6-frame glance, 10-frame reach, 3-frame contact and 11-frame settle. Scale to project fps and acting intent. These are starting values. On repetition vary effort, delay or outcome. Remove idle movement during a decisive pause.
+- Establish space in a wide, move closer for a decision, insert a clue and return to a changed wide. Preserve screen direction and the prop anchor. Use a locked camera during delicate contact. Parallax follows camera translation with nearer layers moving farther. Cut on a cause and let the next image show its effect.
+- Time dialogue to recorded cues. Let a listener react before a reply. Use one environmental bed, sparse synchronized sounds and silence where a reaction deserves room. Place short, bold, high-contrast phrases in stable negative space. Emphasize a pivotal word sparingly. Supply complete accessible captions separately where needed.
+
+## Build and prove it
+
+Use existing scene and rig capabilities where they fit. For bespoke anatomy make a scene-local React/SVG component. Drive pose, camera and effects from Remotion frame and fps with deterministic interpolation. Keep the shot plan separate from validated engine fields. These directions add no runtime preset.
+
+**Original 12-second rehearsal, 30 fps.** A lighthouse keeper shields a tiny flame (frames 0–74). A draft lifts the coat and pushes the flame sideways (75–149). The keeper notices a distant answering light and lowers a hand (150–239). Return to the opening framing with two lights visible through the window (240–359). Keep the camera still across the hand reveal. Make the flame response lag the coat. Reuse the window silhouette throughout.
+
+Review the opening, anticipation, contact, release and final frame at phone size. Scrub both sides of cuts for pops, sliding feet, broken joints and caption collisions. Watch muted to verify causality, then listen without pictures to check clarity. Render a short preview through [production](../edit-terminal-production/SKILL.md). Report the chosen structure, evidence used, timing, preview path, actual checks and unresolved issues.

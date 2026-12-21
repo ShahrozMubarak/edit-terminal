@@ -11,6 +11,7 @@ This repository contains the Edit Terminal editor and the GeoStudio rendering en
 | Combine characters, historical leaders or personified territories with animated maps | [edit-terminal-character-maps](.agents/skills/edit-terminal-character-maps/SKILL.md) |
 | Make motion graphics, ads, animated text, product UI, charts or 3D cutaways | [edit-terminal-motion-graphics](.agents/skills/edit-terminal-motion-graphics/SKILL.md) |
 | Find and trim interviews, podcasts, speeches and news to narration, add B-roll or license assets | [edit-terminal-broll-and-clips](.agents/skills/edit-terminal-broll-and-clips/SKILL.md) |
+| Direct cinematic 2D illustrated storytelling, animal shorts, suspense or dialogue | [edit-terminal-2d-storytelling](.agents/skills/edit-terminal-2d-storytelling/SKILL.md) |
 | Create characters, expressions, rigs, crowds, props or cartoon scenes | [edit-terminal-characters](.agents/skills/edit-terminal-characters/SKILL.md) |
 | Mix audio, add subtitles, render, batch or review a video | [edit-terminal-production](.agents/skills/edit-terminal-production/SKILL.md) |
 | Change the editor, pipeline code, repository skills or agent handoff | [edit-terminal-engineering](.agents/skills/edit-terminal-engineering/SKILL.md) |

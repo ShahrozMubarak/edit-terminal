@@ -1,11 +1,12 @@
 # Edit Terminal skill registry
 
-Start with [the task router](../AGENTS.md). Eight project guides and three framework guides are discoverable under `.agents/skills/`. Each folder has one SKILL.md. Topic notes live in references/ and load on demand. The original project guides are consolidated below. Earlier names are lookup keys for older prompts and handoffs.
+Start with [the task router](../AGENTS.md). Nine project guides and three framework guides are discoverable under `.agents/skills/`. Each folder has one SKILL.md. Topic notes live in references/ and load on demand. The original project guides are consolidated below. Earlier names are lookup keys for older prompts and handoffs.
 
 ## Project guides and previous names
 
 | Previous name | Current guide | Detailed note |
 | --- | --- | --- |
+| New illustrated storytelling guide | [edit-terminal-2d-storytelling](../.agents/skills/edit-terminal-2d-storytelling/SKILL.md) | [Five short studies](../.agents/skills/edit-terminal-2d-storytelling/references/studies.md) |
 | `edit-terminal-director` | [edit-terminal-director](../.agents/skills/edit-terminal-director/SKILL.md) | [visual-direction](../.agents/skills/edit-terminal-director/references/visual-direction.md) |
 | `geostudio-story-research` | [edit-terminal-director](../.agents/skills/edit-terminal-director/SKILL.md) | [research](../.agents/skills/edit-terminal-director/references/research.md) |
 | `geostudio-cartography-gis` | [edit-terminal-maps](../.agents/skills/edit-terminal-maps/SKILL.md) | [cartography](../.agents/skills/edit-terminal-maps/references/cartography.md) |
@@ -29,7 +30,7 @@ The director's earlier chapters on acting, pacing and media selection now live i
 
 ## Shared visual reference routing
 
-All eight project guides link to the [cross-skill video reference routing matrix](references/reference-routing.md). It uses the existing style-board, pose sheets, prior observed studies and pending user-selected Shorts. Framework packages retain upstream content; use the project guide for visual choices.
+All nine project guides link to the [cross-skill video reference routing matrix](references/reference-routing.md). It uses the existing style-board, pose sheets, prior observed studies and pending user-selected Shorts. Framework packages retain upstream content; use the project guide for visual choices.
 
 ## Framework guides
 

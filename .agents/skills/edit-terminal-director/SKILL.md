@@ -17,3 +17,7 @@ Before a new video, consult the [editing rules](../../../docs/PROFESSIONAL_EDITI
 ## Cross-skill visual reference workflow
 
 Before finalizing a storyboard, use the [cross-skill video reference routing](../../../docs/references/reference-routing.md). Record the chosen visual principle and one focal point per beat, not merely a creator name. Use map, character, typography and footage studies only when they serve the narration; mark unviewed Shorts as pending.
+
+## Illustrated narrative scenes
+
+Use [cinematic 2D storytelling](../edit-terminal-2d-storytelling/SKILL.md) for sustained character acting, animal stories, layered environments and visual payoffs. Choose a story structure before animating individual poses.

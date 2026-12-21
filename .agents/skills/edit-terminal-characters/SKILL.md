@@ -13,3 +13,7 @@ description: Create original SVG or PNG characters, rig cutouts, direct expressi
 ## Cross-skill visual reference workflow
 
 For each new actor set, use the [cross-skill reference routing](../../../docs/references/reference-routing.md) to choose a pose or reaction reference, then draw original, consistent silhouettes and outfit details. For a map sequence, hand off the actor pivot, crop and cues to the character-map skill. Study only the named frames, not all archived artwork; verify continuity through pose changes.
+
+## Illustrated narrative scenes
+
+Use [cinematic 2D storytelling](../edit-terminal-2d-storytelling/SKILL.md) for sustained character acting, animal stories, layered environments and visual payoffs. Choose a story structure before animating individual poses.

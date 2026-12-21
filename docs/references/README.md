@@ -55,4 +55,8 @@ Use the [shared map animation visual library](map-animation/README.md) for targe
 
 ## 5. Cross-skill reference routing
 
-[Open the reference routing matrix](reference-routing.md) before selecting visual studies. All eight custom project skills link here. It connects the existing video studies, archived images and user-selected pending Shorts to specific animation, acting, B-roll, directing, production and engineering decisions. The upstream framework guides remain unchanged.
+[Open the reference routing matrix](reference-routing.md) before selecting visual studies. All nine custom project skills link here. It connects the existing video studies, archived images and user-selected pending Shorts to specific animation, acting, B-roll, directing, production and engineering decisions. The upstream framework guides remain unchanged.
+
+## Illustrated storytelling
+
+[Five timecoded studies](../../.agents/skills/edit-terminal-2d-storytelling/references/studies.md) cover a wolf parable and four Hoodie Guy Shorts. Read the evidence limits for each source.
