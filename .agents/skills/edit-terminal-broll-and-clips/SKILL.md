@@ -16,4 +16,4 @@ Keep referenced source media available offline. Save rendered deliverables in th
 
 ## Cross-skill visual reference workflow
 
-Consult the [cross-skill reference routing](../../../docs/references/reference-routing.md) for photographed object cutaways, archival evidence, restored map poses and color continuity. Keep a reference screenshot out of final footage unless use rights are verified. For a pending video study, do not claim its cut timing or imagery; choose independently sourced footage.
+Consult the [cross-skill reference routing](../../../docs/references/reference-routing.md) and the **25-frame cinematic B-roll & motion-mechanics study** [broll-cinematic-study-25](../../../docs/references/broll-cinematic-study-25/README.md) for atmospheric single-focal stock/CGI, editorial archival & press-highlight stacks, diegetic AI set pieces, HUD tracking reticles, and color continuity. Keep reference screenshots out of final footage unless use rights are verified.

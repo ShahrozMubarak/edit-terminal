@@ -53,7 +53,18 @@ Nonstop whip-pans, glitch transitions, and wall-to-wall voiceover create listene
 
 ---
 
-## 6. Remotion Implementation & Provenance Checklist
+## 6. Cinematic B-Roll Motion & Transition Mechanics
+
+Codified from [broll-cinematic-study-25](../../../../docs/references/broll-cinematic-study-25/README.md) (`25` frames across 3 Reels, study-only):
+
+1. **Axial Z-Push, Orbital Drift & Streak Cuts (`01`–`08`, `1.5–2.5s`)**: Pair steady axial Z-axis push-ins and subtle orbital/Dutch rolls (`~20°`) with hard beat-matched cuts, horizontal glitch/motion-warp light streaks (`06`), and luminance bloom swells inside a locked `21:9` letterbox matte.
+2. **Editorial `4×3` Grid, Press Wipes & Brand Dividers (`09`–`16`, `0.8–1.5s`)**: Elevate panel footage with a razor-thin dark `4×3` overlay grid (`09`); animate news headlines via **2.5D Ken Burns pan-and-zoom + two-stage left-to-right marker wipes** (yellow across names → red across conflict phrase, `10`); punch through live clips with full-frame solid brand-color pattern-interrupt cards (`15`) and oversized year anchors (`13`).
+3. **Diegetic Screen-in-Screen Handoffs (`24`→`25`)**: Push steadily via slow dolly into a powered-off AI/3D retro CRT TV or monitor (`24`), then flicker the screen on with real archival interview footage mapped cleanly behind the curved bezel and scanline glass (`25`).
+4. **HUD Tracking Reticles, CAD Parallax & Spotlight Reveals (`17`, `20`–`23`)**: Upgrade desaturated stock/aerospace B-roll with tracked red `x/y` bounding boxes and a rotating dashed-circle vector reticle (`20`, `21`). Pan 2.5D CAD/wireframe blueprints with multi-speed grid/pin parallax (`22`, `23`). Break busy cuts with dark radial spotlight holds pairing glowing italic serif + bold sans (`0.3–0.6s` word cadence, `17`).
+
+---
+
+## 7. Remotion Implementation & Provenance Checklist
 
 1. **Frame-Accurate Video**: Render local clips via `<OffthreadVideo>` with explicit `startFrom` and `endAt` frame bounds so renders stay deterministic on 16 GB RAM (`--concurrency=2`).
 2. **Audio Continuity**: Duck background music cleanly under spoken cutaways (`-16` to `-14 LUFS` dialogue target) and bridge hard cuts with subtle room-tone or motivated SFX (never a whoosh on every cut).
