@@ -5,17 +5,18 @@ description: Animate typography, camera moves, transitions, charts, 3D cutaways 
 
 # Animate a visual idea
 
-Compose directly on the canvas. Let a headline, cutout or product action fill the frame. Keep a card only when it shows real UI or makes a comparison easier to read. Give it generous spacing, clear type and one focal point. Avoid grids of feature tiles and successive boxed reveals.
+Follow the **Five Non-Negotiable Rules**, role-specific easing, fast-cut kinetic pacing, and anti-pattern ban list in [creative standards](references/creative-standards.md) (backed by [motion-design-standards](../../../docs/references/motion-design-standards/README.md)). Compose directly on the canvas. Let a headline, cutout or product action fill the frame. Keep a card only when it shows real UI or makes a comparison easier to read. Give it generous spacing, clear type and one focal point. Avoid grids of feature tiles and successive boxed reveals.
 
-Keep the rhythm quick with a little cinematic weight. Carry one subject through fast changes, then ease into a slower push on the key reveal. Let the result settle long enough to read. Review at phone size with sound off. If removing a panel preserves the meaning, remove it.
+Keep the rhythm multi-gear: use crisp fast-cut kinetic bursts (`0.3–1.2s` / `9–36` frames at 30 fps) for energetic hooks and visual proof sequences, then ease into a slower push and deliberate hold on the key reveal. Review still frames first, then review motion at phone size with sound off. If removing a panel preserves the meaning, remove it.
 
 Choose the smallest relevant reference for the shot.
 
 | Task | Start here |
 | --- | --- |
+| Non-negotiable rules, ban list & 5 motion languages | [Creative standards & ban list](references/creative-standards.md) |
 | Product ad, brand reveal, software or commercial | [Ad workflow and beat sheet](references/ads.md) |
 | Typed search or moving one object between layouts | [Frame recipes](references/frames.md) |
-| Learn from examples without copying | [Thirteen reference studies](references/studies.md) |
+| Learn from examples without copying | [Reference studies](references/studies.md) |
 | Headlines, layout and visual rhythm | [Design](references/design.md) and [pacing](references/pacing.md) |
 | Camera, transitions, parallax and weighted movement | [Camera and physics](references/camera.md) and [timing curves](references/easing-and-timing.md) |
 | Data comparison | [Chart rules](references/charts.md) |

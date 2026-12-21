@@ -12,7 +12,7 @@ description: Plan a complete film, documentary or explainer. Use for research, s
 5. For each beat choose supplied art, an authentic sourced photograph, a transparent PNG or live graphics according to the brief. Record the asset and when it enters and leaves. For geography use [map direction](../edit-terminal-maps/references/map-direction.md).
 6. Hand off a timed shot list with sources, asset IDs, camera intent, transition overlap, sound and the next action. Use [the router](../../../AGENTS.md) only for the shot being made.
 
-Before a new video, consult the [editing rules](../../../docs/PROFESSIONAL_EDITING_RULES.md) and [cinematic guidance](../../../docs/CINEMATIC_DIRECTION.md). Follow the production review before delivery.
+Before a new video, consult the [editing rules](../../../docs/PROFESSIONAL_EDITING_RULES.md), [cinematic guidance](../../../docs/CINEMATIC_DIRECTION.md), and the **Five Non-Negotiable Rules & ban list** in [creative standards](../edit-terminal-motion-graphics/references/creative-standards.md). **Still-frame-first gate:** design and visually inspect representative still frames before committing to animation — if the static frame looks weak, cluttered, or generic, redesign it first. Follow the production review before delivery.
 
 ## Cross-skill visual reference workflow
 

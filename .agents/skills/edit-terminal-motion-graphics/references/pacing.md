@@ -1,8 +1,8 @@
 # Fast Pacing & Motivated Camera Choreography
 
-1. **Rhythm** — Aim for a meaningful change every 2–3 seconds. A change of scale, action or emphasis within one shot counts. Skip decorative badges and extra panels.
-2. **Camera** — Follow the subject into the next beat. For maps, reframe when the viewer needs a closer look. Hold steady while a precise label lands.
-3. **Timing** — At 30 fps, try 6–10 frames for feedback and 8–12 for transitions. Scale frame counts with the composition fps. Ease out with `Easing.bezier(0.22, 1, 0.36, 1)`.
+1. **Multi-Gear Rhythm** — Contrast fast and slow moments instead of one flat tempo. Use **fast-cut kinetic bursts (`0.3–1.2s` / `9–36` frames at 30 fps)** with dense visual developments for energetic hooks and motion-graphics explainers, **2–3s beats** for documentary explanations, and deliberate quiet holds for major reveals. Preserve curiosity gaps and never reveal the payoff before narration reaches it.
+2. **Camera** — Treat the camera like a physical lens: push-ins, pullbacks, tracking, foreground reveals, orbital movement, and 3-plane parallax (`Background — slow`, `Midground — medium`, `Foreground — fast`). Hold steady while a precise label lands.
+3. **Timing & Transitions** — Transitions must connect ideas (match cuts, shape/border continuity, foreground occlusion, mask reveals, continuous camera moves, sound-led cuts) rather than fading everything to black. At 30 fps, try `6–10` frames for feedback, `8–12` frames for fast match cuts, and `12–18` frames for documentary handoffs. Scale frame counts with the composition fps. Ease out with `Easing.bezier(0.22, 1, 0.36, 1)`.
 4. **Cinematic accent** — Reserve a 1–1.5 second push or subtle foreground parallax for the main reveal. Allow a quiet reading beat before the next cut. Match the narration.
 5. **Example** — Open on a product detail. Snap a word into alignment with its edge, follow that edge into the full product, then slow the camera as the benefit appears in open space. Use a separate title only if it adds meaning.
 

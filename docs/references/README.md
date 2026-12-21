@@ -50,7 +50,7 @@ Old conflicting map-animation boards were removed on `2026-12-21`. Use [edit-ter
 
 ## 5. Cross-skill reference routing
 
-[Open the reference routing matrix](reference-routing.md) before selecting visual studies. All nine custom project skills link here. It connects the existing video studies, archived images and user-selected pending Shorts to specific animation, acting, B-roll, directing, production and engineering decisions. The upstream framework guides remain unchanged.
+[Open the reference routing matrix](reference-routing.md) before selecting visual studies. All nine custom project skills link here. Also follow the universal [GeoStudio Motion Design Standards & Style Study](motion-design-standards/README.md) (`4` field-guide/curve diagrams + `14` study-only style frames + `4` motion video breakdowns) across maps, motion graphics, 2D animation, character maps, and B-roll. The upstream framework guides remain unchanged.
 
 ## Illustrated storytelling
 

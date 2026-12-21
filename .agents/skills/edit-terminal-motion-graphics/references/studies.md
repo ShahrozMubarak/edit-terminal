@@ -46,3 +46,14 @@ For a new software ad, a search field could widen into a browser header and keep
 The hat portrait puts the subject underneath a compact two-weight headline. The fragmented face uses a muted single hue against tall lettering. The hand gives many icons a common center of gravity. These stills inform hierarchy and cropping. They do not establish motion speed.
 
 For the revised commercial, remove the decorative map, let the query appear letter by letter, reserve large text for short turns in the argument and vary surface color as the product changes state. Keep a recognizable item from the frustrating interaction through the successful one. If the same lesson can be shown by moving a real control, skip an extra explanatory card.
+
+## Motion-Design Field Guide Round (2026-12-22 — 4 Videos + 18 Frames)
+
+Full breakdown and visual plates archived in [motion-design-standards](../../../../docs/references/motion-design-standards/README.md) (study-only; never copy brands, logos, or layouts):
+
+| Reference | Observed Motion Signature | Transferable Decision |
+| --- | --- | --- |
+| [`pin.it/5EZq0RVdr`](https://www.pinterest.com/pin/844143523931873664/) (`0:06`, Dior Sauvage 3D) | Smooth ease-in-out macro push-ins, dark rim-lit silhouette → crisp architectural daylight, foreground foliage parallax, `~1.0s` studio cuts, cloth/foil peel reveal | Contrast dark rim-lit hook against bright studio payoff; use ghosted serif behind hero subject and tactile physical reveals |
+| [`pin.it/6OEMvEb4A`](https://www.pinterest.com/pin/1133147956248441577/) (`0:23`, Z-space DOF montage) | Deep Z-axis drift past blurred floating icons/words, crisp ease-out scale pops, animated strikethrough, `1–2s` setups → `~1s` tactile montage → `3–4s` hero hold | Shift gears between conceptual drift, rapid tactile montage, and quiet payoff hold; use real Z-space DOF blur for hierarchy |
+| [`pin.it/7EiMuKREi`](https://www.pinterest.com/pin/942870872023157160/) (`0:08`, Clinical spatial canvas) | Zero hard cuts on dotted grid: silky cubic-bezier pans, type layered *behind* 3D subject, glowing marker-wipe reveals, circular dashed spotlight (`~2.5s` beats) | Replace needless cuts with continuous spatial camera choreography and depth-occluded typography on one unified canvas |
+| [`DgrNN8aPHGM`](https://www.instagram.com/reel/DgrNN8aPHGM/?avpt=M29iMjE1N3lpOWpw) (`~30–35s` observed, fast-cut news/tech) | Dense `0.3–0.7s` word-synced slams, `2–4` frame overshoot pops, tilted news cards, `2-up`/`3-up` comparisons, orbital text, halftone/bill wipes, full-frame knockout word mattes (`INSTEAD`) | Reserve high-velocity fast-cut bursts and knockout matte transitions for energetic hooks and rapid proof beats, never as a flat whole-video default |
