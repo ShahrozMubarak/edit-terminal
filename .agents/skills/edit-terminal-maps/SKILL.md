@@ -5,7 +5,7 @@ description: Direct luminous, continuous map animation as a Creative Director us
 
 # Direct living map animation
 
-Think like a documentary Creative Director before writing a single line of React or SVG. Consult the **approved original Edit Terminal plates** at [map-overlays-standard](../../../docs/references/map-overlays-standard/README.md) (MIT, reusable primitives), the **15-frame storytelling study** at [map-study-storytelling-15](../../../docs/references/map-study-storytelling-15/README.md), the **14-frame hybrid map + 2D animation study** at [map-study-hybrid-2d-14](../../../docs/references/map-study-hybrid-2d-14/README.md), and the luminous dual-world analysis at [map-study-oTTBp0g4eXw](../../../docs/references/map-study-oTTBp0g4eXw/README.md). Always render final videos through Edit Terminal (`scripts/render-video.mjs` / Remotion).
+Think like a documentary Creative Director before writing a single line of React or SVG. Consult the **approved original Edit Terminal plates** at [map-overlays-standard](../../../docs/references/map-overlays-standard/README.md) (MIT, reusable primitives), the **15-frame Shorts/Long-Form storytelling study** at [map-study-storytelling-15](../../../docs/references/map-study-storytelling-15/README.md), the **14-frame hybrid map + 2D animation study** at [map-study-hybrid-2d-14](../../../docs/references/map-study-hybrid-2d-14/README.md), the **15-frame widescreen `16:9` documentary study** at [map-study-16x9-doc-15](../../../docs/references/map-study-16x9-doc-15/README.md), and the luminous dual-world analysis at [map-study-oTTBp0g4eXw](../../../docs/references/map-study-oTTBp0g4eXw/README.md). Always render final videos through Edit Terminal (`scripts/render-video.mjs` / Remotion).
 
 ## Core Creative Director Principles
 
@@ -45,7 +45,13 @@ Think like a documentary Creative Director before writing a single line of React
    - **Stylized top-down town/pawn diagrams**: flat-vector rivers, roads, miniature buildings/cars, and flag-topped pawns for tiny border quirks.
    - **No live-action host**: When combining maps with 2D cutouts, keep 100% pure animated world/actors/props (ignore any real-life narrator cutouts from third-party study frames).
 
+8. **`16:9` Long-Form Documentary Modes (See [map-study-16x9-doc-15](../../../docs/references/map-study-16x9-doc-15/README.md))**
+   - **Archival Parchment + Octagon System**: warm pale parchment (`#EADFC8`), muted sage seas, uniform chamfered octagonal leader/faction badges, dashed autonomous borders, and crisp left-margin hair-leader legends for multi-faction conflicts.
+   - **Tactical Naval / Urban Intel Mode** *(strictly for modern military, radar, blockade, or intel beats — Luminous Satellite & 2.5D Relief stay default for general geography)*: desaturated slate-teal grid/satellite, green vs. red unit formations, expanding sonar arcs, corner-bracket targeting reticles, drifting smoke/cloud wisps, and thin angular polyline trajectories with short bright leading pulses.
+   - **Scale & Source Honesty**: add a quiet `Icons not to scale` corner disclaimer whenever ships, jets, or troops appear oversized over satellite terrain, and compact source credits inside PiP B-roll callouts.
+
 ## Reference Guides
+- [15-frame `16:9` documentary map study](../../../docs/references/map-study-16x9-doc-15/README.md) — parchment octagons, highlighter corridors, tactical naval/urban intel, PiP B-roll callouts, and policy/archival cutaways.
 - [14-frame hybrid map + 2D animation study](../../../docs/references/map-study-hybrid-2d-14/README.md) — blueprint cutaways, split-screens, magnifying-glass zooms, choropleth legends, sticker cutouts, and town/pawn diagrams.
 - [15-frame storytelling study (Shorts & Long-Form)](../../../docs/references/map-study-storytelling-15/README.md) — frame-by-frame overlay mechanics, text hierarchy, adopt/reject guardrails, and format matrix.
 - [Approved map-overlay plates](../../../docs/references/map-overlays-standard/README.md) — 4 original `1080×1920` MIT reference stills & reusable SVG primitive sources.

@@ -10,7 +10,7 @@ Choose the visual grammar that best matches the beat—never force unrelated top
 
 | Story Domain / Beat | Approved Visual Style | Style Board Refs | Edit Terminal Engine / Pattern |
 | --- | --- | --- | --- |
-| **Living Map World & Geography** | One continuous deep-navy bathymetry + dark-graded satellite/relief map, thick tactile SVG silhouettes/ribbons, concentric hub beacons, Apple-clean max 2-word headings | See `edit-terminal-maps` | `edit-terminal-maps` / `CinematicMapV2` |
+| **Living Map World & Geography** | Bright luminous satellite + 2.5D parchment relief default, plus `16:9` archival parchment octagon maps and scoped tactical naval/urban intel; thick tactile SVG overlays, Apple-clean typography | `map-overlays-standard`, `map-study-16x9-doc-15`, `edit-terminal-maps` | `edit-terminal-maps` / `CinematicMapV2` |
 | **Archival Leader / Crowd Collages** | High-contrast B&W cutout + bold crimson/geometric backdrop + double-exposure ghost + crowd foreground | `ref-06.jpg` | `ArchivalScene` (`CutoutLayerStack`) |
 | **Document / Treaty Evidence** | Macro printed paper with top/bottom shallow depth-of-field tilt blur, animated yellow marker strokes, animated red ink circle | `ref-12.jpg`, `ref-13.jpg` | `CinematicScene` (`article-dof-highlight`) |
 | **Press / News Proof** | Authentic article masthead, dateline, clean two-column body + embedded photo | `ref-23.jpg` | `ArchivalScene` / custom article plate |
@@ -41,3 +41,8 @@ Choose the visual grammar that best matches the beat—never force unrelated top
 - **v1.4 (2026-12-17)**: Cross-referenced companion skill `edit-terminal-broll-and-clips` (Ashutosh Pratihast study: `2–4s` emotion/objection movie cutaways, color-graded macro B-roll, tactile mixed-media collages, black-screen resets, and spoken bridges).
 - **v1.6 (2026-12-17)**: Added deterministic motion physics (`src/cinematic/motionPhysics.ts`: weighted inertia by mass, maritime bob, stamp settle, 2D character acting), Three.js `Tactical3DScene.tsx` (`tactical-xray-3d` & `tactical-strait-3d` with `CatmullRomCurve3` & `FogExp2`), and `EditorialCharacterStage.tsx` from the AiTELLY Hormuz 3D study; updated `geostudio-motion-cinema` & `geostudio-3d-graphics`.
 - **v2.0 (2026-12-21)**: Removed obsolete map style-board references and conflicting map rules; unified all map animation direction under `edit-terminal-maps` (one continuous living map world, thick tactile SVGs, Apple-clean minimal typography).
+- **v2.1 (2026-12-22)**: Added 15 widescreen `16:9` documentary map & cutaway study frames (`docs/references/map-study-16x9-doc-15/`), establishing four reusable `16:9` archival/policy cutaway plates:
+  1. **Folded newspaper on wood desk** (`06`) — warm wood surface, aged paper grain, subtle overhead vignette, animated amber marker swipe across the pull-quote.
+  2. **Side-by-side currency proof over blurred map** (`07`) — dark-tinted blurred territory retains geographic context behind sharp banknotes (`$1 = 17,000 MARKS`).
+  3. **Dark-grid policy quote plate** (`13`) — publication masthead, date, author, serif headline, and animated cyan highlight bar across the decisive sentence.
+  4. **Curled-corner redacted memo graphic** (`15`) — crisp white document with curled top-right corner, minimalist line-icon crest, flat country flag, and animated black redaction bars.

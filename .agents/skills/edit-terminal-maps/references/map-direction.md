@@ -32,6 +32,11 @@ See the full 15-frame directing matrix in [map-study-storytelling-15](../../../.
 | **Beat Cadence** | Visual change every `1.5–2.5s` (route, prop, zoom, stamp, cutaway). | Calm `3–6s` holds with progressive layered reveals (`15–40s` per region). |
 | **Climax Move** | **Macro-to-micro satellite dive** straight into a real harbor, canal, or urban landmark with zero extra labels — or a matched map-to-character cutaway. | Measured panoramic glide linking two theaters side-by-side before pushing into the decisive chokepoint. |
 
+### `16:9` Long-Form Documentary Polish
+- **Tilt-shift edge blur**: softly blur outer/polar corners on wide strategic relief and urban aerial shots to guide the eye straight onto the contested border or perspective-tilted city label (`map-study-16x9-doc-15` frames `02`, `03`).
+- **Blurred-map economic & policy cutaways**: keep the tinted territory blurred softly behind side-by-side currency/data comparisons (`07`), and cut cleanly to tactile newspaper, policy-quote, or redacted-memo plates (`06`, `13`, `15`).
+- **Quiet suspense over loud shake**: use expanding sonar arcs, drifting smoke/cloud wisps, and traveling trajectory pulses instead of jarring screen shakes.
+
 ## Worked example · 9 seconds at 30 fps
 
 An illustrative line for a harbor story is “From the open sea, the route narrows here. At the harbor, the cargo changes hands.” Use a verified local route and matching port photo. The frames below are original design choices. Re-time to the actual performance.

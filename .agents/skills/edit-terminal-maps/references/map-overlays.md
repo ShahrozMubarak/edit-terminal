@@ -68,3 +68,14 @@ See [map-study-hybrid-2d-14](../../../../docs/references/map-study-hybrid-2d-14/
 - **Magnifying-glass character lens**: clip zoomed terrain texture + original 2D animated characters inside a circular matte-black lens frame held over the parent map.
 - **White-sticker photo cutouts + expressive 2D layers**: crisp white sticker outline + soft drop shadow over satellite or blueprint grids, optionally paired with lightweight 2D animated eyes/expressions or grounded on textured terrain with down-right shadows.
 - **Stylized top-down pawn/town diagrams**: clean flat-vector river, roads, miniature buildings/cars, flag-topped board-game pawns, and lifted comparison silhouettes (`SAME SIZE`) for micro border quirks.
+
+## Widescreen `16:9` Documentary Overlay Recipes
+
+See [map-study-16x9-doc-15](../../../../docs/references/map-study-16x9-doc-15/README.md) for all 15 widescreen study frames:
+
+- **Highlighter corridors & multi-leader italic callouts**: trace decisive routes in vibrant marker yellow (`#F6F028`) paired with solid black trunk roads, city marker strips, and thin multi-pointer italic serif labels (e.g., `Murmansk Corridor 700km`).
+- **Chamfered octagonal faction/leader badges**: keep identical octagonal geometry across portraits, flags, and rebel emblems with a compact dark caption strip beneath.
+- **Minimal faction legend hair-leaders**: small colored square swatches + crisp uppercase labels tucked into open margin/sea with thin horizontal hairlines.
+- **Sonar/radar arcs & corner-bracket targeting reticles**: emit concentric cyan fading rings from friendly vessels toward hostile contacts, and frame supply/target icons with 4-corner L-brackets instead of heavy boxes.
+- **Chamfered PiP B-roll callout frames**: connect a map vehicle icon via a dashed horizontal leader to a crisp chamfered real-footage clip carrying tiny bottom-left source attribution and a corner `Icons not to scale` disclaimer.
+- **Volumetric smoke/cloud drift & angular trajectory pulses**: float slow low-opacity smoke/cloud plumes over active theaters, and animate bright short gradient pulses traveling along thin segmented polylines.
