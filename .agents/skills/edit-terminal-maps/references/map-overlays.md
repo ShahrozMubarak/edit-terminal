@@ -79,3 +79,9 @@ See [map-study-16x9-doc-15](../../../../docs/references/map-study-16x9-doc-15/RE
 - **Sonar/radar arcs & corner-bracket targeting reticles**: emit concentric cyan fading rings from friendly vessels toward hostile contacts, and frame supply/target icons with 4-corner L-brackets instead of heavy boxes.
 - **Chamfered PiP B-roll callout frames**: connect a map vehicle icon via a dashed horizontal leader to a crisp chamfered real-footage clip carrying tiny bottom-left source attribution and a corner `Icons not to scale` disclaimer.
 - **Volumetric smoke/cloud drift & angular trajectory pulses**: float slow low-opacity smoke/cloud plumes over active theaters, and animate bright short gradient pulses traveling along thin segmented polylines.
+
+See [doc-mixed-media-scenarios-15](../../../../docs/references/doc-mixed-media-scenarios-15/README.md) for three additional mixed-media `16:9` recipes:
+
+- **Dual simultaneous PiP B-roll callouts**: anchor two chamfered real-photo/video callouts simultaneously over dark desaturated satellite imagery via dashed leaders to L-bracket infrastructure icons, keeping tiny top-right `Representative Footage` and bottom-left source attribution tags (`02`, `03`).
+- **Docked archival primary-source split-map**: lock a verified book cover or treaty/title page into the left third beside a dimmed live satellite map spotlighting the relevant highlighted territory (`08`).
+- **Top-left chronological year progress bar**: pair a compact subtle timeline bar with a crisp serif year readout (`1914`, `1929`, `1957`) to anchor historical jumps across cuts (`13`–`15`).

@@ -48,6 +48,13 @@ Use this fast, expressive 2D cutout workflow whenever a story calls for snappy i
    - **Action pose swaps & diegetic FX**: Swap cleanly between resting/snarling jaws, perched/gliding profiles, and pushing/falling rotated cutouts. Layer subtle ground dust puffs, chains, or weathered in-world painted wooden signs directly in the scene.
 5. **Viewpoint Hard Cuts (`1.5–3s` Shorts Cadence)**: Favor crisp hard cuts between wide front setup, side burrow/soil cross-section, over-the-shoulder dialogue, and underwater/interior cutaways over slow crossfades. Always use original Edit Terminal artwork and verify facts.
 
+## Widescreen 2D Panoramas & Institutional Scenarios
+
+For long-form `16:9` historical beats (see [doc-mixed-media-scenarios-15](../../../docs/references/doc-mixed-media-scenarios-15/README.md)):
+
+- **Horizontal reveal pan**: Pan slowly across a wide layered painted 2D streetscape/panorama to reveal a foreground witness framed under an arch or doorway with zero cut (`10`→`12`). Use framing/motion principles only; avoid gratuitous gore or extremist emblems in original productions unless historically essential and context-appropriate.
+- **Institutional board scenario**: Animate live numbers and directional arrows on an in-world chalkboard or trading ledger while a secondary clerk updates entries and foreground actors react with contrasting emotions against silhouette gallery crowds (`11`).
+
 ## Build and prove it
 
 Use existing scene and rig capabilities where they fit. For bespoke anatomy make a scene-local React/SVG component. Drive pose, camera and effects from Remotion frame and fps with deterministic interpolation. Keep the shot plan separate from validated engine fields. These directions add no runtime preset.

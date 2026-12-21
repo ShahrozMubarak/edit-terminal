@@ -23,6 +23,10 @@ Use this guide when a human or personified character and a map must share a shot
 | Magnifying-glass character zoom | Hold a circular lens over the parent map and clip zoomed ground texture + original 2D animated actors inside the lens so comedic or human detail reads without losing geographic orientation. See [map-study-hybrid-2d-14](../../../docs/references/map-study-hybrid-2d-14/README.md). |
 | Blueprint sticker-cutout comedy | Move white-rimmed photographic or vector cutouts onto a cobalt blueprint grid (`#0753A4` + subtle grid) and add lightweight 2D animated eyes/props for expressive comedic or comparative beats. |
 | Stylized board-game / town border diagram | For micro border quirks too small for ordinary satellite zoom, switch to a clean top-down flat-vector river, winding roads, miniature buildings/cars, flag-topped pawns, and lifted comparison silhouettes. |
+| Leader-to-dialogue two-shot | Establish an original 2D leader standing cleanly over a highlighted map (`04`/`06`), then cut straight to a blurred architectural backdrop two-shot with opposing gaze, expressive brows, and at most one concise speech bubble (`05`/`09`). See [doc-mixed-media-scenarios-15](../../../docs/references/doc-mixed-media-scenarios-15/README.md). |
+| Angled split-screen phone/remote dialogue | Divide the frame with a crisp jagged white line linking two distant characters speaking on phones (e.g., island vs. capital) plus one concise rounded speech bubble (`07`). See [doc-mixed-media-scenarios-15](../../../docs/references/doc-mixed-media-scenarios-15/README.md). |
+| Personified countries & institutions talking | Stage flag-filled verified silhouettes with simple eyes and stick limbs alongside personified buildings (e.g., banks) and tangible economic props (money bags, bullion, crates) plus a top-left year progress bar on a flat world-map stage (`14`/`15`). |
+| Economic crisis overlay | Layer illustrated institutional icons (e.g., cracking/falling bank buildings) and jagged downward red crash arrows over crimson-highlighted affected nations with a top-left year progress bar (`13`). |
 
 ## Visual style and assets
 
