@@ -1,6 +1,8 @@
-# Session handoff · 2026-12-20
+# Session handoff · 2026-12-21
 
-Resume on `feature/studio-director` in `ShahrozMubarak/edit-terminal`. The cleanup and deliveries are complete. Main was untouched. The B-roll update builds on `fa86c35`. See [long-form selection](.agents/skills/edit-terminal-broll-and-clips/references/long-form.md). Run `node --test scripts/clip-select.test.mjs` with FFmpeg and FFprobe available. For a new recording, begin with a timed narration cue and confirm the candidate against the full exchange. Source acquisition and editorial review remain separate from the local helper.
+Resume new production work on `main`. The Studio Director branch was fully merged at `701ca52`. For hybrid map/character animation use [the character maps guide](.agents/skills/edit-terminal-character-maps/SKILL.md), which adds original anchor and choreography recipes without changing engine code. Next: build a short original combined scene using the guide, verify at maximum zoom and render a phone-size preview. The reference Short playback stalled; it is not a completed reference study. Historical tests below predate this documentation-only update.
+
+Historical checkpoint: the cleanup and deliveries on `feature/studio-director` in `ShahrozMubarak/edit-terminal` are complete. The B-roll update builds on `fa86c35`. See [long-form selection](.agents/skills/edit-terminal-broll-and-clips/references/long-form.md). Run `node --test scripts/clip-select.test.mjs` with FFmpeg and FFprobe available. For a new recording, begin with a timed narration cue and confirm the candidate against the full exchange. Source acquisition and editorial review remain separate from the local helper.
 
 ## Map direction update · 2026-12-20
 
@@ -23,4 +25,4 @@ At cleanup, typecheck and all 88 tests passed. The two clip-based projects valid
 
 Run `git status --short --branch`, then `git grep -nE 'CanvasEditorOverlay|CanvasLayersOverlay|canvasLayers|canvasMath' -- app src tests`. Trace app/components/CanvasStage.tsx through CanvasEditorOverlay.tsx and compare saved layers with src/compositions/DocumentaryEpisode.tsx in an exported frame. Compare the existing wiring with the last section of [Phase 9](PHASE9_PROGRESS.md). Check selection, drag, resize, rotation, coordinate conversion and persistence through save/reload. Record the first missing behavior and a reproduction before implementing it. The older report calls 9E the next step, but canvas code already exists. Full coverage remains unverified.
 
-For a new creative brief, skip that audit and route directly through [AGENTS.md](AGENTS.md). No merge or new production was requested.
+For a new creative brief, skip that audit and route directly through [AGENTS.md](AGENTS.md). No new production was requested at that historical checkpoint.

@@ -1,6 +1,6 @@
 # Edit Terminal skill registry
 
-Start with [the task router](../AGENTS.md). Seven project guides and three framework guides are discoverable under `.agents/skills/`. Each folder has one SKILL.md. Topic notes live in references/ and load on demand. The original project guides are consolidated below. Earlier names are lookup keys for older prompts and handoffs.
+Start with [the task router](../AGENTS.md). Eight project guides and three framework guides are discoverable under `.agents/skills/`. Each folder has one SKILL.md. Topic notes live in references/ and load on demand. The original project guides are consolidated below. Earlier names are lookup keys for older prompts and handoffs.
 
 ## Project guides and previous names
 
@@ -9,6 +9,7 @@ Start with [the task router](../AGENTS.md). Seven project guides and three frame
 | `edit-terminal-director` | [edit-terminal-director](../.agents/skills/edit-terminal-director/SKILL.md) | [visual-direction](../.agents/skills/edit-terminal-director/references/visual-direction.md) |
 | `geostudio-story-research` | [edit-terminal-director](../.agents/skills/edit-terminal-director/SKILL.md) | [research](../.agents/skills/edit-terminal-director/references/research.md) |
 | `geostudio-cartography-gis` | [edit-terminal-maps](../.agents/skills/edit-terminal-maps/SKILL.md) | [cartography](../.agents/skills/edit-terminal-maps/references/cartography.md) |
+| `edit-terminal-character-maps` (new) | [edit-terminal-character-maps](../.agents/skills/edit-terminal-character-maps/SKILL.md) | Hybrid map/character staging, anchored actors, pose choreography and transitions |
 | `geostudio-advanced-maps` | [edit-terminal-maps](../.agents/skills/edit-terminal-maps/SKILL.md) | [terrain-and-globes](../.agents/skills/edit-terminal-maps/references/terrain-and-globes.md) |
 | `geostudio-motion-cinema` | [edit-terminal-motion-graphics](../.agents/skills/edit-terminal-motion-graphics/SKILL.md) | [camera](../.agents/skills/edit-terminal-motion-graphics/references/camera.md) |
 | `edit-terminal-motion-ads` | [edit-terminal-motion-graphics](../.agents/skills/edit-terminal-motion-graphics/SKILL.md) | [ads](../.agents/skills/edit-terminal-motion-graphics/references/ads.md) |
