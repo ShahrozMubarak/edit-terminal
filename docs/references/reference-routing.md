@@ -4,6 +4,7 @@ Use this as the shared reference entry point. All nine project skills route here
 
 ## Active evidence status
 
+- [Motion timing across 13 Reels](motion-reel-analysis/README.md) covers the Nocta sequence, subject tracking, type spacing and UI transitions. Choose one matching study.
 - [Map Overlays Visual Standard (`map-overlays-standard`)](map-overlays-standard/README.md): **4 original approved `1080×1920` plates (MIT)** establishing luminous satellite corridors, 2.5D parchment relief overlays, tactical Kalmar Union arrows, and lifted 3D country extrusions. Safe to reuse patterns and SVG primitives directly.
 - [Map Storytelling Study — 15 Frames (`map-study-storytelling-15`)](map-study-storytelling-15/README.md): 15 user-supplied study-only frames reverse-engineering Shorts (`9:16`) vs. Long-Form (`16:9`) safe zones, 3-tier text hierarchy, narrative props, traveling vehicle pins, ownership tint hierarchy, macro-to-micro harbor dives, and map-to-character cutaways. Study-only, never copy artwork.
 - [Hybrid Map & 2D Animation Study — 14 Frames (`map-study-hybrid-2d-14`)](map-study-hybrid-2d-14/README.md): 14 user-supplied study-only frames covering cobalt blueprint infographic cutaways, diagonal/vertical split-screen comparisons, magnifying-glass character lenses, multi-band choropleths with color-matched legend leaders, white-sticker cutouts + expressive 2D layers, textured-ground acting, and stylized top-down town/pawn diagrams. Study-only, never copy artwork.

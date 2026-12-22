@@ -13,6 +13,7 @@ Choose the smallest relevant reference for the shot.
 
 | Task | Start here |
 | --- | --- |
+| Measured timing for a cut, camera move or title | [Nocta and 12 earlier Reel studies](../../../docs/references/motion-reel-analysis/README.md) |
 | Fast kinetic motion & selective reference lookup | [Kinetic study selective INDEX (5 categories, 30 frames)](../../../docs/references/motion-graphics-kinetic-study/INDEX.md) — **open ONLY the 1–2 matching subfolders (2–4 frames max)** |
 | Non-negotiable rules, ban list & 5 motion languages | [Creative standards & ban list](references/creative-standards.md) |
 | Product ad, brand reveal, software or commercial | [Ad workflow and beat sheet](references/ads.md) |
