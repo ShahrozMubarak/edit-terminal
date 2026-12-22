@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "records": [
+    {
+      "id": "atlas",
+      "claim": "Relief, hydrography, lakes and state lines",
+      "source": "Natural Earth, 1:10m, public domain",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "distance",
+      "claim": "Approximate length of 2,350 miles",
+      "source": "National Park Service",
+      "url": "https://home.nps.gov/miss/learn/index.htm",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "width",
+      "claim": "18 foot wide headwaters",
+      "source": "Minnesota DNR",
+      "url": "https://www.dnr.state.mn.us/headwaters",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "states",
+      "claim": "Ten river states",
+      "source": "National Park Service",
+      "url": "https://www.nps.gov/miss/learn/news/mississippi-river-trail.htm",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "lake",
+      "claim": "Lake Itasca headwaters, Greg Gjerdingen, resized and reframed",
+      "source": "Greg Gjerdingen · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Mississippi_Headwaters_at_Lake_Itasca.jpg",
+      "verified": true,
+      "isDemoData": false
+    },
+    {
+      "id": "delta",
+      "claim": "Delta view from orbit and distributaries",
+      "source": "NASA Earth Observatory, ISS072-E-575684",
+      "url": "https://science.nasa.gov/earth/earth-observatory/winter-transforms-the-mississippi-river-delta-154838/",
+      "verified": true,
+      "isDemoData": false
+    }
+  ]
+}

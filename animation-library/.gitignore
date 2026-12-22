@@ -1,0 +1,15 @@
+# Personal project media lives in the private ZIPs.
+**/public/
+**/out/
+**/__pycache__/
+*.jpg
+*.png
+*.mp3
+*.mp4
+*.m4a
+*.wav
+*.pyc
+node_modules/
+ads/projects/rush-*/narration.json
+ads/projects/rush-*/storyboard.json
+ads/projects/rush-*/subtitles.*

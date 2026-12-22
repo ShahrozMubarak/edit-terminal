@@ -1,0 +1,24 @@
+{
+  "totalDurationSeconds": 37.4,
+  "sampleRate": 48000,
+  "channels": 2,
+  "duckingWindows": [
+    {
+      "startSeconds": 0,
+      "endSeconds": 37.4
+    }
+  ],
+  "items": [
+    {
+      "id": "vo-first",
+      "kind": "narration",
+      "path": "rush/full.m4a",
+      "startSeconds": 0,
+      "durationSeconds": 37.25,
+      "sourceOffsetSeconds": 0,
+      "gain": 1,
+      "fadeInSeconds": 0.02,
+      "fadeOutSeconds": 0.04
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenes": [
+    {
+      "id": "tap",
+      "label": "One tap",
+      "durationSeconds": 30,
+      "narrationExcerpt": "Place order. The customer sees one tap. What happens next? Payment. Inventory. Shipping. Security review. Who gets access? In transit. Lahore to Karachi. The customer sees a simple update. Web platforms. Mobile apps. Security reviews. Hash Decode. Start your project. contact@hashdecode.com",
+      "visualInstructions": "Trace a single tap through a commerce system. Follow an illustrative delivery across Pakistan. End on the HD lockup.",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioClipPath": "hash/pulse.m4a",
+      "audioDelayFrames": 0,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "hash-decode",
+        "headline": "One tap",
+        "visual": {
+          "kind": "svg-illustration",
+          "illustrationId": "tap"
+        }
+      },
+      "overlays": {
+        "title": "One tap",
+        "citation": "Hash Decode",
+        "showSubtitles": false,
+        "accent": "gold"
+      },
+      "sourceIds": [
+        "studio"
+      ],
+      "requiredAssets": [
+        "hash/relief.jpg",
+        "hash/hd.png",
+        "hash/inter.woff2"
+      ],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      }
+    }
+  ]
+}

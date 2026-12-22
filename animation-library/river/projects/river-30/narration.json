@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "1.0.0",
+  "voiceType": "local-provisional",
+  "voiceNotes": "Kokoro Michael synthetic narration, original score, manual cue timing.",
+  "timingSource": "manual",
+  "cues": [
+    {
+      "id": "cue0",
+      "startSeconds": 0.34,
+      "endSeconds": 2.35,
+      "text": "You can walk across the Mississippi.",
+      "timingSource": "manual"
+    },
+    {
+      "id": "cue1",
+      "startSeconds": 2.94,
+      "endSeconds": 7.23,
+      "text": "Here, at Lake Itasca in Minnesota, it's just eighteen feet wide.",
+      "timingSource": "manual"
+    },
+    {
+      "id": "cue2",
+      "startSeconds": 7.95,
+      "endSeconds": 10.24,
+      "text": "Follow it south, past Minneapolis.",
+      "timingSource": "manual"
+    },
+    {
+      "id": "cue3",
+      "startSeconds": 10.84,
+      "endSeconds": 13.35,
+      "text": "Near Saint Louis, the Missouri flows in.",
+      "timingSource": "manual"
+    },
+    {
+      "id": "cue4",
+      "startSeconds": 14.02,
+      "endSeconds": 15.16,
+      "text": "Then, the Ohio.",
+      "timingSource": "manual"
+    },
+    {
+      "id": "cue5",
+      "startSeconds": 16.28,
+      "endSeconds": 19.11,
+      "text": "Along the way, the Mississippi touches ten states.",
+      "timingSource": "manual"
+    },
+    {
+      "id": "cue6",
+      "startSeconds": 20.03,
+      "endSeconds": 23.46,
+      "text": "Below New Orleans, it splits into a web of channels.",
+      "timingSource": "manual"
+    }
+  ]
+}

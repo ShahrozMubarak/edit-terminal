@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "scenes": [
+    {
+      "id": "river",
+      "label": "Source to sea",
+      "durationSeconds": 30,
+      "narrationExcerpt": "You can walk across the Mississippi. Here, at Lake Itasca in Minnesota, it's just eighteen feet wide. Follow it south, past Minneapolis. Near Saint Louis, the Missouri flows in. Then, the Ohio. Along the way, the Mississippi touches ten states. Below New Orleans, it splits into a web of channels.",
+      "visualInstructions": "Move from the continental United States to Lake Itasca, follow the main channel and tributaries, reveal ten states and finish over the delta.",
+      "sceneType": "cinematic-scene",
+      "locked": false,
+      "audioClipPath": "river/mix.m4a",
+      "audioDelayFrames": 0,
+      "audioSourceOffsetSeconds": 0,
+      "cinematic": {
+        "template": "river-journey",
+        "headline": "The Mississippi",
+        "visual": {
+          "kind": "svg-illustration",
+          "illustrationId": "river"
+        }
+      },
+      "overlays": {
+        "title": "The Mississippi",
+        "citation": "Natural Earth / NASA / NPS",
+        "showSubtitles": false,
+        "accent": "gold"
+      },
+      "sourceIds": [
+        "atlas",
+        "distance",
+        "width",
+        "states",
+        "lake",
+        "delta"
+      ],
+      "requiredAssets": [
+        "river/italic.ttf",
+        "river/MO.png",
+        "river/MS.png",
+        "river/LA.png",
+        "river/IL.png",
+        "river/atlas.jpg",
+        "river/KY.png",
+        "river/lake.jpg",
+        "river/iss.jpg",
+        "river/WI.png",
+        "river/sans.woff2",
+        "river/AR.png",
+        "river/MN.png",
+        "river/TN.png",
+        "river/IA.png",
+        "river/display.ttf"
+      ],
+      "transitionOut": {
+        "type": "cut",
+        "durationInFrames": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:02,000
+Place order.
+
+2
+00:00:02,000 --> 00:00:04,900
+The customer sees one tap. What happens next?
+
+3
+00:00:05,000 --> 00:00:08,880
+Payment. Inventory. Shipping.
+
+4
+00:00:09,000 --> 00:00:11,960
+Security review. Who gets access?
+
+5
+00:00:12,500 --> 00:00:17,900
+In transit. Lahore to Karachi.
+
+6
+00:00:18,980 --> 00:00:21,390
+The customer sees a simple update.
+
+7
+00:00:21,550 --> 00:00:22,820
+Web platforms.
+
+8
+00:00:22,990 --> 00:00:24,290
+Mobile apps.
+
+9
+00:00:24,350 --> 00:00:25,790
+Security reviews.
+
+10
+00:00:26,910 --> 00:00:29,980
+Hash Decode. Start your project. contact@hashdecode.com

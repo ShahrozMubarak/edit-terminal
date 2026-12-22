@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "river-30",
+  "title": "The Mississippi • From lake to Gulf",
+  "description": "A journey across America through ten river states",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "themeId": "dark-documentary",
+  "defaultRegion": "mississippi",
+  "revision": 1,
+  "createdAt": "2026-12-20T00:00:00Z",
+  "updatedAt": "2026-12-20T00:00:00Z",
+  "archived": false
+}

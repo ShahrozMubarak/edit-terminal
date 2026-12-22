@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "voiceType": "local-provisional",
+  "voiceNotes": "Music and sound effects only. Cues identify the on-screen copy.",
+  "timingSource": "manual",
+  "cues": [
+    {
+      "id": "cue0",
+      "startSeconds": 0,
+      "endSeconds": 2,
+      "text": "Place order.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue1",
+      "startSeconds": 2,
+      "endSeconds": 4.9,
+      "text": "The customer sees one tap. What happens next?",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue2",
+      "startSeconds": 5,
+      "endSeconds": 8.88,
+      "text": "Payment. Inventory. Shipping.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue3",
+      "startSeconds": 9,
+      "endSeconds": 11.96,
+      "text": "Security review. Who gets access?",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue4",
+      "startSeconds": 12.5,
+      "endSeconds": 17.9,
+      "text": "In transit. Lahore to Karachi.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue5",
+      "startSeconds": 18.98,
+      "endSeconds": 21.39,
+      "text": "The customer sees a simple update.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue6",
+      "startSeconds": 21.55,
+      "endSeconds": 22.82,
+      "text": "Web platforms.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue7",
+      "startSeconds": 22.99,
+      "endSeconds": 24.29,
+      "text": "Mobile apps.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue8",
+      "startSeconds": 24.35,
+      "endSeconds": 25.79,
+      "text": "Security reviews.",
+      "timingSource": "estimated"
+    },
+    {
+      "id": "cue9",
+      "startSeconds": 26.91,
+      "endSeconds": 29.98,
+      "text": "Hash Decode. Start your project. contact@hashdecode.com",
+      "timingSource": "estimated"
+    }
+  ]
+}

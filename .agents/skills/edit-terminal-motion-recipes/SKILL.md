@@ -5,6 +5,8 @@ description: Build and test frame-accurate Remotion transitions, smooth keyframe
 
 # Direct a transition around one subject
 
+See the [animation source guide](../../../animation-library/README.md) for the map, documentary and commercial examples.
+
 Choose one thing the eye should follow. Mark its position before and after the cut. Use the [two Reel studies](references/README.md) to open just the matching pair or trio of screenshots. Keep narration, cut cues and reveal order intact. For broader art direction, use [motion graphics](../edit-terminal-motion-graphics/SKILL.md) and the [shared study index](../../../docs/references/reference-routing.md).
 
 For a fast personal intro, speed ramps, shutter blur or beat cuts, open [Shary Velocity](../../../projects/shary-velocity/README.md). Choose one four-frame strip and trace the matching function before adapting it.

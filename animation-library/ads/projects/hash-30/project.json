@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "hash-30",
+  "title": "Hash Decode \u2022 One tap",
+  "description": "A kinetic software studio spot",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "themeId": "dark-documentary",
+  "defaultRegion": "hormuz",
+  "revision": 1,
+  "createdAt": "2026-12-18T20:14:00Z",
+  "updatedAt": "2026-12-18T20:14:00Z",
+  "archived": false
+}

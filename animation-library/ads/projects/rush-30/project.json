@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": "rush-30",
+  "title": "First click • 30s",
+  "description": "Hash Decode vertical ad",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "themeId": "dark-documentary",
+  "defaultRegion": "hormuz",
+  "revision": 1,
+  "createdAt": "2026-12-18T21:11:00Z",
+  "updatedAt": "2026-12-18T21:11:00Z",
+  "archived": false
+}
