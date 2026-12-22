@@ -4,6 +4,7 @@ Open the row matching the shot. Start with the named source and its timing funct
 
 | Example | Source | What to reuse |
 | --- | --- | --- |
+| HashDecode Afterglow | [Beat sheet and source](../projects/hashdecode-velocity/README.md) | Music-led cuts, 3D textured screen projection, film-strip movement and brand hold |
 | Shary Velocity, both palettes | [Timeline, 40 frames and render instructions](../projects/shary-velocity/README.md) | 144 BPM cuts, shape matches, film speed ramps and shutter sampling |
 | Passage Wide and Tall | [Worked scene](../.agents/skills/edit-terminal-motion-recipes/examples/Rehearsal.tsx) · [playbook](../.agents/skills/edit-terminal-motion-recipes/SKILL.md) | Keyframe curves, camera projection, PNG layers and a tracked overlay |
 | America’s Mississippi | [River package](river/README.md) · [scene](river/RiverJourney.tsx) | Albers map, tributary reveals, camera tracking, state overlays and the photo handoff |

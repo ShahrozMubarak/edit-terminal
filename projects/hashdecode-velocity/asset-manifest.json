@@ -1,0 +1,27 @@
+[
+  {
+    "file": "logo.png",
+    "source": "public/logo.png",
+    "sha256": "03fcbd412c7a22d381d9a241d27f01113deb020dc8f34005a370d9144162181b"
+  },
+  {
+    "file": "pioneersalt.jpg",
+    "source": "public/projects/pioneersalt.jpg",
+    "sha256": "faf0dc7dae0fbed36689084e647e0de6d94192bfdc60bdc43a9343fa72f71be9"
+  },
+  {
+    "file": "hashgym.jpg",
+    "source": "public/projects/hashgym.jpg",
+    "sha256": "8f9e5e1e098523ee172c25ace7f84909b603d34ce1f879dc0f275b2e227ab013"
+  },
+  {
+    "file": "hashroofing.jpg",
+    "source": "public/projects/hashroofing.jpg",
+    "sha256": "d1ccd7c67054657360bc67d253cb192ea8a629c003cb2f237d42fb5ade7e879e"
+  },
+  {
+    "file": "code-audit.jpg",
+    "source": "public/images/code-audit.jpg",
+    "sha256": "60d0439892a0f190e795dceb5029073a6681e76cef9745757bc2d542420bfca3"
+  }
+]
