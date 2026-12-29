@@ -5,6 +5,8 @@ description: Plan a complete film, documentary or explainer. Use for research, s
 
 # Plan the story
 
+For script requests, hooks, open loops or approval drafts, use [scriptwriting and timed reads](references/scriptwriting.md) before storyboarding.
+
 1. Identify the audience, one question, the final takeaway, runtime and aspect ratio. Time the voice track before assigning beats. Mark any unsupported claim for verification and leave it out of the final cut.
 2. Use [research and sources](references/research.md) for factual work. Record the evidence, line, time range and visual change in each beat. The [storyboard example](references/storyboard-schema.md) is for planning. Author actual project data against [the current schema](../../../src/pipeline/projectSchema.ts).
 3. Pick the clearest way to show each change using the [visual routing matrix](references/visual-direction.md). A location calls for a map, a reaction for acting or footage, and a process for motion graphics. Use the [style board](../../../docs/references/README.md) for inspiration. Create original scenes.

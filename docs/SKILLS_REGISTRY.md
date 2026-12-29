@@ -6,6 +6,7 @@ Start with [the task router](../AGENTS.md). Eight project guides and three frame
 
 | Previous name | Current guide | Detailed note |
 | --- | --- | --- |
+| Scriptwriting | [edit-terminal-director](../.agents/skills/edit-terminal-director/SKILL.md) | [Hooks, timing and approval](../.agents/skills/edit-terminal-director/references/scriptwriting.md) |
 | New format | [edit-terminal-operations-room](../.agents/skills/edit-terminal-operations-room/SKILL.md) | [Timing and sound study](../.agents/skills/edit-terminal-operations-room/references/cue-study.md) |
 | `edit-terminal-director` | [edit-terminal-director](../.agents/skills/edit-terminal-director/SKILL.md) | [visual-direction](../.agents/skills/edit-terminal-director/references/visual-direction.md) |
 | `geostudio-story-research` | [edit-terminal-director](../.agents/skills/edit-terminal-director/SKILL.md) | [research](../.agents/skills/edit-terminal-director/references/research.md) |
