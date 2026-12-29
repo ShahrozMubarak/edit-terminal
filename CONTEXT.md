@@ -16,7 +16,7 @@ Edit Terminal is a local documentary and motion graphics editor for Intel Mac an
 
 - [Long-form clip selection](.agents/skills/edit-terminal-broll-and-clips/references/long-form.md) covers primary sources, transcript search and narration timing. Use `scripts/clip-select.mjs` with local files.
 
-- Seven custom guides and three framework guides share one [registry](docs/SKILLS_REGISTRY.md). Open only the relevant references.
+- Eight custom guides and three framework guides share one [registry](docs/SKILLS_REGISTRY.md). Open only the relevant references.
 - Keep the editor minimal. Flow is an optional preview with simulated cursors and temporary look controls.
 - [First Click](docs/MOTION_AD_PRODUCTION.md) is the approved ad quality reference. Its editable project is private.
 - Preserve the 17 source clips in `public/return/` and two in `public/niovi/`. Both example projects require them.

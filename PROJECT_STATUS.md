@@ -3,7 +3,7 @@
 **Last Updated**: 2026-12-19
 **Target Environment**: Intel Mac (`Darwin 22.6.0`, 16 GB RAM) & Windows Laptops (Offline-First Rendering)
 
-The current [task router](AGENTS.md) covers seven production and engineering guides plus three framework guides. Earlier counts below describe past milestones.
+The current [task router](AGENTS.md) covers eight production and engineering guides plus three framework guides. Earlier counts below describe past milestones.
 
 ## Current branch · feature/studio-director
 

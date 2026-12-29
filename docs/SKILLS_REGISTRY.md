@@ -1,11 +1,12 @@
 # Edit Terminal skill registry
 
-Start with [the task router](../AGENTS.md). Seven project guides and three framework guides are discoverable under `.agents/skills/`. Each folder has one SKILL.md. Topic notes live in references/ and load on demand. The original project guides are consolidated below. Earlier names are lookup keys for older prompts and handoffs.
+Start with [the task router](../AGENTS.md). Eight project guides and three framework guides are discoverable under `.agents/skills/`. Each folder has one SKILL.md. Topic notes live in references/ and load on demand. The original project guides are consolidated below. Earlier names are lookup keys for older prompts and handoffs.
 
 ## Project guides and previous names
 
 | Previous name | Current guide | Detailed note |
 | --- | --- | --- |
+| New format | [edit-terminal-operations-room](../.agents/skills/edit-terminal-operations-room/SKILL.md) | [Timing and sound study](../.agents/skills/edit-terminal-operations-room/references/cue-study.md) |
 | `edit-terminal-director` | [edit-terminal-director](../.agents/skills/edit-terminal-director/SKILL.md) | [visual-direction](../.agents/skills/edit-terminal-director/references/visual-direction.md) |
 | `geostudio-story-research` | [edit-terminal-director](../.agents/skills/edit-terminal-director/SKILL.md) | [research](../.agents/skills/edit-terminal-director/references/research.md) |
 | `geostudio-cartography-gis` | [edit-terminal-maps](../.agents/skills/edit-terminal-maps/SKILL.md) | [cartography](../.agents/skills/edit-terminal-maps/references/cartography.md) |
