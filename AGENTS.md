@@ -8,7 +8,7 @@ This repository contains the Edit Terminal editor and the GeoStudio rendering en
 | --- | --- |
 | Write a script on request, time a hook or prepare an approval draft | [Scriptwriting](.agents/skills/edit-terminal-director/references/scriptwriting.md) |
 | Plan a whole video, verify a script or create a storyboard | [edit-terminal-director](.agents/skills/edit-terminal-director/SKILL.md) |
-| Direct a vertical geopolitical briefing with dialogue, globe moves and evidence inserts | [edit-terminal-operations-room](.agents/skills/edit-terminal-operations-room/SKILL.md) |
+| Direct a Beyond Borders or Operations Room Reel using Silent Escalation V2 | [edit-terminal-operations-room](.agents/skills/edit-terminal-operations-room/SKILL.md) |
 | Animate maps, borders, routes, terrain or a globe | [edit-terminal-maps](.agents/skills/edit-terminal-maps/SKILL.md) |
 | Make motion graphics, ads, animated text, product UI, charts or 3D cutaways | [edit-terminal-motion-graphics](.agents/skills/edit-terminal-motion-graphics/SKILL.md) |
 | Find and trim interviews, podcasts, speeches and news to narration, add B-roll or license assets | [edit-terminal-broll-and-clips](.agents/skills/edit-terminal-broll-and-clips/SKILL.md) |
